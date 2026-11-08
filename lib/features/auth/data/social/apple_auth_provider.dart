@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:mentorix_app/core/config/social_auth_config.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
+import 'package:mentorix_app/features/auth/data/social/apple_debug_trace.dart';
 import 'package:mentorix_app/features/auth/data/social/sign_in_nonce.dart';
 import 'package:mentorix_app/features/auth/domain/entities/social_credential.dart';
 import 'package:mentorix_app/features/auth/domain/failures/auth_failure.dart';
@@ -99,12 +100,22 @@ class AppleAuthProvider implements SocialAuthProvider {
     // Новое значение на каждую попытку, нигде не хранится.
     final nonce = withNonce ? SignInNonce(_generateNonce()) : null;
 
+    // Оба scope запрашиваются при каждом входе, на iOS и в веб-потоке Android:
+    // это единственное место, где вызывается окно Apple.
+    const scopes = [
+      AppleIDAuthorizationScopes.email,
+      AppleIDAuthorizationScopes.fullName,
+    ];
+    AppleDebugTrace.request(
+      platform: _target.name,
+      webFlow: isAndroid,
+      scopes: scopes,
+      withNonce: withNonce,
+    );
+
     try {
       final credential = await _request(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
+        scopes: scopes,
         webAuthenticationOptions: isAndroid
             ? WebAuthenticationOptions(
                 clientId: _serviceId,
@@ -114,6 +125,8 @@ class AppleAuthProvider implements SocialAuthProvider {
         nonce: nonce?.hashed,
         state: state,
       );
+
+      AppleDebugTrace.response(credential);
 
       // Токен принимается только на тот запрос, который мы сами отправили.
       if (credential.state != state) {

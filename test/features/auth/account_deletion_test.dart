@@ -176,13 +176,14 @@ void main() {
         .map((l) => l.replaceFirst('[mentorix.delete] ', ''))
         .toList();
 
-    test('успешный поток шагов в журнал не пишет', () async {
+    test('успешный поток шагов удаления в журнал не пишет, токен Apple не попадает', () async {
       await setUp0([fail(422, 'apple_authorization_required'), ok()]);
 
       await repository.deleteAccount();
 
       expect(flow(), isEmpty);
-      expect(loggedMessages().where((l) => l.contains('mentorix.apple')), isEmpty);
+      // Окно Apple пишет диагностику входа (`[mentorix.apple]`), но не сам токен.
+      expect(loggedMessages().join('\n'), isNot(contains('apple-id-token')));
     });
 
     test('закрытое окно Apple и отказ без кода шагов не пишут', () async {
