@@ -111,8 +111,26 @@ class FakeAuthRepository implements AuthRepository {
     return trainers;
   }
 
+  /// Имена, отправленные в `PATCH /auth/me`, по порядку.
+  final List<String> updatedNames = [];
+  AuthFailure? updateNameFailure;
+
   @override
-  Future<UserProfile> updateName(String name) async => profile;
+  Future<UserProfile> updateName(String name) async {
+    updatedNames.add(name);
+    final failure = updateNameFailure;
+    if (failure != null) throw failure;
+    // После PATCH /auth/me вернёт профиль с новым именем.
+    profile = UserProfile(
+      userId: profile.userId,
+      email: profile.email,
+      name: name,
+      telegramLinked: profile.telegramLinked,
+      createdAt: profile.createdAt,
+      roles: profile.roles,
+    );
+    return profile;
+  }
 
   @override
   Future<void> linkTelegram(String code) async {

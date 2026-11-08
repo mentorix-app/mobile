@@ -368,6 +368,30 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get profileNameLabel;
 
+  /// No description provided for @nameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your name?'**
+  String get nameTitle;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameHint;
+
+  /// No description provided for @nameSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get nameSaveAction;
+
+  /// No description provided for @profileNameEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name'**
+  String get profileNameEditAction;
+
   /// No description provided for @profileEmailLabel.
   ///
   /// In en, this message translates to:

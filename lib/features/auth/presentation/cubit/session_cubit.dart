@@ -63,6 +63,17 @@ class SessionCubit extends Cubit<SessionState> {
     emit(SessionAuthenticated(profile, trainers: trainers));
   }
 
+  /// Меняет имя (`PATCH /auth/me`) и кладёт обновлённый профиль в сессию. Тренеры
+  /// остаются прежними. Бросает [AuthFailure]; сессию не завершает.
+  Future<void> updateName(String name) async {
+    final current = state;
+    if (current is! SessionAuthenticated) return;
+
+    final profile = await _repository.updateName(name);
+    if (isClosed) return;
+    emit(SessionAuthenticated(profile, trainers: current.trainers));
+  }
+
   Future<void> logout() async {
     await _repository.logout();
     if (isClosed) return;

@@ -27,10 +27,12 @@ import 'package:mentorix_app/features/auth/domain/failures/auth_failure.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:mentorix_app/features/auth/presentation/cubit/name_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/telegram_link_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/invite_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:mentorix_app/features/auth/presentation/screens/name_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/splash_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_code_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_offer_screen.dart';
@@ -143,6 +145,7 @@ void main() {
       ..registerFactory<InviteCubit>(
         () => InviteCubit(repository, session, flow),
       )
+      ..registerFactory<NameCubit>(() => NameCubit(session))
       ..registerFactory<TrainersCubit>(
         () => TrainersCubit(FakeWorkoutRepository()..trainersResult = trainers),
       )
@@ -712,11 +715,16 @@ void main() {
         name: '',
         telegramLinked: true,
       );
-      final app = await pumpApp(tester, profile: nameless);
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await pumpApp(tester, profile: nameless);
+      // Имя пустое: вход ведёт на «Как вас зовут?»; профиль открыт по ссылке.
+      expect(find.byType(NameScreen), findsOneWidget);
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(RouteNames.profile);
       await tester.pumpAndSettle();
 
-      expect(find.text(app.l10n.profileValueEmpty), findsOneWidget);
+      expect(
+        find.text(lookupAppLocalizations(const Locale('en')).profileValueEmpty),
+        findsOneWidget,
+      );
     });
 
     testWidgets('диалог: что удалится и что восстановить нельзя', (tester) async {
@@ -2095,6 +2103,218 @@ void main() {
       // Конец прокрутки: последняя кнопка выше панели.
       final bottom = tester.getRect(find.text('Удалить аккаунт')).bottom;
       expect(bottom, lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy));
+    });
+  });
+
+  group('имя: «Как вас зовут?»', () {
+    UserProfile nameless({
+      bool telegramLinked = true,
+      List<String> roles = const [],
+    }) => UserProfile(
+      userId: 'user-1',
+      email: 'user@example.com',
+      name: '',
+      telegramLinked: telegramLinked,
+      roles: roles,
+    );
+
+    Finder field() => find.byType(TextField);
+    Finder continueButton(_Harness app) =>
+        find.widgetWithText(FilledButton, app.l10n.continueAction);
+
+    GoRouter routerOf(WidgetTester tester) =>
+        GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    testWidgets('клиент с пустым именем после входа: экран имени, «назад» нет', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
+
+      expect(find.byType(NameScreen), findsOneWidget);
+      expect(find.text(app.l10n.nameTitle), findsOneWidget);
+      expect(find.byType(BackButton), findsNothing);
+      expect(find.byType(HomeScreen), findsNothing);
+    });
+
+    testWidgets('по-русски: «Как вас зовут?»', (tester) async {
+      await pumpApp(
+        tester,
+        locale: const Locale('ru'),
+        profile: nameless(),
+        trainers: const [testTrainer],
+      );
+
+      expect(find.text('Как вас зовут?'), findsOneWidget);
+    });
+
+    testWidgets('поле обязательное: пусто и пробелы — кнопка неактивна', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
+
+      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNull);
+
+      await tester.enterText(field(), '   ');
+      await tester.pump();
+      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNull);
+
+      await tester.enterText(field(), 'Анна');
+      await tester.pump();
+      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNotNull);
+    });
+
+    testWidgets('сохранение: PATCH с обрезанным именем и переход на главный', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
+
+      await tester.enterText(field(), '  Анна  ');
+      await tester.pump();
+      await tester.tap(continueButton(app));
+      await tester.pumpAndSettle();
+
+      expect(app.repository.updatedNames, ['Анна']);
+      expect(find.byType(NameScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('длина поля ограничена 100 символами', (tester) async {
+      await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
+
+      await tester.enterText(field(), 'я' * 150);
+
+      expect(tester.widget<TextField>(field()).controller!.text.length, 100);
+    });
+
+    testWidgets('ошибка: сообщение, экран остаётся, текст на месте', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
+      app.repository.updateNameFailure = const NetworkFailure();
+
+      await tester.enterText(field(), 'Анна');
+      await tester.pump();
+      await tester.tap(continueButton(app));
+      await tester.pumpAndSettle();
+
+      expect(find.text(app.l10n.errorNetwork), findsOneWidget);
+      expect(find.byType(NameScreen), findsOneWidget);
+      expect(tester.widget<TextField>(field()).controller!.text, 'Анна');
+    });
+
+    testWidgets('имя идёт раньше Telegram и приглашения', (tester) async {
+      final app = await pumpApp(
+        tester,
+        profile: nameless(telegramLinked: false),
+        inviteDone: false,
+      );
+      expect(find.byType(NameScreen), findsOneWidget);
+
+      await tester.enterText(field(), 'Анна');
+      await tester.pump();
+      await tester.tap(continueButton(app));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TelegramOfferScreen), findsOneWidget);
+    });
+
+    testWidgets('тренер: имя, затем его экран', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(roles: ['trainer']));
+      expect(find.byType(NameScreen), findsOneWidget);
+
+      await tester.enterText(field(), 'Тренер');
+      await tester.pump();
+      await tester.tap(continueButton(app));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TrainerWebOnlyScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+    });
+
+    testWidgets('администратор: имя, затем его экран', (tester) async {
+      final app = await pumpApp(tester, profile: nameless(roles: ['admin']));
+      expect(find.byType(NameScreen), findsOneWidget);
+
+      await tester.enterText(field(), 'Админ');
+      await tester.pump();
+      await tester.tap(continueButton(app));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AdminWebOnlyScreen), findsOneWidget);
+    });
+
+    testWidgets('имя уже есть: /onboarding/name не показывается', (tester) async {
+      await pumpApp(tester, trainers: const [testTrainer]);
+
+      routerOf(tester).go(RouteNames.onboardingName);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NameScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('профиль: строка «Имя» нажимается, экран с текущим именем и «назад»', (
+      tester,
+    ) async {
+      final app = await pumpApp(tester, trainers: const [testTrainer]);
+      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(testProfile.name));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NameScreen), findsOneWidget);
+      expect(find.byType(BackButton), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing, reason: 'клавиатура: поверх оболочки');
+      expect(tester.widget<TextField>(field()).controller!.text, testProfile.name);
+      expect(find.widgetWithText(FilledButton, app.l10n.nameSaveAction), findsOneWidget);
+    });
+
+    testWidgets('профиль: изменённое имя сохраняется, экран закрывается, строка обновилась', (
+      tester,
+    ) async {
+      final app = await pumpApp(tester, trainers: const [testTrainer]);
+      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(testProfile.name));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(field(), 'Новое Имя');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, app.l10n.nameSaveAction));
+      await tester.pumpAndSettle();
+
+      expect(app.repository.updatedNames, ['Новое Имя']);
+      expect(find.byType(NameScreen), findsNothing);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.text('Новое Имя'), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+    });
+
+    testWidgets('тренер: «Имя» в профиле тоже меняется (/account/name)', (tester) async {
+      final app = await pumpApp(tester, profile: unlinkedProfileWithRoles(['trainer']));
+      await tester.tap(find.text(app.l10n.profileOpenAction));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(unlinkedProfile.name));
+      await tester.pumpAndSettle();
+      expect(find.byType(NameScreen), findsOneWidget);
+
+      await tester.enterText(field(), 'Тренер Иван');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, app.l10n.nameSaveAction));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.text('Тренер Иван'), findsOneWidget);
+    });
+
+    testWidgets('320 px, шрифт ×2, ru: без переполнения', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      await pumpApp(
+        tester,
+        locale: const Locale('ru'),
+        profile: nameless(),
+        trainers: const [testTrainer],
+      );
+
+      expect(tester.takeException(), isNull);
     });
   });
 }

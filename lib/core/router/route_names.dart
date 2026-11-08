@@ -5,6 +5,9 @@ abstract final class RouteNames {
   static const telegramCode = '/onboarding/telegram/code';
   static const invite = '/onboarding/invite';
 
+  /// «Как вас зовут?»: первый шаг после входа, если имя пустое (все роли).
+  static const onboardingName = '/onboarding/name';
+
   /// Вкладка «Тренировки» (список тренеров): корень первой ветки оболочки.
   static const home = '/';
 
@@ -19,11 +22,16 @@ abstract final class RouteNames {
   /// Открывается поверх оболочки, без панели: там клавиатура.
   static const profileTelegram = '/profile/telegram';
 
+  /// Изменение имени из профиля — тот же экран, что [onboardingName]. Поверх
+  /// оболочки, без панели: там клавиатура.
+  static const profileName = '/profile/name';
+
   /// Профиль, настройки и привязка Telegram тренера и администратора: вне
   /// оболочки, без нижней панели (панель только у клиента).
   static const accountProfile = '/account/profile';
   static const accountSettings = '/account/settings';
   static const accountTelegram = '/account/telegram';
+  static const accountName = '/account/name';
 
   /// Вкладка «Прогресс»: при одном тренере сразу его статистика, при нескольких —
   /// выбор тренера.

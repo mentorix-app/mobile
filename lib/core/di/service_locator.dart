@@ -16,6 +16,7 @@ import 'package:mentorix_app/features/auth/data/storage/pending_apple_name_stora
 import 'package:mentorix_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
+import 'package:mentorix_app/features/auth/presentation/cubit/name_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/telegram_link_cubit.dart';
@@ -127,6 +128,7 @@ Future<void> configureDependencies() async {
       getIt<OnboardingFlow>(),
     ),
   );
+  getIt.registerFactory<NameCubit>(() => NameCubit(getIt<SessionCubit>()));
   getIt.registerFactory<InviteCubit>(
     () => InviteCubit(
       getIt<AuthRepository>(),

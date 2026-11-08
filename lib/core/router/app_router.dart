@@ -10,11 +10,13 @@ import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:mentorix_app/features/auth/presentation/cubit/name_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/telegram_link_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/invite_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:mentorix_app/features/auth/presentation/screens/name_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/splash_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_code_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_offer_screen.dart';
@@ -86,6 +88,11 @@ GoRouter createAppRouter({
           ),
         ],
       ),
+      // «Как вас зовут?» после входа с пустым именем (все роли).
+      GoRoute(
+        path: RouteNames.onboardingName,
+        builder: (context, state) => _nameScreen(editing: false),
+      ),
       GoRoute(
         path: RouteNames.invite,
         builder: (context, state) => BlocProvider(
@@ -146,6 +153,12 @@ GoRouter createAppRouter({
                   // панели. Свой TelegramLinkCubit и тот же экран ввода кода;
                   // после успеха — назад в профиль (профиль к тому времени уже
                   // обновлён через /auth/me).
+                  // Изменение имени: тоже поле ввода, поэтому поверх оболочки.
+                  GoRoute(
+                    path: 'name',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => _nameScreen(editing: true),
+                  ),
                   GoRoute(
                     path: 'telegram',
                     parentNavigatorKey: rootNavigatorKey,
@@ -184,6 +197,10 @@ GoRouter createAppRouter({
         builder: (context, state) => const SettingsScreen(),
       ),
       GoRoute(
+        path: RouteNames.accountName,
+        builder: (context, state) => _nameScreen(editing: true),
+      ),
+      GoRoute(
         path: RouteNames.accountTelegram,
         builder: (context, state) =>
             _telegramLinkScreen(context, RouteNames.accountProfile),
@@ -191,6 +208,12 @@ GoRouter createAppRouter({
     ],
   );
 }
+
+/// «Как вас зовут?» со своим `NameCubit`: [editing] — изменение из профиля.
+Widget _nameScreen({required bool editing}) => BlocProvider(
+  create: (_) => GetIt.I<NameCubit>(),
+  child: NameScreen(editing: editing),
+);
 
 /// Ввод кода привязки Telegram из профиля со своим кубитом. [profileLocation] —
 /// куда вернуться, если под экраном нет страницы (открыт по ссылке).
@@ -216,6 +239,12 @@ String? _authenticatedRedirect(
 
   // Вход и заставка: сразу на следующий шаг.
   if (location == RouteNames.splash || location == RouteNames.login) {
+    return next;
+  }
+
+  // Имя уже есть: экран «Как вас зовут?» больше не нужен.
+  if (location == RouteNames.onboardingName &&
+      profile.name.trim().isNotEmpty) {
     return next;
   }
 

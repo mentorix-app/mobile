@@ -151,6 +151,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileNameLabel => 'Имя';
 
   @override
+  String get nameTitle => 'Как вас зовут?';
+
+  @override
+  String get nameHint => 'Ваше имя';
+
+  @override
+  String get nameSaveAction => 'Сохранить';
+
+  @override
+  String get profileNameEditAction => 'Изменить имя';
+
+  @override
   String get profileEmailLabel => 'Почта';
 
   @override

@@ -152,6 +152,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNameLabel => 'Name';
 
   @override
+  String get nameTitle => 'What\'s your name?';
+
+  @override
+  String get nameHint => 'Your name';
+
+  @override
+  String get nameSaveAction => 'Save';
+
+  @override
+  String get profileNameEditAction => 'Change name';
+
+  @override
   String get profileEmailLabel => 'Email';
 
   @override

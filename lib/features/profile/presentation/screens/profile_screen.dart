@@ -17,6 +17,7 @@ import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart
 import 'package:mentorix_app/features/profile/presentation/widgets/account_deletion_notice.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/delete_account_dialog.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_info_row.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_name_row.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_settings_row.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_telegram_row.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -90,12 +91,18 @@ class ProfileScreen extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      ProfileInfoRow(
-                                        label: l10n.profileNameLabel,
+                                      ProfileNameRow(
                                         value: _valueOrEmpty(
                                           profile?.name,
                                           l10n.profileValueEmpty,
                                         ),
+                                        onTap: busy || profile == null
+                                            ? null
+                                            : () => context.push(
+                                                account
+                                                    ? RouteNames.accountName
+                                                    : RouteNames.profileName,
+                                              ),
                                       ),
                                       const SizedBox(height: AppSpacing.lg),
                                       ProfileInfoRow(
