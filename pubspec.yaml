@@ -2,7 +2,7 @@ name: mentorix_app
 description: "Mentorix — мобильное приложение."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.11.4
