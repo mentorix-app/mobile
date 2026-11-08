@@ -4,6 +4,9 @@
 
   "settingsTitle": "Настройки",
   "settingsOpenAction": "Настройки",
+  "navWorkouts": "Тренировки",
+  "navProgress": "Прогресс",
+  "navProfile": "Профиль",
   "settingsThemeLabel": "Тема",
   "themeOptionSystem": "Системная",
   "themeOptionLight": "Светлая",

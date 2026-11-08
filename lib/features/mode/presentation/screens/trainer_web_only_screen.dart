@@ -37,7 +37,7 @@ class TrainerWebOnlyScreen extends StatelessWidget {
             child: Text(l10n.trainerOpenDashboardAction),
           ),
           OutlinedButton(
-            onPressed: () => context.push(RouteNames.profile),
+            onPressed: () => context.push(RouteNames.accountProfile),
             child: Text(l10n.profileOpenAction),
           ),
         ],

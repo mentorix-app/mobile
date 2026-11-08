@@ -5,6 +5,7 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
 import 'package:mentorix_app/features/workout/domain/entities/client_analytics.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/completion_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/stats_activity_card.dart';
@@ -19,13 +20,15 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 class StatsView extends StatelessWidget {
   const StatsView({
     super.key,
-    required this.trainerId,
     required this.data,
     required this.onRefresh,
+    this.showBack = false,
   });
 
-  final String trainerId;
   final ClientAnalytics data;
+
+  /// Кнопка «назад»: экран открыт поверх списка тренеров вкладки «Прогресс».
+  final bool showBack;
   final Future<void> Function() onRefresh;
 
   @override
@@ -42,9 +45,9 @@ class StatsView extends StatelessWidget {
       headerSlivers: [
         LargeTitleSliverAppBar(
           title: l10n.statsTitle,
-          leading: AppBackButton(
-            fallbackLocation: RouteNames.trainerProgramPath(trainerId),
-          ),
+          leading: showBack
+              ? const AppBackButton(fallbackLocation: RouteNames.progress)
+              : null,
         ),
       ],
       slivers: [
@@ -98,6 +101,7 @@ class StatsView extends StatelessWidget {
             ),
           ),
         ),
+        const SliverBottomBarInset(),
       ],
     );
   }

@@ -36,6 +36,8 @@ class ProgramScreen extends StatelessWidget {
           // Верхний отступ занимает сама шапка.
           body: SafeArea(
             top: false,
+            // Нижний отступ даёт `ProgramView` (`SliverBottomBarInset`).
+            bottom: false,
             child: ProgramView(data: data, onRefresh: cubit.refresh),
           ),
         ),

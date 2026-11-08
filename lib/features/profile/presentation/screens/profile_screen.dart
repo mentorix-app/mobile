@@ -9,6 +9,7 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/debug_logs_entry.dart';
 import 'package:mentorix_app/core/widgets/debug_samples_entry.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_state.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
@@ -16,13 +17,21 @@ import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart
 import 'package:mentorix_app/features/profile/presentation/widgets/account_deletion_notice.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/delete_account_dialog.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_info_row.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_settings_row.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_telegram_row.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Имя, почта, Telegram, выход и удаление аккаунта. Кнопки стоят выше сообщения об
 /// ошибке: оно появляется ниже и ничего не сдвигает.
+///
+/// Два места: корень вкладки «Профиль» клиента (со строкой «Настройки», без
+/// «назад») и профиль тренера или администратора вне оболочки ([account]: свои
+/// пути, «назад» от `AppBar`, настройки открываются значком на экране-заглушке).
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.account = false});
+
+  /// Профиль тренера или администратора: пути `/account/...`, без панели.
+  final bool account;
 
   Future<void> _confirmAndDelete(BuildContext context) async {
     final cubit = context.read<AccountDeletionCubit>();
@@ -53,6 +62,9 @@ class ProfileScreen extends StatelessWidget {
               actions: const [DebugSamplesEntry()],
             ),
             body: SafeArea(
+              // Нижний отступ даёт `SliverBottomBarInset`: прокрутка уходит под
+              // панель вкладки (вне оболочки это обычное нижнее поле).
+              bottom: false,
               // Прокручивается: на малом экране или с крупным шрифтом строка
               // Telegram и сообщение об ошибке удаления не помещаются.
               child: CustomScrollView(
@@ -100,7 +112,9 @@ class ProfileScreen extends StatelessWidget {
                                           onLink: busy
                                               ? null
                                               : () => context.push(
-                                                  RouteNames.profileTelegram,
+                                                  account
+                                                      ? RouteNames.accountTelegram
+                                                      : RouteNames.profileTelegram,
                                                 ),
                                         ),
                                       ],
@@ -108,6 +122,14 @@ class ProfileScreen extends StatelessWidget {
                                   );
                                 },
                               ),
+                              if (!account) ...[
+                                const SizedBox(height: AppSpacing.lg),
+                                ProfileSettingsRow(
+                                  onTap: busy
+                                      ? null
+                                      : () => context.push(RouteNames.settings),
+                                ),
+                              ],
                               const SizedBox(height: AppSpacing.xl),
                               OutlinedButton(
                                 onPressed: busy
@@ -150,6 +172,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SliverBottomBarInset(),
                 ],
               ),
             ),

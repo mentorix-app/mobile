@@ -116,6 +116,24 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsOpenAction;
 
+  /// No description provided for @navWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get navWorkouts;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
   /// No description provided for @settingsThemeLabel.
   ///
   /// In en, this message translates to:

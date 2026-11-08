@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_card.dart';
 
@@ -41,6 +42,7 @@ class TrainersList extends StatelessWidget {
             },
           ),
         ),
+        const SliverBottomBarInset(),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/features/auth/domain/entities/app_mode.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
@@ -23,14 +24,12 @@ import 'package:mentorix_app/features/mode/presentation/cubit/dashboard_link_cub
 import 'package:mentorix_app/features/mode/presentation/screens/admin_web_only_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mentorix_app/features/shell/presentation/screens/main_shell.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
-import 'package:mentorix_app/features/workout/presentation/cubit/analytics_cubit.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
+import 'package:mentorix_app/features/workout/presentation/screens/progress_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_scope.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/stats_scope.dart';
 
 /// Роутер зависит от сессии: куда можно попасть, решает [SessionCubit],
 /// а порядок экранов после входа — [OnboardingFlow].
@@ -51,7 +50,10 @@ GoRouter createAppRouter({
     };
   }
 
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
+
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: RouteNames.home,
     refreshListenable: SessionRefreshListenable(session),
     redirect: redirect,
@@ -91,48 +93,68 @@ GoRouter createAppRouter({
           child: const InviteScreen(),
         ),
       ),
-      GoRoute(
-        path: RouteNames.home,
-        builder: (context, state) => BlocProvider(
+      // Оболочка клиента: три вкладки, у каждой свой стек и прокрутка.
+      StatefulShellRoute.indexedStack(
+        // Список тренеров общий для вкладок «Тренировки» и «Прогресс».
+        builder: (context, state, navigationShell) => BlocProvider(
           create: (_) => GetIt.I<TrainersCubit>()..load(),
-          child: const HomeScreen(),
+          child: MainShell(navigationShell: navigationShell),
         ),
-      ),
-      // Один ProgramCubit на программу, день и отметку выбранного тренера.
-      ShellRoute(
-        builder: (context, state, child) => ProgramScope(
-          trainerId: state.pathParameters['trainerId']!,
-          child: child,
-        ),
-        routes: [
-          GoRoute(
-            path: RouteNames.trainerProgram,
-            builder: (context, state) => const ProgramScreen(),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouteNames.home,
+                builder: (context, state) => const HomeScreen(),
+              ),
+              ...workoutRoutes(),
+            ],
           ),
-          GoRoute(
-            path: RouteNames.workoutDay,
-            builder: (context, state) => DayScreen(
-              trainerId: state.pathParameters['trainerId']!,
-              dayKey: state.pathParameters['dayKey']!,
-            ),
-          ),
-          GoRoute(
-            path: RouteNames.stats,
-            builder: (context, state) {
-              final trainerId = state.pathParameters['trainerId']!;
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouteNames.progress,
+                builder: (context, state) => const ProgressScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.progressStats,
+                builder: (context, state) {
+                  final trainerId = state.pathParameters['trainerId']!;
 
-              return BlocProvider(
-                create: (_) => GetIt.I<AnalyticsCubit>(param1: trainerId)..load(),
-                child: StatsScreen(trainerId: trainerId),
-              );
-            },
+                  return StatsScope(
+                    trainerId: trainerId,
+                    child: StatsScreen(trainerId: trainerId),
+                  );
+                },
+              ),
+            ],
           ),
-          GoRoute(
-            path: RouteNames.completeDay,
-            builder: (context, state) => CompleteDayScreen(
-              trainerId: state.pathParameters['trainerId']!,
-              dayKey: state.pathParameters['dayKey']!,
-            ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouteNames.profile,
+                builder: (context, state) => BlocProvider(
+                  create: (_) => GetIt.I<AccountDeletionCubit>(),
+                  child: const ProfileScreen(),
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'settings',
+                    builder: (context, state) => const SettingsScreen(),
+                  ),
+                  // Привязка Telegram: клавиатура, поэтому поверх оболочки, без
+                  // панели. Свой TelegramLinkCubit и тот же экран ввода кода;
+                  // после успеха — назад в профиль (профиль к тому времени уже
+                  // обновлён через /auth/me).
+                  GoRoute(
+                    path: 'telegram',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) =>
+                        _telegramLinkScreen(context, RouteNames.profile),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
@@ -147,36 +169,40 @@ GoRouter createAppRouter({
         path: RouteNames.adminWebOnly,
         builder: (context, state) => const AdminWebOnlyScreen(),
       ),
+      // Отметка дня поверх оболочки, без панели.
+      completeDayRoute(),
+      // Профиль и настройки тренера и администратора — вне оболочки, без панели.
       GoRoute(
-        path: RouteNames.profile,
+        path: RouteNames.accountProfile,
         builder: (context, state) => BlocProvider(
           create: (_) => GetIt.I<AccountDeletionCubit>(),
-          child: const ProfileScreen(),
+          child: const ProfileScreen(account: true),
         ),
       ),
       GoRoute(
-        path: RouteNames.settings,
+        path: RouteNames.accountSettings,
         builder: (context, state) => const SettingsScreen(),
       ),
-      // Привязка Telegram из профиля: свой TelegramLinkCubit и тот же экран
-      // ввода кода; после успеха — назад в профиль (профиль к тому времени уже
-      // обновлён через /auth/me).
       GoRoute(
-        path: RouteNames.profileTelegram,
-        builder: (context, state) {
-          final router = GoRouter.of(context);
-
-          return BlocProvider(
-            create: (_) => GetIt.I<TelegramLinkCubit>(),
-            child: TelegramCodeScreen(
-              onLinked: () => router.canPop()
-                  ? router.pop()
-                  : router.go(RouteNames.profile),
-            ),
-          );
-        },
+        path: RouteNames.accountTelegram,
+        builder: (context, state) =>
+            _telegramLinkScreen(context, RouteNames.accountProfile),
       ),
     ],
+  );
+}
+
+/// Ввод кода привязки Telegram из профиля со своим кубитом. [profileLocation] —
+/// куда вернуться, если под экраном нет страницы (открыт по ссылке).
+Widget _telegramLinkScreen(BuildContext context, String profileLocation) {
+  final router = GoRouter.of(context);
+
+  return BlocProvider(
+    create: (_) => GetIt.I<TelegramLinkCubit>(),
+    child: TelegramCodeScreen(
+      onLinked: () =>
+          router.canPop() ? router.pop() : router.go(profileLocation),
+    ),
   );
 }
 
@@ -196,17 +222,15 @@ String? _authenticatedRedirect(
   // Режим задан ролями из /auth/me. Тренер и администратор видят только свой
   // экран и профиль (выход, удаление); онбординг и главный экран — не для них.
   if (profile.mode != AppMode.client) {
-    return location == next ||
-            location == RouteNames.profile ||
-            location == RouteNames.profileTelegram ||
-            location == RouteNames.settings
+    return location == next || RouteNames.isAccountLocation(location)
         ? null
         : next;
   }
 
   // Клиенту экраны тренера и администратора недоступны.
   if (location == RouteNames.trainerWebOnly ||
-      location == RouteNames.adminWebOnly) {
+      location == RouteNames.adminWebOnly ||
+      RouteNames.isAccountLocation(location)) {
     return next;
   }
   // Главный экран и экраны тренировок недоступны, пока не пройден порядок

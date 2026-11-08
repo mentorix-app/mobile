@@ -9,11 +9,12 @@ Flutter-приложение. Свод правил перенесён из пр
 | Flutter SDK | `^3.11.4` |
 | Состояние | `flutter_bloc` — только Cubit; локальный UI-стейт `ValueNotifier` |
 | DI | **`get_it`** — сервис-локатор в `lib/core/di/service_locator.dart` |
-| Роутинг | **`go_router`** |
+| Роутинг | **`go_router`**, у клиента оболочка с нижней панелью (раздел 6.2) |
 | Бэкенд | **свой API** — `dio`, клиент в `lib/core/network/` |
 | Локали | **ru, en** — `flutter_localizations` + `intl`, ARB в `lib/l10n/` |
 | Темы | светлая + тёмная, обе описаны в `globals.css` |
 | Шрифт | **Inter, встроен в приложение**: `assets/fonts/Inter_18pt-*.ttf` (400 / 500 / 600), лицензия OFL рядом, семейство `Inter` в `pubspec.yaml`. `google_fonts` не используется: шрифт из сети подменял системный и давал скачок текста на первом запуске |
+| Нижняя панель | `liquid_glass_widgets` ^1.17.0 (`GlassTabBar.bottom`, `LiquidGlassWidgets.initialize()` и `wrap` в `main.dart`); Flutter ≥ 3.41, iOS ≥ 15 |
 | Иконки и логотипы | логотипы — `assets/icons/*.svg` через `flutter_svg`, пути — константы `Assets` из `lib/generated/assets.dart`; брендовые иконки: Google (цветной, перекрашивать нельзя) и Apple — `assets/icons/google.svg`, `apple.svg` через `BrandSvgIcon`, Telegram — `font_awesome_flutter` (`FaIcon(FontAwesomeIcons.telegram)`); системные — Material Icons |
 | Иконка приложения | `flutter_launcher_icons` (`flutter_launcher_icons.yaml`, исходники в `assets/app_icon/`); после смены логотипа: `python3 tool/generate_app_icons.py && dart run flutter_launcher_icons` |
 | Нативный сплеш | `flutter_native_splash` (`flutter_native_splash.yaml`, картинки в `assets/splash/`); после смены логотипа или цвета фона: `tool/generate_splash_assets.sh && dart run flutter_native_splash:create`. Цвет фона — токен `background` |
@@ -322,6 +323,38 @@ const storage = FlutterSecureStorage(
 - Первая страница `ShellRoute` живёт во вложенном `Navigator`, и `AppBar` кнопку
   «назад» ей не рисует: `leading: const AppBackButton()`
   ([`lib/core/widgets/app_back_button.dart`](../lib/core/widgets/app_back_button.dart)).
+
+## 6.2 Нижняя панель навигации (клиент)
+
+Клиент работает в оболочке `MainShell` (`StatefulShellRoute.indexedStack`): три вкладки
+«Тренировки» / «Прогресс» / «Профиль» и панель на Liquid Glass (`liquid_glass_widgets`,
+`lib/features/shell/`). Панель плавает над контентом (`extendBody: true`). Только клиент:
+тренер и администратор живут вне оболочки (`/account/...`, `/trainer`, `/admin`). Цвета
+панели — токены темы (`primary`, `muted-foreground`), не свои.
+
+- **Экран внутри оболочки заканчивается над панелью.** `Scaffold` оболочки отдаёт высоту
+  панели вместе с индикатором «домой» в `MediaQuery.padding.bottom`. Есть два способа, брать
+  **один** (вместе — отступ удвоится):
+  * обычный: `SafeArea` **с** нижним отступом (по умолчанию) — контент кончается над панелью;
+  * под стекло: `SafeArea(bottom: false)` и в конце прокрутки
+    `SliverBottomBarInset` ([`lib/core/widgets/sliver_bottom_bar_inset.dart`](../lib/core/widgets/sliver_bottom_bar_inset.dart);
+    для не-слайверов `AppBottomBarInset.of(context)` из
+    [`lib/core/theme/app_bottom_bar_inset.dart`](../lib/core/theme/app_bottom_bar_inset.dart)) —
+    прокручиваемый контент уходит под стекло, последняя строка останавливается над ним.
+    Так сделаны списки вкладок, программа, день, статистика, профиль, настройки.
+- **`PinnedActionBar` в `Scaffold.bottomNavigationBar`** внутри оболочки отдельной работы не
+  требует: `Scaffold` снимает отступ панели с тела, а `SafeArea` внутри `PinnedActionBar` сам
+  добавляет её высоту — кнопка стоит над стеклом.
+- **Экраны с клавиатурой — поверх оболочки, без панели** (отметка дня, привязка Telegram,
+  приглашение): маршрут на верхнем уровне роутера или с `parentNavigatorKey` корневого
+  навигатора у дочернего маршрута (прямой потомок ветки или `ShellRoute` так не может:
+  go_router не пускает). Данные, которых нет в дереве корневого навигатора (`ProgramCubit`
+  дня), передаются в `extra` с `redirect`-проверкой типа (раздел 4).
+- **Вкладка — корень своего стека.** У корня вкладки кнопки «назад» нет; показывать
+  `AppBackButton` только при `context.canPop()`. Повторное нажатие на текущую вкладку
+  возвращает на корень. Переход в другую вкладку из экрана — `context.go`, в пределах
+  вкладки — `context.push`.
+- Общие для вкладок кубиты (`TrainersCubit`) создаёт оболочка, а не экран.
 
 ## 7. Локализация
 

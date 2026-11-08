@@ -7,6 +7,9 @@
 
   "settingsTitle": "Settings",
   "settingsOpenAction": "Settings",
+  "navWorkouts": "Workouts",
+  "navProgress": "Progress",
+  "navProfile": "Profile",
   "settingsThemeLabel": "Theme",
   "themeOptionSystem": "System",
   "themeOptionLight": "Light",

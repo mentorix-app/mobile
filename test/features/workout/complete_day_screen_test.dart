@@ -12,6 +12,7 @@ import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_assignment.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
+import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/complete_day_form.dart';
@@ -768,16 +769,38 @@ void main() {
     });
   });
 
-  group('открытие формы напрямую (по ссылке или после восстановления)', () {
-    testWidgets('программы ещё нет: скелетон, потом форма', (tester) async {
+  group('открытие формы без экрана дня под ней', () {
+    /// Форма поверх «главного» экрана с `ProgramCubit`, который ещё может грузить
+    /// программу или получить ошибку: как если бы кубит дня был не загружен.
+    Future<AppLocalizations> openFormOver(
+      WidgetTester tester, {
+      String key = 'day-1',
+      bool settle = true,
+    }) async {
+      final l10n = await app.pump(tester, initialPath: RouteNames.home);
+      final cubit = ProgramCubit('aziz', repository)..load();
+      addTearDown(cubit.close);
+      app.router.push(completePath(key), extra: cubit);
+      settle ? await tester.pumpAndSettle() : await tester.pump();
+      return l10n;
+    }
+
+    testWidgets('ссылка или восстановление экрана без `ProgramCubit` ведут на день', (
+      tester,
+    ) async {
+      await app.pump(tester, initialPath: completePath('day-1'));
+
+      expect(find.byType(CompleteDayScreen), findsNothing);
+      expect(find.byType(DayScreen), findsOneWidget);
+      expect(app.router.state.matchedLocation, dayPath('day-1'));
+    });
+
+    testWidgets('программа ещё грузится: скелетон, потом форма', (tester) async {
       final gate = Completer<void>();
       repository.programGate = gate;
 
-      final l10n = await app.pump(
-        tester,
-        initialPath: completePath('day-1'),
-        settle: false,
-      );
+      final l10n = await openFormOver(tester, settle: false);
+      await tester.pump();
       expect(find.byType(CompleteDayForm), findsNothing);
 
       gate.complete();
@@ -785,23 +808,21 @@ void main() {
 
       expect(find.byType(CompleteDayForm), findsOneWidget);
       expect(find.text(l10n.completeTitle), findsWidgets);
-      expect(repository.programCalls, 1);
     });
 
-    testWidgets('«назад» без истории ведёт на экран дня', (tester) async {
-      await app.pump(tester, initialPath: completePath('day-1'));
+    testWidgets('«назад» закрывает форму: под ней экран, с которого открыли', (tester) async {
+      await openFormOver(tester);
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
 
-      expect(find.byType(DayScreen), findsOneWidget);
-      expect(app.router.state.matchedLocation, dayPath('day-1'));
+      expect(find.text('home-screen'), findsOneWidget);
     });
 
     testWidgets('день уже выполнен: формы нет, пояснение', (tester) async {
       repository.programResult = stageProgram(completed: {'day-1'});
 
-      final l10n = await app.pump(tester, initialPath: completePath('day-1'));
+      final l10n = await openFormOver(tester);
 
       expect(find.byType(CompleteDayForm), findsNothing);
       expect(find.byType(CompleteDayScreen), findsOneWidget);
@@ -810,7 +831,7 @@ void main() {
 
     testWidgets('день отдыха и неизвестный день: формы нет, «дня больше нет»', (tester) async {
       for (final key in ['day-3', 'нет-такого']) {
-        final l10n = await app.pump(tester, initialPath: completePath(key));
+        final l10n = await openFormOver(tester, key: key);
 
         expect(find.byType(CompleteDayForm), findsNothing, reason: key);
         expect(find.text(l10n.errorWorkoutDayNotFound), findsOneWidget, reason: key);
@@ -820,16 +841,17 @@ void main() {
       }
     });
 
-    testWidgets('программа не назначена и ошибка загрузки', (tester) async {
+    testWidgets('программа не назначена', (tester) async {
       repository.programResult = const TrainerProgram(trainerId: 'aziz');
-      final l10n = await app.pump(tester, initialPath: completePath('day-1'));
+      final l10n = await openFormOver(tester);
+
       expect(find.text(l10n.programNotAssignedTitle), findsWidgets);
       expect(find.byType(CompleteDayForm), findsNothing);
     });
 
     testWidgets('ошибка загрузки: «Повторить» открывает форму', (tester) async {
       repository.programFailure = const WorkoutNetworkFailure();
-      final l10n = await app.pump(tester, initialPath: completePath('day-1'));
+      final l10n = await openFormOver(tester);
       expect(find.byType(ErrorState), findsOneWidget);
 
       repository.programFailure = null;

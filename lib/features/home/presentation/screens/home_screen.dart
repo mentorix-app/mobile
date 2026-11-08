@@ -6,7 +6,6 @@ import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart';
-import 'package:mentorix_app/features/settings/presentation/widgets/settings_button.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_state.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/no_trainer_view.dart';
@@ -15,9 +14,9 @@ import 'package:mentorix_app/features/workout/presentation/widgets/trainers_skel
 import 'package:mentorix_app/features/workout/presentation/workout_failure_message.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Главный экран клиента: его тренеры (`GET /client/trainers`). Список
-/// показывается и при одном тренере. Профиль и переключатель темы — в шапке. Список
-/// обновляется, когда в сессии сменился пользователь или тренеры (привязка Telegram
+/// Корень вкладки «Тренировки»: тренеры клиента (`GET /client/trainers`). Список
+/// показывается и при одном тренере; кубит общий с вкладкой «Прогресс» (его даёт
+/// оболочка). Список обновляется, когда в сессии сменился пользователь или тренеры (привязка Telegram
 /// из профиля могла слить аккаунты).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -28,18 +27,11 @@ class HomeScreen extends StatelessWidget {
     final cubit = context.read<TrainersCubit>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.trainersTitle),
-        actions: [
-          const SettingsButton(),
-          IconButton(
-            icon: const Icon(Icons.person_outline),
-            tooltip: l10n.profileOpenAction,
-            onPressed: () => context.push(RouteNames.profile),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(l10n.trainersTitle)),
       body: SafeArea(
+        // Нижний отступ даёт `TrainersList` (`SliverBottomBarInset`): прокрутка
+        // уходит под панель.
+        bottom: false,
         // Привязка Telegram из профиля может слить аккаунты: пользователь и его
         // тренеры другие, список на экране устарел.
         child: BlocListener<SessionCubit, SessionState>(

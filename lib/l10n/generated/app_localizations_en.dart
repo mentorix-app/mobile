@@ -18,6 +18,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsOpenAction => 'Settings';
 
   @override
+  String get navWorkouts => 'Workouts';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
   String get settingsThemeLabel => 'Theme';
 
   @override

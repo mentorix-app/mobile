@@ -335,13 +335,12 @@ void main() {
     expect(find.text('Aziz Geidar'), findsOneWidget);
   });
 
-  testWidgets('значок профиля ведёт на профиль', (tester) async {
+  testWidgets('в шапке нет значков профиля и настроек: они во вкладках панели', (tester) async {
     final l10n = await pumpHome(tester);
 
-    await tester.tap(find.byTooltip(l10n.profileOpenAction));
-    await tester.pumpAndSettle();
-
-    expect(find.text('profile-screen'), findsOneWidget);
+    expect(find.byTooltip(l10n.profileOpenAction), findsNothing);
+    expect(find.byTooltip(l10n.settingsOpenAction), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsNothing);
   });
 
   testWidgets('карточки тренеров стоят на сетке 16 px с обеих сторон', (tester) async {

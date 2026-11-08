@@ -17,7 +17,6 @@ import 'package:mentorix_app/features/workout/domain/entities/trainer_comment.da
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 import 'package:mentorix_app/features/workout/presentation/completion_time_format.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/completion_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/result_bubble.dart';
@@ -57,7 +56,7 @@ void main() {
     bool fromProgram = false,
   }) => app.pump(
     tester,
-    initialPath: RouteNames.statsPath('aziz'),
+    initialPath: RouteNames.progressStatsPath('aziz'),
     locale: locale,
     theme: theme,
     size: size,
@@ -119,7 +118,7 @@ void main() {
     });
 
     testWidgets('запрос идёт по trainerId из адреса', (tester) async {
-      await app.pump(tester, initialPath: RouteNames.statsPath('trainer-42'));
+      await app.pump(tester, initialPath: RouteNames.progressStatsPath('trainer-42'));
 
       expect(stats.trainerIds, ['trainer-42']);
     });
@@ -498,7 +497,7 @@ void main() {
             completionPercent: entry.key,
           ),
         );
-        await app.pump(tester, initialPath: RouteNames.statsPath('aziz'));
+        await app.pump(tester, initialPath: RouteNames.progressStatsPath('aziz'));
 
         expect(find.text(entry.value), findsOneWidget, reason: entry.value);
         await tester.pumpWidget(const SizedBox());
@@ -523,11 +522,22 @@ void main() {
   });
 
   group('шапка, назад, обновление', () {
-    testWidgets('крупная шапка «Statistics», кнопка «назад»', (tester) async {
+    testWidgets('крупная шапка «Statistics»; у корня вкладки «назад» нет', (tester) async {
       await pumpStats(tester);
 
       expect(find.byType(LargeTitleSliverAppBar), findsOneWidget);
+      expect(find.byType(BackButton), findsNothing);
+    });
+
+    testWidgets('поверх списка тренеров «назад» есть и закрывает статистику', (tester) async {
+      await pumpStats(tester, fromProgram: true);
+
       expect(find.byType(BackButton), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(StatsScreen), findsNothing);
+      expect(find.text('home-screen'), findsOneWidget);
     });
 
     testWidgets('левый край заголовков, карточек и записей — 16 px', (tester) async {
@@ -538,26 +548,26 @@ void main() {
       expect(tester.getTopLeft(find.text('Week 1, day 2')).dx, 16);
     });
 
-    testWidgets('«назад» без истории ведёт к программе', (tester) async {
-      await pumpStats(tester);
-
-      await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ProgramScreen), findsOneWidget);
-    });
-
-    testWidgets('iOS: свайп назад возвращает на программу', (tester) async {
-      await app.pump(tester, platform: TargetPlatform.iOS);
+    testWidgets('кнопка статистики на экране программы открывает вкладку «Прогресс»', (
+      tester,
+    ) async {
+      await app.pump(tester);
       await tester.tap(find.byTooltip('Workout results'));
       await tester.pumpAndSettle();
+
+      expect(find.byType(StatsScreen), findsOneWidget);
+      expect(app.router.state.matchedLocation, RouteNames.progressStatsPath('aziz'));
+    });
+
+    testWidgets('iOS: свайп назад поверх списка тренеров возвращает к списку', (tester) async {
+      await pumpStats(tester, platform: TargetPlatform.iOS, fromProgram: true);
       expect(find.byType(StatsScreen), findsOneWidget);
 
       await tester.dragFrom(const Offset(2, 400), const Offset(600, 0));
       await tester.pumpAndSettle();
 
       expect(find.byType(StatsScreen), findsNothing);
-      expect(find.byType(ProgramScreen), findsOneWidget);
+      expect(find.text('home-screen'), findsOneWidget);
     });
 
     testWidgets('Android: pull-to-refresh, индикатор ждёт кубит', (tester) async {
@@ -618,7 +628,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(StatsScreen), findsOneWidget);
-      expect(app.router.state.matchedLocation, RouteNames.statsPath('aziz'));
+      expect(app.router.state.matchedLocation, RouteNames.progressStatsPath('aziz'));
     });
 
     testWidgets('подсказка значка — «Результаты тренировок» / по-русски', (tester) async {
@@ -665,7 +675,7 @@ void main() {
       await app.pump(tester);
       await tester.tap(find.byIcon(Icons.bar_chart_outlined));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(BackButton));
+      app.router.go(RouteNames.trainerProgramPath('aziz'));
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.bar_chart_outlined));
       await tester.pumpAndSettle();

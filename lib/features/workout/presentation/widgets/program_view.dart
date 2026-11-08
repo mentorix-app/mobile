@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
@@ -92,7 +93,7 @@ class _ProgramViewState extends State<ProgramView> {
                 icon: const Icon(Icons.bar_chart_outlined),
                 tooltip: l10n.statsOpenAction,
                 onPressed: () =>
-                    context.push(RouteNames.statsPath(data.trainerId)),
+                    context.go(RouteNames.progressStatsPath(data.trainerId)),
               ),
             ),
           ],
@@ -150,6 +151,7 @@ class _ProgramViewState extends State<ProgramView> {
                 },
               ),
             ),
+            const SliverBottomBarInset(),
           ],
         );
       },

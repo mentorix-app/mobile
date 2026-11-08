@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
+import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_view.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/rest_day_view.dart';
@@ -40,6 +42,10 @@ class DayScreenBody extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         top: false,
+        // Нижний отступ даёт `DayView` (`SliverBottomBarInset`): прокрутка уходит
+        // под панель. Закреплённая кнопка (`bottomNavigationBar`) сама снимает
+        // отступ панели с тела и встаёт над стеклом.
+        bottom: false,
         child: day.isRest
             ? RestDayView(
                 title: title,
@@ -57,8 +63,12 @@ class DayScreenBody extends StatelessWidget {
       // Закреплена внизу: тело кончается над ней, уведомления встают над ней.
       bottomNavigationBar: canComplete
           ? DayCompleteBar(
-              onPressed: () =>
-                  context.push(RouteNames.completeDayPath(trainerId, dayKey)),
+              // Экран отметки открывается поверх оболочки и берёт `ProgramCubit`
+              // дня отсюда: ProgramScope остаётся под ним, на вкладке.
+              onPressed: () => context.push(
+                RouteNames.completeDayPath(trainerId, dayKey),
+                extra: context.read<ProgramCubit>(),
+              ),
             )
           : null,
     );

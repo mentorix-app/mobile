@@ -18,6 +18,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsOpenAction => 'Настройки';
 
   @override
+  String get navWorkouts => 'Тренировки';
+
+  @override
+  String get navProgress => 'Прогресс';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
   String get settingsThemeLabel => 'Тема';
 
   @override

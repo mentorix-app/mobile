@@ -24,7 +24,7 @@ class CompletedDayFooter extends StatelessWidget {
               padding: EdgeInsets.zero,
               minimumSize: const Size(0, 48),
             ),
-            onPressed: () => context.push(RouteNames.statsPath(trainerId)),
+            onPressed: () => context.go(RouteNames.progressStatsPath(trainerId)),
             child: Text(AppLocalizations.of(context).statsResults),
           ),
         ],

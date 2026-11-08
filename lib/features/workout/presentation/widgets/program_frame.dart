@@ -14,6 +14,7 @@ class ProgramFrame extends StatelessWidget {
     required this.child,
     this.backFallback = RouteNames.home,
     this.title,
+    this.showBack = true,
   });
 
   final Widget child;
@@ -22,11 +23,14 @@ class ProgramFrame extends StatelessWidget {
   final String? title;
   final String backFallback;
 
+  /// Кнопка «назад». Выключается у корня вкладки, куда возвращаться некуда.
+  final bool showBack;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: AppBackButton(fallbackLocation: backFallback),
+        leading: showBack ? AppBackButton(fallbackLocation: backFallback) : null,
         title: Text(title ?? AppLocalizations.of(context).programTitle),
       ),
       body: SafeArea(child: child),

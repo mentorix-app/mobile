@@ -3,17 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/features/workout/domain/usecases/complete_workout_day.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/analytics_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/completion_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_scope.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/stats_scope.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 import 'stats_fakes.dart';
@@ -79,42 +76,18 @@ class WorkoutAppHarness {
           path: RouteNames.home,
           builder: (_, _) => const Scaffold(body: Text('home-screen')),
         ),
-        ShellRoute(
-          builder: (context, state, child) => ProgramScope(
-            trainerId: state.pathParameters['trainerId']!,
-            child: child,
-          ),
-          routes: [
-            GoRoute(
-              path: RouteNames.trainerProgram,
-              builder: (_, _) => const ProgramScreen(),
-            ),
-            GoRoute(
-              path: RouteNames.workoutDay,
-              builder: (_, state) => DayScreen(
-                trainerId: state.pathParameters['trainerId']!,
-                dayKey: state.pathParameters['dayKey']!,
-              ),
-            ),
-            GoRoute(
-              path: RouteNames.stats,
-              builder: (_, state) {
-                final trainerId = state.pathParameters['trainerId']!;
+        ...workoutRoutes(),
+        completeDayRoute(),
+        GoRoute(
+          path: RouteNames.progressStats,
+          builder: (_, state) {
+            final trainerId = state.pathParameters['trainerId']!;
 
-                return BlocProvider(
-                  create: (_) => GetIt.I<AnalyticsCubit>(param1: trainerId)..load(),
-                  child: StatsScreen(trainerId: trainerId),
-                );
-              },
-            ),
-            GoRoute(
-              path: RouteNames.completeDay,
-              builder: (_, state) => CompleteDayScreen(
-                trainerId: state.pathParameters['trainerId']!,
-                dayKey: state.pathParameters['dayKey']!,
-              ),
-            ),
-          ],
+            return StatsScope(
+              trainerId: trainerId,
+              child: StatsScreen(trainerId: trainerId),
+            );
+          },
         ),
       ],
     );

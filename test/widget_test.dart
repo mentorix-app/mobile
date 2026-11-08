@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -42,9 +43,12 @@ import 'package:mentorix_app/features/profile/presentation/screens/profile_scree
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/theme/presentation/widgets/theme_selector.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/analytics_cubit.dart';
+import 'package:mentorix_app/features/workout/presentation/cubit/completion_cubit.dart';
+import 'package:mentorix_app/features/workout/domain/usecases/complete_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
+import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
 import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
@@ -58,6 +62,7 @@ import 'package:talker_flutter/talker_flutter.dart';
 import 'helpers/auth_fakes.dart';
 import 'helpers/fake_external_link_launcher.dart';
 import 'helpers/talker_capture.dart';
+import 'helpers/workout_builders.dart';
 import 'helpers/stats_fakes.dart';
 import 'helpers/workout_fakes.dart';
 
@@ -236,7 +241,13 @@ void main() {
         find.descendant(of: find.byType(ThemeSelector), matching: find.text(label));
 
     Future<void> openSettings(WidgetTester tester, _Harness app) async {
-      await tester.tap(find.byTooltip(app.l10n.settingsOpenAction));
+      // Настройки клиента — строка во вкладке «Профиль».
+      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.pumpAndSettle();
+      // На узком экране с крупным шрифтом строка может быть ниже экрана.
+      await tester.ensureVisible(find.text(app.l10n.settingsOpenAction));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(app.l10n.settingsOpenAction));
       await tester.pumpAndSettle();
       expect(find.byType(SettingsScreen), findsOneWidget);
     }
@@ -309,14 +320,15 @@ void main() {
       }
     });
 
-    testWidgets('назад из настроек — на главный экран', (tester) async {
+    testWidgets('назад из настроек — на вкладку «Профиль»', (tester) async {
       final app = await pumpApp(tester);
       await openSettings(tester, app);
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
 
-      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.byType(SettingsScreen), findsNothing);
     });
 
     testWidgets('320 px, шрифт ×2, ru: без переполнения', (tester) async {
@@ -411,7 +423,7 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
 
       // Выход — в профиле, с главного экрана туда ведёт отдельная кнопка.
-      await tester.tap(find.byTooltip(app.l10n.profileOpenAction));
+      await tester.tap(find.byIcon(Icons.person_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(ProfileScreen), findsOneWidget);
 
@@ -440,7 +452,7 @@ void main() {
         locale: locale,
         stored: {StorageKeys.onboardingTelegramOfferDone(profile.userId): true},
       );
-      await tester.tap(find.byTooltip(app.l10n.profileOpenAction));
+      await tester.tap(find.byIcon(Icons.person_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(ProfileScreen), findsOneWidget);
       return app;
@@ -547,16 +559,17 @@ void main() {
       expect(find.byType(TelegramOfferScreen), findsNothing);
     });
 
-    testWidgets('«назад» из профиля после привязки ведёт на главный экран', (tester) async {
+    testWidgets('после привязки остаёмся на вкладке «Профиль»: панель на месте', (tester) async {
       final app = await openProfile(tester);
       await tester.tap(linkButton(app));
       await tester.pumpAndSettle();
+      // Ввод кода открыт поверх оболочки: панели под клавиатурой нет.
+      expect(find.byType(GlassTabBar), findsNothing);
       await submitCode(tester, app);
 
-      routerOf(tester).pop();
-      await tester.pumpAndSettle();
-
-      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.byType(TelegramCodeScreen), findsNothing);
+      expect(find.byType(GlassTabBar), findsOneWidget);
     });
 
     testWidgets('код потрачен: остаёмся на вводе, профиль не менялся', (tester) async {
@@ -667,7 +680,7 @@ void main() {
   group('профиль и удаление аккаунта', () {
     Future<_Harness> openProfile(WidgetTester tester) async {
       final app = await pumpApp(tester);
-      await tester.tap(find.byTooltip(app.l10n.profileOpenAction));
+      await tester.tap(find.byIcon(Icons.person_rounded));
       await tester.pumpAndSettle();
       return app;
     }
@@ -700,7 +713,7 @@ void main() {
         telegramLinked: true,
       );
       final app = await pumpApp(tester, profile: nameless);
-      await tester.tap(find.byTooltip(app.l10n.profileOpenAction));
+      await tester.tap(find.byIcon(Icons.person_rounded));
       await tester.pumpAndSettle();
 
       expect(find.text(app.l10n.profileValueEmpty), findsOneWidget);
@@ -1024,14 +1037,12 @@ void main() {
     GoRouter routerOf(WidgetTester tester) =>
         GoRouter.of(tester.element(find.byType(Scaffold).first));
 
-    /// На главном экране клиента профиль — значок с подсказкой, на экранах
-    /// тренера и администратора — кнопка с текстом.
+    /// У клиента профиль — вкладка нижней панели, на экранах тренера и
+    /// администратора — кнопка с текстом.
     Future<void> openProfileFrom(WidgetTester tester, _Harness app) async {
-      final icon = find.byTooltip(app.l10n.profileOpenAction);
+      final tab = find.byIcon(Icons.person_rounded);
       await tester.tap(
-        icon.evaluate().isNotEmpty
-            ? icon
-            : find.text(app.l10n.profileOpenAction),
+        tab.evaluate().isNotEmpty ? tab : find.text(app.l10n.profileOpenAction),
       );
       await tester.pumpAndSettle();
     }
@@ -1160,7 +1171,7 @@ void main() {
         expect(find.byType(AdminWebOnlyScreen), findsOneWidget);
       });
 
-      testWidgets('клиент: экран отметки открывается (форма — после загрузки программы)', (
+      testWidgets('клиент: экран отметки без `ProgramCubit` в extra (восстановление, ссылка) ведёт на день', (
         tester,
       ) async {
         await pumpApp(tester, profile: profileWithRoles(['client']));
@@ -1168,7 +1179,11 @@ void main() {
         routerOf(tester).go(RouteNames.completeDayPath('trainer-1', 'day-1'));
         await tester.pumpAndSettle();
 
-        expect(find.byType(CompleteDayScreen), findsOneWidget);
+        expect(find.byType(CompleteDayScreen), findsNothing);
+        expect(
+          routerOf(tester).state.matchedLocation,
+          RouteNames.workoutDayPath('trainer-1', 'day-1'),
+        );
       });
 
       testWidgets('тренер и администратор на экран отметки не попадают', (tester) async {
@@ -1196,7 +1211,7 @@ void main() {
       testWidgets('клиент: статистика открывается по пути', (tester) async {
         await pumpApp(tester, profile: profileWithRoles(['client']));
 
-        routerOf(tester).go(RouteNames.statsPath('trainer-1'));
+        routerOf(tester).go(RouteNames.progressStatsPath('trainer-1'));
         await tester.pumpAndSettle();
 
         expect(find.byType(StatsScreen), findsOneWidget);
@@ -1205,7 +1220,7 @@ void main() {
       testWidgets('тренер и администратор на статистику не попадают', (tester) async {
         await pumpApp(tester, profile: unfinished(['trainer']));
 
-        routerOf(tester).go(RouteNames.statsPath('trainer-1'));
+        routerOf(tester).go(RouteNames.progressStatsPath('trainer-1'));
         await tester.pumpAndSettle();
 
         expect(find.byType(StatsScreen), findsNothing);
@@ -1215,7 +1230,7 @@ void main() {
       testWidgets('онбординг не пройден → статистика ведёт на следующий шаг', (tester) async {
         await pumpApp(tester, profile: unfinished(['client']), inviteDone: false);
 
-        routerOf(tester).go(RouteNames.statsPath('trainer-1'));
+        routerOf(tester).go(RouteNames.progressStatsPath('trainer-1'));
         await tester.pumpAndSettle();
 
         expect(find.byType(StatsScreen), findsNothing);
@@ -1235,7 +1250,7 @@ void main() {
       testWidgets('без сессии статистика ведёт на вход', (tester) async {
         await pumpApp(tester, sessionState: _Session.unauthenticated);
 
-        routerOf(tester).go(RouteNames.statsPath('trainer-1'));
+        routerOf(tester).go(RouteNames.progressStatsPath('trainer-1'));
         await tester.pumpAndSettle();
 
         expect(find.byType(StatsScreen), findsNothing);
@@ -1293,7 +1308,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(TrainerWebOnlyScreen), findsOneWidget);
 
-        routerOf(tester).go(RouteNames.settings);
+        routerOf(tester).go(RouteNames.accountSettings);
         await tester.pumpAndSettle();
         expect(find.byType(SettingsScreen), findsOneWidget);
       });
@@ -1477,7 +1492,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(AdminWebOnlyScreen), findsOneWidget);
 
-        routerOf(tester).go(RouteNames.settings);
+        routerOf(tester).go(RouteNames.accountSettings);
         await tester.pumpAndSettle();
         expect(find.byType(SettingsScreen), findsOneWidget);
       });
@@ -1825,6 +1840,261 @@ void main() {
       expect(find.text(app.l10n.telegramStep1), findsOneWidget);
       expect(find.text(app.l10n.telegramStep2), findsOneWidget);
       expect(find.text(app.l10n.telegramStep3), findsOneWidget);
+    });
+  });
+
+  group('оболочка с нижней панелью', () {
+    const secondTrainer = LinkedTrainer(
+      trainerId: 'trainer-2',
+      trainerDisplayName: 'Second Coach',
+    );
+
+    GoRouter routerOf(WidgetTester tester) =>
+        GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    // У выбранной вкладки пакет рисует иконку дважды (обычную и подсвеченную).
+    Future<void> tapTab(WidgetTester tester, IconData icon) async {
+      await tester.tap(find.byIcon(icon).first);
+      await tester.pumpAndSettle();
+    }
+
+    final workouts = Icons.fitness_center_rounded;
+    final progress = Icons.insights_rounded;
+    final profileTab = Icons.person_rounded;
+
+    testWidgets('клиент: три вкладки, подписи для VoiceOver', (tester) async {
+      final handle = tester.ensureSemantics();
+      final app = await pumpApp(tester, trainers: const [testTrainer]);
+
+      expect(find.byType(GlassTabBar), findsOneWidget);
+      expect(find.byIcon(workouts), findsWidgets);
+      expect(find.byIcon(progress), findsWidgets);
+      expect(find.byIcon(profileTab), findsWidgets);
+      expect(find.bySemanticsLabel(app.l10n.navWorkouts), findsWidgets);
+      expect(find.bySemanticsLabel(app.l10n.navProgress), findsWidgets);
+      expect(find.bySemanticsLabel(app.l10n.navProfile), findsWidgets);
+      handle.dispose();
+    });
+
+    testWidgets('подписи вкладок по-русски', (tester) async {
+      final app = await pumpApp(
+        tester,
+        locale: const Locale('ru'),
+        trainers: const [testTrainer],
+      );
+
+      expect(app.l10n.navWorkouts, 'Тренировки');
+      expect(app.l10n.navProgress, 'Прогресс');
+      expect(app.l10n.navProfile, 'Профиль');
+    });
+
+    testWidgets('тренер и администратор: панели нет', (tester) async {
+      await pumpApp(tester, profile: unlinkedProfileWithRoles(['trainer']));
+      expect(find.byType(GlassTabBar), findsNothing);
+      expect(find.byType(TrainerWebOnlyScreen), findsOneWidget);
+    });
+
+    testWidgets('администратор: панели нет', (tester) async {
+      await pumpApp(tester, profile: unlinkedProfileWithRoles(['admin']));
+      expect(find.byType(GlassTabBar), findsNothing);
+      expect(find.byType(AdminWebOnlyScreen), findsOneWidget);
+    });
+
+    testWidgets('профиль и настройки тренера — /account/..., без панели, с «назад»', (tester) async {
+      await pumpApp(tester, profile: unlinkedProfileWithRoles(['trainer']));
+
+      routerOf(tester).go(RouteNames.accountProfile);
+      await tester.pumpAndSettle();
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+
+      routerOf(tester).go(RouteNames.accountSettings);
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+    });
+
+    testWidgets('клиенту /account/... недоступен', (tester) async {
+      await pumpApp(tester, trainers: const [testTrainer]);
+
+      routerOf(tester).go(RouteNames.accountProfile);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProfileScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('вкладки переключают экраны: Прогресс (один тренер — сразу статистика), Профиль', (
+      tester,
+    ) async {
+      await pumpApp(tester, trainers: const [testTrainer]);
+      expect(find.byType(HomeScreen), findsOneWidget);
+
+      await tapTab(tester, progress);
+      expect(find.byType(StatsScreen), findsOneWidget);
+      // Корень вкладки: возвращаться некуда.
+      expect(find.byType(BackButton), findsNothing);
+
+      await tapTab(tester, profileTab);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+
+      await tapTab(tester, workouts);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('Прогресс при нескольких тренерах: список, статистика поверх него с «назад»', (
+      tester,
+    ) async {
+      await pumpApp(tester, trainers: const [testTrainer, secondTrainer]);
+
+      await tapTab(tester, progress);
+      expect(find.byType(StatsScreen), findsNothing);
+      expect(find.text(secondTrainer.trainerDisplayName), findsOneWidget);
+
+      await tester.tap(find.text(secondTrainer.trainerDisplayName));
+      await tester.pumpAndSettle();
+      expect(find.byType(StatsScreen), findsOneWidget);
+      expect(find.byType(BackButton), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(StatsScreen), findsNothing);
+      expect(find.text(secondTrainer.trainerDisplayName), findsOneWidget);
+    });
+
+    testWidgets('Прогресс без тренеров: пояснение и приглашение', (tester) async {
+      final app = await pumpApp(tester, inviteDone: true);
+
+      await tapTab(tester, progress);
+
+      expect(find.text(app.l10n.trainersEmptyTitle), findsOneWidget);
+      expect(find.byType(StatsScreen), findsNothing);
+    });
+
+    testWidgets('у каждой вкладки свой стек: программа тренера сохраняется при смене вкладки', (
+      tester,
+    ) async {
+      await pumpApp(tester, trainers: const [testTrainer]);
+
+      await tester.tap(find.text(testTrainer.trainerDisplayName));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProgramScreen), findsOneWidget);
+
+      await tapTab(tester, profileTab);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+
+      await tapTab(tester, workouts);
+      expect(find.byType(ProgramScreen), findsOneWidget);
+    });
+
+    testWidgets('повторное нажатие на текущую вкладку возвращает на её корень', (tester) async {
+      await pumpApp(tester, trainers: const [testTrainer]);
+      await tester.tap(find.text(testTrainer.trainerDisplayName));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProgramScreen), findsOneWidget);
+
+      await tapTab(tester, workouts);
+
+      expect(find.byType(ProgramScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('«Настройки» внутри вкладки «Профиль»: панель видна', (tester) async {
+      final app = await pumpApp(tester, trainers: const [testTrainer]);
+      await tapTab(tester, profileTab);
+
+      await tester.tap(find.text(app.l10n.settingsOpenAction));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+    });
+
+    testWidgets('привязка Telegram — поверх оболочки, без панели', (tester) async {
+      final app = await pumpApp(
+        tester,
+        profile: unlinkedProfile,
+        trainers: const [testTrainer],
+        stored: {StorageKeys.onboardingTelegramOfferDone(unlinkedProfile.userId): true},
+      );
+      await tapTab(tester, profileTab);
+
+      await tester.tap(
+        find.widgetWithText(OutlinedButton, app.l10n.profileTelegramLinkAction),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TelegramCodeScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+    });
+
+    testWidgets(
+      'день внутри вкладки: панель видна, кнопка отметки над ней; форма — поверх, без панели; «назад» — снова день с панелью',
+      (tester) async {
+        final workoutRepository = FakeWorkoutRepository()
+          ..programResult = stageProgram();
+        final app = await pumpApp(tester, trainers: const [testTrainer]);
+        GetIt.I
+          ..unregister<ProgramCubit>()
+          ..registerFactoryParam<ProgramCubit, String, void>(
+            (trainerId, _) => ProgramCubit(trainerId, workoutRepository),
+          )
+          ..registerFactoryParam<CompletionCubit, ProgramCubit, String>(
+            (program, dayKey) => CompletionCubit(
+              program: program,
+              dayKey: dayKey,
+              completeDay: CompleteWorkoutDay(workoutRepository),
+            ),
+          );
+
+        routerOf(tester).go(RouteNames.workoutDayPath('aziz', 'day-1'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DayScreen), findsOneWidget);
+        expect(find.byType(GlassTabBar), findsOneWidget);
+        final button = find.widgetWithText(FilledButton, app.l10n.dayCompleteAction);
+        expect(
+          tester.getRect(button).bottom,
+          lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy),
+          reason: 'кнопка отметки стоит над стеклом, а не под ним',
+        );
+
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(find.byType(CompleteDayScreen), findsOneWidget);
+        expect(find.byType(GlassTabBar), findsNothing);
+
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+        expect(find.byType(CompleteDayScreen), findsNothing);
+        expect(find.byType(DayScreen), findsOneWidget);
+        expect(find.byType(GlassTabBar), findsOneWidget);
+      },
+    );
+
+    testWidgets('профиль не обрезается: 320 px, шрифт ×2, панель не перекрывает строки', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      await pumpApp(tester, locale: const Locale('ru'), trainers: const [testTrainer]);
+
+      await tapTab(tester, profileTab);
+      await tester.dragUntilVisible(
+        find.text('Удалить аккаунт'),
+        find.byType(CustomScrollView),
+        const Offset(0, -100),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      // Конец прокрутки: последняя кнопка выше панели.
+      final bottom = tester.getRect(find.text('Удалить аккаунт')).bottom;
+      expect(bottom, lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy));
     });
   });
 }

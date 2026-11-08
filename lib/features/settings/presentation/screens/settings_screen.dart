@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
 import 'package:mentorix_app/features/locale/presentation/widgets/language_selector.dart';
 import 'package:mentorix_app/features/theme/presentation/widgets/theme_selector.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Настройки приложения: тема и язык. Оба выбора применяются сразу и запоминаются
+/// Настройки приложения: тема и язык. Во вкладке «Профиль» клиента и отдельным
+/// экраном у тренера и администратора. Оба выбора применяются сразу и запоминаются
 /// на устройстве.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -16,6 +18,9 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: SafeArea(
+        // Нижний отступ даёт `SliverBottomBarInset` (во вкладке «Профиль» под
+        // панелью; вне оболочки — обычное нижнее поле).
+        bottom: false,
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -37,6 +42,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SliverBottomBarInset(),
           ],
         ),
       ),
