@@ -921,9 +921,11 @@ void main() {
       expect(find.text(app.l10n.errorAppleConfirmationRetry), findsNothing);
     });
 
-    testWidgets('сообщение появляется ниже кнопок и ничего не сдвигает', (
-      tester,
-    ) async {
+    testWidgets('сообщение об ошибке появляется выше кнопок и их не сдвигает', (tester) async {
+      tester.view
+        ..physicalSize = const Size(402, 874)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final app = await openProfile(tester);
       final logout = find.text(app.l10n.logoutAction);
       final delete = find.text(app.l10n.deleteAccountAction);
@@ -933,8 +935,39 @@ void main() {
       await tapDelete(tester, app);
       await confirmDelete(tester, app);
 
+      expect(find.text(app.l10n.errorAccountDeletionFailed), findsOneWidget);
       expect(tester.getTopLeft(logout), before[0]);
       expect(tester.getTopLeft(delete), before[1]);
+      expect(
+        tester.getBottomLeft(find.text(app.l10n.errorAccountDeletionFailed)).dy,
+        lessThan(before[0].dy),
+        reason: 'сообщение над кнопками',
+      );
+    });
+
+    testWidgets('«Выйти» и «Удалить аккаунт» прижаты к низу, над панелью', (tester) async {
+      tester.view
+        ..physicalSize = const Size(402, 874)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final app = await openProfile(tester);
+
+      final deleteButton = find.widgetWithText(OutlinedButton, app.l10n.deleteAccountAction);
+      final barTop = tester.getTopLeft(find.byType(GlassTabBar)).dy;
+
+      expect(tester.getBottomLeft(deleteButton).dy, lessThanOrEqualTo(barTop));
+      expect(
+        tester.getBottomLeft(deleteButton).dy,
+        greaterThan(barTop - 40),
+        reason: 'кнопка внизу, а не посреди экрана',
+      );
+    });
+
+    testWidgets('у строки «Настройки» нет стрелки', (tester) async {
+      await openProfile(tester);
+
+      expect(find.byIcon(Icons.chevron_right), findsNothing);
+      expect(find.byIcon(Icons.arrow_forward_ios), findsNothing);
     });
   });
 
