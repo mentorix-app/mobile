@@ -211,6 +211,65 @@
       }
     }
   },
+  "blockRoundsParam": "{count, plural, =1{1 round} other{{count} rounds}}",
+  "@blockRoundsParam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockTimeMinutes": "{minutes} min",
+  "@blockTimeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "blockTimeMinSec": "{minutes} min {seconds} s",
+  "@blockTimeMinSec": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "blockTimeSeconds": "{seconds} s",
+  "@blockTimeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "blockTimeCapParam": "time cap {time}",
+  "@blockTimeCapParam": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockWorkParam": "work {time}",
+  "@blockWorkParam": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockRestParam": "rest {time}",
+  "@blockRestParam": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "showMoreAction": "Show more",
   "showLessAction": "Show less",
   "programContinueAction": "Continue: week {week}, day {day}",

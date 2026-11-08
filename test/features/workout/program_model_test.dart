@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/features/workout/data/models/trainer_program_model.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
+import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 
 import '../../helpers/talker_capture.dart';
@@ -405,6 +406,104 @@ void main() {
       final ids = parse(json).weeks.single.days.single.blocks.map((b) => b.id);
 
       expect(ids, ['x', 'y', 'z']);
+    });
+  });
+
+  group('параметры блока: раунды и время', () {
+    ProgramBlock parseBlock(Map<String, dynamic> fields) {
+      final program = parse(
+        withDay({
+          'id': 'd',
+          'day_key': 'k',
+          'day_number': 1,
+          'blocks': [
+            {
+              'id': 'b',
+              'block_type': 'intervals',
+              'exercises': [
+                {'id': '1', 'exercise_name': 'A', 'reps': '10'},
+              ],
+              ...fields,
+            },
+          ],
+        }),
+      );
+      return program.weeks.single.days.single.blocks.single;
+    }
+
+    test('snake_case: все пять полей', () {
+      final block = parseBlock({
+        'rounds': 8,
+        'duration_sec': 720,
+        'time_cap_sec': 900,
+        'work_sec': 40,
+        'rest_sec': 20,
+      });
+
+      expect(block.rounds, 8);
+      expect(block.durationSec, 720);
+      expect(block.timeCapSec, 900);
+      expect(block.workSec, 40);
+      expect(block.restSec, 20);
+      expect(block.hasParams, isTrue);
+    });
+
+    test('camelCase (BFF дашборда) читается так же', () {
+      final block = parseBlock({
+        'rounds': 8,
+        'durationSec': 720,
+        'timeCapSec': 900,
+        'workSec': 40,
+        'restSec': 20,
+      });
+
+      expect(block.rounds, 8);
+      expect(block.durationSec, 720);
+      expect(block.timeCapSec, 900);
+      expect(block.workSec, 40);
+      expect(block.restSec, 20);
+    });
+
+    test('нет ключей, null, ноль и мусор — null, параметров нет', () {
+      for (final fields in <Map<String, dynamic>>[
+        {},
+        {'rounds': null, 'duration_sec': null, 'time_cap_sec': null, 'work_sec': null, 'rest_sec': null},
+        {'rounds': 0, 'rest_sec': 0},
+        {'rounds': 'много', 'work_sec': {}, 'time_cap_sec': [], 'duration_sec': -5},
+      ]) {
+        final block = parseBlock(fields);
+
+        expect(block.rounds, isNull, reason: '$fields');
+        expect(block.durationSec, isNull, reason: '$fields');
+        expect(block.timeCapSec, isNull, reason: '$fields');
+        expect(block.workSec, isNull, reason: '$fields');
+        expect(block.restSec, isNull, reason: '$fields');
+        expect(block.hasParams, isFalse, reason: '$fields');
+      }
+    });
+
+    test('число любого вида: дробное и строка', () {
+      final block = parseBlock({'rounds': 4.0, 'work_sec': '40', 'rest_sec': 20.5});
+
+      expect(block.rounds, 4);
+      expect(block.workSec, 40);
+      expect(block.restSec, 20);
+    });
+
+    test('rest_sec = 0 — без отдыха: остальные параметры на месте', () {
+      final block = parseBlock({'rounds': 5, 'work_sec': 30, 'rest_sec': 0});
+
+      expect(block.restSec, isNull);
+      expect(block.hasParams, isTrue);
+    });
+
+    test('живой образец без параметров: старый формат', () {
+      final program = parse(loadProgramSample());
+
+      expect(
+        program.weeks.expand((w) => w.days).expand((d) => d.blocks).any((b) => b.hasParams),
+        isFalse,
+      );
     });
   });
 

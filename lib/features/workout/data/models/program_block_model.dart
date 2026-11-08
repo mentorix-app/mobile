@@ -9,10 +9,17 @@ class ProgramBlockModel extends ProgramBlock {
     required super.type,
     super.instruction,
     super.exercises,
+    super.rounds,
+    super.durationSec,
+    super.timeCapSec,
+    super.workSec,
+    super.restSec,
   });
 
   /// Незнакомый `block_type` — [BlockType.unknown], экран не падает.
   /// `client_user_ids` и `created_at` не читаются: видимость блоков решает сервер.
+  /// Параметры блока (`rounds`, `duration_sec`, `time_cap_sec`, `work_sec`,
+  /// `rest_sec`) необязательные: нет ключа, `null`, ноль и мусор — `null`.
   factory ProgramBlockModel.fromJson(Map<String, dynamic> json) {
     final rawType = JsonReading.optionalString(json, 'block_type');
     final type = BlockType.fromKey(rawType);
@@ -28,6 +35,11 @@ class ProgramBlockModel extends ProgramBlock {
         for (final item in JsonReading.objectsBySortOrder(json, 'exercises'))
           ProgramExerciseModel.fromJson(item),
       ],
+      rounds: JsonReading.positiveInt(json, 'rounds'),
+      durationSec: JsonReading.positiveInt(json, 'duration_sec'),
+      timeCapSec: JsonReading.positiveInt(json, 'time_cap_sec'),
+      workSec: JsonReading.positiveInt(json, 'work_sec'),
+      restSec: JsonReading.positiveInt(json, 'rest_sec'),
     );
   }
 }

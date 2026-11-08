@@ -31,18 +31,27 @@ class ExerciseVolumeItem {
 ///   8-12»);
 /// * только `sets` — «Подходы: 3»; только `reps` — «Повторы: 15»;
 /// * ни одного — пусто;
-/// * **EMOM**: `sets` здесь — число раундов или минут, а не подходов, поэтому
-///   плашки две: «Раунды / минуты: 5» и «Повторы: 15».
+/// * **блок с параметрами** ([blockHasParams]: раунды и время на уровне блока,
+///   они в шапке): `sets` у упражнений группы больше нет, поэтому показываются
+///   только «Повторы: 15» или ничего;
+/// * **старый формат**, параметров у блока нет: в **EMOM** `sets` — число раундов
+///   или минут, а не подходов, поэтому плашки две: «Раунды / минуты: 5» и
+///   «Повторы: 15»; в остальных блоках — подходы, как выше.
 ///
 /// Вес, отдых и единицы («15 cal») в этих полях не помещаются — тренер пишет их в
 /// `instruction`, он показывается рядом.
 List<ExerciseVolumeItem> exerciseVolume(
   AppLocalizations l10n,
   ProgramExercise exercise,
-  BlockType blockType,
-) {
+  BlockType blockType, {
+  bool blockHasParams = false,
+}) {
   final sets = exercise.sets;
   final reps = exercise.reps;
+
+  if (blockHasParams && !blockType.isSingle) {
+    return [if (reps != null) ExerciseVolumeItem(l10n.exerciseRepsLabel(reps))];
+  }
 
   if (blockType == BlockType.emom) {
     return [

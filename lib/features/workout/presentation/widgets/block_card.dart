@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
-import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/block_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
-import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Групповой блок (суперсет, EMOM, AMRAP, …): карточка с подписью типа,
-/// инструкцией блока и упражнениями. Упражнения без группы (`single`) сюда не
+/// Групповой блок (суперсет, EMOM, AMRAP, …): карточка с шапкой (тип и
+/// параметры блока), инструкцией блока и упражнениями. Упражнения без группы (`single`) сюда не
 /// попадают — они рисуются просто упражнением (`BlockView`).
 class BlockCard extends StatelessWidget {
   const BlockCard({super.key, required this.block});
@@ -17,9 +16,7 @@ class BlockCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final textTheme = Theme.of(context).textTheme;
 
     return Card(
       child: Padding(
@@ -27,10 +24,7 @@ class BlockCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              block.type.label(l10n),
-              style: textTheme.titleLarge?.copyWith(color: tokens.mutedForeground),
-            ),
+            BlockHeader(block: block),
             if (block.instruction.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
               ExpandableText(text: block.instruction),
@@ -43,6 +37,7 @@ class BlockCard extends StatelessWidget {
                 key: ValueKey(exercise.id),
                 exercise: exercise,
                 blockType: block.type,
+                blockHasParams: block.hasParams,
               ),
             ],
           ],

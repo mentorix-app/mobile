@@ -28,11 +28,21 @@ ProgramBlock block(
   BlockType type, {
   List<ProgramExercise>? exercises,
   String instruction = '',
+  int? rounds,
+  int? durationSec,
+  int? timeCapSec,
+  int? workSec,
+  int? restSec,
 }) => ProgramBlock(
   id: 'b-${type.key}',
   type: type,
   instruction: instruction,
   exercises: exercises ?? [exercise('Squat')],
+  rounds: rounds,
+  durationSec: durationSec,
+  timeCapSec: timeCapSec,
+  workSec: workSec,
+  restSec: restSec,
 );
 
 /// Тренировочный день с одним упражнением, если блоки не заданы.

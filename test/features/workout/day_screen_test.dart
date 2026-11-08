@@ -594,6 +594,66 @@ void main() {
     });
   });
 
+  group('шапка группового блока: параметры', () {
+    Future<void> showBlock(WidgetTester tester, block, {Locale locale = const Locale('en')}) async {
+      repository.programResult = withBlocks([block]);
+      await pumpDay(tester, 'k', locale: locale);
+    }
+
+    final cases = <(String, dynamic, String, String)>[
+      ('суперсет', block(BlockType.superset, rounds: 4, exercises: [exercise('A', reps: '10')]), 'Superset · 4 rounds', 'Суперсет · 4 раунда'),
+      ('EMOM', block(BlockType.emom, rounds: 10, exercises: [exercise('A', reps: '10')]), 'EMOM · 10 rounds', 'EMOM · 10 раундов'),
+      ('AMRAP', block(BlockType.amrap, durationSec: 720, exercises: [exercise('A', reps: '10')]), 'AMRAP · 12 min', 'AMRAP · 12 мин'),
+      ('For Time', block(BlockType.forTime, rounds: 3, timeCapSec: 900, exercises: [exercise('A', reps: '10')]), 'For Time · 3 rounds · time cap 15 min', 'На время · 3 раунда · лимит 15 мин'),
+      ('интервалы', block(BlockType.intervals, rounds: 8, workSec: 40, restSec: 20, exercises: [exercise('A', reps: '10')]), 'Intervals · 8 rounds · work 0:40 / rest 0:20', 'Интервалы · 8 раундов · работа 0:40 / отдых 0:20'),
+      ('интервалы без отдыха', block(BlockType.intervals, rounds: 8, workSec: 40, exercises: [exercise('A', reps: '10')]), 'Intervals · 8 rounds · work 0:40', 'Интервалы · 8 раундов · работа 0:40'),
+      ('чиппер', block(BlockType.chipper, exercises: [exercise('A', reps: '10')]), 'Chipper', 'Чиппер'),
+    ];
+
+    for (final (name, block, en, ru) in cases) {
+      testWidgets('$name: «$en» / «$ru»', (tester) async {
+        await showBlock(tester, block);
+        expect(find.text(en), findsOneWidget);
+
+        await showBlock(tester, block, locale: const Locale('ru'));
+        expect(find.text(ru), findsOneWidget);
+      });
+    }
+
+    testWidgets('новый формат: у упражнения только «Reps», без подходов', (tester) async {
+      await showBlock(
+        tester,
+        block(BlockType.superset, rounds: 4, exercises: [exercise('Row', sets: '4', reps: '10'), exercise('Curl')]),
+      );
+
+      expect(find.text('Reps: 10'), findsOneWidget);
+      expect(find.textContaining('Sets'), findsNothing);
+      expect(find.textContaining('×'), findsNothing);
+    });
+
+    testWidgets('старый формат, EMOM: «Rounds / minutes» из sets, шапка — только тип', (tester) async {
+      await showBlock(tester, block(BlockType.emom, exercises: [exercise('Swing', sets: '10', reps: '5')]));
+
+      expect(find.text('EMOM'), findsOneWidget);
+      expect(find.text('Rounds / minutes: 10'), findsOneWidget);
+      expect(find.text('Reps: 5'), findsOneWidget);
+    });
+
+    testWidgets('старый формат, суперсет: подходы как раньше', (tester) async {
+      await showBlock(tester, block(BlockType.superset, exercises: [exercise('Row', sets: '4', reps: '10')]));
+
+      expect(find.text('Superset'), findsOneWidget);
+      expect(find.text('4 × 10'), findsOneWidget);
+    });
+
+    testWidgets('силовой блок: sets остаётся, параметров в шапке нет', (tester) async {
+      await showBlock(tester, block(BlockType.strength, exercises: [exercise('Squat', sets: '5', reps: '5')]));
+
+      expect(find.text('Strength'), findsOneWidget);
+      expect(find.text('5 × 5'), findsOneWidget);
+    });
+  });
+
   group('вёрстка', () {
     for (final entry in {'светлая': AppTheme.light, 'тёмная': AppTheme.dark}.entries) {
       for (final locale in const [Locale('ru'), Locale('en')]) {
@@ -631,6 +691,50 @@ void main() {
             );
 
             expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
+
+    for (final entry in {'светлая': AppTheme.light, 'тёмная': AppTheme.dark}.entries) {
+      for (final locale in const [Locale('ru'), Locale('en')]) {
+        testWidgets(
+          '${entry.key}, ${locale.languageCode}: 320 px, шрифт ×2, шапки блоков с параметрами',
+          (tester) async {
+            repository.programResult = withBlocks([
+              block(BlockType.superset, rounds: 100, exercises: [exercise('Row', reps: '10')]),
+              block(BlockType.emom, rounds: 21, exercises: [exercise('Swing', reps: '5/4')]),
+              block(BlockType.amrap, durationSec: 5430, exercises: [exercise('Bike', reps: '15')]),
+              block(BlockType.forTime, rounds: 3, timeCapSec: 5430, exercises: [exercise('Burpee', reps: '15')]),
+              block(
+                BlockType.intervals,
+                rounds: 100,
+                workSec: 3599,
+                restSec: 3599,
+                instruction: 'Длинная инструкция блока ' * 20,
+                exercises: [exercise('Очень длинное название упражнения ' * 10, reps: '8-12')],
+              ),
+              block(BlockType.chipper, exercises: [exercise('Wall Ball', reps: '50')]),
+            ]);
+
+            await pumpDay(
+              tester,
+              'k',
+              locale: locale,
+              theme: entry.value,
+              size: const Size(320, 640),
+              textScale: 2,
+            );
+
+            // Список ленивый: прокручиваем, чтобы все шесть карточек отрисовались.
+            for (var i = 0; i < 12; i++) {
+              expect(tester.takeException(), isNull);
+              await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+              await tester.pump();
+            }
+
+            expect(tester.takeException(), isNull);
+            expect(find.text(locale.languageCode == 'ru' ? 'Чиппер' : 'Chipper'), findsOneWidget);
           },
         );
       }

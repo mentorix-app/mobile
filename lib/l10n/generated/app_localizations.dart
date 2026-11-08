@@ -824,6 +824,48 @@ abstract class AppLocalizations {
   /// **'Sets {sets}, reps {reps}'**
   String exerciseSetsRepsSemantics(String sets, String reps);
 
+  /// No description provided for @blockRoundsParam.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String blockRoundsParam(int count);
+
+  /// No description provided for @blockTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String blockTimeMinutes(int minutes);
+
+  /// No description provided for @blockTimeMinSec.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min {seconds} s'**
+  String blockTimeMinSec(int minutes, int seconds);
+
+  /// No description provided for @blockTimeSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String blockTimeSeconds(int seconds);
+
+  /// No description provided for @blockTimeCapParam.
+  ///
+  /// In en, this message translates to:
+  /// **'time cap {time}'**
+  String blockTimeCapParam(String time);
+
+  /// No description provided for @blockWorkParam.
+  ///
+  /// In en, this message translates to:
+  /// **'work {time}'**
+  String blockWorkParam(String time);
+
+  /// No description provided for @blockRestParam.
+  ///
+  /// In en, this message translates to:
+  /// **'rest {time}'**
+  String blockRestParam(String time);
+
   /// No description provided for @showMoreAction.
   ///
   /// In en, this message translates to:

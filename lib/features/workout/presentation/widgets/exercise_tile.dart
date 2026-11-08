@@ -10,17 +10,22 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Упражнение: название (на языке приложения, без названия — «Упражнение»),
 /// подходы и повторы, инструкция. Пустые подходы, повторы и инструкция не
-/// показываются; длинная инструкция сворачивается. [blockType] нужен, чтобы
-/// подписать `sets` правильно (в EMOM это раунды или минуты).
+/// показываются; длинная инструкция сворачивается. [blockType] и
+/// [blockHasParams] нужны, чтобы подписать `sets` правильно (см. `exerciseVolume`).
 class ExerciseTile extends StatelessWidget {
   const ExerciseTile({
     super.key,
     required this.exercise,
     required this.blockType,
+    this.blockHasParams = false,
   });
 
   final ProgramExercise exercise;
   final BlockType blockType;
+
+  /// У блока заданы раунды или время ([ProgramBlock.hasParams]): они в шапке
+  /// блока, а подходов у упражнения нет.
+  final bool blockHasParams;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +37,12 @@ class ExerciseTile extends StatelessWidget {
       nameRu: exercise.nameRu,
       localeName: l10n.localeName,
     );
-    final volume = exerciseVolume(l10n, exercise, blockType);
+    final volume = exerciseVolume(
+      l10n,
+      exercise,
+      blockType,
+      blockHasParams: blockHasParams,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

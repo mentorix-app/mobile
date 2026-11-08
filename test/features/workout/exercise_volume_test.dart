@@ -94,6 +94,64 @@ void main() {
     });
   });
 
+  group('блок с параметрами (новый формат): подходов у упражнений нет', () {
+    List<String> grouped(exercise, BlockType type, [l10n]) => [
+      for (final item in exerciseVolume(l10n ?? en, exercise, type, blockHasParams: true))
+        item.text,
+    ];
+
+    const groupTypes = [
+      BlockType.superset,
+      BlockType.emom,
+      BlockType.amrap,
+      BlockType.forTime,
+      BlockType.intervals,
+      BlockType.chipper,
+    ];
+
+    test('только «Повторы: N», во всех групповых типах', () {
+      for (final type in groupTypes) {
+        expect(grouped(exercise('A', reps: '15'), type), ['Reps: 15'], reason: '$type');
+        expect(grouped(exercise('A', reps: '15'), type, ru), ['Повторы: 15'], reason: '$type');
+      }
+    });
+
+    test('без повторов — ничего', () {
+      for (final type in groupTypes) {
+        expect(grouped(exercise('A'), type), isEmpty, reason: '$type');
+      }
+    });
+
+    test('случайный sets в новом формате не показывается', () {
+      for (final type in groupTypes) {
+        expect(grouped(exercise('A', sets: '5', reps: '10'), type), ['Reps: 10'], reason: '$type');
+        expect(grouped(exercise('A', sets: '5'), type), isEmpty, reason: '$type');
+      }
+    });
+
+    test('single параметров блока не знает: подходы остаются', () {
+      expect(grouped(exercise('A', sets: '3', reps: '8'), BlockType.single), ['3 × 8']);
+    });
+  });
+
+  group('старый формат: у блока нет параметров', () {
+    test('EMOM — «Раунды / минуты», остальные группы — подходы', () {
+      final e = exercise('A', sets: '10', reps: '5');
+
+      expect(texts(e, BlockType.emom), ['Rounds / minutes: 10', 'Reps: 5']);
+      for (final type in [
+        BlockType.superset,
+        BlockType.amrap,
+        BlockType.forTime,
+        BlockType.intervals,
+        BlockType.chipper,
+        BlockType.strength,
+      ]) {
+        expect(texts(e, type), ['10 × 5'], reason: '$type');
+      }
+    });
+  });
+
   test('ExerciseVolumeItem сравнивается по значению', () {
     expect(const ExerciseVolumeItem('a'), const ExerciseVolumeItem('a'));
     expect(const ExerciseVolumeItem('a'), isNot(const ExerciseVolumeItem('b')));

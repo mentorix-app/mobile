@@ -436,6 +436,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String blockRoundsParam(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String blockTimeMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String blockTimeMinSec(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String blockTimeSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String blockTimeCapParam(String time) {
+    return 'time cap $time';
+  }
+
+  @override
+  String blockWorkParam(String time) {
+    return 'work $time';
+  }
+
+  @override
+  String blockRestParam(String time) {
+    return 'rest $time';
+  }
+
+  @override
   String get showMoreAction => 'Show more';
 
   @override

@@ -62,6 +62,63 @@ void main() {
     });
   });
 
+  group('positiveInt (раунды и секунды блока)', () {
+    int? read(Object? value, [String key = 'rounds']) =>
+        JsonReading.positiveInt({key: value}, key);
+
+    test('число любого вида: целое, дробное, строка с числом', () {
+      expect(read(4), 4);
+      expect(read(4.0), 4);
+      expect(read(4.9), 4);
+      expect(read('4'), 4);
+      expect(read(' 40 '), 40);
+      expect(read('4.0'), 4);
+    });
+
+    test('ключа нет, null, ноль, отрицательное и мусор — null', () {
+      expect(JsonReading.positiveInt(const {}, 'rounds'), isNull);
+      expect(read(null), isNull);
+      expect(read(0), isNull);
+      expect(read(0.5), isNull);
+      expect(read(-3), isNull);
+      expect(read(''), isNull);
+      expect(read('abc'), isNull);
+      expect(read('4 раунда'), isNull);
+      expect(read(true), isNull);
+      expect(read(const [4]), isNull);
+      expect(read(const {'a': 1}), isNull);
+      expect(read(double.nan), isNull);
+      expect(read(double.infinity), isNull);
+    });
+
+    test('snake_case читается, camelCase — запасной вариант', () {
+      expect(JsonReading.positiveInt(const {'duration_sec': 720}, 'duration_sec'), 720);
+      expect(JsonReading.positiveInt(const {'durationSec': 720}, 'duration_sec'), 720);
+      expect(JsonReading.positiveInt(const {'timeCapSec': 900}, 'time_cap_sec'), 900);
+      expect(JsonReading.positiveInt(const {'workSec': 40}, 'work_sec'), 40);
+      expect(JsonReading.positiveInt(const {'restSec': 20}, 'rest_sec'), 20);
+      expect(JsonReading.positiveInt(const {'rounds': 3}, 'rounds'), 3);
+    });
+
+    test('snake_case приоритетнее camelCase', () {
+      expect(
+        JsonReading.positiveInt(const {'rest_sec': 20, 'restSec': 30}, 'rest_sec'),
+        20,
+      );
+    });
+
+    test('непригодный snake_case не мешает camelCase', () {
+      expect(
+        JsonReading.positiveInt(const {'rest_sec': 0, 'restSec': 30}, 'rest_sec'),
+        30,
+      );
+      expect(
+        JsonReading.positiveInt(const {'rest_sec': null, 'restSec': 30}, 'rest_sec'),
+        30,
+      );
+    });
+  });
+
   group('integer / number / boolean / dateTime / object', () {
     test('integer: число, дробное обрезается, остальное — fallback', () {
       expect(JsonReading.integer({'n': 3}, 'n'), 3);

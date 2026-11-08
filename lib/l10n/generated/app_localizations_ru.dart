@@ -431,6 +431,49 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String blockRoundsParam(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count раунда',
+      many: '$count раундов',
+      few: '$count раунда',
+      one: '$count раунд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String blockTimeMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String blockTimeMinSec(int minutes, int seconds) {
+    return '$minutes мин $seconds сек';
+  }
+
+  @override
+  String blockTimeSeconds(int seconds) {
+    return '$seconds сек';
+  }
+
+  @override
+  String blockTimeCapParam(String time) {
+    return 'лимит $time';
+  }
+
+  @override
+  String blockWorkParam(String time) {
+    return 'работа $time';
+  }
+
+  @override
+  String blockRestParam(String time) {
+    return 'отдых $time';
+  }
+
+  @override
   String get showMoreAction => 'Показать полностью';
 
   @override

@@ -49,6 +49,37 @@ abstract final class JsonReading {
     return value is num ? value.toInt() : fallback;
   }
 
+  /// Положительное целое: количество раундов, секунды (`rounds`, `duration_sec`,
+  /// `time_cap_sec`, `work_sec`, `rest_sec`). Принимается число любого вида
+  /// (`4`, `4.0`) и строка с числом (`"4"`). Ключа нет, `null`, `0`, отрицательное
+  /// число, нечисло, `NaN` и мусор — `null`: ноль значит «не задано» (у `rest_sec`
+  /// — «без отдыха»).
+  ///
+  /// Имя ключа в `snake_case` (`duration_sec`) читается первым; если по нему
+  /// пригодного значения нет, пробуется то же имя в `camelCase` (`durationSec`) —
+  /// так отвечает BFF дашборда. Запасной вариант выводится из [key] здесь же, а не
+  /// пишется в каждой модели.
+  static int? positiveInt(Map<String, dynamic> json, String key) =>
+      _positiveInt(json[key]) ?? _positiveInt(json[_camelCase(key)]);
+
+  static int? _positiveInt(Object? value) {
+    final number = switch (value) {
+      num() => value,
+      String() => num.tryParse(value.trim()),
+      _ => null,
+    };
+    if (number == null || !number.isFinite) return null;
+
+    final result = number.toInt();
+    return result > 0 ? result : null;
+  }
+
+  /// `time_cap_sec` → `timeCapSec`. Ключ без `_` возвращается как есть.
+  static String _camelCase(String key) => key.replaceAllMapped(
+    RegExp(r'_([a-z0-9])'),
+    (match) => match.group(1)!.toUpperCase(),
+  );
+
   static double? number(Map<String, dynamic> json, String key) {
     final value = json[key];
     return value is num ? value.toDouble() : null;
