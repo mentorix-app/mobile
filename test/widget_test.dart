@@ -24,6 +24,7 @@ import 'package:mentorix_app/generated/assets.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 import 'package:mentorix_app/features/auth/domain/failures/auth_failure.dart';
+import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
@@ -51,6 +52,7 @@ import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.d
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
 import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
@@ -2113,6 +2115,68 @@ void main() {
         expect(find.byType(GlassTabBar), findsOneWidget);
       },
     );
+
+    group('уведомления на экране дня', () {
+      Future<(_Harness, FakeWorkoutRepository)> openDay(
+        WidgetTester tester, {
+        Set<String> completed = const {},
+      }) async {
+        final workoutRepository = FakeWorkoutRepository()
+          ..programResult = stageProgram(completed: completed);
+        final app = await pumpApp(tester, trainers: const [testTrainer]);
+        GetIt.I
+          ..unregister<ProgramCubit>()
+          ..registerFactoryParam<ProgramCubit, String, void>(
+            (trainerId, _) => ProgramCubit(trainerId, workoutRepository),
+          );
+        routerOf(tester).go(RouteNames.workoutDayPath('aziz', 'day-1'));
+        await tester.pumpAndSettle();
+        return (app, workoutRepository);
+      }
+
+      /// Обновление не удалось → уведомление об ошибке.
+      Future<void> failRefresh(WidgetTester tester, FakeWorkoutRepository repo) async {
+        repo.programFailure = const WorkoutNetworkFailure();
+        await tester.fling(find.byType(Scrollable).first, const Offset(0, 300), 1000);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('с закреплённой кнопкой: уведомление над «Отметить выполненной»', (tester) async {
+        final (app, repo) = await openDay(tester);
+        final button = find.widgetWithText(FilledButton, app.l10n.dayCompleteAction);
+        expect(button, findsOneWidget);
+
+        await failRefresh(tester, repo);
+
+        // Текст уведомления — видимая часть: сам `SnackBar` включает внешний отступ.
+        final message = find.text(app.l10n.errorNetwork);
+        expect(find.byType(SnackBar), findsOneWidget);
+        expect(message, findsOneWidget);
+        expect(
+          tester.getRect(message).bottom,
+          lessThanOrEqualTo(tester.getRect(button).top),
+          reason: 'уведомление не перекрывает кнопку',
+        );
+      });
+
+      testWidgets('без кнопки (день выполнен): уведомление над панелью, не под стеклом', (
+        tester,
+      ) async {
+        final (app, repo) = await openDay(tester, completed: {'day-1'});
+        expect(find.byType(DayCompleteBar), findsNothing);
+
+        await failRefresh(tester, repo);
+
+        final message = find.text(app.l10n.errorNetwork);
+        expect(message, findsOneWidget);
+        expect(
+          tester.getRect(message).bottom,
+          lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy),
+        );
+      });
+    });
 
     testWidgets('профиль не обрезается: 320 px, шрифт ×2, панель не перекрывает строки', (
       tester,

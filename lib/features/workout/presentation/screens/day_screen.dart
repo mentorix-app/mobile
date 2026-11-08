@@ -32,8 +32,14 @@ class DayScreen extends StatelessWidget {
     final cubit = context.read<ProgramCubit>();
     final back = RouteNames.trainerProgramPath(trainerId);
 
-    return BlocConsumer<ProgramCubit, ProgramState>(
-      listener: (context, state) => switch (state) {
+    // Свой `ScaffoldMessenger`: в оболочке уведомления рисует внешний `Scaffold`
+    // (вложенные его пропускают) и встаёт над нижней панелью, но не над
+    // закреплённой кнопкой «Отметить выполненной», а она внутри. С собственным
+    // мессенджером корневой `Scaffold` — экран дня, и уведомление встаёт над его
+    // `bottomNavigationBar`.
+    return ScaffoldMessenger(
+      child: BlocConsumer<ProgramCubit, ProgramState>(
+        listener: (context, state) => switch (state) {
         ProgramLoaded(refreshFailure: final failure?) =>
           AppSnackBar.showError(context, failure.message(l10n)),
         _ => null,
@@ -68,6 +74,7 @@ class DayScreen extends StatelessWidget {
           ),
         },
       },
+      ),
     );
   }
 }

@@ -72,23 +72,31 @@ class WorkoutAppHarness {
     router = GoRouter(
       initialLocation: fromHome ? RouteNames.home : path,
       routes: [
-        GoRoute(
-          path: RouteNames.home,
-          builder: (_, _) => const Scaffold(body: Text('home-screen')),
-        ),
-        ...workoutRoutes(),
-        completeDayRoute(),
-        GoRoute(
-          path: RouteNames.progressStats,
-          builder: (_, state) {
-            final trainerId = state.pathParameters['trainerId']!;
+        // Как оболочка клиента: внешний `Scaffold` показывает уведомления экранов,
+        // у которых нет своего `ScaffoldMessenger`. Отметка дня — рядом, на
+        // корневом навигаторе, вне этого `Scaffold`, как в приложении.
+        ShellRoute(
+          builder: (_, _, child) => Scaffold(body: child),
+          routes: [
+            GoRoute(
+              path: RouteNames.home,
+              builder: (_, _) => const Scaffold(body: Text('home-screen')),
+            ),
+            ...workoutRoutes(),
+            GoRoute(
+              path: RouteNames.progressStats,
+              builder: (_, state) {
+                final trainerId = state.pathParameters['trainerId']!;
 
-            return StatsScope(
-              trainerId: trainerId,
-              child: StatsScreen(trainerId: trainerId),
-            );
-          },
+                return StatsScope(
+                  trainerId: trainerId,
+                  child: StatsScreen(trainerId: trainerId),
+                );
+              },
+            ),
+          ],
         ),
+        completeDayRoute(),
       ],
     );
 

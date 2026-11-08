@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/widgets/snack_bar_bottom_inset.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
@@ -39,7 +40,12 @@ class DayScreenBody extends StatelessWidget {
     final completed = data.isCompleted(day);
     final canComplete = !completed && data.completionTargetFor(dayKey) != null;
 
-    return Scaffold(
+    return SnackBarBottomInset(
+      // Без закреплённой кнопки уведомление встало бы под плавающую панель
+      // (`Scaffold` дня тянется под неё): поднимаем его на высоту панели. С
+      // кнопкой оно встаёт над ней само.
+      inset: canComplete ? 0 : MediaQuery.paddingOf(context).bottom,
+      child: Scaffold(
       body: SafeArea(
         top: false,
         // Нижний отступ даёт `DayView` (`SliverBottomBarInset`): прокрутка уходит
@@ -71,6 +77,7 @@ class DayScreenBody extends StatelessWidget {
               ),
             )
           : null,
+      ),
     );
   }
 }
