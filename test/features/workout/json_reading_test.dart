@@ -91,31 +91,11 @@ void main() {
       expect(read(double.infinity), isNull);
     });
 
-    test('snake_case читается, camelCase — запасной вариант', () {
+    test('читается только snake_case: camelCase — другой ключ', () {
       expect(JsonReading.positiveInt(const {'duration_sec': 720}, 'duration_sec'), 720);
-      expect(JsonReading.positiveInt(const {'durationSec': 720}, 'duration_sec'), 720);
-      expect(JsonReading.positiveInt(const {'timeCapSec': 900}, 'time_cap_sec'), 900);
-      expect(JsonReading.positiveInt(const {'workSec': 40}, 'work_sec'), 40);
-      expect(JsonReading.positiveInt(const {'restSec': 20}, 'rest_sec'), 20);
-      expect(JsonReading.positiveInt(const {'rounds': 3}, 'rounds'), 3);
-    });
-
-    test('snake_case приоритетнее camelCase', () {
-      expect(
-        JsonReading.positiveInt(const {'rest_sec': 20, 'restSec': 30}, 'rest_sec'),
-        20,
-      );
-    });
-
-    test('непригодный snake_case не мешает camelCase', () {
-      expect(
-        JsonReading.positiveInt(const {'rest_sec': 0, 'restSec': 30}, 'rest_sec'),
-        30,
-      );
-      expect(
-        JsonReading.positiveInt(const {'rest_sec': null, 'restSec': 30}, 'rest_sec'),
-        30,
-      );
+      expect(JsonReading.positiveInt(const {'time_cap_sec': 900}, 'time_cap_sec'), 900);
+      expect(JsonReading.positiveInt(const {'durationSec': 720}, 'duration_sec'), isNull);
+      expect(JsonReading.positiveInt(const {'restSec': 20}, 'rest_sec'), isNull);
     });
   });
 

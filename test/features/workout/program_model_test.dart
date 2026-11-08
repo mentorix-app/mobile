@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/features/workout/data/models/trainer_program_model.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
+import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 
 import '../../helpers/talker_capture.dart';
@@ -34,91 +35,110 @@ Map<String, dynamic> withDay(Map<String, dynamic> day) => {
 };
 
 void main() {
-  group('живой образец docs/samples/client_program.json', () {
+  group('живой образец docs/samples/client_program.json (v2, 2026-11-08)', () {
     late TrainerProgram program;
 
     setUp(() => program = parse(loadProgramSample()));
 
+    ProgramDay day(int number) =>
+        program.weeks.first.days.firstWhere((d) => d.dayNumber == number);
+
     test('тренер, назначение, программа', () {
       expect(program.trainerId, _trainerId);
-      expect(program.trainerName, 'Test free trainer');
+      expect(program.trainerName, 'Test Trainer');
       expect(program.hasProgram, isTrue);
-      expect(program.assignment!.assignmentId, 'aac4e535-3af3-4224-bc8c-ce7396a487a2');
-      expect(program.assignment!.programVersionId, '62ac5eb9-20bb-4f39-a388-868b95c8a504');
-      expect(program.assignment!.completionCycleId, 'a68b74d6-9f1c-486f-8495-2228fe9d89d5');
+      expect(program.assignment!.assignmentId, '00000000-0000-4000-8000-000000000002');
+      expect(program.assignment!.programVersionId, '00000000-0000-4000-8000-000000000004');
+      expect(program.assignment!.completionCycleId, '00000000-0000-4000-8000-000000000005');
       expect(program.assignment!.canMarkDays, isTrue);
-      expect(program.assignment!.assignedAt, DateTime.utc(2026, 10, 20, 15, 24, 33, 85, 477));
-      expect(program.program!.name, 'Mentorix Mobile Test');
-      expect(program.program!.nameRu, 'Тест мобилки');
+      expect(program.assignment!.assignedAt, DateTime.utc(2026, 11, 8, 17, 22, 4, 586, 235));
+      expect(program.program!.name, 'Mentorix-app');
+      expect(program.program!.nameRu, 'Mentorix-app (тест)');
       expect(program.completedDayKeys, isEmpty);
     });
 
-    test('две недели по семь дней', () {
-      expect(program.weeks.map((w) => w.weekNumber), [1, 2]);
-      expect(program.weeks.map((w) => w.days.length), [7, 7]);
+    test('одна неделя, семь дней', () {
+      expect(program.weeks.map((w) => w.weekNumber), [1]);
+      expect(program.weeks.single.days.length, 7);
     });
 
-    test('дни отдыха: blocks пуст', () {
+    test('дни 3, 6 и 7 — отдых: blocks пуст', () {
       final rest = [
-        for (final w in program.weeks)
-          for (final d in w.days)
-            if (d.isRest) (w.weekNumber, d.dayNumber),
+        for (final d in program.weeks.single.days)
+          if (d.isRest) d.dayNumber,
       ];
 
-      expect(rest, [
-        (1, 2), (1, 5), (1, 6), (1, 7),
-        (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7),
-      ]);
-      expect(program.weeks.first.days[1].canComplete, isFalse);
+      expect(rest, [3, 6, 7]);
+      expect(day(3).canComplete, isFalse);
     });
 
-    test('день 1: два блока single без группы', () {
-      final day = program.weeks.first.days.first;
+    test('день 1: single (Back Squat 5×5), суперсет на 4 раунда, single (Arnold Press, sets 3)', () {
+      final d = day(1);
 
-      expect(day.dayKey, '0d879dc0-9365-43ab-8222-a95c6c477d24');
-      expect(day.blocks.map((b) => b.type), [BlockType.single, BlockType.single]);
-      expect(day.groupTypes, isEmpty);
-      expect(day.exerciseCount, 2);
-      expect(day.canComplete, isTrue);
+      expect(d.dayKey, '00000000-0000-4000-8000-000000000008');
+      expect(d.blocks.map((b) => b.type), [BlockType.single, BlockType.superset, BlockType.single]);
+      expect(d.groupTypes, [BlockType.superset]);
+      expect(d.canComplete, isTrue);
 
-      final squat = day.blocks.first.exercises.single;
+      final squat = d.blocks[0].exercises.single;
       expect(squat.name, 'Back Squat');
       expect(squat.nameRu, 'Приседания со штангой на спине');
       expect(squat.sets, '5');
       expect(squat.reps, '5');
-      expect(squat.instruction, '80 кг, отдых 2 мин');
+      expect(squat.instruction, 'Rest 2-3 min between sets. Keep the back neutral.');
 
-      final press = day.blocks[1].exercises.single;
+      final superset = d.blocks[1];
+      expect(superset.rounds, 4);
+      expect(superset.durationSec, isNull);
+      expect(superset.instruction, 'Alternate the two exercises, rest 90 sec after each pair.');
+      expect(superset.exercises.map((e) => e.name), ['Barbell Bench Press', 'Barbell Row']);
+      expect(superset.exercises.map((e) => e.sets), [null, null], reason: 'у групп ключа sets нет');
+      expect(superset.exercises.map((e) => e.reps), ['8-10', '10']);
+
+      final press = d.blocks[2].exercises.single;
+      expect(press.name, 'Arnold Press');
       expect(press.sets, '3');
-      expect(press.reps, '8-12');
-      expect(press.instruction, isEmpty);
-      expect(day.blocks.first.instruction, isEmpty);
+      expect(press.reps, isNull);
     });
 
-    test('день 3: суперсет с инструкцией блока', () {
-      final day = program.weeks.first.days[2];
-
-      expect(day.groupTypes, [BlockType.superset]);
-      expect(day.blocks.single.instruction, 'Без отдыха между упражнениями, 90 сек между кругами');
-      expect(day.blocks.single.exercises.map((e) => e.name), ['Barbell Row', 'Barbell Biceps Curl']);
+    test('single: все пять параметров блока приходят null (ключи есть)', () {
+      for (final b in day(1).blocks.where((b) => b.type == BlockType.single)) {
+        expect(b.hasParams, isFalse);
+        expect(b.rounds, isNull);
+        expect(b.restSec, isNull);
+      }
     });
 
-    test('день 4: AMRAP — ключа sets нет, reps и инструкция есть', () {
-      final block = program.weeks.first.days[3].blocks.single;
-
-      expect(block.type, BlockType.amrap);
-      expect(block.instruction, '12 минут, максимум раундов');
-      expect(block.exercises.map((e) => e.sets), [null, null]);
-      expect(block.exercises.map((e) => e.reps), ['15', '12']);
-      expect(block.exercises.first.instruction, 'Считаем калории, не повторы');
-    });
-
-    test('неделя 2, день 1: EMOM, sets — число раундов', () {
-      final block = program.weeks[1].days.first.blocks.single;
+    test('день 2: EMOM на 10 раундов', () {
+      final block = day(2).blocks.single;
 
       expect(block.type, BlockType.emom);
-      expect(block.exercises.map((e) => e.sets), ['10', '10']);
-      expect(block.exercises.map((e) => e.reps), ['5', '8']);
+      expect(block.rounds, 10);
+      expect(block.exercises.map((e) => e.sets), [null, null]);
+      expect(block.exercises.map((e) => e.reps), ['15', '10']);
+    });
+
+    test('день 4: AMRAP на 12 минут', () {
+      final block = day(4).blocks.single;
+
+      expect(block.type, BlockType.amrap);
+      expect(block.durationSec, 720);
+      expect(block.rounds, isNull);
+      expect(block.exercises.map((e) => e.sets), [null, null]);
+      expect(block.exercises.map((e) => e.reps), ['12', '8']);
+    });
+
+    test('день 5: на время (3 раунда, лимит 15 мин) и интервалы (8 × 0:40 / 0:20)', () {
+      final blocks = day(5).blocks;
+
+      expect(blocks.map((b) => b.type), [BlockType.forTime, BlockType.intervals]);
+      expect(blocks[0].rounds, 3);
+      expect(blocks[0].timeCapSec, 900);
+      expect(blocks[0].durationSec, isNull);
+      expect(blocks[1].rounds, 8);
+      expect(blocks[1].workSec, 40);
+      expect(blocks[1].restSec, 20);
+      expect(blocks[1].timeCapSec, isNull);
     });
 
     test('прогресс: четыре тренировочных дня, ничего не отмечено', () {
@@ -130,7 +150,7 @@ void main() {
     test('completed_days с сервера: чужой ключ в подсчёте не участвует', () {
       final json = loadProgramSample();
       json['completed_days'] = [
-        {'day_key': '0d879dc0-9365-43ab-8222-a95c6c477d24'},
+        {'day_key': '00000000-0000-4000-8000-000000000008'},
         {'day_key': 'ключ-удалённого-дня'},
       ];
 
@@ -139,13 +159,13 @@ void main() {
       expect(parsed.completedDayKeys, hasLength(2));
       expect(parsed.completedTrainingDays, 1);
       expect(parsed.isCompleted(parsed.weeks.first.days.first), isTrue);
-      expect(parsed.isCompleted(parsed.weeks.first.days[2]), isFalse);
+      expect(parsed.isCompleted(parsed.weeks.first.days[1]), isFalse);
     });
 
     test('день отдыха с ключом в completed_days не считается выполненным днём', () {
       final json = loadProgramSample();
       json['completed_days'] = [
-        {'day_key': '037cac26-cec3-453e-ad80-cdab86242558'}, // день отдыха
+        {'day_key': '00000000-0000-4000-8000-000000000028'}, // день 3, отдых
       ];
 
       expect(parse(json).completedTrainingDays, 0);
@@ -448,20 +468,15 @@ void main() {
       expect(block.hasParams, isTrue);
     });
 
-    test('camelCase (BFF дашборда) читается так же', () {
+    test('camelCase не читается: такого ключа в клиентском API нет', () {
       final block = parseBlock({
-        'rounds': 8,
         'durationSec': 720,
         'timeCapSec': 900,
         'workSec': 40,
         'restSec': 20,
       });
 
-      expect(block.rounds, 8);
-      expect(block.durationSec, 720);
-      expect(block.timeCapSec, 900);
-      expect(block.workSec, 40);
-      expect(block.restSec, 20);
+      expect(block.hasParams, isFalse);
     });
 
     test('нет ключей, null, ноль и мусор — null, параметров нет', () {
@@ -497,13 +512,27 @@ void main() {
       expect(block.hasParams, isTrue);
     });
 
-    test('живой образец без параметров: старый формат', () {
-      final program = parse(loadProgramSample());
-
-      expect(
-        program.weeks.expand((w) => w.days).expand((d) => d.blocks).any((b) => b.hasParams),
-        isFalse,
+    test('старый формат: параметров у блока нет, sets у упражнений читается', () {
+      final program = parse(
+        withDay({
+          'id': 'd',
+          'day_key': 'k',
+          'day_number': 1,
+          'blocks': [
+            {
+              'id': 'b',
+              'block_type': 'emom',
+              'exercises': [
+                {'id': '1', 'exercise_name': 'A', 'sets': '10', 'reps': '5'},
+              ],
+            },
+          ],
+        }),
       );
+      final block = program.weeks.single.days.single.blocks.single;
+
+      expect(block.hasParams, isFalse);
+      expect(block.exercises.single.sets, '10');
     });
   });
 

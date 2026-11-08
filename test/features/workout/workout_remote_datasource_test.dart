@@ -173,7 +173,7 @@ void main() {
 
       expect(program.trainerId, trainerId, reason: 'идентификатор — из пути запроса');
       expect(program.hasProgram, isTrue);
-      expect(program.weeks, hasLength(2));
+      expect(program.weeks, hasLength(1));
     });
 
     test('идёт на путь из ApiEndpoints методом GET', () async {
