@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:mentorix_app/features/calendar/data/completions_endpoints.dart';
+import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/features/calendar/data/completions_error_mapper.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/models/day_completion_model.dart';
@@ -18,7 +18,7 @@ class CompletionsRemoteDataSource implements CompletionsDataSource {
     required DateTime to,
   }) => _guard(() async {
     final response = await _dio.get<Object?>(
-      CompletionsEndpoints.completions,
+      ApiEndpoints.clientCompletions,
       queryParameters: {
         'from': from.toUtc().toIso8601String(),
         'to': to.toUtc().toIso8601String(),
@@ -30,7 +30,7 @@ class CompletionsRemoteDataSource implements CompletionsDataSource {
   @override
   Future<DayCompletion> byId(String completionId) => _guard(() async {
     final response = await _dio.get<Object?>(
-      CompletionsEndpoints.completion(completionId),
+      ApiEndpoints.clientCompletion(completionId),
     );
     try {
       return DayCompletionModel.fromJson(_object(response.data));

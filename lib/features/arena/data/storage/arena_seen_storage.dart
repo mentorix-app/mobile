@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:mentorix_app/core/logging/app_logger.dart';
-import 'package:mentorix_app/features/arena/data/storage/arena_storage_keys.dart';
+import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_seen.dart';
 import 'package:mentorix_app/features/arena/domain/repositories/arena_seen_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// [ArenaSeenRepository] в `shared_preferences`: одним JSON-объектом по ключу
-/// [ArenaStorageKeys.lastSeen]. Испорченное значение читается как «ничего не
+/// [StorageKeys.arenaLastSeen]. Испорченное значение читается как «ничего не
 /// видели» — дельта просто не покажется.
 class ArenaSeenStorage implements ArenaSeenRepository {
   ArenaSeenStorage(this._prefs);
@@ -16,7 +16,7 @@ class ArenaSeenStorage implements ArenaSeenRepository {
 
   @override
   Map<String, ArenaSeen> readAll() {
-    final raw = _prefs.getString(ArenaStorageKeys.lastSeen);
+    final raw = _prefs.getString(StorageKeys.arenaLastSeen);
     if (raw == null) return {};
     try {
       final decoded = jsonDecode(raw);
@@ -49,7 +49,7 @@ class ArenaSeenStorage implements ArenaSeenRepository {
     final all = readAll()
       ..[leaderboardId] = ArenaSeen(rank: rank, reactions: reactions);
     await _prefs.setString(
-      ArenaStorageKeys.lastSeen,
+      StorageKeys.arenaLastSeen,
       jsonEncode({
         for (final MapEntry(:key, :value) in all.entries)
           key: {'rank': value.rank, 'reactions': value.reactions},

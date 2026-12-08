@@ -8,8 +8,8 @@
 
 | Что | Где сейчас | Куда |
 |---|---|---|
-| Цвета бренда `brand-*`, `medal-*`, `arena-gradient` (значения строго из спеки, раздел 5) | `presentation/theme/arena_palette.dart` | токены темы `context.themeExt` (MOB-DS.1, агент shell); файл удалить |
-| Пути API | `data/arena_endpoints.dart` (`ArenaEndpoints`) | `ApiEndpoints` |
+| Цвета бренда `brand-*`, `medal-*`, `arena-gradient` (значения строго из спеки, раздел 5) | `presentation/theme/arena_palette.dart` | токены темы `context.themeExt` (MOB-DS.1, агент shell); файл удалить — сделано (I-11) |
+| Пути API | `data/arena_endpoints.dart` (`ArenaEndpoints`) | `ApiEndpoints` — перенесено (I-12) |
 | Коды ошибок `leaderboard_not_found`, `invalid_score`, `leaderboard_locked`, `cannot_react_own_result` | `data/arena_error_codes.dart` | `ApiErrorCodes`. `program_changed`, `rate_limited` и коды токенов уже берутся из `ApiErrorCodes` |
 | Ключ `arena_last_seen_v1` (последнее увиденное место, D-22) | `data/storage/arena_storage_keys.dart` | `StorageKeys` |
 | Регистрация DI | `arena_feature.dart` → `registerArenaFeature(getIt)` | вызвать из `configureDependencies()` после `SharedPreferences` и `Dio` (`DioNames.api`) |

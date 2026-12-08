@@ -3,7 +3,6 @@ import 'package:mentorix_app/core/logging/debug_log.dart';
 import 'package:mentorix_app/core/network/api_error_codes.dart';
 import 'package:mentorix_app/core/network/api_error_details.dart';
 import 'package:mentorix_app/core/network/session_expired_exception.dart';
-import 'package:mentorix_app/features/arena/data/arena_error_codes.dart';
 import 'package:mentorix_app/features/arena/domain/failures/arena_failure.dart';
 
 /// Ошибка API → [ArenaFailure]. Ветвление только по `code`; неизвестный `code`
@@ -45,10 +44,10 @@ abstract final class ArenaErrorMapper {
 
   /// Известный `code` → ошибка; неизвестный → `null`.
   static ArenaFailure? fromCode(String code) => switch (code) {
-    ArenaErrorCodes.leaderboardNotFound => const ArenaNotFoundFailure(),
-    ArenaErrorCodes.invalidScore => const ArenaInvalidScoreFailure(),
-    ArenaErrorCodes.leaderboardLocked => const ArenaLockedFailure(),
-    ArenaErrorCodes.cannotReactOwnResult => const ArenaOwnResultFailure(),
+    ApiErrorCodes.leaderboardNotFound => const ArenaNotFoundFailure(),
+    ApiErrorCodes.invalidScore => const ArenaInvalidScoreFailure(),
+    ApiErrorCodes.leaderboardLocked => const ArenaLockedFailure(),
+    ApiErrorCodes.cannotReactOwnResult => const ArenaOwnResultFailure(),
     ApiErrorCodes.programChanged => const ArenaProgramChangedFailure(),
     ApiErrorCodes.rateLimited => const ArenaTooManyRequestsFailure(),
     ApiErrorCodes.missingAuthorization ||

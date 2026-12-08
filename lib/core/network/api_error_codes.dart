@@ -38,6 +38,12 @@ abstract final class ApiErrorCodes {
   static const programChanged = 'program_changed';
   static const payloadTooLarge = 'payload_too_large';
 
+  // --- Арена (F1); `program_changed` общий с отметкой дня -----------------------
+  static const leaderboardNotFound = 'leaderboard_not_found';
+  static const invalidScore = 'invalid_score';
+  static const leaderboardLocked = 'leaderboard_locked';
+  static const cannotReactOwnResult = 'cannot_react_own_result';
+
   // --- удаление аккаунта (DELETE /auth/me) -------------------------------------
   static const appleAuthorizationRequired = 'apple_authorization_required';
   static const appleAccountMismatch = 'apple_account_mismatch';

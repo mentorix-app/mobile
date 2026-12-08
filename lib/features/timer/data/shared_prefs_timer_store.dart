@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:mentorix_app/core/logging/app_logger.dart';
-import 'package:mentorix_app/features/timer/data/timer_storage_keys.dart';
+import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/features/timer/domain/timer_session.dart';
 import 'package:mentorix_app/features/timer/domain/timer_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +14,7 @@ class SharedPrefsTimerStore implements TimerStore {
 
   @override
   TimerSession? loadSession() {
-    final raw = _prefs.getString(TimerStorageKeys.session);
+    final raw = _prefs.getString(StorageKeys.timerSession);
     if (raw == null) return null;
     try {
       final json = jsonDecode(raw);
@@ -27,28 +27,28 @@ class SharedPrefsTimerStore implements TimerStore {
 
   @override
   Future<void> saveSession(TimerSession session) =>
-      _prefs.setString(TimerStorageKeys.session, jsonEncode(session.toJson()));
+      _prefs.setString(StorageKeys.timerSession, jsonEncode(session.toJson()));
 
   @override
-  Future<void> clearSession() => _prefs.remove(TimerStorageKeys.session);
+  Future<void> clearSession() => _prefs.remove(StorageKeys.timerSession);
 
   @override
-  int? get countdownSec => _prefs.getInt(TimerStorageKeys.countdownSec);
+  int? get countdownSec => _prefs.getInt(StorageKeys.timerCountdownSec);
 
   @override
   Future<void> setCountdownSec(int value) =>
-      _prefs.setInt(TimerStorageKeys.countdownSec, value);
+      _prefs.setInt(StorageKeys.timerCountdownSec, value);
 
   @override
-  bool get muted => _prefs.getBool(TimerStorageKeys.muted) ?? false;
+  bool get muted => _prefs.getBool(StorageKeys.timerMuted) ?? false;
 
   @override
-  Future<void> setMuted(bool value) => _prefs.setBool(TimerStorageKeys.muted, value);
+  Future<void> setMuted(bool value) => _prefs.setBool(StorageKeys.timerMuted, value);
 
   @override
-  int? get restSec => _prefs.getInt(TimerStorageKeys.restSec);
+  int? get restSec => _prefs.getInt(StorageKeys.timerRestSec);
 
   @override
   Future<void> setRestSec(int value) =>
-      _prefs.setInt(TimerStorageKeys.restSec, value);
+      _prefs.setInt(StorageKeys.timerRestSec, value);
 }

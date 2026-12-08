@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
-import 'package:mentorix_app/features/arena/data/arena_endpoints.dart';
 import 'package:mentorix_app/features/arena/data/datasources/arena_data_source.dart';
 import 'package:mentorix_app/features/arena/data/mappers/arena_error_mapper.dart';
 import 'package:mentorix_app/features/arena/data/models/arena_json.dart';
@@ -24,7 +24,7 @@ class ArenaRemoteDataSource implements ArenaDataSource {
 
   @override
   Future<List<LeaderboardSummary>> leaderboards() => _guard(() async {
-    final response = await _dio.get<Object?>(ArenaEndpoints.clientLeaderboards);
+    final response = await _dio.get<Object?>(ApiEndpoints.clientLeaderboards);
     final json = _object(response.data);
     if (json['items'] is! List) {
       throw const FormatException('items is not a list');
@@ -35,7 +35,7 @@ class ArenaRemoteDataSource implements ArenaDataSource {
   @override
   Future<Leaderboard> leaderboard(String leaderboardId) => _guard(() async {
     final response = await _dio.get<Object?>(
-      ArenaEndpoints.clientLeaderboard(leaderboardId),
+      ApiEndpoints.clientLeaderboard(leaderboardId),
     );
     return LeaderboardModel.fromJson(_object(response.data));
   });
@@ -50,7 +50,7 @@ class ArenaRemoteDataSource implements ArenaDataSource {
     String? programVersionId,
   }) => _guard(() async {
     final response = await _dio.put<Object?>(
-      ArenaEndpoints.clientLeaderboardResult(leaderboardId),
+      ApiEndpoints.clientLeaderboardResult(leaderboardId),
       data: {
         ...ArenaScoreModel.toRequestJson(scoreType, score),
         'note': note,
@@ -67,14 +67,14 @@ class ArenaRemoteDataSource implements ArenaDataSource {
   @override
   Future<void> deleteResult(String leaderboardId) => _guard(() async {
     await _dio.delete<Object?>(
-      ArenaEndpoints.clientLeaderboardResult(leaderboardId),
+      ApiEndpoints.clientLeaderboardResult(leaderboardId),
     );
   });
 
   @override
   Future<ReactionState> setReaction(String resultId, {required bool on}) =>
       _guard(() async {
-        final path = ArenaEndpoints.clientResultReaction(resultId);
+        final path = ApiEndpoints.clientResultReaction(resultId);
         final response = on
             ? await _dio.put<Object?>(path)
             : await _dio.delete<Object?>(path);
@@ -92,7 +92,7 @@ class ArenaRemoteDataSource implements ArenaDataSource {
     String comment = '',
   }) => _guard(() async {
     await _dio.post<Object?>(
-      ArenaEndpoints.clientResultReports(resultId),
+      ApiEndpoints.clientResultReports(resultId),
       data: {'reason': reason.wire, 'comment': comment},
     );
   });

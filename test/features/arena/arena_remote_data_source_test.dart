@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mentorix_app/features/arena/data/arena_endpoints.dart';
+import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/features/arena/data/datasources/arena_remote_data_source.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_score.dart';
 import 'package:mentorix_app/features/arena/domain/entities/score_type.dart';
@@ -74,7 +74,7 @@ void main() {
     );
     final request = adapter.requests.single;
     expect(request.method, 'PUT');
-    expect(request.path, ArenaEndpoints.clientLeaderboardResult('lb-1'));
+    expect(request.path, ApiEndpoints.clientLeaderboardResult('lb-1'));
     expect(request.data, {'time_sec': 468, 'note': 'ok', 'program_version_id': 'v-4'});
     expect(outcome.previousRank, 5);
     expect(outcome.newRank, 3);

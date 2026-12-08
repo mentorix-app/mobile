@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:mentorix_app/core/logging/debug_log.dart';
-import 'package:mentorix_app/features/today/data/cache/today_storage_keys.dart';
+import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Кэш последнего ответа на устройстве для чтения без сети (MOB-7.3).
@@ -50,7 +50,7 @@ class OfflineReadCacheInterceptor extends Interceptor {
     final suffix = query.isEmpty
         ? ''
         : '?${query.map((e) => '${e.key}=${e.value}').join('&')}';
-    return '${TodayStorageKeys.offlineCachePrefix}${options.path}$suffix';
+    return '${StorageKeys.offlineCachePrefix}${options.path}$suffix';
   }
 
   @override
@@ -95,7 +95,7 @@ class OfflineReadCacheInterceptor extends Interceptor {
   /// Стереть кэш (выход, удаление аккаунта).
   Future<void> clear() async {
     for (final key in _prefs.getKeys().toList()) {
-      if (key.startsWith(TodayStorageKeys.offlineCachePrefix)) {
+      if (key.startsWith(StorageKeys.offlineCachePrefix)) {
         await _prefs.remove(key);
       }
     }

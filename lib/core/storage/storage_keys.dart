@@ -25,6 +25,35 @@ abstract final class StorageKeys {
   static String onboardingInviteDone(String userId) =>
       'onboarding_invite_done_$userId';
 
+  /// Запущенный таймер (JSON `TimerSession`): переживает убийство приложения.
+  static const timerSession = 'timer_session';
+
+  /// Отсчёт перед стартом таймера, выбранный в прошлый раз (0, 5, 10).
+  static const timerCountdownSec = 'timer_countdown_sec';
+
+  /// Звук таймера выключен.
+  static const timerMuted = 'timer_muted';
+
+  /// Последняя длина таймера отдыха.
+  static const timerRestSec = 'timer_rest_sec';
+
+  /// JSON `{leaderboard_id: {"rank": 5, "reactions": 3}}`: последнее увиденное
+  /// место и 🔥 в Арене (D-22).
+  static const arenaLastSeen = 'arena_last_seen_v1';
+
+  /// Префикс кэша ответов для чтения без сети (MOB-7.3). Дальше — путь запроса
+  /// с параметрами; при выходе стираются все ключи с этим префиксом.
+  static const offlineCachePrefix = 'today_offline_cache:';
+
+  /// JSON `ReminderSettings` — напоминание о тренировке.
+  static const workoutReminder = 'reminders_workout_settings';
+
+  /// JSON `{ключ категории: bool}` — категории уведомлений, до BE-3.2.
+  static const notificationCategories = 'reminders_notification_categories';
+
+  /// Есть ли тренер с программой (последнее, что видел «Сегодня»).
+  static const remindersHasProgram = 'reminders_has_program';
+
   // --- flutter_secure_storage: секреты и персональные данные -----------------
 
   static const accessToken = 'access_token';

@@ -51,6 +51,43 @@ abstract final class ApiEndpoints {
   static String clientTrainerAnalytics(String trainerId) =>
       '/client/trainers/$trainerId/analytics';
 
+  /// `GET` (Bearer) `?from=&to=` (RFC 3339, ≤ 93 дня) — отметки за период
+  /// для календаря: `{"items": [...]}` (BE-10.1).
+  static const clientCompletions = '/client/completions';
+
+  /// `GET` (Bearer) — одна отметка; чужая или недоступная — 404 (BE-10.4).
+  static String clientCompletion(String completionId) =>
+      '/client/completions/$completionId';
+
+  /// `GET` (Bearer) `?from=YYYY-MM-DD&to=YYYY-MM-DD` — стикеры за период:
+  /// `{"items": [...]}` (BE-6.2).
+  static const clientStickers = '/client/stickers';
+
+  /// `PUT` `{icon, color, text}` → 200 стикер; `DELETE` → 204 (BE-6.3, 6.4).
+  /// [dayKey] — дата `YYYY-MM-DD`.
+  static String clientSticker(String dayKey) => '/client/stickers/$dayKey';
+
+  // --- Арена (F1, BE-1.10…1.15) ---------------------------------------------
+
+  /// `GET` (Bearer) — все Арены, где я участник: `{"items": [...]}`.
+  static const clientLeaderboards = '/client/leaderboards';
+
+  /// `GET` (Bearer) — рейтинг, открытый или закрытый.
+  static String clientLeaderboard(String leaderboardId) =>
+      '/client/leaderboards/$leaderboardId';
+
+  /// `PUT` / `DELETE` (Bearer) — внести, исправить или удалить свой результат.
+  static String clientLeaderboardResult(String leaderboardId) =>
+      '/client/leaderboards/$leaderboardId/result';
+
+  /// `PUT` / `DELETE` (Bearer) — 🔥 на чужой результат.
+  static String clientResultReaction(String resultId) =>
+      '/client/leaderboard-results/$resultId/reaction';
+
+  /// `POST` (Bearer) — жалоба на строку рейтинга, `201`.
+  static String clientResultReports(String resultId) =>
+      '/client/leaderboard-results/$resultId/reports';
+
   /// `POST` — возврат из веб-потока Apple на Android (Return URL Services ID).
   /// Сессию не создаёт: приложение после возврата само шлёт `id_token`.
   static const authAppleCallback = '/auth/apple/callback';

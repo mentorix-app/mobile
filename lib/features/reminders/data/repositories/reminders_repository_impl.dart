@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:mentorix_app/features/reminders/data/reminders_storage_keys.dart';
+import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/notification_category.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/reminder_settings.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
@@ -19,7 +19,7 @@ class RemindersRepositoryImpl implements RemindersRepository {
 
   @override
   ReminderSettings reminder() {
-    final raw = _prefs.getString(RemindersStorageKeys.reminder);
+    final raw = _prefs.getString(StorageKeys.workoutReminder);
     if (raw == null) return const ReminderSettings();
     try {
       final json = jsonDecode(raw);
@@ -32,12 +32,12 @@ class RemindersRepositoryImpl implements RemindersRepository {
   }
 
   bool get _hasProgram =>
-      _prefs.getBool(RemindersStorageKeys.hasProgram) ?? true;
+      _prefs.getBool(StorageKeys.remindersHasProgram) ?? true;
 
   @override
   Future<void> saveReminder(ReminderSettings settings) async {
     await _prefs.setString(
-      RemindersStorageKeys.reminder,
+      StorageKeys.workoutReminder,
       jsonEncode(settings.toJson()),
     );
     await _apply(settings);
@@ -45,7 +45,7 @@ class RemindersRepositoryImpl implements RemindersRepository {
 
   @override
   Map<NotificationCategory, bool> categories() {
-    final raw = _prefs.getString(RemindersStorageKeys.categories);
+    final raw = _prefs.getString(StorageKeys.notificationCategories);
     Map<String, dynamic> json = const {};
     if (raw != null) {
       try {
@@ -64,7 +64,7 @@ class RemindersRepositoryImpl implements RemindersRepository {
   @override
   Future<void> saveCategories(Map<NotificationCategory, bool> categories) =>
       _prefs.setString(
-        RemindersStorageKeys.categories,
+        StorageKeys.notificationCategories,
         jsonEncode({
           for (final entry in categories.entries) entry.key.key: entry.value,
         }),
@@ -72,8 +72,8 @@ class RemindersRepositoryImpl implements RemindersRepository {
 
   @override
   Future<void> syncWithPrograms({required bool hasProgram}) async {
-    if (_prefs.getBool(RemindersStorageKeys.hasProgram) == hasProgram) return;
-    await _prefs.setBool(RemindersStorageKeys.hasProgram, hasProgram);
+    if (_prefs.getBool(StorageKeys.remindersHasProgram) == hasProgram) return;
+    await _prefs.setBool(StorageKeys.remindersHasProgram, hasProgram);
     await _apply(reminder());
   }
 
