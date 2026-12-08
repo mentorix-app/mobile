@@ -1037,4 +1037,383 @@ class AppLocalizationsRu extends AppLocalizations {
   String exerciseOpenDetails(String name) {
     return 'Подробнее об упражнении: $name';
   }
+
+  @override
+  String get arenaTitle => 'Арена';
+
+  @override
+  String get arenaSubtitle => 'Результаты комплексов из твоих программ';
+
+  @override
+  String get arenaFilterAll => 'Все';
+
+  @override
+  String get arenaNoTrainerTitle => 'Нет тренера';
+
+  @override
+  String get arenaNoTrainerBody =>
+      'Арена появится, когда тренер назначит тебе программу.';
+
+  @override
+  String get arenaNoBoardsTitle =>
+      'В твоих программах пока нет комплексов Арены';
+
+  @override
+  String get arenaNoBoardsBody =>
+      'Когда тренер включит Арену на комплексе, рейтинг появится здесь.';
+
+  @override
+  String arenaWeekDayShort(int week, int day) {
+    return 'Н$week Д$day';
+  }
+
+  @override
+  String get arenaScoreTypeTime => 'время';
+
+  @override
+  String get arenaScoreTypeRoundsReps => 'раунды';
+
+  @override
+  String get arenaScoreTypeReps => 'повторы';
+
+  @override
+  String get arenaScoreTypeLoadKg => 'кг';
+
+  @override
+  String get arenaScoreTypeDistanceM => 'метры';
+
+  @override
+  String get arenaScoreTypeCalories => 'ккал';
+
+  @override
+  String arenaRankOf(int rank, int total) {
+    return '#$rank из $total';
+  }
+
+  @override
+  String arenaSubmittedOf(int submitted, int total) {
+    return '$submitted из $total';
+  }
+
+  @override
+  String arenaDeltaDown(int count) {
+    return '↓$count обогнали';
+  }
+
+  @override
+  String arenaDeltaUp(int count) {
+    return '↑$count';
+  }
+
+  @override
+  String arenaReactionsNew(int count) {
+    return '+$count 🔥';
+  }
+
+  @override
+  String get arenaLockedHint => 'Откроется после твоего результата';
+
+  @override
+  String arenaOpenDay(int week, int day) {
+    return 'Открыть Неделю $week · День $day';
+  }
+
+  @override
+  String get arenaHiddenStatus => 'Снят тренером';
+
+  @override
+  String arenaLockedDone(int submitted, int total) {
+    return '$submitted из $total уже закрыли';
+  }
+
+  @override
+  String get arenaLockedBody =>
+      'Рейтинг откроется, когда ты внесёшь свой результат в тренировке';
+
+  @override
+  String get arenaEmptyTitle => 'Пока никто не закрыл';
+
+  @override
+  String arenaEmptyBody(int week, int day) {
+    return 'Комплекс в тренировке Неделя $week · День $day. Первый результат задаст планку остальным';
+  }
+
+  @override
+  String arenaEmptyParticipants(int count, int submitted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count участника',
+      many: '$count участников',
+      few: '$count участника',
+      one: '$count участник',
+    );
+    return '$_temp0 · пока $submitted закрыли';
+  }
+
+  @override
+  String get arenaHiddenTitle => 'Твой результат снят тренером';
+
+  @override
+  String arenaHiddenReason(String reason) {
+    return 'Причина: «$reason».';
+  }
+
+  @override
+  String get arenaHiddenBody =>
+      'Исправить результат можно в тренировке — тренер увидит правку и решит, вернуть ли его.';
+
+  @override
+  String get arenaHiddenFootnote =>
+      'Твоего результата нет в рейтинге, но сам рейтинг тебе доступен';
+
+  @override
+  String arenaNotSubmitted(int count) {
+    return 'Ещё не закрыли: $count';
+  }
+
+  @override
+  String get arenaRowHint => 'Тап по чужой строке — 🔥 или пожаловаться';
+
+  @override
+  String get arenaYou => 'Вы';
+
+  @override
+  String get arenaNotFoundTitle => 'Тренер выключил этот комплекс';
+
+  @override
+  String get arenaOpenWorkout => 'Открыть тренировку';
+
+  @override
+  String get arenaMoreActions => 'Ещё';
+
+  @override
+  String get arenaReactAction => 'Поставить 🔥';
+
+  @override
+  String get arenaUnreactAction => 'Убрать 🔥';
+
+  @override
+  String get arenaReportAction => 'Пожаловаться';
+
+  @override
+  String get arenaReportTitle => 'Что не так?';
+
+  @override
+  String get arenaReportReasonName => 'Неприемлемое имя';
+
+  @override
+  String get arenaReportReasonAvatar => 'Неприемлемое фото';
+
+  @override
+  String get arenaReportReasonFake => 'Ненастоящий результат';
+
+  @override
+  String get arenaReportReasonOther => 'Другое';
+
+  @override
+  String get arenaReportSent => 'Жалоба отправлена. Тренер разберётся';
+
+  @override
+  String arenaScoreCapped(String reps) {
+    return 'CAP $reps';
+  }
+
+  @override
+  String arenaUnitKg(String value) {
+    return '$value кг';
+  }
+
+  @override
+  String arenaUnitMeters(String value) {
+    return '$value м';
+  }
+
+  @override
+  String arenaUnitKcal(String value) {
+    return '$value ккал';
+  }
+
+  @override
+  String get arenaResultTitle => 'Твой результат';
+
+  @override
+  String arenaCapLabel(String time) {
+    return 'кэп $time';
+  }
+
+  @override
+  String get arenaTimeFinished => 'Уложился';
+
+  @override
+  String get arenaTimeCapped => 'Не уложился в кэп';
+
+  @override
+  String arenaCappedQuestion(String time) {
+    return 'Сколько повторений успел за $time?';
+  }
+
+  @override
+  String get arenaCappedHint =>
+      'Такие результаты идут ниже всех, кто уложился, а между собой — по числу повторений';
+
+  @override
+  String get arenaFromTimer => '⏱ из таймера';
+
+  @override
+  String get arenaMinutesLabel => 'мин';
+
+  @override
+  String get arenaSecondsLabel => 'сек';
+
+  @override
+  String get arenaRoundsLabel => 'Полных раундов';
+
+  @override
+  String get arenaRoundRepsLabel => 'Повторений в неполном раунде';
+
+  @override
+  String arenaTotal(String value) {
+    return 'Итог: $value';
+  }
+
+  @override
+  String get arenaRepsLabel => 'Повторений';
+
+  @override
+  String get arenaLoadLabel => 'Вес, кг';
+
+  @override
+  String get arenaDistanceLabel => 'Дистанция, м';
+
+  @override
+  String get arenaCaloriesLabel => 'Калории, ккал';
+
+  @override
+  String get arenaDecrease => 'Уменьшить';
+
+  @override
+  String get arenaIncrease => 'Увеличить';
+
+  @override
+  String get arenaNoteHint => 'Заметка: видят только ты и тренер';
+
+  @override
+  String get arenaVisibilityHint =>
+      'Результат увидят атлеты программы и тренер';
+
+  @override
+  String get arenaSubmitAction => 'Отправить результат';
+
+  @override
+  String get arenaDeleteAction => 'Удалить результат';
+
+  @override
+  String get arenaDeleteConfirmTitle => 'Удалить результат?';
+
+  @override
+  String get arenaDeleteConfirmBody => 'Рейтинг снова закроется.';
+
+  @override
+  String get arenaDeleted => 'Результат удалён';
+
+  @override
+  String get arenaErrorMissing => 'Введи результат';
+
+  @override
+  String get arenaErrorTimeRange => 'Введи время от 0:01 до 24:00:00';
+
+  @override
+  String arenaErrorTimeOverCap(String time) {
+    return 'Время не может быть больше кэпа $time';
+  }
+
+  @override
+  String get arenaErrorCapNotAllowed => 'У этого комплекса нет кэпа';
+
+  @override
+  String get arenaErrorCappedReps => 'Введи повторы от 0 до 100 000';
+
+  @override
+  String get arenaErrorRounds => 'Раунды: от 0 до 1000';
+
+  @override
+  String get arenaErrorRoundReps => 'Повторы: от 0 до 9999';
+
+  @override
+  String get arenaErrorReps => 'Введи повторы от 1 до 100 000';
+
+  @override
+  String get arenaErrorLoad => 'Введи вес от 0,25 до 1000 кг';
+
+  @override
+  String get arenaErrorLoadStep => 'Вес — с шагом 0,25 кг';
+
+  @override
+  String get arenaErrorDistance => 'Введи дистанцию от 1 до 1 000 000 м';
+
+  @override
+  String get arenaErrorCalories => 'Введи калории от 1 до 100 000';
+
+  @override
+  String get arenaErrorNoteTooLong => 'Заметка слишком длинная';
+
+  @override
+  String get arenaErrorNotFound => 'Тренер выключил этот комплекс';
+
+  @override
+  String get arenaErrorInvalidScore => 'Результат не принят. Проверь значение';
+
+  @override
+  String get arenaErrorProgramChanged =>
+      'Программа обновилась. Значение сохранено — проверь день и отправь снова';
+
+  @override
+  String get arenaErrorLocked => 'Сначала внеси свой результат';
+
+  @override
+  String get arenaErrorOwnResult => 'Себе 🔥 поставить нельзя';
+
+  @override
+  String arenaRevealPlace(String title) {
+    return '$title · твоё место';
+  }
+
+  @override
+  String get arenaRevealGold => 'Золото!';
+
+  @override
+  String get arenaRevealSilver => 'Серебро!';
+
+  @override
+  String get arenaRevealBronze => 'Бронза!';
+
+  @override
+  String arenaRevealBetterThan(int percent) {
+    return 'Лучше $percent% атлетов программы';
+  }
+
+  @override
+  String get arenaRevealYourResult => 'Твой результат';
+
+  @override
+  String arenaRevealToNext(int rank, String name) {
+    return 'До $rank-го места ($name)';
+  }
+
+  @override
+  String arenaRevealLeader(String name) {
+    return 'Лидер ($name)';
+  }
+
+  @override
+  String get arenaRevealOpenLeaderboard => 'Открыть рейтинг';
+
+  @override
+  String get arenaRevealDone => 'Готово';
+
+  @override
+  String arenaOfTotal(int total) {
+    return 'из $total';
+  }
 }
