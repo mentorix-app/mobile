@@ -27,6 +27,7 @@ class TrainerProgram extends Equatable {
     this.assignment,
     this.program,
     this.completedDayKeys = const {},
+    this.completedAt = const {},
   });
 
   final String trainerId;
@@ -42,13 +43,24 @@ class TrainerProgram extends Equatable {
   /// программе уже нет (новая версия): в подсчёте они не участвуют.
   final Set<String> completedDayKeys;
 
+  /// Когда день отмечен: `day_key` → `completed_at` (UTC, BE-10.2). Поле
+  /// необязательное: старый сервер его не присылает — тогда даты на карте
+  /// программы не показываются, а выполненность по-прежнему берётся из
+  /// [completedDayKeys].
+  final Map<String, DateTime> completedAt;
+
+  /// Дата отметки дня или `null` (не выполнен или сервер даты не прислал).
+  DateTime? completedAtFor(ProgramDay day) =>
+      isCompleted(day) ? completedAt[day.dayKey] : null;
+
   /// Назначение и программа есть. Одного без другого для экрана недостаточно.
   bool get hasProgram => assignment != null && program != null;
 
   List<ProgramWeek> get weeks => program?.weeks ?? const [];
 
-  /// Тренировочные дни — с хотя бы одним блоком, как `total_training_days` на
-  /// сервере. День отдыха в прогрессе не считается.
+  /// Тренировочные дни — с хотя бы одним блоком с упражнениями (R-11.4), как
+  /// `total_training_days` на сервере. День отдыха (в том числе только с
+  /// заметками тренера) в прогрессе не считается.
   Iterable<ProgramDay> get trainingDays => [
     for (final week in weeks) ...week.days.where((day) => day.isTraining),
   ];
@@ -110,5 +122,6 @@ class TrainerProgram extends Equatable {
     assignment,
     program,
     completedDayKeys,
+    completedAt,
   ];
 }

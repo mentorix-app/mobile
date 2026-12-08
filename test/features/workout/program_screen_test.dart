@@ -11,7 +11,10 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
+import 'package:mentorix_app/features/workout/domain/entities/block_leaderboard.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
+import 'package:mentorix_app/features/workout/domain/entities/program.dart';
+import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
@@ -20,7 +23,9 @@ import 'package:mentorix_app/features/workout/presentation/widgets/week_heading.
 import 'package:mentorix_app/features/workout/presentation/widgets/day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/no_program_view.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/rest_day_card.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/week_selector.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/program_map_card.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/program_map_cell_view.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/program_map_week_row.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 import '../../helpers/workout_app_harness.dart';
@@ -228,7 +233,7 @@ void main() {
       expect(find.text('Aziz Geidar'), findsOneWidget);
       expect(find.text('Completed 0 of 3'), findsOneWidget);
       expect(find.text('Week 1'), findsOneWidget);
-      expect(find.byType(WeekSelector), findsNothing, reason: 'неделя одна');
+      expect(find.byType(ProgramMapCard), findsOneWidget, reason: 'карта вместо чипов');
       expect(find.byType(ChoiceChip), findsNothing);
       expect(find.byType(DayCard), findsNWidgets(3));
       expect(find.byType(RestDayCard), findsNWidgets(4));
@@ -240,7 +245,8 @@ void main() {
       await pumpProgram(tester);
 
       // День 1: Back Squat (single) + Superset (2) + Arnold Press (single).
-      expect(find.text('4 exercises · Superset'), findsOneWidget);
+      // Первый невыполненный — «Next» (R-10.6).
+      expect(find.text('Next · 4 exercises · Superset'), findsOneWidget);
       expect(find.text('2 exercises · EMOM'), findsOneWidget);
       expect(find.text('2 exercises · AMRAP'), findsOneWidget);
       expect(find.text('Single'), findsNothing);
@@ -276,7 +282,7 @@ void main() {
       expect(find.text('Выполнено 0 из 3'), findsOneWidget);
       expect(find.text('Неделя 1'), findsOneWidget);
       expect(find.text('День 1'), findsOneWidget);
-      expect(find.text('4 упражнения · Суперсет'), findsOneWidget);
+      expect(find.text('Далее · 4 упражнения · Суперсет'), findsOneWidget);
       expect(find.text('2 упражнения · EMOM'), findsOneWidget);
       expect(find.textContaining('День отдыха'), findsNWidgets(4));
       expect(find.text('День 3 · День отдыха'), findsOneWidget);
@@ -317,7 +323,7 @@ void main() {
 
       await pumpProgram(tester);
 
-      expect(find.text('1 exercise · Block'), findsOneWidget);
+      expect(find.text('Next · 1 exercise · Block'), findsOneWidget);
     });
 
     testWidgets('в неделе три дня — три карточки, а не семь', (tester) async {
@@ -443,17 +449,23 @@ void main() {
     });
   });
 
-  group('несколько недель', () {
-    testWidgets('чипы недель; стартовая — первая с невыполненным днём', (tester) async {
+  group('несколько недель: карта программы (S-10)', () {
+    List<bool> selected(WidgetTester tester) => [
+      for (final row in tester.widgetList<ProgramMapWeekRow>(find.byType(ProgramMapWeekRow)))
+        row.isSelected,
+    ];
+
+    testWidgets('строки недель; стартовая — первая с невыполненным днём', (tester) async {
       repository.programResult = twoWeeks(completed: {'a', 'b'});
 
       await pumpProgram(tester);
 
-      expect(find.byType(ChoiceChip), findsNWidgets(2));
-      expect(find.text('Week 1'), findsOneWidget);
+      expect(find.byType(ChoiceChip), findsNothing);
+      expect(find.byType(ProgramMapWeekRow), findsNWidgets(2));
+      expect(find.text('W1'), findsOneWidget);
+      expect(find.text('W2'), findsOneWidget);
+      expect(selected(tester), [false, true]);
       expect(find.text('Week 2'), findsOneWidget);
-      final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
-      expect(chips.map((c) => c.selected), [false, true]);
       // На экране дни недели 2: «Day 1» — отдых, «Day 2» — тренировка.
       expect(find.byType(DayCard), findsOneWidget);
       expect(find.byType(RestDayCard), findsOneWidget);
@@ -464,8 +476,7 @@ void main() {
 
       await pumpProgram(tester);
 
-      final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
-      expect(chips.map((c) => c.selected), [true, false]);
+      expect(selected(tester), [true, false]);
       expect(find.byType(DayCard), findsNWidgets(2));
     });
 
@@ -474,42 +485,39 @@ void main() {
 
       await pumpProgram(tester);
 
-      final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
-      expect(chips.map((c) => c.selected), [false, true]);
+      expect(selected(tester), [false, true]);
     });
 
-    testWidgets('нажатие на чип переключает дни', (tester) async {
+    testWidgets('тап по подписи недели переключает дни', (tester) async {
       repository.programResult = twoWeeks();
       await pumpProgram(tester);
       expect(find.byType(DayCard), findsNWidgets(2));
 
-      await tester.tap(find.text('Week 2'));
+      await tester.tap(find.text('W2'));
       await tester.pumpAndSettle();
 
       expect(find.byType(DayCard), findsOneWidget);
       expect(find.byType(RestDayCard), findsOneWidget);
-      final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
-      expect(chips.map((c) => c.selected), [false, true]);
+      expect(selected(tester), [false, true]);
     });
 
     testWidgets('выбор недели переживает обновление данных', (tester) async {
       repository.programResult = twoWeeks();
       await pumpProgram(tester);
-      await tester.tap(find.text('Week 2'));
+      await tester.tap(find.text('W2'));
       await tester.pumpAndSettle();
 
       repository.programResult = twoWeeks(completed: {'a'});
       await pullToRefresh(tester);
 
-      final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
-      expect(chips.map((c) => c.selected), [false, true]);
+      expect(selected(tester), [false, true]);
       expect(find.byType(DayCard), findsOneWidget);
     });
 
     testWidgets('выбранной недели больше нет — стартовая', (tester) async {
       repository.programResult = twoWeeks();
       await pumpProgram(tester);
-      await tester.tap(find.text('Week 2'));
+      await tester.tap(find.text('W2'));
       await tester.pumpAndSettle();
 
       repository.programResult = trainerProgram([
@@ -517,22 +525,77 @@ void main() {
       ]);
       await pullToRefresh(tester);
 
-      expect(find.byType(ChoiceChip), findsNothing);
+      expect(find.byType(ProgramMapWeekRow), findsOneWidget);
       expect(find.text('Week 1'), findsOneWidget);
       expect(find.byType(DayCard), findsOneWidget);
     });
 
-    testWidgets('десять недель: чипы прокручиваются, ничего не переполняется', (
+    testWidgets('десять недель: текущая ± 2 и «ещё 5 недель», раскрытие', (
       tester,
     ) async {
-      repository.programResult = trainerProgram([
-        for (var n = 1; n <= 10; n++) week(n, [trainingDay(1, key: 'k$n')]),
-      ]);
+      repository.programResult = trainerProgram(
+        [for (var n = 1; n <= 10; n++) week(n, [trainingDay(1, key: 'k$n')])],
+        completed: {for (var n = 1; n <= 5; n++) 'k$n'},
+      );
 
       await pumpProgram(tester, size: const Size(320, 640));
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(ChoiceChip, skipOffstage: false), findsNWidgets(10));
+      expect(
+        [for (final r in tester.widgetList<ProgramMapWeekRow>(find.byType(ProgramMapWeekRow))) r.row.weekNumber],
+        [4, 5, 6, 7, 8],
+      );
+      expect(find.text('5 more weeks'), findsOneWidget);
+
+      await tester.tap(find.text('5 more weeks'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProgramMapWeekRow, skipOffstage: false), findsNWidgets(10));
+      expect(find.text('Show less'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('клетки: дата отметки, далее, отдых с заметкой, Арена', (tester) async {
+      repository.programResult = TrainerProgram(
+        trainerId: 'aziz',
+        trainerName: 'Aziz Geidar',
+        assignment: twoWeeks().assignment,
+        program: Program(
+          id: 'p',
+          name: 'P',
+          weeks: [
+            week(1, [
+              trainingDay(1, key: 'a'),
+              noteDay(2, key: 'n'),
+              trainingDay(
+                3,
+                key: 'c',
+                blocks: [
+                  ProgramBlock(
+                    id: 'fran',
+                    type: BlockType.forTime,
+                    exercises: [exercise('Thruster')],
+                    leaderboard: const BlockLeaderboard(leaderboardId: 'lb', title: 'Fran'),
+                  ),
+                ],
+              ),
+            ]),
+          ],
+        ),
+        completedDayKeys: const {'a'},
+        completedAt: {'a': DateTime.utc(2026, 11, 16, 10)},
+      );
+
+      await pumpProgram(tester);
+
+      expect(find.descendant(of: find.byType(ProgramMapCellView), matching: find.text('11/16')), findsOneWidget);
+      expect(find.descendant(of: find.byType(ProgramMapCellView), matching: find.text('next')), findsOneWidget);
+      expect(find.descendant(of: find.byType(ProgramMapCellView), matching: find.text('📝')), findsOneWidget);
+      expect(find.descendant(of: find.byType(ProgramMapCellView), matching: find.text('🏆')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Week 1, day 1, done November 16')), findsOneWidget);
+      expect(find.text('🏆 Fran'), findsOneWidget);
+      expect(find.text('Done Nov 16 · 1 exercise'), findsOneWidget);
+      expect(find.text('📝 coach\'s note'), findsOneWidget);
     });
   });
 
@@ -682,10 +745,10 @@ void main() {
       expect(find.byType(ProgramScreen), findsNothing);
     });
 
-    testWidgets('iOS: свайп работает и поверх строки с чипами недель', (tester) async {
+    testWidgets('iOS: свайп работает и поверх карты программы', (tester) async {
       repository.programResult = twoWeeks();
       await pumpProgram(tester, fromHome: true, platform: TargetPlatform.iOS);
-      final chipRowY = tester.getCenter(find.byType(ChoiceChip).first).dy;
+      final chipRowY = tester.getCenter(find.byType(ProgramMapCard).first).dy;
 
       await swipeBack(tester, y: chipRowY);
 
@@ -762,11 +825,11 @@ void main() {
       expect(left(tester, find.byType(RestDayCard)), grid);
     });
 
-    testWidgets('несколько недель: первый чип тоже на 16 px', (tester) async {
+    testWidgets('несколько недель: карта тоже на 16 px', (tester) async {
       repository.programResult = twoWeeks();
       await pumpProgram(tester);
 
-      expect(left(tester, find.byType(ChoiceChip)), grid);
+      expect(left(tester, find.byType(ProgramMapCard)), grid);
       expect(left(tester, find.byType(DayCard)), grid);
       expect(left(tester, find.byType(RestDayCard)), grid);
     });
@@ -834,9 +897,10 @@ void main() {
       final tokens = AppTheme.light.extension<AppThemeExtension>()!;
 
       final material = tester.widget<Material>(
-        find.descendant(of: find.byType(DayCard).first, matching: find.byType(Material)).first,
+        find.descendant(of: find.byType(DayCard).at(1), matching: find.byType(Material)).first,
       );
 
+      // Вторая карточка: первая — «далее», у неё подсветка sky.
       expect(material.color, tokens.card);
     });
 

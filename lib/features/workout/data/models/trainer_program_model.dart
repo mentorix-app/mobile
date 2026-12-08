@@ -10,19 +10,22 @@ class TrainerProgramModel extends TrainerProgram {
     super.assignment,
     super.program,
     super.completedDayKeys,
+    super.completedAt,
   });
 
   /// [trainerId] — из пути запроса, а не из ответа.
   ///
   /// `assignment` и `program` — `null`, пока тренер программу не назначил: это не
   /// ошибка. `completed_days` — список объектов с `day_key`; пустой, отсутствующий
-  /// или с неожиданными элементами не роняет разбор.
+  /// или с неожиданными элементами не роняет разбор. `completed_at` у элемента
+  /// необязателен (BE-10.2).
   factory TrainerProgramModel.fromJson(
     Map<String, dynamic> json, {
     required String trainerId,
   }) {
     final assignment = JsonReading.object(json, 'assignment');
     final program = JsonReading.object(json, 'program');
+    final completed = JsonReading.objects(json, 'completed_days');
 
     return TrainerProgramModel(
       trainerId: trainerId,
@@ -32,8 +35,15 @@ class TrainerProgramModel extends TrainerProgram {
           : ProgramAssignmentModel.fromJson(assignment),
       program: program == null ? null : ProgramModel.fromJson(program),
       completedDayKeys: {
-        for (final item in JsonReading.objects(json, 'completed_days'))
+        for (final item in completed)
           ?JsonReading.optionalString(item, 'day_key'),
+      },
+      // `completed_at` (BE-10.2) необязателен: без него или с мусором дня просто
+      // нет в карте дат.
+      completedAt: {
+        for (final item in completed)
+          ?JsonReading.optionalString(item, 'day_key'):
+              ?JsonReading.dateTime(item, 'completed_at'),
       },
     );
   }

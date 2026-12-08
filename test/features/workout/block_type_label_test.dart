@@ -32,22 +32,20 @@ void main() {
         BlockType.forTime: 'На время',
         BlockType.intervals: 'Интервалы',
         BlockType.chipper: 'Чиппер',
-        BlockType.ladder: 'Лесенка',
-        BlockType.deathBy: 'Death By',
         BlockType.superset: 'Суперсет',
-        BlockType.complex: 'Комплекс',
         BlockType.skillWork: 'Работа над навыком',
         BlockType.strength: 'Силовая часть',
         BlockType.conditioning: 'Кондиционная часть',
         BlockType.gymnastics: 'Гимнастика',
         BlockType.weightlifting: 'Тяжёлая атлетика',
+        BlockType.note: 'Заметка тренера',
         BlockType.unknown: 'Блок',
       });
     });
 
     test('английские названия как в дашборде', () {
       expect(BlockType.forTime.label(en), 'For Time');
-      expect(BlockType.deathBy.label(en), 'Death By');
+      expect(BlockType.note.label(en), "Coach's note");
       expect(BlockType.skillWork.label(en), 'Skill Work');
       expect(BlockType.unknown.label(en), 'Block');
     });

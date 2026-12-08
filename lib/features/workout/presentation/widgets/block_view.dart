@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
+import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
@@ -9,13 +10,28 @@ import 'package:mentorix_app/features/workout/presentation/widgets/expandable_te
 /// и без подписи типа; если у такого блока всё же есть инструкция, она идёт
 /// примечанием под упражнением. Остальные типы — карточка [BlockCard].
 class BlockView extends StatelessWidget {
-  const BlockView({super.key, required this.block});
+  const BlockView({
+    super.key,
+    required this.block,
+    this.onOpenTimer,
+    this.onOpenExercise,
+  });
 
   final ProgramBlock block;
 
+  /// «Таймер» у группового блока; у одиночного упражнения кнопки нет.
+  final VoidCallback? onOpenTimer;
+  final ValueChanged<ProgramExercise>? onOpenExercise;
+
   @override
   Widget build(BuildContext context) {
-    if (!block.type.isSingle) return BlockCard(block: block);
+    if (!block.type.isSingle) {
+      return BlockCard(
+        block: block,
+        onOpenTimer: onOpenTimer,
+        onOpenExercise: onOpenExercise,
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,6 +42,9 @@ class BlockView extends StatelessWidget {
             key: ValueKey(exercise.id),
             exercise: exercise,
             blockType: block.type,
+            onTap: onOpenExercise == null
+                ? null
+                : () => onOpenExercise!(exercise),
           ),
         ],
         if (block.instruction.isNotEmpty) ...[

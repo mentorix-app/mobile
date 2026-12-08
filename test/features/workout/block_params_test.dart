@@ -69,9 +69,7 @@ void main() {
         BlockType.conditioning,
         BlockType.gymnastics,
         BlockType.weightlifting,
-        BlockType.ladder,
-        BlockType.deathBy,
-        BlockType.complex,
+        BlockType.note,
         BlockType.unknown,
       ]) {
         expect(blockParams(en, block(type)), isEmpty, reason: '$type');

@@ -17,7 +17,10 @@ import 'package:mentorix_app/features/workout/domain/failures/workout_failure.da
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_card.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/completed_day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/completed_status.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/exercise_thumb.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_app_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_skeleton.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
@@ -152,8 +155,9 @@ void main() {
 
       expect(find.byType(RestDayView), findsOneWidget);
       expect(find.text(l10n.dayRest), findsOneWidget);
-      expect(find.text(l10n.dayRestBody), findsOneWidget);
-      expect(find.text('Week 1, day 3'), findsWidgets);
+      expect(find.text(l10n.dayRestBannerBody), findsOneWidget);
+      expect(find.text('Day 3 · rest'), findsWidgets);
+      expect(find.byType(DayCompleteBar), findsNothing);
     });
 
     testWidgets('тренер поменял программу: после обновления дня больше нет', (
@@ -421,7 +425,7 @@ void main() {
     testWidgets('ровно 5000 символов подряд (без пробелов) не ломает вёрстку', (tester) async {
       repository.programResult = withBlocks([
         block(
-          BlockType.complex,
+          BlockType.chipper,
           instruction: 'я' * 5000,
           exercises: [exercise('A', instruction: 'ы' * 5000)],
         ),
@@ -440,7 +444,9 @@ void main() {
       await pumpDay(tester, 'day-1');
 
       expect(find.byType(CompletedStatus), findsOneWidget);
-      expect(find.text('Completed'), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
+      // Сверху — карточка «Выполнено» (S-11), в конце — статус и ссылка.
+      expect(find.text('Completed'), findsNWidgets(2));
     });
 
     testWidgets('невыполненный день: статуса нет', (tester) async {
@@ -612,11 +618,20 @@ void main() {
 
     for (final (name, block, en, ru) in cases) {
       testWidgets('$name: «$en» / «$ru»', (tester) async {
+        // Тип — чипом, параметры — справа отдельной строкой (S-11).
+        void expectHeader(String text) {
+          final parts = text.split(' · ');
+          expect(find.text(parts.first), findsOneWidget);
+          if (parts.length > 1) {
+            expect(find.text(parts.skip(1).join(' · ')), findsOneWidget);
+          }
+        }
+
         await showBlock(tester, block);
-        expect(find.text(en), findsOneWidget);
+        expectHeader(en);
 
         await showBlock(tester, block, locale: const Locale('ru'));
-        expect(find.text(ru), findsOneWidget);
+        expectHeader(ru);
       });
     }
 
@@ -751,7 +766,8 @@ void main() {
     testWidgets('левый край упражнений, карточки блока и заголовка — 16 px', (tester) async {
       await pumpDay(tester, 'day-1');
 
-      expect(tester.getTopLeft(find.text('Back Squat')).dx, 16);
+      // Упражнение начинается с превью (S-11), название — правее него.
+      expect(tester.getTopLeft(find.byType(ExerciseThumb).first).dx, 16);
       expect(tester.getTopLeft(find.byType(BlockCard)).dx, 16);
       expect(tester.getTopRight(find.byType(BlockCard)).dx, 402 - 16);
     });

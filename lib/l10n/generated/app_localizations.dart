@@ -764,29 +764,11 @@ abstract class AppLocalizations {
   /// **'Chipper'**
   String get blockTypeChipper;
 
-  /// No description provided for @blockTypeLadder.
-  ///
-  /// In en, this message translates to:
-  /// **'Ladder'**
-  String get blockTypeLadder;
-
-  /// No description provided for @blockTypeDeathBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Death By'**
-  String get blockTypeDeathBy;
-
   /// No description provided for @blockTypeSuperset.
   ///
   /// In en, this message translates to:
   /// **'Superset'**
   String get blockTypeSuperset;
-
-  /// No description provided for @blockTypeComplex.
-  ///
-  /// In en, this message translates to:
-  /// **'Complex'**
-  String get blockTypeComplex;
 
   /// No description provided for @blockTypeSkillWork.
   ///
@@ -1573,6 +1555,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time\'s up'**
   String get timerNotifEnd;
+
+  /// No description provided for @programBlockTypeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s note'**
+  String get programBlockTypeNote;
+
+  /// No description provided for @programMapWeekShort.
+  ///
+  /// In en, this message translates to:
+  /// **'W{number}'**
+  String programMapWeekShort(int number);
+
+  /// No description provided for @programMapDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'D{number}'**
+  String programMapDayShort(int number);
+
+  /// No description provided for @programMapNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next'**
+  String get programMapNext;
+
+  /// No description provided for @programMapMoreWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more week} other{{count} more weeks}}'**
+  String programMapMoreWeeks(int count);
+
+  /// No description provided for @programMapShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get programMapShowLess;
+
+  /// No description provided for @programMapLegendDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done, date'**
+  String get programMapLegendDone;
+
+  /// No description provided for @programMapLegendRest.
+  ///
+  /// In en, this message translates to:
+  /// **'rest'**
+  String get programMapLegendRest;
+
+  /// No description provided for @programMapLegendNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next'**
+  String get programMapLegendNext;
+
+  /// No description provided for @programMapLegendArena.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena'**
+  String get programMapLegendArena;
+
+  /// No description provided for @programMapLegendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'note'**
+  String get programMapLegendNote;
+
+  /// No description provided for @programMapCellLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, day {day}'**
+  String programMapCellLabel(int week, int day);
+
+  /// No description provided for @programMapCellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done {date}'**
+  String programMapCellDone(String date);
+
+  /// No description provided for @programMapCellDoneNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get programMapCellDoneNoDate;
+
+  /// No description provided for @programMapCellRest.
+  ///
+  /// In en, this message translates to:
+  /// **'rest'**
+  String get programMapCellRest;
+
+  /// No description provided for @programMapCellNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next workout'**
+  String get programMapCellNext;
+
+  /// No description provided for @programMapCellArena.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena workout'**
+  String get programMapCellArena;
+
+  /// No description provided for @programMapCellNote.
+  ///
+  /// In en, this message translates to:
+  /// **'coach\'s note'**
+  String get programMapCellNote;
+
+  /// No description provided for @programMapSelectWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Show week {number}'**
+  String programMapSelectWeek(int number);
+
+  /// No description provided for @programDayRowDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {date}'**
+  String programDayRowDone(String date);
+
+  /// No description provided for @programDayRowDoneNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get programDayRowDoneNoDate;
+
+  /// No description provided for @programDayRowNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get programDayRowNext;
+
+  /// No description provided for @programDayBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} block} other{{count} blocks}}'**
+  String programDayBlocks(int count);
+
+  /// No description provided for @programDayRestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number} · rest'**
+  String programDayRestTitle(int number);
+
+  /// No description provided for @programDayRestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'📝 coach\'s note'**
+  String get programDayRestNote;
+
+  /// No description provided for @dayRestBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No need to mark it, it doesn\'t count towards progress'**
+  String get dayRestBannerBody;
+
+  /// No description provided for @dayNextWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next workout'**
+  String get dayNextWorkoutTitle;
+
+  /// No description provided for @dayNextWorkoutOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get dayNextWorkoutOpen;
+
+  /// No description provided for @dayTrainerNoteCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · coach\'s note'**
+  String dayTrainerNoteCaption(String name);
+
+  /// No description provided for @dayArenaChip.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Arena'**
+  String get dayArenaChip;
+
+  /// No description provided for @dayTimerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get dayTimerAction;
+
+  /// No description provided for @dayArenaSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add result'**
+  String get dayArenaSubmitAction;
+
+  /// No description provided for @dayArenaSubmittedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{submitted} of {total} done'**
+  String dayArenaSubmittedCount(int submitted, int total);
+
+  /// No description provided for @dayCompletedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Done · {date}'**
+  String dayCompletedAt(String date);
+
+  /// No description provided for @dayAwaitingTrainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach hasn\'t replied yet — you\'ll get a notification'**
+  String get dayAwaitingTrainer;
+
+  /// No description provided for @exerciseTechnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Technique'**
+  String get exerciseTechnique;
+
+  /// No description provided for @exerciseTrainerInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s instructions'**
+  String get exerciseTrainerInstruction;
+
+  /// No description provided for @exerciseOpenYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
+  String get exerciseOpenYoutube;
+
+  /// No description provided for @exerciseOpenVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video'**
+  String get exerciseOpenVideo;
+
+  /// No description provided for @exerciseVideoOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the video'**
+  String get exerciseVideoOpenFailed;
+
+  /// No description provided for @exerciseWatchVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the video: {name}'**
+  String exerciseWatchVideo(String name);
+
+  /// No description provided for @exerciseOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise details: {name}'**
+  String exerciseOpenDetails(String name);
 }
 
 class _AppLocalizationsDelegate

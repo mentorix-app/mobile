@@ -396,16 +396,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockTypeChipper => 'Chipper';
 
   @override
-  String get blockTypeLadder => 'Ladder';
-
-  @override
-  String get blockTypeDeathBy => 'Death By';
-
-  @override
   String get blockTypeSuperset => 'Superset';
-
-  @override
-  String get blockTypeComplex => 'Complex';
 
   @override
   String get blockTypeSkillWork => 'Skill Work';
@@ -876,4 +867,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerNotifEnd => 'Time\'s up';
+
+  @override
+  String get programBlockTypeNote => 'Coach\'s note';
+
+  @override
+  String programMapWeekShort(int number) {
+    return 'W$number';
+  }
+
+  @override
+  String programMapDayShort(int number) {
+    return 'D$number';
+  }
+
+  @override
+  String get programMapNext => 'next';
+
+  @override
+  String programMapMoreWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more weeks',
+      one: '$count more week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programMapShowLess => 'Show less';
+
+  @override
+  String get programMapLegendDone => 'done, date';
+
+  @override
+  String get programMapLegendRest => 'rest';
+
+  @override
+  String get programMapLegendNext => 'next';
+
+  @override
+  String get programMapLegendArena => 'Arena';
+
+  @override
+  String get programMapLegendNote => 'note';
+
+  @override
+  String programMapCellLabel(int week, int day) {
+    return 'Week $week, day $day';
+  }
+
+  @override
+  String programMapCellDone(String date) {
+    return 'done $date';
+  }
+
+  @override
+  String get programMapCellDoneNoDate => 'done';
+
+  @override
+  String get programMapCellRest => 'rest';
+
+  @override
+  String get programMapCellNext => 'next workout';
+
+  @override
+  String get programMapCellArena => 'Arena workout';
+
+  @override
+  String get programMapCellNote => 'coach\'s note';
+
+  @override
+  String programMapSelectWeek(int number) {
+    return 'Show week $number';
+  }
+
+  @override
+  String programDayRowDone(String date) {
+    return 'Done $date';
+  }
+
+  @override
+  String get programDayRowDoneNoDate => 'Done';
+
+  @override
+  String get programDayRowNext => 'Next';
+
+  @override
+  String programDayBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count blocks',
+      one: '$count block',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programDayRestTitle(int number) {
+    return 'Day $number · rest';
+  }
+
+  @override
+  String get programDayRestNote => '📝 coach\'s note';
+
+  @override
+  String get dayRestBannerBody =>
+      'No need to mark it, it doesn\'t count towards progress';
+
+  @override
+  String get dayNextWorkoutTitle => 'Next workout';
+
+  @override
+  String get dayNextWorkoutOpen => 'Open';
+
+  @override
+  String dayTrainerNoteCaption(String name) {
+    return '$name · coach\'s note';
+  }
+
+  @override
+  String get dayArenaChip => '🏆 Arena';
+
+  @override
+  String get dayTimerAction => 'Timer';
+
+  @override
+  String get dayArenaSubmitAction => 'Add result';
+
+  @override
+  String dayArenaSubmittedCount(int submitted, int total) {
+    return '$submitted of $total done';
+  }
+
+  @override
+  String dayCompletedAt(String date) {
+    return 'Done · $date';
+  }
+
+  @override
+  String get dayAwaitingTrainer =>
+      'Your coach hasn\'t replied yet — you\'ll get a notification';
+
+  @override
+  String get exerciseTechnique => 'Technique';
+
+  @override
+  String get exerciseTrainerInstruction => 'Coach\'s instructions';
+
+  @override
+  String get exerciseOpenYoutube => 'Open in YouTube';
+
+  @override
+  String get exerciseOpenVideo => 'Open video';
+
+  @override
+  String get exerciseVideoOpenFailed => 'Couldn\'t open the video';
+
+  @override
+  String exerciseWatchVideo(String name) {
+    return 'Watch the video: $name';
+  }
+
+  @override
+  String exerciseOpenDetails(String name) {
+    return 'Exercise details: $name';
+  }
 }

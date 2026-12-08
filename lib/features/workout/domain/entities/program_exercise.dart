@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-/// Упражнение в блоке дня. Картинок и видео в клиентском API нет.
+/// Упражнение в блоке дня. Видео, превью и описание — из каталога упражнений
+/// (BE-0.1); любого из них может не быть.
 class ProgramExercise extends Equatable {
   const ProgramExercise({
     required this.id,
@@ -9,6 +10,10 @@ class ProgramExercise extends Equatable {
     this.sets,
     this.reps,
     this.instruction = '',
+    this.videoUrl,
+    this.previewImageUrl,
+    this.description = '',
+    this.descriptionRu = '',
   });
 
   final String id;
@@ -28,6 +33,29 @@ class ProgramExercise extends Equatable {
   /// показывается.
   final String instruction;
 
+  /// Ссылка на видео техники (`video_url`), только `http`/`https`; `null` — видео
+  /// нет, лист упражнения без плеера (AC-0.2).
+  final Uri? videoUrl;
+
+  /// Превью (`preview_image_url`), только `http`/`https`; `null` — плейсхолдер.
+  final Uri? previewImageUrl;
+
+  /// Описание техники из каталога: `description` и `description_ru`. Пусто — не
+  /// показывается.
+  final String description;
+  final String descriptionRu;
+
   @override
-  List<Object?> get props => [id, name, nameRu, sets, reps, instruction];
+  List<Object?> get props => [
+    id,
+    name,
+    nameRu,
+    sets,
+    reps,
+    instruction,
+    videoUrl,
+    previewImageUrl,
+    description,
+    descriptionRu,
+  ];
 }

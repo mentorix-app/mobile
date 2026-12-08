@@ -9,11 +9,16 @@ class ProgramExerciseModel extends ProgramExercise {
     super.sets,
     super.reps,
     super.instruction,
+    super.videoUrl,
+    super.previewImageUrl,
+    super.description,
+    super.descriptionRu,
   });
 
   /// `sets` и `reps` — строки, могут отсутствовать, быть `null` или пустыми
   /// (у AMRAP в живом ответе нет ключа `sets`); `instruction` — пустая строка
-  /// или тоже отсутствует.
+  /// или тоже отсутствует. `video_url`, `preview_image_url`, `description` и
+  /// `description_ru` (BE-0.1) необязательные: ссылка не `http`/`https` — `null`.
   factory ProgramExerciseModel.fromJson(Map<String, dynamic> json) {
     return ProgramExerciseModel(
       id: JsonReading.string(json, 'id'),
@@ -22,6 +27,10 @@ class ProgramExerciseModel extends ProgramExercise {
       sets: JsonReading.volume(json, 'sets'),
       reps: JsonReading.volume(json, 'reps'),
       instruction: JsonReading.userText(json, 'instruction').trim(),
+      videoUrl: JsonReading.webUrl(json, 'video_url'),
+      previewImageUrl: JsonReading.webUrl(json, 'preview_image_url'),
+      description: JsonReading.userText(json, 'description').trim(),
+      descriptionRu: JsonReading.userText(json, 'description_ru').trim(),
     );
   }
 }

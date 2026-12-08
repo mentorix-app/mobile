@@ -391,16 +391,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get blockTypeChipper => 'Чиппер';
 
   @override
-  String get blockTypeLadder => 'Лесенка';
-
-  @override
-  String get blockTypeDeathBy => 'Death By';
-
-  @override
   String get blockTypeSuperset => 'Суперсет';
-
-  @override
-  String get blockTypeComplex => 'Комплекс';
 
   @override
   String get blockTypeSkillWork => 'Работа над навыком';
@@ -876,4 +867,174 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get timerNotifEnd => 'Время вышло';
+
+  @override
+  String get programBlockTypeNote => 'Заметка тренера';
+
+  @override
+  String programMapWeekShort(int number) {
+    return 'Н$number';
+  }
+
+  @override
+  String programMapDayShort(int number) {
+    return 'Д$number';
+  }
+
+  @override
+  String get programMapNext => 'далее';
+
+  @override
+  String programMapMoreWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ещё $count недели',
+      many: 'ещё $count недель',
+      few: 'ещё $count недели',
+      one: 'ещё $count неделя',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programMapShowLess => 'Свернуть';
+
+  @override
+  String get programMapLegendDone => 'выполнено, дата';
+
+  @override
+  String get programMapLegendRest => 'отдых';
+
+  @override
+  String get programMapLegendNext => 'далее';
+
+  @override
+  String get programMapLegendArena => 'Арена';
+
+  @override
+  String get programMapLegendNote => 'заметка';
+
+  @override
+  String programMapCellLabel(int week, int day) {
+    return 'Неделя $week, день $day';
+  }
+
+  @override
+  String programMapCellDone(String date) {
+    return 'выполнено $date';
+  }
+
+  @override
+  String get programMapCellDoneNoDate => 'выполнено';
+
+  @override
+  String get programMapCellRest => 'отдых';
+
+  @override
+  String get programMapCellNext => 'следующая тренировка';
+
+  @override
+  String get programMapCellArena => 'комплекс Арены';
+
+  @override
+  String get programMapCellNote => 'заметка тренера';
+
+  @override
+  String programMapSelectWeek(int number) {
+    return 'Показать неделю $number';
+  }
+
+  @override
+  String programDayRowDone(String date) {
+    return 'Выполнено $date';
+  }
+
+  @override
+  String get programDayRowDoneNoDate => 'Выполнено';
+
+  @override
+  String get programDayRowNext => 'Далее';
+
+  @override
+  String programDayBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count блока',
+      many: '$count блоков',
+      few: '$count блока',
+      one: '$count блок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String programDayRestTitle(int number) {
+    return 'День $number · отдых';
+  }
+
+  @override
+  String get programDayRestNote => '📝 заметка тренера';
+
+  @override
+  String get dayRestBannerBody => 'Отмечать не нужно, в прогресс не входит';
+
+  @override
+  String get dayNextWorkoutTitle => 'Следующая тренировка';
+
+  @override
+  String get dayNextWorkoutOpen => 'Открыть';
+
+  @override
+  String dayTrainerNoteCaption(String name) {
+    return '$name · заметка тренера';
+  }
+
+  @override
+  String get dayArenaChip => '🏆 Арена';
+
+  @override
+  String get dayTimerAction => 'Таймер';
+
+  @override
+  String get dayArenaSubmitAction => 'Внести результат';
+
+  @override
+  String dayArenaSubmittedCount(int submitted, int total) {
+    return '$submitted из $total закрыли';
+  }
+
+  @override
+  String dayCompletedAt(String date) {
+    return 'Выполнено · $date';
+  }
+
+  @override
+  String get dayAwaitingTrainer => 'Тренер ещё не ответил — придёт уведомление';
+
+  @override
+  String get exerciseTechnique => 'Техника';
+
+  @override
+  String get exerciseTrainerInstruction => 'Инструкция тренера';
+
+  @override
+  String get exerciseOpenYoutube => 'Открыть в YouTube';
+
+  @override
+  String get exerciseOpenVideo => 'Открыть видео';
+
+  @override
+  String get exerciseVideoOpenFailed => 'Не удалось открыть видео';
+
+  @override
+  String exerciseWatchVideo(String name) {
+    return 'Смотреть видео: $name';
+  }
+
+  @override
+  String exerciseOpenDetails(String name) {
+    return 'Подробнее об упражнении: $name';
+  }
 }
