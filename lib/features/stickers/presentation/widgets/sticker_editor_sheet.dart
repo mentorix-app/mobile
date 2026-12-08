@@ -5,6 +5,7 @@ import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/sticker_rules.dart';
@@ -169,23 +170,13 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
               children: [
                 if (state.existing != null) ...[
                   Expanded(
-                    child: GlassButton.custom(
-                      onTap: () {
+                    child: AppButton(
+                      label: l10n.stickerEditorRemove,
+                      onPressed: () {
                         if (!state.isBusy) _confirmDelete(cubit);
                       },
-                      label: l10n.stickerEditorRemove,
+                      foregroundColor: tokens.destructive,
                       height: 50,
-                      shape: const LiquidRoundedSuperellipse(borderRadius: 25),
-                      useOwnLayer: true,
-                      quality: GlassQuality.premium,
-                      child: Center(
-                        child: Text(
-                          l10n.stickerEditorRemove,
-                          style: textTheme.labelLarge?.copyWith(
-                            color: tokens.destructive,
-                          ),
-                        ),
-                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
@@ -195,29 +186,12 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                     valueListenable: _length,
                     builder: (context, length, _) {
                       final enabled = length > 0 && !state.isBusy;
-                      return Opacity(
-                        opacity: enabled ? 1 : 0.45,
-                        child: GlassButton.custom(
-                          onTap: () {
-                            if (enabled) cubit.save(_controller.text);
-                          },
-                          label: l10n.stickerEditorDone,
-                          height: 50,
-                          shape: const LiquidRoundedSuperellipse(
-                            borderRadius: 25,
-                          ),
-                          useOwnLayer: true,
-                          quality: GlassQuality.premium,
-                          child: Center(
-                            child: Text(
-                              l10n.stickerEditorDone,
-                              style: textTheme.labelLarge?.copyWith(
-                                color: tokens.foreground,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
+                      return AppButton(
+                        label: l10n.stickerEditorDone,
+                        onPressed: enabled
+                            ? () => cubit.save(_controller.text)
+                            : null,
+                        height: 50,
                       );
                     },
                   ),

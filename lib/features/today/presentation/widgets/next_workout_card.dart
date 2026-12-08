@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/calendar/presentation/calendar_navigation.dart';
 import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
@@ -107,29 +107,17 @@ class NextWorkoutCard extends StatelessWidget {
           ],
           const SizedBox(height: AppSpacing.md),
           if (item.kind != NextWorkoutKind.noProgram)
-            GlassButton.custom(
-              onTap: () => isNext
+            AppButton(
+              label: action,
+              onPressed: () => isNext
                   ? CalendarNavigation.openWorkoutDay(
                       context,
                       trainerId: item.trainerId,
                       dayKey: item.dayKey,
                     )
                   : CalendarNavigation.openProgram(context, item.trainerId),
-              label: action,
-              width: double.infinity,
+              foregroundColor: ink,
               height: 48,
-              shape: const LiquidRoundedSuperellipse(borderRadius: 24),
-              useOwnLayer: true,
-              quality: GlassQuality.premium,
-              child: Center(
-                child: Text(
-                  action,
-                  style: textTheme.labelLarge?.copyWith(
-                    color: ink,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
             ),
         ],
       ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -146,27 +146,12 @@ class CompletionCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               Align(
                 alignment: Alignment.centerLeft,
-                child: GlassButton.custom(
-                  onTap: onOpenDay!,
+                child: AppButton(
                   label: l10n.calendarCompletionOpenDay,
+                  onPressed: onOpenDay,
+                  foregroundColor: context.themeExt.brand.skyText,
                   height: 40,
-                  shape: const LiquidRoundedSuperellipse(borderRadius: 20),
-                  useOwnLayer: true,
-                  quality: GlassQuality.premium,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                    ),
-                    child: Center(
-                      widthFactor: 1,
-                      child: Text(
-                        l10n.calendarCompletionOpenDay,
-                        style: textTheme.labelLarge?.copyWith(
-                          color: context.themeExt.brand.skyText,
-                        ),
-                      ),
-                    ),
-                  ),
+                  expand: false,
                 ),
               ),
             ],

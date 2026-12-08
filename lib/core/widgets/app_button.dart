@@ -15,7 +15,8 @@ enum AppButtonVariant {
 }
 
 /// Основная кнопка на стекле во всю ширину (`GlassButton.custom`), высота
-/// [defaultHeight] (компактная — [compactHeight]). [onPressed] `null` — кнопка
+/// [defaultHeight] (компактная — [compactHeight]), [expand] `false` — по ширине
+/// подписи. [onPressed] `null` — кнопка
 /// приглушена; [isLoading] — индикатор вместо иконки, нажатия игнорируются.
 /// [foregroundColor] — цвет подписи (по умолчанию из [variant]; для удаления —
 /// `destructive`). Из Addicted Gym.
@@ -29,6 +30,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.variant = AppButtonVariant.glass,
     this.height = defaultHeight,
+    this.expand = true,
   });
 
   final String label;
@@ -38,6 +40,9 @@ class AppButton extends StatelessWidget {
   final Widget? icon;
   final AppButtonVariant variant;
   final double height;
+
+  /// `true` — во всю ширину; `false` — по ширине подписи (кнопка в строке).
+  final bool expand;
 
   static const double defaultHeight = 56;
 
@@ -56,8 +61,19 @@ class AppButton extends StatelessWidget {
           AppButtonVariant.arena => tokens.brand.onMedal,
         };
     final icon = this.icon;
+    final text = Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: color,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      ),
+    );
 
     final content = Row(
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
@@ -70,18 +86,8 @@ class AppButton extends StatelessWidget {
           IconTheme.merge(data: IconThemeData(color: color), child: icon),
           const SizedBox(width: 10),
         ],
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: color,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+        // По ширине подписи ширина не ограничена: `Flexible` здесь нельзя.
+        if (expand) Flexible(child: text) else text,
       ],
     );
 
@@ -117,9 +123,14 @@ class AppButton extends StatelessWidget {
                   : null,
             ),
             child: SizedBox(
-              width: double.infinity,
+              width: expand ? double.infinity : null,
               height: height,
-              child: content,
+              child: expand
+                  ? content
+                  : Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: content,
+                    ),
             ),
           ),
         ),

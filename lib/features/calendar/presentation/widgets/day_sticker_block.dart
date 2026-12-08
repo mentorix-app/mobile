@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
@@ -56,19 +56,10 @@ class DayStickerBlock extends StatelessWidget {
             ),
           )
         else
-          GlassButton.custom(
-            onTap: onEdit,
-            label: l10n.stickerAdd,
+          AppButton(
+            label: '✨ ${l10n.stickerAdd}',
+            onPressed: onEdit,
             height: 50,
-            shape: const LiquidRoundedSuperellipse(borderRadius: 25),
-            useOwnLayer: true,
-            quality: GlassQuality.premium,
-            child: Center(
-              child: Text(
-                '✨ ${l10n.stickerAdd}',
-                style: textTheme.labelLarge?.copyWith(color: tokens.foreground),
-              ),
-            ),
           ),
       ],
     );

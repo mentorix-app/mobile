@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Ошибка одного блока: текст и «Повторить». Остальные блоки экрана живут
@@ -33,25 +33,11 @@ class TodayBlockError extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               const SizedBox(width: AppSpacing.md),
-              GlassButton.custom(
-                onTap: onRetry!,
+              AppButton(
                 label: l10n.retryAction,
+                onPressed: onRetry,
                 height: 40,
-                shape: const LiquidRoundedSuperellipse(borderRadius: 20),
-                useOwnLayer: true,
-                quality: GlassQuality.premium,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      l10n.retryAction,
-                      style: textTheme.labelLarge?.copyWith(
-                        color: tokens.foreground,
-                      ),
-                    ),
-                  ),
-                ),
+                expand: false,
               ),
             ],
           ],

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/notification_channel.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -77,25 +77,11 @@ class NotificationChannelCard extends StatelessWidget {
               ),
             if (action != null) ...[
               const SizedBox(height: AppSpacing.md),
-              GlassButton.custom(
-                onTap: action.$2,
+              AppButton(
                 label: action.$1,
-                height: 44,
-                shape: const LiquidRoundedSuperellipse(borderRadius: 22),
-                useOwnLayer: true,
-                quality: GlassQuality.premium,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      action.$1,
-                      style: textTheme.labelLarge?.copyWith(
-                        color: tokens.foreground,
-                      ),
-                    ),
-                  ),
-                ),
+                onPressed: action.$2,
+                height: AppButton.compactHeight,
+                expand: false,
               ),
             ],
           ],
