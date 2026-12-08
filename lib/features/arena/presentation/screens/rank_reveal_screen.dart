@@ -4,7 +4,6 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/arena_ranking.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_action_button.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_confetti.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_medal.dart';
@@ -87,7 +86,7 @@ class RankRevealScreen extends StatelessWidget {
                         podium: podium,
                         style: text.displayLarge!.copyWith(
                           color: podium
-                              ? ArenaPalette.medal(rank)
+                              ? context.themeExt.brand.medal(rank)
                               : ext.foreground,
                           fontWeight: FontWeight.w700,
                         ),

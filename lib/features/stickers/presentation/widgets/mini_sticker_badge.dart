@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_metrics.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 
 /// Мини-стикер (R-6.7): эмодзи в белом круге с тенью, наклон −12°, в правом
 /// верхнем углу дня на полосе недели и в календаре. Подпись для чтения с
@@ -20,11 +20,11 @@ class MiniStickerBadge extends StatelessWidget {
         height: StickerMetrics.miniSize,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: TodayPalette.stickerOutline,
+          color: context.themeExt.brand.stickerOutline,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: TodayPalette.stickerInk.withValues(alpha: 0.25),
+              color: context.themeExt.brand.stickerInk.withValues(alpha: 0.25),
               blurRadius: 3,
               offset: const Offset(0, 1),
             ),

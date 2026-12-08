@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
+import 'package:mentorix_app/features/stickers/presentation/sticker_color_fill.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_fold_painter.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_metrics.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 
 /// Большой стикер (MOB-DS.2): белая обводка, радиус 20, загнутый угол, тень,
 /// лёгкий наклон, эмодзи слева. Текст — [child] (в редакторе — поле ввода).
@@ -31,7 +32,7 @@ class BigSticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = TodayPalette.sticker(color);
+    final fill = context.themeExt.brand.sticker(color);
     final textTheme = Theme.of(context).textTheme;
     final radius = BorderRadius.circular(StickerMetrics.radius);
 
@@ -40,7 +41,7 @@ class BigSticker extends StatelessWidget {
         borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: TodayPalette.stickerInk.withValues(alpha: 0.22),
+            color: context.themeExt.brand.stickerInk.withValues(alpha: 0.22),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -53,7 +54,7 @@ class BigSticker extends StatelessWidget {
             color: fill,
             borderRadius: radius,
             border: Border.all(
-              color: TodayPalette.stickerOutline,
+              color: context.themeExt.brand.stickerOutline,
               width: StickerMetrics.outline,
             ),
           ),
@@ -82,7 +83,7 @@ class BigSticker extends StatelessWidget {
                     Expanded(
                       child: DefaultTextStyle.merge(
                         style: textTheme.bodyLarge?.copyWith(
-                          color: TodayPalette.stickerInk,
+                          color: context.themeExt.brand.stickerInk,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +92,7 @@ class BigSticker extends StatelessWidget {
                               Text(
                                 caption!,
                                 style: textTheme.labelMedium?.copyWith(
-                                  color: TodayPalette.stickerInk.withValues(
+                                  color: context.themeExt.brand.stickerInk.withValues(
                                     alpha: 0.7,
                                   ),
                                 ),
@@ -112,7 +113,7 @@ class BigSticker extends StatelessWidget {
                 child: CustomPaint(
                   painter: StickerFoldPainter(
                     color: fill,
-                    shade: TodayPalette.stickerInk.withValues(alpha: 0.18),
+                    shade: context.themeExt.brand.stickerInk.withValues(alpha: 0.18),
                   ),
                 ),
               ),

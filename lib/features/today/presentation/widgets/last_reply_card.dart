@@ -11,7 +11,6 @@ import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.da
 import 'package:mentorix_app/features/calendar/presentation/widgets/day_sheet.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/last_reply_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/today_block_state.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/today_block_error.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -25,7 +24,6 @@ class LastReplyCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
     final textTheme = Theme.of(context).textTheme;
-    final brightness = Theme.of(context).brightness;
 
     return BlocBuilder<LastReplyCubit, TodayBlockState<DayCompletion?>>(
       builder: (context, state) {
@@ -68,7 +66,7 @@ class LastReplyCard extends StatelessWidget {
                     Text(
                       completion.trainerDisplayName,
                       style: textTheme.labelMedium?.copyWith(
-                        color: TodayPalette.link(brightness),
+                        color: context.themeExt.brand.skyText,
                       ),
                     ),
                     Text(

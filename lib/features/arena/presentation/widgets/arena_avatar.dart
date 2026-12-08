@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 
 /// Аватар атлета в Арене: инициалы в кружке. [name] `null` — нейтральный
 /// кружок без инициалов (закрытый рейтинг, R-1.11). Фото по `avatar_url`
@@ -38,7 +37,7 @@ class ArenaAvatar extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: highlighted ? ArenaPalette.brandSky : ext.secondary,
+        color: highlighted ? context.themeExt.brand.sky : ext.secondary,
         border: Border.all(color: ext.background, width: 2),
       ),
       child: Text(
@@ -46,7 +45,7 @@ class ArenaAvatar extends StatelessWidget {
         style: TextStyle(
           fontSize: size * 0.36,
           fontWeight: FontWeight.w600,
-          color: highlighted ? ArenaPalette.onMedal : ext.secondaryForeground,
+          color: highlighted ? context.themeExt.brand.onMedal : ext.secondaryForeground,
         ),
       ),
     );

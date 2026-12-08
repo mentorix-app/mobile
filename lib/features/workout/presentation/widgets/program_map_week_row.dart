@@ -4,7 +4,6 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
 import 'package:mentorix_app/features/workout/presentation/program_map.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_map_cell_view.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -34,7 +33,7 @@ class ProgramMapWeekRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
 
     return DecoratedBox(
       decoration: BoxDecoration(

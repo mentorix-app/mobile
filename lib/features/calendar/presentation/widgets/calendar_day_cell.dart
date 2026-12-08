@@ -5,7 +5,6 @@ import 'package:mentorix_app/features/calendar/domain/entities/day_completion.da
 import 'package:mentorix_app/features/calendar/presentation/day_semantics_label.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/mini_sticker_badge.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// День календаря месяца по R-10.4: lime — есть отметка; 🏆 — внесён
@@ -34,7 +33,6 @@ class CalendarDayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.themeExt;
-    final brightness = Theme.of(context).brightness;
     final textTheme = Theme.of(context).textTheme;
     final done = completions.isNotEmpty;
     final awaiting = completions.any((c) => c.awaitsReply);
@@ -46,8 +44,8 @@ class CalendarDayCell extends StatelessWidget {
       fill = tokens.foreground;
       ink = tokens.background;
     } else if (done) {
-      fill = TodayPalette.brandLime.withValues(alpha: 0.2);
-      ink = TodayPalette.successText(brightness);
+      fill = context.themeExt.brand.success.withValues(alpha: 0.2);
+      ink = context.themeExt.brand.successText;
     } else {
       fill = Colors.transparent;
       ink = tokens.foreground;
@@ -112,8 +110,8 @@ class CalendarDayCell extends StatelessWidget {
                           width: 6,
                           height: 6,
                           margin: const EdgeInsets.only(left: 2),
-                          decoration: const BoxDecoration(
-                            color: TodayPalette.medalGold,
+                          decoration: BoxDecoration(
+                            color: context.themeExt.brand.medalGold,
                             shape: BoxShape.circle,
                           ),
                         ),

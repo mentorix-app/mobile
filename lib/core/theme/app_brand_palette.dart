@@ -27,6 +27,12 @@ class AppBrandPalette {
     required this.stickerViolet,
     required this.stickerInk,
     required this.stickerTrainer,
+    required this.onBrand,
+    required this.onMedal,
+    required this.stickerOutline,
+    required this.stickerShadow,
+    required this.stickerFoldShade,
+    required this.stickerFoldPaper,
     required this.arenaGradient,
   });
 
@@ -48,6 +54,12 @@ class AppBrandPalette {
     stickerViolet: AppBrandColors.stickerViolet,
     stickerInk: AppBrandColors.stickerInk,
     stickerTrainer: AppBrandColors.stickerTrainer,
+    onBrand: AppBrandColors.onBrand,
+    onMedal: AppBrandColors.onMedal,
+    stickerOutline: AppBrandColors.stickerOutline,
+    stickerShadow: AppBrandColors.stickerShadow,
+    stickerFoldShade: AppBrandColors.stickerFoldShade,
+    stickerFoldPaper: AppBrandColors.stickerFoldPaper,
     arenaGradient: AppBrandColors.arenaGradient,
   );
 
@@ -69,6 +81,12 @@ class AppBrandPalette {
     stickerViolet: AppBrandColors.stickerViolet,
     stickerInk: AppBrandColors.stickerInk,
     stickerTrainer: AppBrandColors.stickerTrainer,
+    onBrand: AppBrandColors.onBrand,
+    onMedal: AppBrandColors.onMedal,
+    stickerOutline: AppBrandColors.stickerOutline,
+    stickerShadow: AppBrandColors.stickerShadow,
+    stickerFoldShade: AppBrandColors.stickerFoldShade,
+    stickerFoldPaper: AppBrandColors.stickerFoldPaper,
     arenaGradient: AppBrandColors.arenaGradient,
   );
 
@@ -104,6 +122,18 @@ class AppBrandPalette {
   final Color stickerInk;
   final Color stickerTrainer;
 
+  /// Текст и иконки на `navy`, `sky` и градиенте Арены.
+  final Color onBrand;
+
+  /// Цифра места на медали.
+  final Color onMedal;
+
+  /// Обводка, тень и загнутый угол стикера.
+  final Color stickerOutline;
+  final Color stickerShadow;
+  final Color stickerFoldShade;
+  final Color stickerFoldPaper;
+
   /// Рамка комплекса Арены и её главная кнопка.
   final LinearGradient arenaGradient;
 
@@ -115,6 +145,14 @@ class AppBrandPalette {
     stickerPink,
     stickerViolet,
   ];
+
+  /// Медаль места 1–3; остальные места — без медали (`null`).
+  Color? medal(int rank) => switch (rank) {
+    1 => medalGold,
+    2 => medalSilver,
+    3 => medalBronze,
+    _ => null,
+  };
 
   static AppBrandPalette lerp(AppBrandPalette a, AppBrandPalette b, double t) {
     Color mix(Color x, Color y) => Color.lerp(x, y, t)!;
@@ -137,6 +175,12 @@ class AppBrandPalette {
       stickerViolet: mix(a.stickerViolet, b.stickerViolet),
       stickerInk: mix(a.stickerInk, b.stickerInk),
       stickerTrainer: mix(a.stickerTrainer, b.stickerTrainer),
+      onBrand: mix(a.onBrand, b.onBrand),
+      onMedal: mix(a.onMedal, b.onMedal),
+      stickerOutline: mix(a.stickerOutline, b.stickerOutline),
+      stickerShadow: mix(a.stickerShadow, b.stickerShadow),
+      stickerFoldShade: mix(a.stickerFoldShade, b.stickerFoldShade),
+      stickerFoldPaper: mix(a.stickerFoldPaper, b.stickerFoldPaper),
       arenaGradient: LinearGradient.lerp(a.arenaGradient, b.arenaGradient, t)!,
     );
   }

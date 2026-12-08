@@ -5,7 +5,6 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard_entry.dart';
 import 'package:mentorix_app/features/arena/domain/entities/score_type.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_avatar.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_medal.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -31,10 +30,10 @@ class LeaderboardRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final ext = context.themeExt;
     final text = Theme.of(context).textTheme;
-    final sky = ArenaPalette.sky(Theme.of(context).brightness);
+    final sky = context.themeExt.brand.skyText;
     final me = entry.isMe;
     return Material(
-      color: me ? ArenaPalette.brandSky.withValues(alpha: 0.12) : Colors.transparent,
+      color: me ? context.themeExt.brand.sky.withValues(alpha: 0.12) : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadii.lg),
       child: InkWell(
         onTap: onTap,

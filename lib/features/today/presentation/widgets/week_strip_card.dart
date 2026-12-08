@@ -10,7 +10,6 @@ import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.da
 import 'package:mentorix_app/features/calendar/presentation/widgets/day_sheet.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/week_strip_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/week_strip_state.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/week_day_cell.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -40,7 +39,6 @@ class _WeekStripCardState extends State<WeekStripCard> {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
     final textTheme = Theme.of(context).textTheme;
-    final brightness = Theme.of(context).brightness;
     final cubit = context.read<WeekStripCubit>();
 
     return BlocBuilder<WeekStripCubit, WeekStripState>(
@@ -92,13 +90,13 @@ class _WeekStripCardState extends State<WeekStripCard> {
                             vertical: AppSpacing.xs,
                           ),
                           decoration: BoxDecoration(
-                            color: TodayPalette.brandLime.withValues(alpha: 0.16),
+                            color: context.themeExt.brand.success.withValues(alpha: 0.16),
                             borderRadius: BorderRadius.circular(AppRadii.xl3),
                           ),
                           child: Text(
                             l10n.todayWeekWorkouts(state.weekCompletions),
                             style: textTheme.labelSmall?.copyWith(
-                              color: TodayPalette.successText(brightness),
+                              color: context.themeExt.brand.successText,
                             ),
                           ),
                         ),

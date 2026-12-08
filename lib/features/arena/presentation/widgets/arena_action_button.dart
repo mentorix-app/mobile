@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 
 /// Кнопка действия Арены на Liquid Glass (`GlassButton.custom` пакета).
 /// [accent] — главная кнопка Арены с заливкой `arena-gradient` (спека, раздел 5);
@@ -30,7 +29,7 @@ class ArenaActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final ext = context.themeExt;
     final enabled = onPressed != null && !loading;
-    final color = accent ? ArenaPalette.onMedal : ext.foreground;
+    final color = accent ? context.themeExt.brand.onMedal : ext.foreground;
     final content = loading
         ? SizedBox.square(
             dimension: 20,
@@ -78,7 +77,7 @@ class ArenaActionButton extends StatelessWidget {
             quality: GlassQuality.premium,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: accent ? ArenaPalette.gradient : null,
+                gradient: accent ? context.themeExt.brand.arenaGradient : null,
                 borderRadius: BorderRadius.circular(AppRadii.xl3),
               ),
               child: SizedBox.expand(child: Center(child: content)),

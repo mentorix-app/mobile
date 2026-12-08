@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_program_day.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Ссылка «Открыть Неделю 2 · День 3 →» в закрытой карточке табло (R-1.21:
@@ -20,7 +20,7 @@ class ArenaDayLink extends StatelessWidget {
         padding: EdgeInsets.zero,
         minimumSize: const Size(0, 36),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        foregroundColor: ArenaPalette.sky(Theme.of(context).brightness),
+        foregroundColor: context.themeExt.brand.skyText,
       ),
       child: Text('${l10n.arenaOpenDay(day.weekNumber, day.dayNumber)} →'),
     );

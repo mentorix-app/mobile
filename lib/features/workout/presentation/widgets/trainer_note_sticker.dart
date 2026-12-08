@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_avatar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -27,7 +27,8 @@ class TrainerNoteSticker extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final name = trainerName.isEmpty ? l10n.trainerDefaultName : trainerName;
-    const ink = ProgramPalette.stickerInk;
+    final brand = context.themeExt.brand;
+    final ink = brand.stickerInk;
 
     return Semantics(
       container: true,
@@ -36,7 +37,7 @@ class TrainerNoteSticker extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           boxShadow: [
             BoxShadow(
-              color: ProgramPalette.stickerShadow,
+              color: brand.stickerShadow,
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -49,8 +50,8 @@ class TrainerNoteSticker extends StatelessWidget {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: ProgramPalette.stickerNoteBackground,
-                  border: Border.all(color: ProgramPalette.stickerBorder, width: 4),
+                  color: brand.stickerTrainer,
+                  border: Border.all(color: brand.stickerOutline, width: 4),
                   borderRadius: BorderRadius.circular(radius),
                 ),
                 padding: const EdgeInsets.fromLTRB(
@@ -86,13 +87,18 @@ class TrainerNoteSticker extends StatelessWidget {
                   ],
                 ),
               ),
-              const Positioned(
+              Positioned(
                 right: 0,
                 bottom: 0,
                 child: ExcludeSemantics(
                   child: SizedBox.square(
                     dimension: fold,
-                    child: CustomPaint(painter: StickerFoldPainter()),
+                    child: CustomPaint(
+                      painter: StickerFoldPainter(
+                        shade: brand.stickerFoldShade,
+                        paper: brand.stickerFoldPaper,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -125,7 +131,11 @@ class StickerCornerClipper extends CustomClipper<Path> {
 
 /// Загнутый уголок стикера: треугольник бумаги с тенью по диагонали.
 class StickerFoldPainter extends CustomPainter {
-  const StickerFoldPainter();
+  const StickerFoldPainter({required this.shade, required this.paper});
+
+  /// Тень у сгиба и сама бумага уголка (`sticker-fold-shade` / `-paper`).
+  final Color shade;
+  final Color paper;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -138,14 +148,15 @@ class StickerFoldPainter extends CustomPainter {
     canvas.drawPath(
       fold,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.bottomRight,
           end: Alignment.topLeft,
-          colors: [ProgramPalette.stickerFoldShade, ProgramPalette.stickerFoldPaper],
+          colors: [shade, paper],
         ).createShader(Offset.zero & size),
     );
   }
 
   @override
-  bool shouldRepaint(StickerFoldPainter oldDelegate) => false;
+  bool shouldRepaint(StickerFoldPainter oldDelegate) =>
+      oldDelegate.shade != shade || oldDelegate.paper != paper;
 }

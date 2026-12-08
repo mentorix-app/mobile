@@ -1,8 +1,7 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_motion.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 
 /// Конфетти для топ-3 (S-18): один залп цветами бренда и медалей. При
 /// «Уменьшить движение» не рисуется.
@@ -38,10 +37,17 @@ class _ArenaConfettiState extends State<ArenaConfetti>
   @override
   Widget build(BuildContext context) {
     if (ArenaMotion.reduced(context)) return const SizedBox.shrink();
+    final brand = context.themeExt.brand;
     return IgnorePointer(
       child: CustomPaint(
         size: Size.infinite,
-        painter: _ConfettiPainter(_controller, _pieces),
+        painter: _ConfettiPainter(_controller, _pieces, [
+          brand.sky,
+          brand.success,
+          brand.medalGold,
+          brand.medalSilver,
+          brand.medalBronze,
+        ]),
       ),
     );
   }
@@ -54,27 +60,24 @@ class _Piece {
       drift = (r.nextDouble() - 0.5) * 0.3,
       spin = r.nextDouble() * math.pi * 4,
       delay = r.nextDouble() * 0.25,
-      color = const [
-        ArenaPalette.brandSky,
-        ArenaPalette.brandLime,
-        ArenaPalette.medalGold,
-        ArenaPalette.medalSilver,
-        ArenaPalette.medalBronze,
-      ][r.nextInt(5)];
+      colorIndex = r.nextInt(5);
 
   final double x;
   final double speed;
   final double drift;
   final double spin;
   final double delay;
-  final Color color;
+  /// Индекс в цветах конфетти painter'а (токены темы).
+  final int colorIndex;
 }
 
 class _ConfettiPainter extends CustomPainter {
-  _ConfettiPainter(this.animation, this.pieces) : super(repaint: animation);
+  _ConfettiPainter(this.animation, this.pieces, this.colors)
+    : super(repaint: animation);
 
   final Animation<double> animation;
   final List<_Piece> pieces;
+  final List<Color> colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -86,7 +89,7 @@ class _ConfettiPainter extends CustomPainter {
       if (local == 0) continue;
       final dx = (p.x + p.drift * local) * size.width;
       final dy = -20 + local * p.speed * size.height;
-      paint.color = p.color.withValues(alpha: 1 - local * local);
+      paint.color = colors[p.colorIndex % colors.length].withValues(alpha: 1 - local * local);
       canvas
         ..save()
         ..translate(dx, dy)

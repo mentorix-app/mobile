@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/calendar/presentation/calendar_navigation.dart';
 import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -21,7 +21,7 @@ class NextWorkoutCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    const ink = TodayPalette.onBrandNavy;
+    final ink = context.themeExt.brand.onBrand;
     final muted = ink.withValues(alpha: 0.75);
     final program = localizedName(
       name: item.programName,
@@ -34,7 +34,7 @@ class NextWorkoutCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: TodayPalette.brandNavy,
+        color: context.themeExt.brand.navy,
         borderRadius: BorderRadius.circular(AppRadii.xl2),
       ),
       child: Column(

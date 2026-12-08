@@ -4,7 +4,6 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/completed_status.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_day_badge.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
@@ -37,7 +36,7 @@ class DayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
     final textTheme = Theme.of(context).textTheme;
     final at = completedAt;
 

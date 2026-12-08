@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/completion_time_format.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Верх выполненного дня (S-11 «выполнено»): «✓ Выполнено» цветом lime и время
@@ -19,7 +18,7 @@ class CompletedDayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
     final textTheme = Theme.of(context).textTheme;
     final at = completedAt;
 
@@ -28,7 +27,7 @@ class CompletedDayCard extends StatelessWidget {
         borderRadius:
             (Theme.of(context).cardTheme.shape as RoundedRectangleBorder?)?.borderRadius ??
             BorderRadius.zero,
-        side: BorderSide(color: palette.lime.withValues(alpha: 0.45)),
+        side: BorderSide(color: palette.success.withValues(alpha: 0.45)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -37,12 +36,12 @@ class CompletedDayCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.check_circle, size: 20, color: palette.limeText),
+                Icon(Icons.check_circle, size: 20, color: palette.successText),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
                     l10n.dayCompleted,
-                    style: textTheme.titleMedium?.copyWith(color: palette.limeText),
+                    style: textTheme.titleMedium?.copyWith(color: palette.successText),
                   ),
                 ),
                 if (at != null)

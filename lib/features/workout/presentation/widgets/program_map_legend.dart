@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Легенда карты программы: выполнено, отдых, далее, Арена, заметка.
@@ -12,7 +11,7 @@ class ProgramMapLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
     final style = Theme.of(context).textTheme.labelSmall?.copyWith(
       color: tokens.mutedForeground,
     );
@@ -36,7 +35,7 @@ class ProgramMapLegend extends StatelessWidget {
         spacing: AppSpacing.md,
         runSpacing: AppSpacing.xs,
         children: [
-          item('■', palette.limeText, l10n.programMapLegendDone),
+          item('■', palette.successText, l10n.programMapLegendDone),
           item('⬚', tokens.mutedForeground, l10n.programMapLegendRest),
           item('□', palette.skyText, l10n.programMapLegendNext),
           item('🏆', null, l10n.programMapLegendArena),

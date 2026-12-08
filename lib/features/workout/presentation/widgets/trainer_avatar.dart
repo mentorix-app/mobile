@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Аватар тренера без фото: инициалы на `brand-navy` (раздел 5 спеки). Фото
 /// тренера в ответе программы нет — только имя.
@@ -21,8 +21,8 @@ class TrainerAvatar extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: ProgramPalette.navy,
+        decoration: BoxDecoration(
+          color: context.themeExt.brand.navy,
           shape: BoxShape.circle,
         ),
         child: FittedBox(
@@ -32,7 +32,7 @@ class TrainerAvatar extends StatelessWidget {
             child: Text(
               initials(name),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: ProgramPalette.onNavy,
+                color: context.themeExt.brand.onBrand,
                 fontWeight: FontWeight.w700,
               ),
             ),

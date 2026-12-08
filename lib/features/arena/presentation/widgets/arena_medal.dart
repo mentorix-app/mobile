@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 
 /// Кружок с местом: золото, серебро, бронза для 1–3, остальные — `muted`.
 class ArenaMedal extends StatelessWidget {
@@ -12,7 +11,7 @@ class ArenaMedal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ext = context.themeExt;
-    final medal = ArenaPalette.medal(rank);
+    final medal = context.themeExt.brand.medal(rank);
     return Container(
       width: size,
       height: size,
@@ -29,7 +28,7 @@ class ArenaMedal extends StatelessWidget {
             style: TextStyle(
               fontSize: size * 0.48,
               fontWeight: FontWeight.w700,
-              color: medal != null ? ArenaPalette.onMedal : ext.foreground,
+              color: medal != null ? context.themeExt.brand.onMedal : ext.foreground,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),

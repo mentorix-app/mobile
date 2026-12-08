@@ -4,7 +4,7 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
 import 'package:mentorix_app/features/stickers/presentation/sticker_labels.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
+import 'package:mentorix_app/features/stickers/presentation/sticker_color_fill.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Пять цветов стикера (D-29). Равные слоты через `Expanded` (CLAUDE.md, 7).
@@ -47,12 +47,12 @@ class StickerColorRow extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: TodayPalette.sticker(color),
+                        color: context.themeExt.brand.sticker(color),
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: color == selected
                               ? tokens.foreground
-                              : TodayPalette.stickerOutline,
+                              : context.themeExt.brand.stickerOutline,
                           width: color == selected ? 3 : 2,
                         ),
                       ),

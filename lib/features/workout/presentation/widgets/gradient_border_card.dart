@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 
 /// Карточка с рамкой `arena-gradient` (sky → lime, 135°, 1,5 px): комплекс
 /// Арены. Заливка — `card` темы, радиус — как у обычной карточки.
@@ -28,7 +27,7 @@ class GradientBorderCard extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: ProgramPalette.arenaGradient,
+        gradient: context.themeExt.brand.arenaGradient,
         borderRadius: radius,
       ),
       child: Padding(

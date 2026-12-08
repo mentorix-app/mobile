@@ -5,7 +5,6 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard_entry.dart';
 import 'package:mentorix_app/features/arena/domain/entities/score_type.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
-import 'package:mentorix_app/features/arena/presentation/theme/arena_palette.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_avatar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -71,7 +70,7 @@ class LeaderboardPodium extends StatelessWidget {
                       alignment: Alignment.topCenter,
                       padding: const EdgeInsets.only(top: AppSpacing.sm),
                       decoration: BoxDecoration(
-                        color: ArenaPalette.medal(top[i].rank) ?? ext.muted,
+                        color: context.themeExt.brand.medal(top[i].rank) ?? ext.muted,
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(AppRadii.lg),
                         ),
@@ -79,7 +78,7 @@ class LeaderboardPodium extends StatelessWidget {
                       child: Text(
                         '${top[i].rank}',
                         style: text.titleLarge?.copyWith(
-                          color: ArenaPalette.onMedal,
+                          color: context.themeExt.brand.onMedal,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

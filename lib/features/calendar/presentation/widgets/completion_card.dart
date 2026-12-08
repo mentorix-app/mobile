@@ -5,7 +5,6 @@ import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -29,7 +28,6 @@ class CompletionCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
     final textTheme = Theme.of(context).textTheme;
-    final brightness = Theme.of(context).brightness;
     final program = localizedName(
       name: completion.programName,
       nameRu: completion.programNameRu,
@@ -55,7 +53,7 @@ class CompletionCard extends StatelessWidget {
                       completion.dayNumber,
                     ),
                     style: textTheme.titleSmall?.copyWith(
-                      color: TodayPalette.successText(brightness),
+                      color: context.themeExt.brand.successText,
                     ),
                   ),
                 ),
@@ -91,8 +89,8 @@ class CompletionCard extends StatelessWidget {
                   Container(
                     width: 8,
                     height: 8,
-                    decoration: const BoxDecoration(
-                      color: TodayPalette.medalGold,
+                    decoration: BoxDecoration(
+                      color: context.themeExt.brand.medalGold,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -110,10 +108,10 @@ class CompletionCard extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: TodayPalette.brandSky.withValues(alpha: 0.12),
+                  color: context.themeExt.brand.sky.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(AppRadii.lg),
                   border: Border.all(
-                    color: TodayPalette.brandSky.withValues(alpha: 0.3),
+                    color: context.themeExt.brand.sky.withValues(alpha: 0.3),
                   ),
                 ),
                 child: Column(
@@ -123,7 +121,7 @@ class CompletionCard extends StatelessWidget {
                       Text(
                         completion.trainerDisplayName,
                         style: textTheme.labelMedium?.copyWith(
-                          color: TodayPalette.link(brightness),
+                          color: context.themeExt.brand.skyText,
                         ),
                       ),
                     Text(reply.text, style: textTheme.bodyMedium),
@@ -164,7 +162,7 @@ class CompletionCard extends StatelessWidget {
                       child: Text(
                         l10n.calendarCompletionOpenDay,
                         style: textTheme.labelLarge?.copyWith(
-                          color: TodayPalette.link(brightness),
+                          color: context.themeExt.brand.skyText,
                         ),
                       ),
                     ),

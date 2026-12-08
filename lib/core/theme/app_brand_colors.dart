@@ -34,6 +34,19 @@ abstract final class AppBrandColors {
   /// Фон стикера-заметки тренера (F11).
   static const stickerTrainer = Color(0xFFF1F5F9);
 
+  /// `on-brand`: текст и иконки на `brand-navy`, `brand-sky`, градиенте Арены.
+  static const onBrand = Color(0xFFFFFFFF);
+
+  /// `on-medal`: цифра места на медали (золото, серебро, бронза).
+  static const onMedal = Color(0xFF0A0A0A);
+
+  /// `sticker-outline`, `sticker-shadow`, `sticker-fold-*`: обводка, тень и
+  /// загнутый угол стикера.
+  static const stickerOutline = Color(0xFFFFFFFF);
+  static const stickerShadow = Color(0x2E000000);
+  static const stickerFoldShade = Color(0xFFCFCAC6);
+  static const stickerFoldPaper = Color(0xFFF5F5F4);
+
   /// `arena-gradient`: sky → lime, 135°.
   static const arenaGradient = LinearGradient(
     begin: Alignment.topLeft,

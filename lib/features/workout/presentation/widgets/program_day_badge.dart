@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 
 enum ProgramDayBadgeKind { done, next, todo, rest }
 
@@ -18,14 +17,14 @@ class ProgramDayBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
 
     final (Color? fill, BoxBorder? border, String text, Color color) = switch (kind) {
       ProgramDayBadgeKind.done => (
-        palette.lime.withValues(alpha: 0.2),
+        palette.success.withValues(alpha: 0.2),
         null,
         '✓',
-        palette.limeText,
+        palette.successText,
       ),
       ProgramDayBadgeKind.next => (
         null,

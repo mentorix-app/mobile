@@ -3,7 +3,6 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/mini_sticker_badge.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Легенда календаря (R-10.4): тренировка, Арена, ждёт ответа, мой стикер.
@@ -32,7 +31,7 @@ class CalendarLegend extends StatelessWidget {
             width: 10,
             height: 10,
             decoration: BoxDecoration(
-              color: TodayPalette.brandLime,
+              color: context.themeExt.brand.success,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -43,8 +42,8 @@ class CalendarLegend extends StatelessWidget {
           Container(
             width: 8,
             height: 8,
-            decoration: const BoxDecoration(
-              color: TodayPalette.medalGold,
+            decoration: BoxDecoration(
+              color: context.themeExt.brand.medalGold,
               shape: BoxShape.circle,
             ),
           ),

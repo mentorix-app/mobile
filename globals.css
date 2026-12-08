@@ -61,6 +61,14 @@
   --sticker-violet: #c4b5fd;
   --sticker-ink: #1c1917;
   --sticker-trainer: #f1f5f9;
+  /* Text and outlines on brand fills (navy, sky, gradient) and on medals;
+     sticker outline, shadow and folded corner. Same in both themes. */
+  --on-brand: #ffffff;
+  --on-medal: #0a0a0a;
+  --sticker-outline: #ffffff;
+  --sticker-shadow: rgb(0 0 0 / 0.18);
+  --sticker-fold-shade: #cfcac6;
+  --sticker-fold-paper: #f5f5f4;
 
   /* App layout tokens — change in one place to retune the shell. */
   --app-header-height: 56px;

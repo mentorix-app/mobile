@@ -6,7 +6,6 @@ import 'package:mentorix_app/features/calendar/domain/entities/day_completion.da
 import 'package:mentorix_app/features/calendar/presentation/day_semantics_label.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/mini_sticker_badge.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// День на полосе недели (MOB-10.1): буква дня, число (сегодня — заливка цветом
@@ -33,7 +32,6 @@ class WeekDayCell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
     final textTheme = Theme.of(context).textTheme;
-    final brightness = Theme.of(context).brightness;
     final done = completions.isNotEmpty;
 
     final Color fill;
@@ -42,8 +40,8 @@ class WeekDayCell extends StatelessWidget {
       fill = tokens.foreground;
       ink = tokens.background;
     } else if (done) {
-      fill = TodayPalette.brandLime.withValues(alpha: 0.18);
-      ink = TodayPalette.successText(brightness);
+      fill = context.themeExt.brand.success.withValues(alpha: 0.18);
+      ink = context.themeExt.brand.successText;
     } else {
       fill = Colors.transparent;
       ink = tokens.foreground;
@@ -106,7 +104,7 @@ class WeekDayCell extends StatelessWidget {
               width: 6,
               height: 6,
               decoration: BoxDecoration(
-                color: done ? TodayPalette.brandLime : Colors.transparent,
+                color: done ? context.themeExt.brand.success : Colors.transparent,
                 shape: BoxShape.circle,
               ),
             ),

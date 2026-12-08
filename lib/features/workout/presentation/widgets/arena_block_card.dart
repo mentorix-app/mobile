@@ -3,7 +3,6 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
@@ -32,7 +31,7 @@ class ArenaBlockCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
     final textTheme = Theme.of(context).textTheme;
     final block = ref.block;
     final title = block.leaderboard?.title ?? '';
@@ -49,8 +48,8 @@ class ArenaBlockCard extends StatelessWidget {
             leading: [
               ProgramTag(
                 label: l10n.dayArenaChip,
-                background: palette.lime.withValues(alpha: 0.16),
-                foreground: palette.limeText,
+                background: palette.success.withValues(alpha: 0.16),
+                foreground: palette.successText,
               ),
             ],
           ),
@@ -100,7 +99,7 @@ class ArenaBlockCard extends StatelessWidget {
                     flex: 14,
                     child: ProgramGlassButton(
                       label: l10n.dayArenaSubmitAction,
-                      gradient: ProgramPalette.arenaGradient,
+                      gradient: context.themeExt.brand.arenaGradient,
                       onPressed: () => onSubmit(context, ref),
                     ),
                   ),

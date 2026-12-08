@@ -5,7 +5,6 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/today/domain/entities/arena_change.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/arena_changes_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/today_block_state.dart';
-import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// «Арена · с прошлого раза» (F7): «теперь #5 из 9 ↓1», «+3 🔥». Нет изменений,
@@ -85,9 +84,7 @@ class ArenaChangesCard extends StatelessWidget {
                                     : '↓${-item.rankDelta}',
                                 style: textTheme.labelMedium?.copyWith(
                                   color: item.rankDelta > 0
-                                      ? TodayPalette.successText(
-                                          Theme.of(context).brightness,
-                                        )
+                                      ? context.themeExt.brand.successText
                                       : tokens.destructive,
                                 ),
                               ),

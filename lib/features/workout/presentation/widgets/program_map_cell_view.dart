@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/program_map.dart';
-import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/dashed_border_painter.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -54,7 +53,7 @@ class ProgramMapCellView extends StatelessWidget {
 
     final l10n = AppLocalizations.of(context);
     final tokens = context.themeExt;
-    final palette = ProgramPalette.of(context);
+    final palette = context.themeExt.brand;
     final style = Theme.of(context).textTheme.labelSmall?.copyWith(
       fontWeight: FontWeight.w700,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -65,10 +64,10 @@ class ProgramMapCellView extends StatelessWidget {
     final (Color? fill, BoxBorder? border, String text, Color textColor) =
         switch (cell.kind) {
           ProgramMapCellKind.done => (
-            palette.lime.withValues(alpha: 0.2),
+            palette.success.withValues(alpha: 0.2),
             null,
             at == null ? '✓' : DateFormat.Md(l10n.localeName).format(at.toLocal()),
-            palette.limeText,
+            palette.successText,
           ),
           ProgramMapCellKind.next => (
             null,
