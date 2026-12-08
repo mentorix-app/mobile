@@ -1,19 +1,27 @@
 import 'dart:convert';
 import 'dart:io';
-
+import 'helpers/auth_fakes.dart';
+import 'helpers/fake_external_link_launcher.dart';
+import 'helpers/stats_fakes.dart';
+import 'helpers/talker_capture.dart';
+import 'helpers/trainer_summaries_fakes.dart';
+import 'helpers/workout_builders.dart';
+import 'helpers/workout_fakes.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mentorix_app/core/network/api_error_details.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/config/telegram_config.dart';
+import 'package:mentorix_app/core/di/service_locator.dart';
 import 'package:mentorix_app/core/logging/app_talker.dart';
 import 'package:mentorix_app/core/logging/debug_log.dart';
+import 'package:mentorix_app/core/network/api_error_details.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
@@ -22,12 +30,11 @@ import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/brand_svg_icon.dart';
 import 'package:mentorix_app/core/widgets/debug_logs_entry.dart';
-import 'package:mentorix_app/core/widgets/feature_placeholder_screen.dart';
-import 'package:mentorix_app/generated/assets.dart';
+import 'package:mentorix_app/features/arena/arena_feature.dart';
+import 'package:mentorix_app/features/arena/presentation/screens/arena_screen.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 import 'package:mentorix_app/features/auth/domain/failures/auth_failure.dart';
-import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
@@ -40,40 +47,37 @@ import 'package:mentorix_app/features/auth/presentation/screens/name_screen.dart
 import 'package:mentorix_app/features/auth/presentation/screens/splash_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_code_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_offer_screen.dart';
-import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
-import 'package:mentorix_app/features/trainers/presentation/screens/trainers_screen.dart';
+import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
+import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:mentorix_app/features/locale/presentation/widgets/language_selector.dart';
 import 'package:mentorix_app/features/mode/presentation/cubit/dashboard_link_cubit.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/admin_web_only_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only_screen.dart';
-import 'package:mentorix_app/features/locale/presentation/widgets/language_selector.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
+import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
+import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:mentorix_app/features/theme/presentation/widgets/theme_selector.dart';
+import 'package:mentorix_app/features/today/presentation/screens/today_screen.dart';
+import 'package:mentorix_app/features/today/today_feature.dart';
+import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
+import 'package:mentorix_app/features/trainers/presentation/screens/trainers_screen.dart';
+import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
+import 'package:mentorix_app/features/workout/domain/repositories/workout_repository.dart';
+import 'package:mentorix_app/features/workout/domain/usecases/complete_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/analytics_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/completion_cubit.dart';
-import 'package:mentorix_app/features/workout/domain/usecases/complete_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
-import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
-import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
-import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
-import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
+import 'package:mentorix_app/generated/assets.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker_flutter/talker_flutter.dart';
-
-import 'helpers/auth_fakes.dart';
-import 'helpers/fake_external_link_launcher.dart';
-import 'helpers/talker_capture.dart';
-import 'helpers/trainer_summaries_fakes.dart';
-import 'helpers/workout_builders.dart';
-import 'helpers/stats_fakes.dart';
-import 'helpers/workout_fakes.dart';
 
 class _Harness {
   _Harness({
@@ -119,6 +123,7 @@ void main() {
     // test/features/shell/main_shell_test.dart.
     FeatureFlags flags = const FeatureFlags(today: false, arena: false),
   }) async {
+    final v1Features = flags.today || flags.arena;
     // Экран телефона, если тест не задал свой: профиль S-25 выше прежнего и в
     // 800×600 «Выйти» и «Удалить аккаунт» уходят под панель.
     if (tester.view.physicalSize == const Size(2400, 1800)) {
@@ -182,6 +187,17 @@ void main() {
       ..registerFactory<AccountDeletionCubit>(
         () => AccountDeletionCubit(repository, session, flow),
       );
+    // «Сегодня» и Арена v1.0 — на своих фейках, как в приложении до бэкенда.
+    if (v1Features) {
+      GetIt.I
+        ..registerSingleton<SharedPreferences>(prefs)
+        ..registerLazySingleton<Dio>(Dio.new, instanceName: DioNames.api)
+        ..registerLazySingleton<WorkoutRepository>(
+          () => FakeWorkoutRepository()..trainersResult = trainers,
+        );
+      registerTodayFeature(GetIt.I, useFakeData: true);
+      registerArenaFeature(GetIt.I, useFake: true);
+    }
 
     tester.platformDispatcher.platformBrightnessTestValue = brightness;
     tester.platformDispatcher.localesTestValue = [locale];
@@ -1953,14 +1969,14 @@ void main() {
       expect(app.l10n.navProfile, 'Профиль');
     });
 
-    testWidgets('v1.0: пять вкладок с подписями, «Сегодня» — корень, Арена — заглушка', (tester) async {
+    testWidgets('v1.0: пять вкладок с подписями, «Сегодня» — корень, Арена — табло', (tester) async {
       final app = await pumpApp(
         tester,
         trainers: const [testTrainer],
         flags: const FeatureFlags(),
       );
 
-      expect(find.byType(FeaturePlaceholderScreen), findsOneWidget);
+      expect(find.byType(TodayScreen), findsOneWidget);
       for (final label in [
         app.l10n.navToday,
         app.l10n.navWorkouts,
@@ -1977,6 +1993,7 @@ void main() {
 
       await tapTab(tester, Icons.emoji_events_rounded);
       expect(routerOf(tester).state.matchedLocation, RouteNames.arena);
+      expect(find.byType(ArenaTab), findsOneWidget);
     });
 
     testWidgets('тренер и администратор: панели нет', (tester) async {

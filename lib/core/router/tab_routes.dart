@@ -8,6 +8,8 @@ import 'package:mentorix_app/core/router/day_integration.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/core/widgets/feature_placeholder_screen.dart';
+import 'package:mentorix_app/features/calendar/presentation/screens/progress_calendar_screen.dart';
+import 'package:mentorix_app/features/today/presentation/today_route_builders.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
@@ -32,14 +34,16 @@ List<RouteBase> shellTabRoutes(
   required Widget Function({required bool editing}) nameScreen,
   required Widget Function(BuildContext context, String back) telegramScreen,
 }) => switch (tab) {
-  // S-08 «Сегодня»: заменить FeaturePlaceholderScreen на TodayScreen (ветка
-  // today) вместе с её кубитом, как у других вкладок.
+  // S-08 «Сегодня»: «Арена с прошлого раза» ведёт в рейтинг другой вкладки.
   ShellTab.today => [
     GoRoute(
       path: RouteNames.home,
-      builder: (context, state) => FeaturePlaceholderScreen(
-        title: AppLocalizations.of(context).navToday,
-        icon: Icons.home_rounded,
+      builder: (context, state) => TodayRouteBuilders.today(
+        onOpenArena: flags.arena
+            ? (change) => context.go(
+                RouteNames.arenaLeaderboardPath(change.leaderboardId),
+              )
+            : null,
       ),
     ),
   ],
@@ -58,13 +62,14 @@ List<RouteBase> shellTabRoutes(
   // S-15 «Арена» и рейтинг S-16 внутри вкладки; S-18 — поверх оболочки
   // (`arenaRevealRoute` в роутере).
   ShellTab.arena => [arenaTabRoute()],
-  // S-19: календарь месяца (ветка today/calendar) встаёт сегментом
-  // «Тренировки» внутри ProgressScreen (зона program) — либо ProgressScreen
-  // оборачивается здесь экраном с сегментами «Тренировки / Здоровье».
+  // S-19: календарь месяца и переход к статистике тренеров (S-20). Без флага
+  // «Сегодня» (нет данных отметок) — прежний выбор тренера.
   ShellTab.progress => [
     GoRoute(
       path: RouteNames.progress,
-      builder: (context, state) => const ProgressScreen(),
+      builder: (context, state) => flags.today
+          ? TodayRouteBuilders.calendar(child: const ProgressCalendarScreen())
+          : const ProgressScreen(),
     ),
     GoRoute(
       path: RouteNames.progressStats,
@@ -90,14 +95,10 @@ List<RouteBase> shellTabRoutes(
           path: 'settings',
           builder: (context, state) => const SettingsScreen(),
         ),
-        // S-27 «Уведомления»: заменить заглушку на NotificationsScreen (ветка
-        // today/reminders).
+        // S-27 «Уведомления»: напоминания и категории (пока на устройстве).
         GoRoute(
           path: 'notifications',
-          builder: (context, state) => FeaturePlaceholderScreen(
-            title: AppLocalizations.of(context).profileNotifications,
-            icon: Icons.notifications_rounded,
-          ),
+          builder: (context, state) => TodayRouteBuilders.notifications(context),
         ),
         // S-26 «Доступ тренеров к Health» (F4) — заглушка.
         GoRoute(

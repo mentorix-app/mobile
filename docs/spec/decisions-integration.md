@@ -1,0 +1,64 @@
+# Решения сборки v1.0 (оркестратор)
+
+Сборка веток `feat/v1-shell`, `feat/v1-timer`, `feat/v1-program`, `feat/v1-arena`,
+`feat/v1-today` в `main` и подключение экранов к роутеру. Решения зон — в
+`decisions-<зона>.md`.
+
+## Слияние
+
+- I-01. Порядок: shell → timer → program → arena → today, потом вторая партия shell
+  (glass-обёртки, «назад» на «Тренировки»). Конфликты были только там, где ветки
+  дописывали в конец одних файлов: ARB (объединены, ключи всех зон сохранены,
+  `flutter gen-l10n` заново), `pubspec.yaml` (объединён список пакетов: `wakelock_plus`,
+  `flutter_local_notifications`, `timezone`, `flutter_timezone`, `audioplayers`),
+  `AndroidManifest.xml` (оба приёмника `flutter_local_notifications`, разрешения
+  напоминаний), `build.gradle.kts` (desugaring один раз).
+
+## Подключение
+
+- I-02. Связка дня с таймером и Ареной — `lib/core/router/day_integration.dart`:
+  фичи друг о друге не знают, `DayScreenActions` собирается в роутере по флагам
+  `timers` / `arena`.
+- I-03. Таймер S-13 — маршрут `/trainers/:trainerId/days/:dayKey/timer` поверх оболочки,
+  `DayBlockRef` в `extra` с `redirect`-проверкой. «Записать результат» на итоге таймера
+  есть только у блока с `leaderboard`: таймер закрывается и открывает S-17 с итогом
+  (`ArenaTimerResult`).
+- I-04. Арена: `/arena` — табло S-15, `/arena/:leaderboardId` — рейтинг S-16 внутри
+  вкладки, `/arena/:leaderboardId/reveal` — S-18 поверх оболочки (`ArenaRevealArgs` в
+  `extra`, без него — рейтинг). Переход в день из Арены — `context.go` (другая вкладка).
+  «Нет тренера» на табло — только при загруженном пустом списке тренеров.
+- I-05. «Прогресс» (S-19): корень вкладки — `ProgressCalendarScreen`: сверху переход к
+  статистике каждого тренера (S-20), ниже календарь месяца с выбранным днём. Сегмента
+  «Здоровье» нет до F5. При выключенном флаге `today` — прежний выбор тренера.
+- I-06. S-27 подключён в `/profile/notifications`, «Сегодня» — корень `/`, «Арена с
+  прошлого раза» ведёт в рейтинг (только при флаге `arena`).
+- I-07. DI: `registerTimerFeature`, `registerArenaFeature`, `registerTodayFeature` в
+  `configureDependencies()` после репозиториев программы; `initTodayFeature` в
+  `main()` до `runApp`. Фейки Арены и «Сегодня» включены по умолчанию
+  (`ARENA_FAKE`, `TODAY_FAKE_DATA`), сводки тренеров — `USE_FAKE_DATA` (по умолчанию
+  выключен).
+- I-08. `ProgramFrame` по умолчанию возвращает на `/trainers`, а не на «Сегодня».
+- I-09. `widget_test.dart`: при включённых флагах `today`/`arena` обвязка регистрирует
+  обе фичи на фейках; сценарий пяти вкладок проверяет настоящие «Сегодня» и табло.
+
+## Не сделано при сборке (следующий этап)
+
+- Перевести временные обёртки фич на общие из `lib/core/widgets`:
+  `TimerGlassButton`/`TimerCircleButton`/`TimerSegmentedControl`, `ProgramGlassButton`,
+  `ArenaActionButton`, прямые `Glass*` в today/arena; `confirm_completion_dialog` — на
+  `AppConfirmDialog`.
+- Временные палитры `program_palette.dart`, `arena_palette.dart`, `today_palette.dart` —
+  на `context.themeExt.brand` (значения совпадают с разделом 5, кроме текста sky:
+  в теме `#0369A1` ради AA).
+- Константы фич — в общие: `TimerStorageKeys`, `ArenaStorageKeys`, `TodayStorageKeys`,
+  `RemindersStorageKeys` → `StorageKeys`; `ArenaEndpoints`, `CompletionsEndpoints`,
+  `StickersEndpoints` → `ApiEndpoints`; `ArenaErrorCodes` → `ApiErrorCodes`.
+- Одна инициализация `flutter_local_notifications` на приложение: сейчас таймер
+  инициализирует плагин лениво и может перезаписать колбэк нажатия напоминаний.
+- Офлайн-кэш программы (MOB-7.3, `OfflineReadCacheInterceptor`) не подключён к `Dio`;
+  при подключении — `clear()` при выходе и удалении аккаунта.
+- `arenaStatusBuilder` и `completionDetailsBuilder` дня (статус комплекса, текст
+  отметки и ответ тренера) не подключены; источник «Арена с прошлого раза» на «Сегодня»
+  — пустой.
+- Повторный ввод после `409 program_changed` (S-17) — день не перечитывает программу.
+- `TrainersList`/`TrainerCard` в `lib/features/workout` больше не используются.

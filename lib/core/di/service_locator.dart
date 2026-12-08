@@ -8,6 +8,9 @@ import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/storage/token_storage.dart';
+import 'package:mentorix_app/features/arena/arena_feature.dart';
+import 'package:mentorix_app/features/timer/timer_feature.dart';
+import 'package:mentorix_app/features/today/today_feature.dart';
 import 'package:mentorix_app/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:mentorix_app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:mentorix_app/features/auth/data/social/apple_auth_provider.dart';
@@ -177,6 +180,13 @@ Future<void> configureDependencies() async {
       completeDay: getIt<CompleteWorkoutDay>(),
     ),
   );
+
+  // --- v1.0: таймер (F2), Арена (F1), «Сегодня»/календарь/стикеры/напоминания
+  // (F6, F7, F10). Фейки Арены и «Сегодня» — флаги ARENA_FAKE / TODAY_FAKE_DATA
+  // (по умолчанию включены, пока BE-1/BE-6/BE-10 не на stage).
+  registerTimerFeature(getIt);
+  registerArenaFeature(getIt);
+  registerTodayFeature(getIt);
 
   // --- тренеры (S-09): сводки программ ---------------------------------------
   getIt.registerLazySingleton<TrainerSummariesDataSource>(
