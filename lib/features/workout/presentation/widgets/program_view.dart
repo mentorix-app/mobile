@@ -14,6 +14,7 @@ import 'package:mentorix_app/features/workout/presentation/program_map.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_map_card.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/program_staggered_entrance.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/rest_day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/week_heading.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -149,7 +150,10 @@ class _ProgramViewState extends State<ProgramView> {
                   final day = days[index];
                   final key = ValueKey('$current/${day.dayKey}/${day.dayNumber}');
 
-                  return day.isRest
+                  return ProgramStaggeredEntrance(
+                    key: key,
+                    index: index,
+                    child: day.isRest
                       ? RestDayCard(
                           key: key,
                           dayNumber: day.dayNumber,
@@ -168,7 +172,8 @@ class _ProgramViewState extends State<ProgramView> {
                           onTap: day.dayKey.isEmpty
                               ? null
                               : () => _openDay(context, day),
-                        );
+                        ),
+                  );
                 },
               ),
             ),
