@@ -82,6 +82,12 @@ class WorkoutAppHarness {
               path: RouteNames.home,
               builder: (_, _) => const Scaffold(body: Text('home-screen')),
             ),
+            // Корень вкладки «Тренировки»: сюда «назад» ведёт по умолчанию
+            // (`AppBackButton`), когда под экраном ничего нет.
+            GoRoute(
+              path: RouteNames.trainers,
+              builder: (_, _) => const Scaffold(body: Text('home-screen')),
+            ),
             ...workoutRoutes(),
             GoRoute(
               path: RouteNames.progressStats,

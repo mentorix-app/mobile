@@ -1412,4 +1412,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String arenaOfTotal(int total) {
     return 'of $total';
   }
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get doneAction => 'Done';
 }

@@ -400,5 +400,8 @@
   "arenaRevealLeader": "Лидер ({name})",
   "arenaRevealOpenLeaderboard": "Открыть рейтинг",
   "arenaRevealDone": "Готово",
-  "arenaOfTotal": "из {total}"
+  "arenaOfTotal": "из {total}",
+
+  "saveAction": "Сохранить",
+  "doneAction": "Готово"
 }

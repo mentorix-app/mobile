@@ -2431,6 +2431,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'of {total}'**
   String arenaOfTotal(int total);
+
+  /// No description provided for @saveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAction;
+
+  /// No description provided for @doneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneAction;
 }
 
 class _AppLocalizationsDelegate

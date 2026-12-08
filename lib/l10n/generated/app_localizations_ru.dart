@@ -1416,4 +1416,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String arenaOfTotal(int total) {
     return 'из $total';
   }
+
+  @override
+  String get saveAction => 'Сохранить';
+
+  @override
+  String get doneAction => 'Готово';
 }

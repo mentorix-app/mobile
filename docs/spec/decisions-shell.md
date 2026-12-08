@@ -46,12 +46,13 @@
   `insights`, `person` — прежние иконки трёх вкладок сохранены.
 - `RouteNames.isWorkoutLocation` теперь включает `/trainers` и `/arena`: до конца
   онбординга туда не попасть.
-- Известное: `AppBackButton` и `ProgramFrame` по умолчанию возвращают на
-  `RouteNames.home`, а это теперь «Сегодня». Для программы правильнее `/trainers` — зона
-  program (`program_frame.dart`), оркестратору поправить при слиянии.
-- Известное: после приглашения из «Добавить тренера по коду» `InviteScreen` делает
-  `context.go(RouteNames.home)` — откроется «Сегодня», не «Тренировки». Оставлено:
-  приглашение общее с онбордингом.
+- `AppBackButton` по умолчанию возвращает на `/trainers` (экраны с ним — программа и день
+  во вкладке «Тренировки»). `ProgramFrame` (зона program) передаёт `RouteNames.home`
+  явно — поправит оркестратор. В тестовой обвязке `workout_app_harness.dart` добавлен
+  маршрут `/trainers`.
+- `InviteScreen` после принятого приглашения ведёт на `/trainers` (видна карточка нового
+  тренера) — и в онбординге, и из «Добавить тренера по коду». «Пропустить» — по-прежнему
+  на `/`.
 
 ## S-09 Тренеры
 
@@ -73,9 +74,9 @@
   `TrainersFailure`: эндпоинт один, перевод уже есть.
 - Fake за флагом `useFakeData` — `TrainerSummariesFakeDataSource`, три вида карточек из
   концепта по порядку тренеров.
-- `HomeScreen` (`lib/features/home`) больше не используется в роутере, но **не удалён**:
-  на нём 23 теста в `test/features/workout/trainers_screen_test.dart` (зона program).
-  Удалить вместе с тестом при слиянии.
+- `HomeScreen` (`lib/features/home`) удалён вместе с `trainers_screen_test.dart`
+  (2026-12-08, по указанию оркестратора). `TrainersList` и `TrainerCard` в
+  `lib/features/workout` больше не используются — зона program.
 
 ## S-25 Профиль
 
@@ -117,10 +118,16 @@
 | `core/widgets/app_user_avatar.dart`, `app_menu_item.dart` | `app_user_avatar.dart`, `app_menu_item.dart` + `app_menu_group.dart` | аватар без `cached_network_image` (`Image.network`, инициалы пока грузится); строка без `AppIcon` и `HugeIcons` |
 | `features/app_update/…/update_required_view.dart`, `domain/app_version.dart` | `lib/features/app_update` | без заметок к релизу |
 
-Не перенесено (не успели): `app_text_field.dart`, `app_text_input_dialog.dart`,
-`app_number_input_dialog.dart`, обёртки `GlassSwitch` и `GlassMenu`, `app_skeleton`,
-`app_large_title_header`, `app_staggered_entrance`, `app_link_tile` (в проекте уже есть
-`SkeletonBox` и `LargeTitleSliverAppBar`).
+Вторым заходом перенесены: `app_text_field.dart` (без встряски `AppShake`),
+`app_text_input_dialog.dart`, `app_number_input_dialog.dart` (кнопки — новые общие
+строки `saveAction`, `doneAction`), `app_skeleton.dart` (цвет `muted`), 
+`app_staggered_entrance.dart` (кривая `easeOutCubic` вместо `AppMotion.settle`), а также
+`AppSwitch` (`GlassSwitch` 50×28, как в профиле Addicted Gym) и `AppMenu` (`GlassMenu`,
+как меню сортировки рецептов). Отдельных файлов для них в Addicted Gym нет — обёртки
+собраны по местам использования. «Уменьшение движения» — `MediaQuery.disableAnimations`.
+
+Не перенесено: `app_large_title_header`, `app_link_tile` (в проекте уже есть
+`LargeTitleSliverAppBar` и `AppMenuItem`).
 
 Переведены на стекло: «Выйти», «Удалить аккаунт», диалог удаления аккаунта
 (`AppConfirmDialog`), кнопка S-30. Диалог отметки дня (`confirm_completion_dialog.dart`) —

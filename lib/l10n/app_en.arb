@@ -640,5 +640,8 @@
   "arenaRevealOpenLeaderboard": "Open leaderboard",
   "arenaRevealDone": "Done",
   "arenaOfTotal": "of {total}",
-  "@arenaOfTotal": {"placeholders": {"total": {"type": "int"}}}
+  "@arenaOfTotal": {"placeholders": {"total": {"type": "int"}}},
+
+  "saveAction": "Save",
+  "doneAction": "Done"
 }
