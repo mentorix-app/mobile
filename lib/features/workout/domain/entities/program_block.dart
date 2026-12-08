@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:mentorix_app/features/workout/domain/entities/block_leaderboard.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 
@@ -14,6 +15,7 @@ class ProgramBlock extends Equatable {
     this.timeCapSec,
     this.workSec,
     this.restSec,
+    this.leaderboard,
   });
 
   final String id;
@@ -41,6 +43,19 @@ class ProgramBlock extends Equatable {
   final int? workSec;
   final int? restSec;
 
+  /// Арена блока (F1, BE-0.2) или `null`. У заметки Арены не бывает (R-11.3).
+  final BlockLeaderboard? leaderboard;
+
+  /// Заметка тренера (F11): текст в [instruction], упражнений нет.
+  bool get isNote => type.isNote;
+
+  /// Блок тренировки: не заметка и хотя бы одно упражнение. Только такие блоки
+  /// делают день тренировочным (R-11.4).
+  bool get hasExercises => !isNote && exercises.isNotEmpty;
+
+  /// Комплекс Арены: показывается карточкой с рамкой-градиентом.
+  bool get hasLeaderboard => !isNote && leaderboard != null;
+
   /// Заданы ли параметры блока. Если да, это программа нового формата: у
   /// упражнений группы `sets` нет, а раунды и время — в шапке блока. Если нет —
   /// программа старого формата, где `sets` упражнений ещё несут смысл раундов.
@@ -62,5 +77,6 @@ class ProgramBlock extends Equatable {
     timeCapSec,
     workSec,
     restSec,
+    leaderboard,
   ];
 }

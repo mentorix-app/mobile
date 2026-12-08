@@ -20,6 +20,17 @@ abstract final class JsonReading {
     return trimmed.isEmpty ? null : trimmed;
   }
 
+  /// Абсолютная ссылка `http`/`https` с хостом или `null`: ключа нет, пусто,
+  /// мусор, другая схема (`javascript:`, `file:`) — `null`.
+  static Uri? webUrl(Map<String, dynamic> json, String key) {
+    final value = optionalString(json, key);
+    if (value == null) return null;
+
+    final uri = Uri.tryParse(value);
+    if (uri == null || uri.host.isEmpty) return null;
+    return uri.scheme == 'https' || uri.scheme == 'http' ? uri : null;
+  }
+
   /// Строка как есть либо `''`, если ключа нет или тип не тот.
   static String string(Map<String, dynamic> json, String key) {
     final value = json[key];

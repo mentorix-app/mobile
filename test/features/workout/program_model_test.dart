@@ -276,21 +276,27 @@ void main() {
       expect(loggedMessages().join('\n'), contains('unknown type "tabata_2030"'));
     });
 
-    test('все 15 ключей API распознаются', () {
+    test('все 13 ключей API распознаются (12 типов бэкенда и note)', () {
       const keys = [
-        'single', 'emom', 'amrap', 'for_time', 'intervals', 'chipper', 'ladder',
-        'death_by', 'superset', 'complex', 'skill_work', 'strength',
-        'conditioning', 'gymnastics', 'weightlifting',
+        'single', 'emom', 'amrap', 'for_time', 'intervals', 'chipper',
+        'superset', 'skill_work', 'strength', 'conditioning', 'gymnastics',
+        'weightlifting', 'note',
       ];
 
       final types = [for (final key in keys) BlockType.fromKey(key)];
 
       expect(types, isNot(contains(BlockType.unknown)));
-      expect(types.toSet(), hasLength(15));
+      expect(types.toSet(), hasLength(13));
       expect([for (final t in types) t.key], keys);
       expect(BlockType.fromKey(null), BlockType.unknown);
       expect(BlockType.fromKey(''), BlockType.unknown);
       expect(BlockType.fromKey('SINGLE'), BlockType.unknown);
+    });
+
+    test('ladder, death_by и complex убраны (MOB-0.3) — запасной блок', () {
+      for (final key in ['ladder', 'death_by', 'complex']) {
+        expect(BlockType.fromKey(key), BlockType.unknown, reason: key);
+      }
     });
 
     test('день без day_key: виден, но отметить нельзя', () {
@@ -305,14 +311,15 @@ void main() {
       expect(day.canComplete, isFalse);
     });
 
-    test('блок без упражнений остаётся, но день без упражнений не отметить', () {
+    test('блок без упражнений остаётся, но день без упражнений — отдых (R-11.4)', () {
       final day = parse(
         withDay({'id': 'd', 'day_key': 'k', 'day_number': 1, 'blocks': [
           {'id': 'b', 'block_type': 'emom', 'exercises': <Object>[]},
         ]}),
       ).weeks.single.days.single;
 
-      expect(day.isRest, isFalse);
+      expect(day.blocks, hasLength(1));
+      expect(day.isRest, isTrue);
       expect(day.exerciseCount, 0);
       expect(day.canComplete, isFalse);
     });

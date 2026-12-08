@@ -54,6 +54,19 @@ ProgramDay trainingDay(int number, {String? key, List<ProgramBlock>? blocks}) =>
       blocks: blocks ?? [block(BlockType.single)],
     );
 
+/// Заметка тренера (F11): текст, без упражнений.
+ProgramBlock noteBlock(String text, {String id = 'note'}) =>
+    ProgramBlock(id: id, type: BlockType.note, instruction: text);
+
+/// День отдыха только с заметкой тренера (R-11.4).
+ProgramDay noteDay(int number, {String? key, String text = 'Отдых, прогулка'}) =>
+    ProgramDay(
+      id: 'd-$number',
+      dayKey: key ?? 'key-$number',
+      dayNumber: number,
+      blocks: [noteBlock(text, id: 'note-$number')],
+    );
+
 ProgramDay restDay(int number, {String? key}) => ProgramDay(
   id: 'd-$number',
   dayKey: key ?? 'key-$number',

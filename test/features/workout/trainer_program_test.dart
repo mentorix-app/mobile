@@ -119,6 +119,36 @@ void main() {
       expect(find(program)!.day.dayNumber, 3);
     });
 
+    test('день только с заметкой тренера — отдых, пропускается (F11, R-11.4)', () {
+      final program = trainerProgram([
+        week(1, [noteDay(1, key: 'n'), trainingDay(2, key: 'b')]),
+      ]);
+
+      expect(find(program)!.day.dayNumber, 2);
+      expect(program.totalTrainingDays, 1);
+      expect(program.completionTargetFor('n'), isNull);
+    });
+
+    test('заметка рядом с упражнением — день тренировочный, бывает следующим', () {
+      final program = trainerProgram([
+        week(1, [
+          trainingDay(1, key: 'a', blocks: [noteBlock('Без отказа'), block(BlockType.amrap)]),
+        ]),
+      ]);
+
+      expect(find(program)!.day.dayKey, 'a');
+    });
+
+    test('ключ дня с одной заметкой в completed_days прогресс не меняет', () {
+      final program = trainerProgram(
+        [week(1, [noteDay(1, key: 'n'), trainingDay(2, key: 'b')])],
+        completed: {'n'},
+      );
+
+      expect(program.completedTrainingDays, 0);
+      expect(find(program)!.day.dayKey, 'b');
+    });
+
     test('переходит на следующую неделю', () {
       final program = trainerProgram(
         [
