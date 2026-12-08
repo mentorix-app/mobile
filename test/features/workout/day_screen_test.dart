@@ -421,7 +421,7 @@ void main() {
     testWidgets('ровно 5000 символов подряд (без пробелов) не ломает вёрстку', (tester) async {
       repository.programResult = withBlocks([
         block(
-          BlockType.complex,
+          BlockType.chipper,
           instruction: 'я' * 5000,
           exercises: [exercise('A', instruction: 'ы' * 5000)],
         ),

@@ -2,7 +2,8 @@
 ///
 /// `single` — упражнение без группы. Тип, которого приложение не знает (его
 /// добавили на сервере раньше, чем в приложении), — [unknown]: экран не падает,
-/// а показывает запасную подпись «Блок».
+/// а показывает запасную подпись «Блок». `ladder`, `death_by` и `complex`
+/// бэкенд не знает (A-4, MOB-0.3): такие ключи тоже дают [unknown].
 enum BlockType {
   single('single'),
   emom('emom'),
@@ -10,15 +11,16 @@ enum BlockType {
   forTime('for_time'),
   intervals('intervals'),
   chipper('chipper'),
-  ladder('ladder'),
-  deathBy('death_by'),
   superset('superset'),
-  complex('complex'),
   skillWork('skill_work'),
   strength('strength'),
   conditioning('conditioning'),
   gymnastics('gymnastics'),
   weightlifting('weightlifting'),
+
+  /// Заметка тренера (F11): только текст в `instruction`, без упражнений, таймера
+  /// и Арены. Показывается стикером тренера.
+  note('note'),
   unknown('');
 
   const BlockType(this.key);
@@ -37,4 +39,7 @@ enum BlockType {
   /// Упражнение без группы: показывается как обычное упражнение, без подписи
   /// типа и без рамки блока.
   bool get isSingle => this == single;
+
+  /// Заметка тренера: не тренировка, день из одних заметок — отдых (R-11.4).
+  bool get isNote => this == note;
 }
