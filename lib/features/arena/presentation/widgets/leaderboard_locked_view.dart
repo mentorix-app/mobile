@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -50,7 +51,7 @@ class LeaderboardLockedView extends StatelessWidget {
                       Expanded(
                         child: Container(
                           height: h,
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                          margin: const EdgeInsets.symmetric(horizontal: AppDimens.gapMicro),
                           decoration: BoxDecoration(
                             color: ext.muted,
                             borderRadius: BorderRadius.circular(AppRadii.md),
@@ -64,7 +65,7 @@ class LeaderboardLockedView extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           Icon(
             empty ? Icons.emoji_events_outlined : Icons.lock_outline,
-            size: 32,
+            size: AppDimens.iconXxl,
             color: ext.mutedForeground,
           ),
           const SizedBox(height: AppSpacing.md),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Переключатель на стекле (`GlassSwitch`) с настройками, как в Addicted Gym
@@ -29,8 +30,8 @@ class AppSwitch extends StatelessWidget {
       activeColor: activeColor ?? context.themeExt.primary,
       useOwnLayer: true,
       quality: GlassQuality.premium,
-      width: 50,
-      height: 28,
+      width: AppDimens.switchWidth,
+      height: AppDimens.switchHeight,
       semanticLabel: semanticLabel,
     );
   }

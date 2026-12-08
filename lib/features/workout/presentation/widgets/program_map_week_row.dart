@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -37,7 +38,7 @@ class ProgramMapWeekRow extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: isCurrent ? palette.sky.withValues(alpha: 0.08) : null,
+        color: isCurrent ? palette.sky.withValues(alpha: AppOpacity.faint) : null,
         borderRadius: BorderRadius.circular(AppRadii.lg),
       ),
       child: Padding(

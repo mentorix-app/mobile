@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
@@ -40,7 +42,7 @@ class WeekDayCell extends StatelessWidget {
       fill = tokens.foreground;
       ink = tokens.background;
     } else if (done) {
-      fill = context.themeExt.brand.success.withValues(alpha: 0.18);
+      fill = context.themeExt.brand.success.withValues(alpha: AppOpacity.soft);
       ink = context.themeExt.brand.successText;
     } else {
       fill = Colors.transparent;
@@ -59,7 +61,7 @@ class WeekDayCell extends StatelessWidget {
       excludeSemantics: true,
       child: InkResponse(
         onTap: onTap,
-        radius: 28,
+        radius: AppDimens.weekDayInkRadius,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -78,8 +80,8 @@ class WeekDayCell extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 36,
-                  height: 36,
+                  width: AppDimens.weekDayCell,
+                  height: AppDimens.weekDayCell,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
                   child: Text(
@@ -101,8 +103,8 @@ class WeekDayCell extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             Container(
-              width: 6,
-              height: 6,
+              width: AppDimens.dot,
+              height: AppDimens.dot,
               decoration: BoxDecoration(
                 color: done ? context.themeExt.brand.success : Colors.transparent,
                 shape: BoxShape.circle,

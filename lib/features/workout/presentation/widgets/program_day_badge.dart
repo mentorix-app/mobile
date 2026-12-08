@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 enum ProgramDayBadgeKind { done, next, todo, rest }
@@ -21,14 +23,14 @@ class ProgramDayBadge extends StatelessWidget {
 
     final (Color? fill, BoxBorder? border, String text, Color color) = switch (kind) {
       ProgramDayBadgeKind.done => (
-        palette.success.withValues(alpha: 0.2),
+        palette.success.withValues(alpha: AppOpacity.medium),
         null,
         '✓',
         palette.successText,
       ),
       ProgramDayBadgeKind.next => (
         null,
-        Border.all(color: palette.sky, width: 1.5),
+        Border.all(color: palette.sky, width: AppDimens.borderEmphasis),
         '$dayNumber',
         palette.skyText,
       ),

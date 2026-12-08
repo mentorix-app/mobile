@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
@@ -28,20 +29,20 @@ class CalendarLegend extends StatelessWidget {
       children: [
         item(
           Container(
-            width: 10,
-            height: 10,
+            width: AppDimens.legendSwatch,
+            height: AppDimens.legendSwatch,
             decoration: BoxDecoration(
               color: context.themeExt.brand.success,
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(AppDimens.legendSwatchRadius),
             ),
           ),
           l10n.calendarLegendWorkout,
         ),
-        item(const Text('🏆', style: TextStyle(fontSize: 11)), l10n.calendarLegendArena),
+        item(const Text('🏆', style: TextStyle(fontSize: AppDimens.emojiSm)), l10n.calendarLegendArena),
         item(
           Container(
-            width: 8,
-            height: 8,
+            width: AppDimens.dotMd,
+            height: AppDimens.dotMd,
             decoration: BoxDecoration(
               color: context.themeExt.brand.medalGold,
               shape: BoxShape.circle,

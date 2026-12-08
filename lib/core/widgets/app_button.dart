@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Вид [AppButton].
@@ -44,10 +47,10 @@ class AppButton extends StatelessWidget {
   /// `true` — во всю ширину; `false` — по ширине подписи (кнопка в строке).
   final bool expand;
 
-  static const double defaultHeight = 56;
+  static const double defaultHeight = AppDimens.buttonHeight;
 
   /// Кнопки внутри карточек (блок дня, лист упражнения).
-  static const double compactHeight = 44;
+  static const double compactHeight = AppDimens.buttonHeightCompact;
 
   @override
   Widget build(BuildContext context) {
@@ -65,10 +68,8 @@ class AppButton extends StatelessWidget {
       label,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(
         color: color,
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
       ),
     );
 
@@ -78,13 +79,13 @@ class AppButton extends StatelessWidget {
       children: [
         if (isLoading) ...[
           SizedBox.square(
-            dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, color: color),
+            dimension: AppDimens.iconMd,
+            child: CircularProgressIndicator(strokeWidth: AppDimens.borderThick, color: color),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.sm),
         ] else if (icon != null) ...[
           IconTheme.merge(data: IconThemeData(color: color), child: icon),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.sm),
         ],
         // По ширине подписи ширина не ограничена: `Flexible` здесь нельзя.
         if (expand) Flexible(child: text) else text,
@@ -95,7 +96,7 @@ class AppButton extends StatelessWidget {
       button: true,
       enabled: enabled,
       child: Opacity(
-        opacity: onPressed == null && !isLoading ? 0.45 : 1,
+        opacity: onPressed == null && !isLoading ? AppOpacity.disabled : 1,
         // Без LayoutBuilder: кнопка стоит и в `SliverFillRemaining`, который
         // спрашивает внутреннюю высоту. Ширину задаёт содержимое во всю ширину.
         child: GlassButton.custom(
@@ -110,7 +111,7 @@ class AppButton extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: switch (variant) {
-                AppButtonVariant.glass => tokens.card.withValues(alpha: 0.35),
+                AppButtonVariant.glass => tokens.card.withValues(alpha: AppOpacity.strong),
                 AppButtonVariant.primary => tokens.primary,
                 AppButtonVariant.arena => null,
               },
@@ -128,7 +129,7 @@ class AppButton extends StatelessWidget {
               child: expand
                   ? content
                   : Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                       child: content,
                     ),
             ),

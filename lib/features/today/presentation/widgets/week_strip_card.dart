@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -75,7 +77,7 @@ class _WeekStripCardState extends State<WeekStripCard> {
                       Text(range, style: textTheme.titleSmall),
                       if (state.status == LoadStatus.loading &&
                           state.weekCompletions == 0)
-                        const SkeletonBox(width: 120, height: 22)
+                        const SkeletonBox(width: AppDimens.skeletonWidthSm, height: AppDimens.skeletonTitle)
                       else if (state.status == LoadStatus.failure)
                         Text(
                           l10n.todayWeekError,
@@ -90,7 +92,7 @@ class _WeekStripCardState extends State<WeekStripCard> {
                             vertical: AppSpacing.xs,
                           ),
                           decoration: BoxDecoration(
-                            color: context.themeExt.brand.success.withValues(alpha: 0.16),
+                            color: context.themeExt.brand.success.withValues(alpha: AppOpacity.soft),
                             borderRadius: BorderRadius.circular(AppRadii.xl3),
                           ),
                           child: Text(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -156,7 +157,7 @@ class ExerciseSheet extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          TrainerAvatar(name: trainer, size: 26),
+                          TrainerAvatar(name: trainer, size: AppDimens.avatarSm),
                           const SizedBox(width: AppSpacing.sm),
                           Text(
                             l10n.exerciseTrainerInstruction,

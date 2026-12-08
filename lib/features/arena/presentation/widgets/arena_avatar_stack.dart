@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_avatar.dart';
 
@@ -37,7 +38,7 @@ class ArenaAvatarStack extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: ext.muted,
-                  border: Border.all(color: ext.background, width: 2),
+                  border: Border.all(color: ext.background, width: AppDimens.borderThick),
                 ),
                 child: Text(
                   '+$extra',

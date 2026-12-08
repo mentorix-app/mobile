@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -70,7 +71,11 @@ class ArenaBoardCard extends StatelessWidget {
       _ => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.lock_outline, size: 16, color: ext.mutedForeground),
+          Icon(
+            Icons.lock_outline,
+            size: AppDimens.iconSm,
+            color: ext.mutedForeground,
+          ),
           const SizedBox(width: AppSpacing.xs),
           Text(
             l10n.arenaSubmittedOf(s.submittedCount, s.participantsCount),
@@ -106,7 +111,7 @@ class ArenaBoardCard extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: AppDimens.gapMicro),
                           Text(
                             subtitle,
                             style: text.bodySmall?.copyWith(
@@ -122,7 +127,7 @@ class ArenaBoardCard extends StatelessWidget {
                 ),
                 if (open && !hidden && s.top.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.md),
-                  Divider(height: 1, color: ext.border),
+                  Divider(height: AppDimens.hairline, color: ext.border),
                   const SizedBox(height: AppSpacing.sm),
                   ArenaTopThreeRow(top: s.top, scoreType: s.scoreType),
                 ],

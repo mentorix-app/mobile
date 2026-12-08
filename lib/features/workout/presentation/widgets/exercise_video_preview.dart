@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
@@ -50,8 +52,10 @@ class ExerciseVideoPreview extends StatelessWidget {
                   Center(
                     child: Icon(
                       Icons.play_circle_fill,
-                      size: 56,
-                      color: tokens.foreground.withValues(alpha: 0.9),
+                      size: AppDimens.iconPlay,
+                      color: tokens.foreground.withValues(
+                        alpha: AppOpacity.overlay,
+                      ),
                     ),
                   ),
                 ],

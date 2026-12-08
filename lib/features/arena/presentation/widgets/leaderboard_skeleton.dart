@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
@@ -16,17 +17,23 @@ class LeaderboardSkeleton extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           sliver: SliverList.list(
             children: const [
-              SkeletonBox(width: 160, height: 28),
+              SkeletonBox(
+                width: AppDimens.skeletonWidthMd,
+                height: AppDimens.skeletonTitle,
+              ),
               SizedBox(height: AppSpacing.sm),
-              SkeletonBox(width: 220, height: 14),
+              SkeletonBox(
+                width: AppDimens.skeletonWidthLg,
+                height: AppDimens.skeletonLine,
+              ),
               SizedBox(height: AppSpacing.xl),
-              SkeletonBox(height: 180, radius: AppRadii.xl),
+              SkeletonBox(height: AppDimens.skeletonHero, radius: AppRadii.xl),
               SizedBox(height: AppSpacing.lg),
-              SkeletonBox(height: 48),
+              SkeletonBox(height: AppDimens.skeletonRow),
               SizedBox(height: AppSpacing.sm),
-              SkeletonBox(height: 48),
+              SkeletonBox(height: AppDimens.skeletonRow),
               SizedBox(height: AppSpacing.sm),
-              SkeletonBox(height: 48),
+              SkeletonBox(height: AppDimens.skeletonRow),
             ],
           ),
         ),

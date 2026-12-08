@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
@@ -60,7 +61,10 @@ class StickerEmojiRow extends StatelessWidget {
                     width: isSelected ? 2 : 1,
                   ),
                 ),
-                child: Text(icon.emoji, style: const TextStyle(fontSize: 22)),
+                child: Text(
+                  icon.emoji,
+                  style: const TextStyle(fontSize: AppDimens.emojiLg),
+                ),
               ),
             ),
           );

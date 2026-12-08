@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -33,7 +34,7 @@ class LastReplyCard extends StatelessWidget {
           return switch (state.status) {
             LoadStatus.loading => const Padding(
               padding: EdgeInsets.only(top: AppSpacing.md),
-              child: SkeletonBox(height: 96, radius: AppRadii.xl),
+              child: SkeletonBox(height: AppDimens.skeletonCard, radius: AppRadii.xl),
             ),
             LoadStatus.failure => Padding(
               padding: const EdgeInsets.only(top: AppSpacing.md),

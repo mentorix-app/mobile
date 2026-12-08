@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -48,7 +50,7 @@ class ArenaBlockCard extends StatelessWidget {
             leading: [
               ProgramTag(
                 label: l10n.dayArenaChip,
-                background: palette.success.withValues(alpha: 0.16),
+                background: palette.success.withValues(alpha: AppOpacity.soft),
                 foreground: palette.successText,
               ),
             ],
@@ -73,7 +75,7 @@ class ArenaBlockCard extends StatelessWidget {
           ],
           if (status != null || onOpenTimer != null || onSubmit != null) ...[
             const SizedBox(height: AppSpacing.md),
-            Divider(height: 1, color: tokens.border),
+            Divider(height: AppDimens.hairline, color: tokens.border),
           ],
           if (status != null) ...[
             const SizedBox(height: AppSpacing.md),

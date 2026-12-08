@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
@@ -26,7 +27,9 @@ class ArenaGradientFrame extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Padding(
-        padding: EdgeInsets.all(active ? 1.5 : 1),
+        padding: EdgeInsets.all(
+          active ? AppDimens.borderEmphasis : AppDimens.hairline,
+        ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: ext.card,

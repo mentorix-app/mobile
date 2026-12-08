@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Круглая кнопка-иконка на стекле (`GlassIconButton`). [semanticLabel]
@@ -40,9 +41,11 @@ class AppGlassIconButton extends StatelessWidget {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                color: tint.withValues(alpha: 0.14),
+                color: tint.withValues(alpha: AppOpacity.subtle),
                 shape: BoxShape.circle,
-                border: Border.all(color: tint.withValues(alpha: 0.35)),
+                border: Border.all(
+                  color: tint.withValues(alpha: AppOpacity.strong),
+                ),
               ),
               child: glyph,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
@@ -69,7 +70,7 @@ class ReminderTimePicker extends StatelessWidget {
         if (uses12Hour) ...[
           const SizedBox(width: AppSpacing.lg),
           SizedBox(
-            width: 96,
+            width: AppDimens.timeColumnWidth,
             child: AppSegmentedControl<bool>(
               options: [
                 (l10n.remindersTimeAm, true),

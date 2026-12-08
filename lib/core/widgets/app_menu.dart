@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Пункт [AppMenu].
@@ -58,7 +59,11 @@ class AppMenu<T> extends StatelessWidget {
             isDestructive: option.destructive,
             semanticsSelected: option.value == selected,
             trailing: option.value == selected
-                ? Icon(Icons.check_rounded, size: 18, color: tokens.foreground)
+                ? Icon(
+                    Icons.check_rounded,
+                    size: AppDimens.iconMd,
+                    color: tokens.foreground,
+                  )
                 : null,
             onTap: () {
               HapticFeedback.selectionClick();

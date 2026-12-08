@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
@@ -60,7 +61,7 @@ class DayCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      color: isNext ? palette.sky.withValues(alpha: 0.08) : null,
+      color: isNext ? palette.sky.withValues(alpha: AppOpacity.faint) : null,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

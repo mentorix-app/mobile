@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
@@ -41,7 +43,7 @@ class BigSticker extends StatelessWidget {
         borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: context.themeExt.brand.stickerInk.withValues(alpha: 0.22),
+            color: context.themeExt.brand.stickerInk.withValues(alpha: AppOpacity.medium),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -75,7 +77,7 @@ class BigSticker extends StatelessWidget {
                         icon.emoji,
                         style: const TextStyle(
                           fontSize: StickerMetrics.emojiSize,
-                          height: 1.1,
+                          height: AppDimens.lineHeightTight,
                         ),
                       ),
                     ),
@@ -93,7 +95,7 @@ class BigSticker extends StatelessWidget {
                                 caption!,
                                 style: textTheme.labelMedium?.copyWith(
                                   color: context.themeExt.brand.stickerInk.withValues(
-                                    alpha: 0.7,
+                                    alpha: AppOpacity.secondary,
                                   ),
                                 ),
                               ),
@@ -113,7 +115,7 @@ class BigSticker extends StatelessWidget {
                 child: CustomPaint(
                   painter: StickerFoldPainter(
                     color: fill,
-                    shade: context.themeExt.brand.stickerInk.withValues(alpha: 0.18),
+                    shade: context.themeExt.brand.stickerInk.withValues(alpha: AppOpacity.soft),
                   ),
                 ),
               ),

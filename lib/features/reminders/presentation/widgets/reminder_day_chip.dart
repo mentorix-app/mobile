@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// День недели напоминания — стеклянная кнопка, как `ProfileDayChip` Addicted
@@ -35,19 +38,19 @@ class ReminderDayChip extends StatelessWidget {
           },
           label: semanticLabel,
           width: constraints.maxWidth,
-          height: 44,
-          shape: const LiquidRoundedSuperellipse(borderRadius: 12),
+          height: AppDimens.buttonHeightCompact,
+          shape: const LiquidRoundedSuperellipse(borderRadius: AppRadii.xl),
           useOwnLayer: true,
           quality: GlassQuality.premium,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 2),
+            padding: const EdgeInsets.symmetric(horizontal: AppDimens.gapMicro),
             decoration: BoxDecoration(
               color: selected
-                  ? tokens.primary.withValues(alpha: 0.18)
+                  ? tokens.primary.withValues(alpha: AppOpacity.soft)
                   : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadii.xl),
               border: Border.all(
                 color: selected ? tokens.primary : tokens.border,
               ),

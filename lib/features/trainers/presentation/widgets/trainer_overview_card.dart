@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -86,8 +87,8 @@ class TrainerOverviewCard extends StatelessWidget {
                           const Padding(
                             padding: EdgeInsets.only(top: AppSpacing.xs),
                             child: SkeletonBox(
-                              height: 12,
-                              width: 120,
+                              height: AppDimens.skeletonLine,
+                              width: AppDimens.skeletonWidthSm,
                               radius: AppRadii.sm,
                             ),
                           ),

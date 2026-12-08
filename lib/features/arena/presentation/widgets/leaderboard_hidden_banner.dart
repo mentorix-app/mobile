@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -27,8 +28,10 @@ class LeaderboardHiddenBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: ext.destructive.withValues(alpha: 0.08),
-        border: Border.all(color: ext.destructive.withValues(alpha: 0.4)),
+        color: ext.destructive.withValues(alpha: AppOpacity.faint),
+        border: Border.all(
+          color: ext.destructive.withValues(alpha: AppOpacity.strong),
+        ),
         borderRadius: BorderRadius.circular(AppRadii.xl),
       ),
       child: Row(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
@@ -54,7 +55,9 @@ class ExerciseThumb extends StatelessWidget {
                     child: Icon(
                       Icons.play_circle_fill,
                       size: size * 0.5,
-                      color: tokens.foreground.withValues(alpha: 0.85),
+                      color: tokens.foreground.withValues(
+                        alpha: AppOpacity.overlay,
+                      ),
                     ),
                   ),
               ],

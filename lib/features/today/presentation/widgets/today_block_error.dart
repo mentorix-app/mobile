@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -36,7 +37,7 @@ class TodayBlockError extends StatelessWidget {
               AppButton(
                 label: l10n.retryAction,
                 onPressed: onRetry,
-                height: 40,
+                height: AppDimens.buttonHeightSm,
                 expand: false,
               ),
             ],

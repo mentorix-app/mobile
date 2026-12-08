@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
@@ -18,8 +19,14 @@ class ArenaListSkeleton extends StatelessWidget {
             itemCount: 5,
             separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
             itemBuilder: (_, i) => i == 0
-                ? const SkeletonBox(height: 36, radius: AppRadii.xl4)
-                : const SkeletonBox(height: 112, radius: AppRadii.xl),
+                ? const SkeletonBox(
+                    height: AppDimens.skeletonChip,
+                    radius: AppRadii.xl4,
+                  )
+                : const SkeletonBox(
+                    height: AppDimens.skeletonCardLg,
+                    radius: AppRadii.xl,
+                  ),
           ),
         ),
       ],

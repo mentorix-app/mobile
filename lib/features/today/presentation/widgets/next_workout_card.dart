@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -22,7 +24,7 @@ class NextWorkoutCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final ink = context.themeExt.brand.onBrand;
-    final muted = ink.withValues(alpha: 0.75);
+    final muted = ink.withValues(alpha: AppOpacity.secondary);
     final program = localizedName(
       name: item.programName,
       nameRu: item.programNameRu,
@@ -94,7 +96,7 @@ class NextWorkoutCard extends StatelessWidget {
                       vertical: AppSpacing.xs,
                     ),
                     decoration: BoxDecoration(
-                      color: ink.withValues(alpha: 0.12),
+                      color: ink.withValues(alpha: AppOpacity.subtle),
                       borderRadius: BorderRadius.circular(AppRadii.xl3),
                     ),
                     child: Text(
@@ -117,7 +119,7 @@ class NextWorkoutCard extends StatelessWidget {
                     )
                   : CalendarNavigation.openProgram(context, item.trainerId),
               foregroundColor: ink,
-              height: 48,
+              height: AppDimens.buttonHeightMd,
             ),
         ],
       ),

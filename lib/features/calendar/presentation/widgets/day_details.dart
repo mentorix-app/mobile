@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
@@ -63,7 +65,7 @@ class DayDetails extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (status == LoadStatus.loading && completions.isEmpty)
-          const SkeletonBox(height: 120, radius: 14)
+          const SkeletonBox(height: AppDimens.skeletonCardLg, radius: AppRadii.xl)
         else if (status == LoadStatus.failure && failure != null)
           TodayBlockError(message: failure!.message(l10n), onRetry: onRetry)
         else if (completions.isEmpty)

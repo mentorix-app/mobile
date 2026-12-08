@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Сегменты на стекле (`GlassSegmentedControl`): «Тренировки / Здоровье» и т.п.
@@ -23,9 +24,9 @@ class AppSegmentedControl<T> extends StatelessWidget {
     final tokens = context.themeExt;
     final index = options.indexWhere((option) => option.$2 == selected);
     final chosen = index >= 0;
-    final unselectedStyle = TextStyle(
+    final textStyle = Theme.of(context).textTheme.bodySmall;
+    final unselectedStyle = textStyle?.copyWith(
       color: tokens.mutedForeground,
-      fontSize: 14,
       fontWeight: FontWeight.w600,
     );
 
@@ -35,7 +36,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
       key: ValueKey([for (final (label, _) in options) label].join('\u0000')),
       useOwnLayer: true,
       quality: GlassQuality.premium,
-      height: 44,
+      height: AppDimens.buttonHeightCompact,
       selectedIndex: chosen ? index : 0,
       indicatorColor: chosen ? null : Colors.transparent,
       onSegmentSelected: (i) {
@@ -43,9 +44,8 @@ class AppSegmentedControl<T> extends StatelessWidget {
         onSelected(options[i].$2);
       },
       selectedTextStyle: chosen
-          ? TextStyle(
+          ? textStyle?.copyWith(
               color: tokens.foreground,
-              fontSize: 14,
               fontWeight: FontWeight.w700,
             )
           : unselectedStyle,

@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -32,7 +33,9 @@ class NotificationChannelCard extends StatelessWidget {
     final tokens = context.themeExt;
     final textTheme = Theme.of(context).textTheme;
     final channel = this.channel;
-    if (channel == null) return const SkeletonBox(height: 88);
+    if (channel == null) {
+      return const SkeletonBox(height: AppDimens.skeletonCard);
+    }
 
     final title = switch (channel) {
       NotificationChannel.push => l10n.remindersChannelPush,

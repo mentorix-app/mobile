@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -65,7 +66,7 @@ class RankRevealScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const Spacer(),
-                  if (podium) ArenaMedal(rank: rank, size: 72),
+                  if (podium) ArenaMedal(rank: rank, size: AppDimens.medalLg),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
                     l10n.arenaRevealPlace(b.title).toUpperCase(),

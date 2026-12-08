@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -176,7 +177,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                         if (!state.isBusy) _confirmDelete(cubit);
                       },
                       foregroundColor: tokens.destructive,
-                      height: 50,
+                      height: AppDimens.buttonHeightMd,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
@@ -191,7 +192,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                         onPressed: enabled
                             ? () => cubit.save(_controller.text)
                             : null,
-                        height: 50,
+                        height: AppDimens.buttonHeightMd,
                       );
                     },
                   ),

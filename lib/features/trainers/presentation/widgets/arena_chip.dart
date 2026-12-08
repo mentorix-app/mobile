@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -15,7 +16,7 @@ class ArenaChip extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: brand.success.withValues(alpha: 0.16),
+        color: brand.success.withValues(alpha: AppOpacity.soft),
         borderRadius: BorderRadius.circular(AppRadii.xl4),
       ),
       child: Padding(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Акцентная кнопка на стекле: стекло, подкрашенное [color] (по умолчанию
@@ -62,7 +64,7 @@ class AppAccentGlassButton extends StatelessWidget {
       child: SizedBox.expand(
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: tint.withValues(alpha: 0.18),
+            color: tint.withValues(alpha: AppOpacity.soft),
             borderRadius: BorderRadius.circular(height / 2),
           ),
           child: Padding(
@@ -73,7 +75,7 @@ class AppAccentGlassButton extends StatelessWidget {
                 if (isLoading) ...[
                   SizedBox.square(
                     dimension: iconSize - 4,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: ink),
+                    child: CircularProgressIndicator(strokeWidth: AppDimens.borderThick, color: ink),
                   ),
                   const SizedBox(width: _iconGap),
                 ] else if (icon != null) ...[

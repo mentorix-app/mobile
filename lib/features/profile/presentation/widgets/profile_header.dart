@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_user_avatar.dart';
@@ -32,7 +33,7 @@ class ProfileHeader extends StatelessWidget {
 
     return Column(
       children: [
-        AppUserAvatar(name: name, size: 72, ring: true),
+        AppUserAvatar(name: name, size: AppDimens.avatarLg, ring: true),
         const SizedBox(height: AppSpacing.md),
         Semantics(
           button: onEditName != null,
@@ -58,7 +59,7 @@ class ProfileHeader extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xs),
                     Icon(
                       Icons.edit_outlined,
-                      size: 18,
+                      size: AppDimens.iconMd,
                       color: tokens.mutedForeground,
                     ),
                   ],
@@ -73,7 +74,7 @@ class ProfileHeader extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.group_outlined, size: 14, color: tokens.mutedForeground),
+              Icon(Icons.group_outlined, size: AppDimens.iconXs, color: tokens.mutedForeground),
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(

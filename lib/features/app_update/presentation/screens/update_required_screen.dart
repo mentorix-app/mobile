@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -46,8 +47,8 @@ class UpdateRequiredScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadii.xl3),
                     child: SvgPicture.asset(
                       Assets.iconsMiniLogo,
-                      width: 96,
-                      height: 96,
+                      width: AppDimens.illustration,
+                      height: AppDimens.illustration,
                       excludeFromSemantics: true,
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
@@ -69,7 +70,7 @@ class MonthCalendarCard extends StatelessWidget {
                   ),
                 ),
                 Opacity(
-                  opacity: state.canGoNext ? 1 : 0.3,
+                  opacity: state.canGoNext ? 1 : AppOpacity.disabled,
                   child: IgnorePointer(
                     ignoring: !state.canGoNext,
                     child: AppGlassIconButton(

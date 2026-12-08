@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 
 /// Показ диалога на стекле (`GlassDialog`): затемнение, появление с лёгким
 /// масштабом; при «Уменьшении движения» — без анимации. Из Addicted Gym.
@@ -13,7 +14,9 @@ Future<T?> showAppDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Colors.black54,
+    barrierColor: Theme.of(
+      context,
+    ).colorScheme.scrim.withValues(alpha: AppOpacity.scrim),
     transitionDuration: reduced
         ? Duration.zero
         : const Duration(milliseconds: 260),

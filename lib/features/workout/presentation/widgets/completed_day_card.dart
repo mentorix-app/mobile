@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/completion_time_format.dart';
@@ -27,7 +29,7 @@ class CompletedDayCard extends StatelessWidget {
         borderRadius:
             (Theme.of(context).cardTheme.shape as RoundedRectangleBorder?)?.borderRadius ??
             BorderRadius.zero,
-        side: BorderSide(color: palette.success.withValues(alpha: 0.45)),
+        side: BorderSide(color: palette.success.withValues(alpha: AppOpacity.strong)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -36,7 +38,7 @@ class CompletedDayCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.check_circle, size: 20, color: palette.successText),
+                Icon(Icons.check_circle, size: AppDimens.iconLg, color: palette.successText),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(

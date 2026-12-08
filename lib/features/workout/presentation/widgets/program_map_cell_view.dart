@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/program_map.dart';
@@ -64,14 +66,14 @@ class ProgramMapCellView extends StatelessWidget {
     final (Color? fill, BoxBorder? border, String text, Color textColor) =
         switch (cell.kind) {
           ProgramMapCellKind.done => (
-            palette.success.withValues(alpha: 0.2),
+            palette.success.withValues(alpha: AppOpacity.medium),
             null,
             at == null ? '✓' : DateFormat.Md(l10n.localeName).format(at.toLocal()),
             palette.successText,
           ),
           ProgramMapCellKind.next => (
             null,
-            Border.all(color: palette.sky, width: 1.5),
+            Border.all(color: palette.sky, width: AppDimens.borderEmphasis),
             l10n.programMapNext,
             palette.skyText,
           ),
@@ -97,7 +99,7 @@ class ProgramMapCellView extends StatelessWidget {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(horizontal: AppDimens.gapMicro),
               child: Text(text, maxLines: 1, style: style?.copyWith(color: textColor)),
             ),
           ),
@@ -136,7 +138,7 @@ class ProgramMapCellView extends StatelessWidget {
                   top: -6,
                   end: -5,
                   child: ExcludeSemantics(
-                    child: Text(badge, style: style?.copyWith(height: 1)),
+                    child: Text(badge, style: style?.copyWith(height: AppDimens.lineHeightSolid)),
                   ),
                 ),
             ],

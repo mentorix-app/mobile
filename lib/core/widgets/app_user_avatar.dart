@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Круглый аватар: фото по [avatarUrl] или инициалы на `brand-navy` (C-05:
@@ -42,12 +43,12 @@ class AppUserAvatar extends StatelessWidget {
       color: brand.navy,
       child: Center(
         child: initials.isEmpty
-            ? Icon(Icons.person_rounded, color: Colors.white, size: size * 0.5)
+            ? Icon(Icons.person_rounded, color: brand.onBrand, size: size * 0.5)
             : Text(
                 initials,
                 maxLines: 1,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: brand.onBrand,
                   fontSize: size * 0.33,
                   fontWeight: FontWeight.w600,
                 ),
@@ -80,7 +81,10 @@ class AppUserAvatar extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: brand.arenaGradient,
               ),
-              child: Padding(padding: const EdgeInsets.all(3), child: circle),
+              child: Padding(
+                padding: const EdgeInsets.all(AppDimens.gapMicro),
+                child: circle,
+              ),
             )
           : circle,
     );

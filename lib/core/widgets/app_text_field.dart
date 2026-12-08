@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
@@ -63,7 +64,7 @@ class AppTextField extends StatelessWidget {
   final Iterable<String>? autofillHints;
   final FocusNode? focusNode;
 
-  static const double _radius = 28;
+  static const double _radius = AppDimens.fieldRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +78,10 @@ class AppTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(_radius),
           borderSide: side,
         );
-    final errorSide = BorderSide(color: tokens.destructive, width: 1.5);
+    final errorSide = BorderSide(
+      color: tokens.destructive,
+      width: AppDimens.borderEmphasis,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +138,10 @@ class AppTextField extends StatelessWidget {
               focusedBorder: border(
                 borderColor == null
                     ? BorderSide.none
-                    : BorderSide(color: borderColor, width: 1.5),
+                    : BorderSide(
+                        color: borderColor,
+                        width: AppDimens.borderEmphasis,
+                      ),
               ),
               errorBorder: border(errorSide),
               focusedErrorBorder: border(errorSide),
@@ -142,9 +149,11 @@ class AppTextField extends StatelessWidget {
           ),
         ),
         if (errorText case final error?) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.xs),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.fieldPaddingH,
+            ),
             child: Text(
               error,
               style: textTheme.bodySmall?.copyWith(color: tokens.destructive),

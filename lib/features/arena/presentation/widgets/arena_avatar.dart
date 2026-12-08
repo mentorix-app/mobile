@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Аватар атлета в Арене: инициалы в кружке. [name] `null` — нейтральный
@@ -38,7 +39,7 @@ class ArenaAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: highlighted ? context.themeExt.brand.sky : ext.secondary,
-        border: Border.all(color: ext.background, width: 2),
+        border: Border.all(color: ext.background, width: AppDimens.borderThick),
       ),
       child: Text(
         text,

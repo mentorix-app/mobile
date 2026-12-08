@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Карточка-группа строк (`AppMenuItem`) с тонкими разделителями, как
@@ -19,7 +20,12 @@ class AppMenuGroup extends StatelessWidget {
         children: [
           for (final (index, child) in children.indexed) ...[
             if (index > 0)
-              Divider(height: 1, thickness: 1, indent: 58, color: tokens.border),
+              Divider(
+                height: AppDimens.hairline,
+                thickness: AppDimens.hairline,
+                indent: AppDimens.menuDividerIndent,
+                color: tokens.border,
+              ),
             child,
           ],
         ],

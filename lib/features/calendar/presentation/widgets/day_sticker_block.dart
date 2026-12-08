@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -39,7 +41,10 @@ class DayStickerBlock extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (status == LoadStatus.loading && sticker == null)
-          const SkeletonBox(height: 72, radius: 20)
+          const SkeletonBox(
+            height: AppDimens.skeletonCardSm,
+            radius: AppRadii.xl2,
+          )
         else if (sticker != null)
           Semantics(
             button: true,
@@ -59,7 +64,7 @@ class DayStickerBlock extends StatelessWidget {
           AppButton(
             label: '✨ ${l10n.stickerAdd}',
             onPressed: onEdit,
-            height: 50,
+            height: AppDimens.buttonHeightMd,
           ),
       ],
     );

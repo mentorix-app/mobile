@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
@@ -38,14 +39,14 @@ class StickerColorRow extends StatelessWidget {
                   HapticFeedback.selectionClick();
                   onSelected(color);
                 },
-                radius: 26,
+                radius: AppDimens.stickerSwatchInkRadius,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
                   child: Center(
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 160),
-                      width: 40,
-                      height: 40,
+                      width: AppDimens.stickerSwatch,
+                      height: AppDimens.stickerSwatch,
                       decoration: BoxDecoration(
                         color: context.themeExt.brand.sticker(color),
                         shape: BoxShape.circle,

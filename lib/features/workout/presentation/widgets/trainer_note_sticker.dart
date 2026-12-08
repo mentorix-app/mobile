@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
@@ -51,7 +53,10 @@ class TrainerNoteSticker extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: brand.stickerTrainer,
-                  border: Border.all(color: brand.stickerOutline, width: 4),
+                  border: Border.all(
+                    color: brand.stickerOutline,
+                    width: AppDimens.stickerOutline,
+                  ),
                   borderRadius: BorderRadius.circular(radius),
                 ),
                 padding: const EdgeInsets.fromLTRB(
@@ -73,7 +78,9 @@ class TrainerNoteSticker extends StatelessWidget {
                             l10n.dayTrainerNoteCaption(name),
                             style: textTheme.labelSmall?.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: ink.withValues(alpha: 0.6),
+                              color: ink.withValues(
+                                alpha: AppOpacity.secondary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),

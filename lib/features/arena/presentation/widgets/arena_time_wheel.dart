@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -39,7 +40,7 @@ class ArenaTimeWheel extends StatelessWidget {
               itemExtent: _extent,
               onSelectedItemChanged: (_) => HapticFeedback.selectionClick(),
               selectionOverlay: CupertinoPickerDefaultSelectionOverlay(
-                background: ext.muted.withValues(alpha: 0.5),
+                background: ext.muted.withValues(alpha: AppOpacity.half),
               ),
               childCount: count,
               itemBuilder: (_, i) =>

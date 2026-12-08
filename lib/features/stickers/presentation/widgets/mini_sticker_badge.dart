@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_metrics.dart';
@@ -24,7 +26,9 @@ class MiniStickerBadge extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: context.themeExt.brand.stickerInk.withValues(alpha: 0.25),
+              color: context.themeExt.brand.stickerInk.withValues(
+                alpha: AppOpacity.medium,
+              ),
               blurRadius: 3,
               offset: const Offset(0, 1),
             ),
@@ -34,7 +38,7 @@ class MiniStickerBadge extends StatelessWidget {
           icon.emoji,
           style: const TextStyle(
             fontSize: StickerMetrics.miniEmojiSize,
-            height: 1,
+            height: AppDimens.lineHeightSolid,
           ),
         ),
       ),

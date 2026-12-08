@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -44,7 +45,7 @@ class BlockCard extends StatelessWidget {
             ],
             for (final exercise in block.exercises) ...[
               const SizedBox(height: AppSpacing.lg),
-              Divider(height: 1, color: tokens.border),
+              Divider(height: AppDimens.hairline, color: tokens.border),
               const SizedBox(height: AppSpacing.lg),
               ExerciseTile(
                 key: ValueKey(exercise.id),

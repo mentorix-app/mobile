@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Аватар тренера без фото: инициалы на `brand-navy` (раздел 5 спеки). Фото
@@ -28,7 +29,7 @@ class TrainerAvatar extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Padding(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.all(AppSpacing.xs),
             child: Text(
               initials(name),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(

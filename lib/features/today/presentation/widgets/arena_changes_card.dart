@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/today/domain/entities/arena_change.dart';
@@ -50,7 +51,7 @@ class ArenaChangesCard extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            const Text('🏆', style: TextStyle(fontSize: 18)),
+                            const Text('🏆', style: TextStyle(fontSize: AppDimens.emojiMd)),
                             const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Column(

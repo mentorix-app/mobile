@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:intl/intl.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
 import 'package:mentorix_app/features/calendar/presentation/calendar_navigation.dart';
@@ -72,7 +73,7 @@ class DaySheetBody extends StatelessWidget {
                             ? TodayBlockError(
                                 message: state.failure!.message(l10n),
                               )
-                            : const SkeletonBox(height: 160))
+                            : const SkeletonBox(height: AppDimens.skeletonHero))
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

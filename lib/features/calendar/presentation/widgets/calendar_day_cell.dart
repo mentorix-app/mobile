@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
@@ -44,7 +46,9 @@ class CalendarDayCell extends StatelessWidget {
       fill = tokens.foreground;
       ink = tokens.background;
     } else if (done) {
-      fill = context.themeExt.brand.success.withValues(alpha: 0.2);
+      fill = context.themeExt.brand.success.withValues(
+        alpha: AppOpacity.medium,
+      );
       ink = context.themeExt.brand.successText;
     } else {
       fill = Colors.transparent;
@@ -72,14 +76,17 @@ class CalendarDayCell extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: AppDimens.calendarDayCell,
+                height: AppDimens.calendarDayCell,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: fill,
                   borderRadius: BorderRadius.circular(AppRadii.md),
                   border: isSelected && !isToday
-                      ? Border.all(color: tokens.ring, width: 1.5)
+                      ? Border.all(
+                          color: tokens.ring,
+                          width: AppDimens.borderEmphasis,
+                        )
                       : null,
                 ),
                 child: Text(
@@ -104,12 +111,17 @@ class CalendarDayCell extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (arena)
-                        const Text('🏆', style: TextStyle(fontSize: 9)),
+                        const Text(
+                          '🏆',
+                          style: TextStyle(fontSize: AppDimens.emojiXs),
+                        ),
                       if (awaiting)
                         Container(
-                          width: 6,
-                          height: 6,
-                          margin: const EdgeInsets.only(left: 2),
+                          width: AppDimens.dot,
+                          height: AppDimens.dot,
+                          margin: const EdgeInsets.only(
+                            left: AppDimens.gapMicro,
+                          ),
                           decoration: BoxDecoration(
                             color: context.themeExt.brand.medalGold,
                             shape: BoxShape.circle,

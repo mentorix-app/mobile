@@ -1,4 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Текст диалога на стекле и необязательный виджет под ним в прокручиваемой
 /// области не выше половины экрана. Стиль текста — как у `GlassDialog.message`.
@@ -24,10 +26,9 @@ class AppDialogScrollBody extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                height: 1.4,
-                color: CupertinoColors.secondaryLabel.resolveFrom(context),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                height: AppDimens.lineHeightRelaxed,
+                color: context.themeExt.mutedForeground,
               ),
             ),
             ?body,

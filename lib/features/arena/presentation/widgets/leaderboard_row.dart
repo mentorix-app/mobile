@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -33,7 +35,7 @@ class LeaderboardRow extends StatelessWidget {
     final sky = context.themeExt.brand.skyText;
     final me = entry.isMe;
     return Material(
-      color: me ? context.themeExt.brand.sky.withValues(alpha: 0.12) : Colors.transparent,
+      color: me ? context.themeExt.brand.sky.withValues(alpha: AppOpacity.subtle) : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadii.lg),
       child: InkWell(
         onTap: onTap,
@@ -68,7 +70,7 @@ class LeaderboardRow extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  width: 48,
+                  width: AppDimens.rankColumnWidth,
                   child: entry.reactionsCount > 0
                       ? Text(
                           '🔥 ${entry.reactionsCount}',

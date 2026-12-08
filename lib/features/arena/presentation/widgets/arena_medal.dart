@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
 /// Кружок с местом: золото, серебро, бронза для 1–3, остальные — `muted`.
@@ -22,7 +23,7 @@ class ArenaMedal extends StatelessWidget {
       ),
       child: FittedBox(
         child: Padding(
-          padding: const EdgeInsets.all(2),
+          padding: const EdgeInsets.all(AppDimens.gapMicro),
           child: Text(
             '$rank',
             style: TextStyle(

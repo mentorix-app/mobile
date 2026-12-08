@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -22,7 +23,7 @@ class AddTrainerButton extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         foregroundColor: tokens.mutedForeground,
         minimumSize: const Size.fromHeight(48),
-        side: BorderSide(color: tokens.border, width: 1.5),
+        side: BorderSide(color: tokens.border, width: AppDimens.borderEmphasis),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.xl),
         ),

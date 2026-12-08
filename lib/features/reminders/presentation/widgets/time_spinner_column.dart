@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -41,7 +42,7 @@ class TimeSpinnerColumn extends StatelessWidget {
             color: tokens.mutedForeground,
             
             onPressed: () => _tap(onIncrement),
-            size: 40,
+            size: AppDimens.iconSpinner,
             semanticLabel: l10n.remindersTimeIncrease,
           ),
           Text(
@@ -55,7 +56,7 @@ class TimeSpinnerColumn extends StatelessWidget {
             color: tokens.mutedForeground,
             
             onPressed: () => _tap(onDecrement),
-            size: 40,
+            size: AppDimens.iconSpinner,
             semanticLabel: l10n.remindersTimeDecrease,
           ),
         ],

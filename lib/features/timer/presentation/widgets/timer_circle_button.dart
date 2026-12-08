@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
@@ -40,13 +42,13 @@ class TimerCircleButton extends StatelessWidget {
           quality: GlassQuality.premium,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: emphasized ? ext.primary : ext.secondary.withValues(alpha: 0.5),
+              color: emphasized ? ext.primary : ext.secondary.withValues(alpha: AppOpacity.half),
               shape: BoxShape.circle,
               border: Border.all(color: ext.border),
             ),
             child: Center(
               child: IconTheme(
-                data: IconThemeData(color: foreground, size: 30),
+                data: IconThemeData(color: foreground, size: AppDimens.iconXl),
                 child: DefaultTextStyle(
                   style: (textTheme.titleMedium ?? const TextStyle()).copyWith(
                     color: foreground,

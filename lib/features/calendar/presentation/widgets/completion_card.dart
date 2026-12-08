@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -87,8 +89,8 @@ class CompletionCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 8,
-                    height: 8,
+                    width: AppDimens.dotMd,
+                    height: AppDimens.dotMd,
                     decoration: BoxDecoration(
                       color: context.themeExt.brand.medalGold,
                       shape: BoxShape.circle,
@@ -108,10 +110,10 @@ class CompletionCard extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: context.themeExt.brand.sky.withValues(alpha: 0.12),
+                  color: context.themeExt.brand.sky.withValues(alpha: AppOpacity.subtle),
                   borderRadius: BorderRadius.circular(AppRadii.lg),
                   border: Border.all(
-                    color: context.themeExt.brand.sky.withValues(alpha: 0.3),
+                    color: context.themeExt.brand.sky.withValues(alpha: AppOpacity.strong),
                   ),
                 ),
                 child: Column(
@@ -150,7 +152,7 @@ class CompletionCard extends StatelessWidget {
                   label: l10n.calendarCompletionOpenDay,
                   onPressed: onOpenDay,
                   foregroundColor: context.themeExt.brand.skyText,
-                  height: 40,
+                  height: AppDimens.buttonHeightSm,
                   expand: false,
                 ),
               ),

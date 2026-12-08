@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -71,11 +72,13 @@ class AppMenuItem extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadii.md),
                   ),
                   child: SizedBox.square(
-                    dimension: 30,
+                    dimension: AppDimens.menuIconBox,
                     child: Icon(
                       icon,
-                      size: 18,
-                      color: accent == null ? tokens.foreground : Colors.white,
+                      size: AppDimens.iconMd,
+                      color: accent == null
+                          ? tokens.foreground
+                          : tokens.brand.onBrand,
                     ),
                   ),
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard_summary.dart';
@@ -31,7 +32,7 @@ class ArenaTopThreeRow extends StatelessWidget {
             child: i < top.length
                 ? Row(
                     children: [
-                      ArenaMedal(rank: top[i].rank, size: 18),
+                      ArenaMedal(rank: top[i].rank, size: AppDimens.medalSm),
                       const SizedBox(width: AppSpacing.xs),
                       Expanded(
                         child: Text(
