@@ -1237,6 +1237,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Soon'**
   String get profileValueSoon;
+
+  /// No description provided for @timerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get timerTitle;
+
+  /// No description provided for @timerModeForTime.
+  ///
+  /// In en, this message translates to:
+  /// **'For Time'**
+  String get timerModeForTime;
+
+  /// No description provided for @timerModeAmrap.
+  ///
+  /// In en, this message translates to:
+  /// **'AMRAP'**
+  String get timerModeAmrap;
+
+  /// No description provided for @timerModeEmom.
+  ///
+  /// In en, this message translates to:
+  /// **'EMOM'**
+  String get timerModeEmom;
+
+  /// No description provided for @timerModeIntervals.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals'**
+  String get timerModeIntervals;
+
+  /// No description provided for @timerModeStopwatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopwatch'**
+  String get timerModeStopwatch;
+
+  /// No description provided for @timerModeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest timer'**
+  String get timerModeRest;
+
+  /// No description provided for @timerCapParam.
+  ///
+  /// In en, this message translates to:
+  /// **'cap {time}'**
+  String timerCapParam(String time);
+
+  /// No description provided for @timerRoundsParam.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rounds'**
+  String timerRoundsParam(int count);
+
+  /// No description provided for @timerIntervalsParam.
+  ///
+  /// In en, this message translates to:
+  /// **'{work} work / {rest} rest'**
+  String timerIntervalsParam(String work, String rest);
+
+  /// No description provided for @timerPhaseGetReady.
+  ///
+  /// In en, this message translates to:
+  /// **'GET READY'**
+  String get timerPhaseGetReady;
+
+  /// No description provided for @timerPhaseElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'ELAPSED'**
+  String get timerPhaseElapsed;
+
+  /// No description provided for @timerPhaseRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'REMAINING'**
+  String get timerPhaseRemaining;
+
+  /// No description provided for @timerPhaseWork.
+  ///
+  /// In en, this message translates to:
+  /// **'WORK'**
+  String get timerPhaseWork;
+
+  /// No description provided for @timerPhaseRest.
+  ///
+  /// In en, this message translates to:
+  /// **'REST'**
+  String get timerPhaseRest;
+
+  /// No description provided for @timerPhaseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'DONE'**
+  String get timerPhaseDone;
+
+  /// No description provided for @timerPhaseCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME CAP'**
+  String get timerPhaseCapped;
+
+  /// No description provided for @timerUntilCap.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} to cap'**
+  String timerUntilCap(String time);
+
+  /// No description provided for @timerRoundOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} of {total}'**
+  String timerRoundOf(int round, int total);
+
+  /// No description provided for @timerRoundOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String timerRoundOpen(int round);
+
+  /// No description provided for @timerRoundChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get timerRoundChip;
+
+  /// No description provided for @timerRoundsChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get timerRoundsChip;
+
+  /// No description provided for @timerTapNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'tap — next round'**
+  String get timerTapNextRound;
+
+  /// No description provided for @timerTapAddRound.
+  ///
+  /// In en, this message translates to:
+  /// **'tap — +1 round'**
+  String get timerTapAddRound;
+
+  /// No description provided for @timerRoundCounterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for the next round, hold to undo'**
+  String get timerRoundCounterHint;
+
+  /// No description provided for @timerCountdownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown before start'**
+  String get timerCountdownLabel;
+
+  /// No description provided for @timerSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String timerSeconds(int seconds);
+
+  /// No description provided for @timerRestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest length'**
+  String get timerRestLabel;
+
+  /// No description provided for @timerRestCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get timerRestCustom;
+
+  /// No description provided for @timerRestLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter rest'**
+  String get timerRestLess;
+
+  /// No description provided for @timerRestMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer rest'**
+  String get timerRestMore;
+
+  /// No description provided for @timerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get timerStart;
+
+  /// No description provided for @timerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get timerPause;
+
+  /// No description provided for @timerResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get timerResume;
+
+  /// No description provided for @timerFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get timerFinish;
+
+  /// No description provided for @timerFinishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record time'**
+  String get timerFinishHint;
+
+  /// No description provided for @timerKeepAwakeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen stays on · sound and vibration on intervals'**
+  String get timerKeepAwakeNote;
+
+  /// No description provided for @timerSoundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound on'**
+  String get timerSoundOn;
+
+  /// No description provided for @timerSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound off'**
+  String get timerSoundOff;
+
+  /// No description provided for @timerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get timerClose;
+
+  /// No description provided for @timerInstructionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'COACH\'S INSTRUCTION'**
+  String get timerInstructionTitle;
+
+  /// No description provided for @timerExitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the timer?'**
+  String get timerExitTitle;
+
+  /// No description provided for @timerExitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The time will not be saved.'**
+  String get timerExitBody;
+
+  /// No description provided for @timerExitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get timerExitConfirm;
+
+  /// No description provided for @timerExitCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get timerExitCancel;
+
+  /// No description provided for @timerResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get timerResultTitle;
+
+  /// No description provided for @timerResultCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'CAP — time cap reached'**
+  String get timerResultCapped;
+
+  /// No description provided for @timerResultRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds: {count}'**
+  String timerResultRounds(int count);
+
+  /// No description provided for @timerResultSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to result'**
+  String get timerResultSave;
+
+  /// No description provided for @timerResultDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get timerResultDone;
+
+  /// No description provided for @timerAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get timerAgain;
+
+  /// No description provided for @timerNotifStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Go!'**
+  String get timerNotifStart;
+
+  /// No description provided for @timerNotifWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work — round {round}'**
+  String timerNotifWork(int round);
+
+  /// No description provided for @timerNotifMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Minute {round}'**
+  String timerNotifMinute(int round);
+
+  /// No description provided for @timerNotifRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get timerNotifRest;
+
+  /// No description provided for @timerNotifEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up'**
+  String get timerNotifEnd;
 }
 
 class _AppLocalizationsDelegate

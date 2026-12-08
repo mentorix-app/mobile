@@ -687,4 +687,193 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileValueSoon => 'Soon';
+
+  @override
+  String get timerTitle => 'Timer';
+
+  @override
+  String get timerModeForTime => 'For Time';
+
+  @override
+  String get timerModeAmrap => 'AMRAP';
+
+  @override
+  String get timerModeEmom => 'EMOM';
+
+  @override
+  String get timerModeIntervals => 'Intervals';
+
+  @override
+  String get timerModeStopwatch => 'Stopwatch';
+
+  @override
+  String get timerModeRest => 'Rest timer';
+
+  @override
+  String timerCapParam(String time) {
+    return 'cap $time';
+  }
+
+  @override
+  String timerRoundsParam(int count) {
+    return '$count rounds';
+  }
+
+  @override
+  String timerIntervalsParam(String work, String rest) {
+    return '$work work / $rest rest';
+  }
+
+  @override
+  String get timerPhaseGetReady => 'GET READY';
+
+  @override
+  String get timerPhaseElapsed => 'ELAPSED';
+
+  @override
+  String get timerPhaseRemaining => 'REMAINING';
+
+  @override
+  String get timerPhaseWork => 'WORK';
+
+  @override
+  String get timerPhaseRest => 'REST';
+
+  @override
+  String get timerPhaseDone => 'DONE';
+
+  @override
+  String get timerPhaseCapped => 'TIME CAP';
+
+  @override
+  String timerUntilCap(String time) {
+    return '$time to cap';
+  }
+
+  @override
+  String timerRoundOf(int round, int total) {
+    return 'Round $round of $total';
+  }
+
+  @override
+  String timerRoundOpen(int round) {
+    return 'Round $round';
+  }
+
+  @override
+  String get timerRoundChip => 'Round';
+
+  @override
+  String get timerRoundsChip => 'Rounds';
+
+  @override
+  String get timerTapNextRound => 'tap — next round';
+
+  @override
+  String get timerTapAddRound => 'tap — +1 round';
+
+  @override
+  String get timerRoundCounterHint => 'Tap for the next round, hold to undo';
+
+  @override
+  String get timerCountdownLabel => 'Countdown before start';
+
+  @override
+  String timerSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get timerRestLabel => 'Rest length';
+
+  @override
+  String get timerRestCustom => 'Custom';
+
+  @override
+  String get timerRestLess => 'Shorter rest';
+
+  @override
+  String get timerRestMore => 'Longer rest';
+
+  @override
+  String get timerStart => 'Start';
+
+  @override
+  String get timerPause => 'Pause';
+
+  @override
+  String get timerResume => 'Resume';
+
+  @override
+  String get timerFinish => 'Finish';
+
+  @override
+  String get timerFinishHint => 'Record time';
+
+  @override
+  String get timerKeepAwakeNote =>
+      'Screen stays on · sound and vibration on intervals';
+
+  @override
+  String get timerSoundOn => 'Sound on';
+
+  @override
+  String get timerSoundOff => 'Sound off';
+
+  @override
+  String get timerClose => 'Close';
+
+  @override
+  String get timerInstructionTitle => 'COACH\'S INSTRUCTION';
+
+  @override
+  String get timerExitTitle => 'Stop the timer?';
+
+  @override
+  String get timerExitBody => 'The time will not be saved.';
+
+  @override
+  String get timerExitConfirm => 'Stop';
+
+  @override
+  String get timerExitCancel => 'Keep going';
+
+  @override
+  String get timerResultTitle => 'Result';
+
+  @override
+  String get timerResultCapped => 'CAP — time cap reached';
+
+  @override
+  String timerResultRounds(int count) {
+    return 'Rounds: $count';
+  }
+
+  @override
+  String get timerResultSave => 'Add to result';
+
+  @override
+  String get timerResultDone => 'Done';
+
+  @override
+  String get timerAgain => 'Again';
+
+  @override
+  String get timerNotifStart => 'Go!';
+
+  @override
+  String timerNotifWork(int round) {
+    return 'Work — round $round';
+  }
+
+  @override
+  String timerNotifMinute(int round) {
+    return 'Minute $round';
+  }
+
+  @override
+  String get timerNotifRest => 'Rest';
+
+  @override
+  String get timerNotifEnd => 'Time\'s up';
 }
