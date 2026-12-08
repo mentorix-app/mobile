@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/completion_record.dart';
+import 'package:mentorix_app/features/workout/presentation/theme/program_palette.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/result_bubble.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_reply_bubble.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -11,10 +12,6 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 /// ответа» в календаре, R-10.4).
 class DayCompletionDetails extends StatelessWidget {
   const DayCompletionDetails({super.key, required this.record});
-
-  /// Жёлтая точка «ждёт ответа» — `medal-gold` из раздела 5 спеки.
-  /// TODO(shell): токен темы после слияния.
-  static const awaitingDot = Color(0xFFFACC15);
 
   final CompletionRecord record;
 
@@ -39,7 +36,7 @@ class DayCompletionDetails extends StatelessWidget {
                   dimension: AppSpacing.sm,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: awaitingDot,
+                      color: ProgramPalette.medalGold,
                       shape: BoxShape.circle,
                     ),
                   ),

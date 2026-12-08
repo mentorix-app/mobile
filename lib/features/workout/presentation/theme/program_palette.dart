@@ -39,6 +39,20 @@ class ProgramPalette {
   static const stickerNoteBackground = Color(0xFFF1F5F9);
   static const stickerInk = Color(0xFF1C1917);
 
+  /// Белая обводка стикера (4 px) и текст инициалов на `brand-navy`.
+  static const stickerBorder = Color(0xFFFFFFFF);
+  static const onNavy = Color(0xFFFFFFFF);
+
+  /// Тень стикера.
+  static const stickerShadow = Color(0x2E000000);
+
+  /// Загнутый уголок стикера: от тени к бумаге (концепт, `.stkw .fold`).
+  static const stickerFoldShade = Color(0xFFCFCAC6);
+  static const stickerFoldPaper = Color(0xFFF5F5F4);
+
+  /// `medal-gold`: жёлтая точка «ждёт ответа тренера» (R-10.4).
+  static const medalGold = Color(0xFFFACC15);
+
   /// Рамка и заливка заливок «сделано» / «далее» — без учёта темы.
   final Color sky;
 

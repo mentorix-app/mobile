@@ -36,7 +36,7 @@ class TrainerNoteSticker extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
+              color: ProgramPalette.stickerShadow,
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -50,7 +50,7 @@ class TrainerNoteSticker extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: ProgramPalette.stickerNoteBackground,
-                  border: Border.all(color: Colors.white, width: 4),
+                  border: Border.all(color: ProgramPalette.stickerBorder, width: 4),
                   borderRadius: BorderRadius.circular(radius),
                 ),
                 padding: const EdgeInsets.fromLTRB(
@@ -141,7 +141,7 @@ class StickerFoldPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.bottomRight,
           end: Alignment.topLeft,
-          colors: [Color(0xFFCFCAC6), Color(0xFFF5F5F4)],
+          colors: [ProgramPalette.stickerFoldShade, ProgramPalette.stickerFoldPaper],
         ).createShader(Offset.zero & size),
     );
   }

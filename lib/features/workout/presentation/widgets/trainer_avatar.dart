@@ -32,7 +32,7 @@ class TrainerAvatar extends StatelessWidget {
             child: Text(
               initials(name),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Colors.white,
+                color: ProgramPalette.onNavy,
                 fontWeight: FontWeight.w700,
               ),
             ),
