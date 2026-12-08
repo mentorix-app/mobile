@@ -596,4 +596,416 @@ class AppLocalizationsRu extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Неделя $week: $done из $total';
   }
+
+  @override
+  String get todayTitle => 'Сегодня';
+
+  @override
+  String todayWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String todayWeekWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count тренировки на неделе',
+      many: '$count тренировок на неделе',
+      few: '$count тренировки на неделе',
+      one: '$count тренировка на неделе',
+      zero: 'На неделе без тренировок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayWeekLegendWorkout => 'тренировка';
+
+  @override
+  String get todayWeekLegendSticker => 'стикер';
+
+  @override
+  String get todayWeekLegendTap => 'тап по дню — подробности';
+
+  @override
+  String get todayStickerHint => 'Нажми на день, чтобы приклеить стикер';
+
+  @override
+  String get todayWeekError => 'Не удалось загрузить неделю';
+
+  @override
+  String get todayWeekPrevious => 'Предыдущая неделя';
+
+  @override
+  String get todayWeekNext => 'Следующая неделя';
+
+  @override
+  String get todayMyStickerLabel => 'Мой стикер · сегодня';
+
+  @override
+  String get todayNextWorkoutLabel => 'Следующая тренировка';
+
+  @override
+  String todayNextWorkoutProgress(int done, int total) {
+    return '$done из $total';
+  }
+
+  @override
+  String todayNextWorkoutDay(int week, int day) {
+    return 'Неделя $week · День $day';
+  }
+
+  @override
+  String get todayNextWorkoutOpen => 'Открыть тренировку';
+
+  @override
+  String get todayNextWorkoutOpenProgram => 'Открыть программу';
+
+  @override
+  String get todayNextWorkoutNoProgram => 'Тренер ещё не назначил программу';
+
+  @override
+  String get todayNextWorkoutFinished =>
+      'Программа пройдена — тренер назначит следующую';
+
+  @override
+  String get todayNextWorkoutNoTrainer => 'Пока нет тренера';
+
+  @override
+  String get todayNextWorkoutNoTrainerBody =>
+      'Введите код тренера, чтобы получить программу';
+
+  @override
+  String get todayNextWorkoutEnterCode => 'Ввести код тренера';
+
+  @override
+  String get todayNextWorkoutError =>
+      'Не удалось загрузить следующую тренировку';
+
+  @override
+  String get todayHealthTitleIos => 'Подключить Apple Health';
+
+  @override
+  String get todayHealthTitleAndroid => 'Подключить Health Connect';
+
+  @override
+  String get todayHealthBody => 'Шаги, активные калории и сон — прямо здесь';
+
+  @override
+  String get todayHealthSoon => 'Скоро';
+
+  @override
+  String get todayArenaTitle => 'Арена · с прошлого раза';
+
+  @override
+  String get todayArenaAll => 'Все';
+
+  @override
+  String todayArenaRank(int rank, int total) {
+    return 'теперь #$rank из $total';
+  }
+
+  @override
+  String todayArenaReactions(int count) {
+    return '+$count 🔥';
+  }
+
+  @override
+  String get todayLastReplyTitle => 'Последний ответ тренера';
+
+  @override
+  String get todayLastReplyError => 'Не удалось загрузить ответы тренера';
+
+  @override
+  String get todayErrorNetwork => 'Нет сети. Проверьте интернет и повторите.';
+
+  @override
+  String get todayErrorServer => 'Сервис временно недоступен. Повторите позже.';
+
+  @override
+  String get todayErrorTooManyRequests =>
+      'Слишком много запросов. Подождите минуту и повторите.';
+
+  @override
+  String get todayErrorSession => 'Сессия истекла. Войдите снова.';
+
+  @override
+  String get todayErrorGeneric => 'Что-то пошло не так. Повторите.';
+
+  @override
+  String get calendarTitle => 'Календарь';
+
+  @override
+  String get calendarPrevMonth => 'Предыдущий месяц';
+
+  @override
+  String get calendarNextMonth => 'Следующий месяц';
+
+  @override
+  String get calendarLegendWorkout => 'тренировка';
+
+  @override
+  String get calendarLegendArena => 'Арена';
+
+  @override
+  String get calendarLegendAwaiting => 'ждёт ответа';
+
+  @override
+  String get calendarLegendSticker => 'мой стикер';
+
+  @override
+  String get calendarError => 'Не удалось загрузить календарь';
+
+  @override
+  String get calendarErrorNotFound => 'Эта отметка больше недоступна';
+
+  @override
+  String calendarDayWorkoutsA11y(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count тренировки',
+      many: '$count тренировок',
+      few: '$count тренировки',
+      one: '$count тренировка',
+      zero: 'без тренировок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarDayAwaitingA11y => 'ждёт ответа тренера';
+
+  @override
+  String get calendarDayTodayA11y => 'сегодня';
+
+  @override
+  String get calendarSheetMySticker => 'Мой стикер · видишь только ты';
+
+  @override
+  String get calendarSheetWorkouts => 'Тренировка · видит тренер';
+
+  @override
+  String get calendarSheetNoWorkouts => 'В этот день тренировок не отмечено';
+
+  @override
+  String calendarCompletionWeekDay(int week, int day) {
+    return 'Неделя $week · День $day';
+  }
+
+  @override
+  String get calendarCompletionYourReview => 'Твой отзыв';
+
+  @override
+  String get calendarCompletionAwaiting => 'Ждёт ответа тренера';
+
+  @override
+  String get calendarCompletionOpenDay => 'Открыть день';
+
+  @override
+  String calendarCompletionArenaRank(String title, int rank, int total) {
+    return '🏆 $title · #$rank из $total';
+  }
+
+  @override
+  String calendarCompletionArenaTitle(String title) {
+    return '🏆 $title';
+  }
+
+  @override
+  String get stickerAdd => 'Приклеить стикер';
+
+  @override
+  String stickerA11y(String text) {
+    return 'стикер: $text';
+  }
+
+  @override
+  String get stickerEditorHint => 'Планы, напоминания, своя активность…';
+
+  @override
+  String get stickerEditorDone => 'Готово';
+
+  @override
+  String get stickerEditorRemove => 'Отклеить';
+
+  @override
+  String get stickerEditorRemoveTitle => 'Отклеить стикер?';
+
+  @override
+  String get stickerEditorRemoveBody => 'Он пропадёт с недели и из календаря.';
+
+  @override
+  String get stickerEditorCancel => 'Отмена';
+
+  @override
+  String stickerEditorCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get stickerEditorIcons => 'Эмодзи';
+
+  @override
+  String get stickerEditorColors => 'Цвет';
+
+  @override
+  String get stickerColorYellow => 'Жёлтый';
+
+  @override
+  String get stickerColorLime => 'Салатовый';
+
+  @override
+  String get stickerColorSky => 'Голубой';
+
+  @override
+  String get stickerColorPink => 'Розовый';
+
+  @override
+  String get stickerColorViolet => 'Фиолетовый';
+
+  @override
+  String get stickerIconRun => 'Бег';
+
+  @override
+  String get stickerIconSwim => 'Плавание';
+
+  @override
+  String get stickerIconFootball => 'Футбол';
+
+  @override
+  String get stickerIconYoga => 'Йога';
+
+  @override
+  String get stickerIconBike => 'Велосипед';
+
+  @override
+  String get stickerIconGym => 'Зал';
+
+  @override
+  String get stickerIconHike => 'Поход';
+
+  @override
+  String get stickerIconBirthday => 'День рождения';
+
+  @override
+  String get stickerIconWeight => 'Взвешивание';
+
+  @override
+  String get stickerIconSleep => 'Сон';
+
+  @override
+  String get stickerIconTarget => 'Цель';
+
+  @override
+  String get stickerIconSparkles => 'Искры';
+
+  @override
+  String get stickerErrorOffline => 'Нет сети, стикер не сохранён';
+
+  @override
+  String get stickerErrorInvalid =>
+      'Стикер не сохранён: текст от 1 до 200 символов';
+
+  @override
+  String get stickerErrorGeneric => 'Не удалось сохранить стикер. Повторите.';
+
+  @override
+  String get remindersTitle => 'Уведомления';
+
+  @override
+  String get remindersChannelLabel => 'Куда приходят уведомления';
+
+  @override
+  String get remindersChannelPush => 'Push-уведомления';
+
+  @override
+  String get remindersChannelTelegram => 'В Telegram';
+
+  @override
+  String get remindersChannelNone => 'Никуда — привяжите Telegram';
+
+  @override
+  String get remindersChannelAndroidNone =>
+      'Привяжите Telegram, чтобы получать уведомления';
+
+  @override
+  String get remindersChannelPushOff => 'Push выключены в настройках iPhone';
+
+  @override
+  String get remindersChannelEnablePush => 'Включить push';
+
+  @override
+  String get remindersChannelLinkTelegram => 'Привязать Telegram';
+
+  @override
+  String get remindersCategoriesLabel => 'О чём сообщать';
+
+  @override
+  String get remindersCategoriesNote => 'Действует и для push, и для Telegram';
+
+  @override
+  String get remindersCategoryTrainerReplies => 'Ответы тренера';
+
+  @override
+  String get remindersCategoryProgramUpdates =>
+      'Новая или обновлённая программа';
+
+  @override
+  String get remindersCategoryLeaderboardNew => 'Новые комплексы Арены';
+
+  @override
+  String get remindersCategoryLeaderboardOvertaken => 'Тебя обогнали';
+
+  @override
+  String get remindersCategoryLeaderboardReactions => '🔥 на твои результаты';
+
+  @override
+  String get remindersWorkoutLabel => 'Напоминание о тренировке';
+
+  @override
+  String get remindersWorkoutSwitch => 'Напоминать о тренировке';
+
+  @override
+  String get remindersWorkoutNote =>
+      'Работает на этом телефоне. В программе нет дат — выбери дни, когда тренируешься.';
+
+  @override
+  String get remindersWorkoutDays => 'Дни';
+
+  @override
+  String get remindersWorkoutTime => 'Время';
+
+  @override
+  String get remindersTimeHours => 'Часы';
+
+  @override
+  String get remindersTimeMinutes => 'Минуты';
+
+  @override
+  String get remindersTimeIncrease => 'Больше';
+
+  @override
+  String get remindersTimeDecrease => 'Меньше';
+
+  @override
+  String get remindersTimeAm => 'AM';
+
+  @override
+  String get remindersTimePm => 'PM';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Уведомления для Mentorix выключены. Включите их в настройках системы.';
+
+  @override
+  String get remindersChannelName => 'Напоминания о тренировке';
+
+  @override
+  String get remindersNotificationTitle => 'Пора тренироваться';
+
+  @override
+  String get remindersNotificationBody =>
+      'Следующая тренировка ждёт в Mentorix';
 }

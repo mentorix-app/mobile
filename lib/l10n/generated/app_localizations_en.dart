@@ -599,4 +599,414 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Week $week: $done of $total';
   }
+
+  @override
+  String get todayTitle => 'Today';
+
+  @override
+  String todayWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String todayWeekWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts this week',
+      one: '1 workout this week',
+      zero: 'No workouts this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayWeekLegendWorkout => 'workout';
+
+  @override
+  String get todayWeekLegendSticker => 'sticker';
+
+  @override
+  String get todayWeekLegendTap => 'tap a day for details';
+
+  @override
+  String get todayStickerHint => 'Tap a day to add a sticker';
+
+  @override
+  String get todayWeekError => 'Couldn\'t load the week';
+
+  @override
+  String get todayWeekPrevious => 'Previous week';
+
+  @override
+  String get todayWeekNext => 'Next week';
+
+  @override
+  String get todayMyStickerLabel => 'My sticker · today';
+
+  @override
+  String get todayNextWorkoutLabel => 'Next workout';
+
+  @override
+  String todayNextWorkoutProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String todayNextWorkoutDay(int week, int day) {
+    return 'Week $week · Day $day';
+  }
+
+  @override
+  String get todayNextWorkoutOpen => 'Open workout';
+
+  @override
+  String get todayNextWorkoutOpenProgram => 'Open program';
+
+  @override
+  String get todayNextWorkoutNoProgram =>
+      'Your coach hasn\'t assigned a program yet';
+
+  @override
+  String get todayNextWorkoutFinished =>
+      'Program complete — your coach will assign the next one';
+
+  @override
+  String get todayNextWorkoutNoTrainer => 'No coach yet';
+
+  @override
+  String get todayNextWorkoutNoTrainerBody =>
+      'Enter your coach\'s code to get a program';
+
+  @override
+  String get todayNextWorkoutEnterCode => 'Enter coach code';
+
+  @override
+  String get todayNextWorkoutError => 'Couldn\'t load the next workout';
+
+  @override
+  String get todayHealthTitleIos => 'Connect Apple Health';
+
+  @override
+  String get todayHealthTitleAndroid => 'Connect Health Connect';
+
+  @override
+  String get todayHealthBody => 'Steps, active calories and sleep — right here';
+
+  @override
+  String get todayHealthSoon => 'Soon';
+
+  @override
+  String get todayArenaTitle => 'Arena · since last time';
+
+  @override
+  String get todayArenaAll => 'All';
+
+  @override
+  String todayArenaRank(int rank, int total) {
+    return 'now #$rank of $total';
+  }
+
+  @override
+  String todayArenaReactions(int count) {
+    return '+$count 🔥';
+  }
+
+  @override
+  String get todayLastReplyTitle => 'Latest coach reply';
+
+  @override
+  String get todayLastReplyError => 'Couldn\'t load coach replies';
+
+  @override
+  String get todayErrorNetwork =>
+      'No connection. Check the internet and try again.';
+
+  @override
+  String get todayErrorServer =>
+      'The service is temporarily unavailable. Try again later.';
+
+  @override
+  String get todayErrorTooManyRequests =>
+      'Too many requests. Wait a minute and try again.';
+
+  @override
+  String get todayErrorSession => 'Your session has expired. Sign in again.';
+
+  @override
+  String get todayErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarPrevMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarLegendWorkout => 'workout';
+
+  @override
+  String get calendarLegendArena => 'Arena';
+
+  @override
+  String get calendarLegendAwaiting => 'awaiting reply';
+
+  @override
+  String get calendarLegendSticker => 'my sticker';
+
+  @override
+  String get calendarError => 'Couldn\'t load the calendar';
+
+  @override
+  String get calendarErrorNotFound => 'This workout is no longer available';
+
+  @override
+  String calendarDayWorkoutsA11y(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+      zero: 'no workouts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarDayAwaitingA11y => 'awaiting coach reply';
+
+  @override
+  String get calendarDayTodayA11y => 'today';
+
+  @override
+  String get calendarSheetMySticker => 'My sticker · only you see it';
+
+  @override
+  String get calendarSheetWorkouts => 'Workout · your coach sees it';
+
+  @override
+  String get calendarSheetNoWorkouts => 'No workouts logged this day';
+
+  @override
+  String calendarCompletionWeekDay(int week, int day) {
+    return 'Week $week · Day $day';
+  }
+
+  @override
+  String get calendarCompletionYourReview => 'Your review';
+
+  @override
+  String get calendarCompletionAwaiting => 'Waiting for the coach\'s reply';
+
+  @override
+  String get calendarCompletionOpenDay => 'Open day';
+
+  @override
+  String calendarCompletionArenaRank(String title, int rank, int total) {
+    return '🏆 $title · #$rank of $total';
+  }
+
+  @override
+  String calendarCompletionArenaTitle(String title) {
+    return '🏆 $title';
+  }
+
+  @override
+  String get stickerAdd => 'Add a sticker';
+
+  @override
+  String stickerA11y(String text) {
+    return 'sticker: $text';
+  }
+
+  @override
+  String get stickerEditorHint => 'Plans, reminders, your own activity…';
+
+  @override
+  String get stickerEditorDone => 'Done';
+
+  @override
+  String get stickerEditorRemove => 'Peel off';
+
+  @override
+  String get stickerEditorRemoveTitle => 'Peel off the sticker?';
+
+  @override
+  String get stickerEditorRemoveBody =>
+      'It will disappear from the week and the calendar.';
+
+  @override
+  String get stickerEditorCancel => 'Cancel';
+
+  @override
+  String stickerEditorCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get stickerEditorIcons => 'Emoji';
+
+  @override
+  String get stickerEditorColors => 'Colour';
+
+  @override
+  String get stickerColorYellow => 'Yellow';
+
+  @override
+  String get stickerColorLime => 'Lime';
+
+  @override
+  String get stickerColorSky => 'Sky blue';
+
+  @override
+  String get stickerColorPink => 'Pink';
+
+  @override
+  String get stickerColorViolet => 'Violet';
+
+  @override
+  String get stickerIconRun => 'Running';
+
+  @override
+  String get stickerIconSwim => 'Swimming';
+
+  @override
+  String get stickerIconFootball => 'Football';
+
+  @override
+  String get stickerIconYoga => 'Yoga';
+
+  @override
+  String get stickerIconBike => 'Cycling';
+
+  @override
+  String get stickerIconGym => 'Gym';
+
+  @override
+  String get stickerIconHike => 'Hiking';
+
+  @override
+  String get stickerIconBirthday => 'Birthday';
+
+  @override
+  String get stickerIconWeight => 'Weigh-in';
+
+  @override
+  String get stickerIconSleep => 'Sleep';
+
+  @override
+  String get stickerIconTarget => 'Goal';
+
+  @override
+  String get stickerIconSparkles => 'Sparkles';
+
+  @override
+  String get stickerErrorOffline => 'No connection, sticker not saved';
+
+  @override
+  String get stickerErrorInvalid =>
+      'Sticker not saved: text from 1 to 200 characters';
+
+  @override
+  String get stickerErrorGeneric => 'Couldn\'t save the sticker. Try again.';
+
+  @override
+  String get remindersTitle => 'Notifications';
+
+  @override
+  String get remindersChannelLabel => 'Where notifications arrive';
+
+  @override
+  String get remindersChannelPush => 'Push notifications';
+
+  @override
+  String get remindersChannelTelegram => 'In Telegram';
+
+  @override
+  String get remindersChannelNone => 'Nowhere — link Telegram';
+
+  @override
+  String get remindersChannelAndroidNone =>
+      'Link Telegram to get notifications';
+
+  @override
+  String get remindersChannelPushOff => 'Push is off in iPhone settings';
+
+  @override
+  String get remindersChannelEnablePush => 'Enable push';
+
+  @override
+  String get remindersChannelLinkTelegram => 'Link Telegram';
+
+  @override
+  String get remindersCategoriesLabel => 'What to notify about';
+
+  @override
+  String get remindersCategoriesNote => 'Applies to both push and Telegram';
+
+  @override
+  String get remindersCategoryTrainerReplies => 'Coach replies';
+
+  @override
+  String get remindersCategoryProgramUpdates => 'New or updated program';
+
+  @override
+  String get remindersCategoryLeaderboardNew => 'New Arena workouts';
+
+  @override
+  String get remindersCategoryLeaderboardOvertaken => 'Someone overtook you';
+
+  @override
+  String get remindersCategoryLeaderboardReactions => '🔥 on your results';
+
+  @override
+  String get remindersWorkoutLabel => 'Workout reminder';
+
+  @override
+  String get remindersWorkoutSwitch => 'Remind me to train';
+
+  @override
+  String get remindersWorkoutNote =>
+      'Works on this phone. Programs have no dates, so pick the days you train.';
+
+  @override
+  String get remindersWorkoutDays => 'Days';
+
+  @override
+  String get remindersWorkoutTime => 'Time';
+
+  @override
+  String get remindersTimeHours => 'Hours';
+
+  @override
+  String get remindersTimeMinutes => 'Minutes';
+
+  @override
+  String get remindersTimeIncrease => 'Increase';
+
+  @override
+  String get remindersTimeDecrease => 'Decrease';
+
+  @override
+  String get remindersTimeAm => 'AM';
+
+  @override
+  String get remindersTimePm => 'PM';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Notifications are off for Mentorix. Turn them on in system settings.';
+
+  @override
+  String get remindersChannelName => 'Workout reminders';
+
+  @override
+  String get remindersNotificationTitle => 'Time to train';
+
+  @override
+  String get remindersNotificationBody =>
+      'Your next workout is waiting in Mentorix';
 }
