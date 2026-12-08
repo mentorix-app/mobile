@@ -3,6 +3,7 @@ import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/stickers/data/datasources/stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/models/day_sticker_model.dart';
+import 'package:mentorix_app/features/stickers/data/models/stickers_range_request.dart';
 import 'package:mentorix_app/features/stickers/data/stickers_error_mapper.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/failures/sticker_failure.dart';
@@ -20,10 +21,10 @@ class StickersRemoteDataSource implements StickersDataSource {
   }) => _guard(() async {
     final response = await _dio.get<Object?>(
       ApiEndpoints.clientStickers,
-      queryParameters: {
-        'from': CalendarDate.key(from),
-        'to': CalendarDate.key(to),
-      },
+      queryParameters: StickersRangeRequest(
+        from: from,
+        to: to,
+      ).toQueryParameters(),
     );
     return DayStickerModel.listFromJson(_object(response.data));
   });

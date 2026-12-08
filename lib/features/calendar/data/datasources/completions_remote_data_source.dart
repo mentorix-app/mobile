@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/features/calendar/data/completions_error_mapper.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
+import 'package:mentorix_app/features/calendar/data/models/completions_range_request.dart';
 import 'package:mentorix_app/features/calendar/data/models/day_completion_model.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
 import 'package:mentorix_app/features/calendar/domain/failures/completions_failure.dart';
@@ -19,10 +20,10 @@ class CompletionsRemoteDataSource implements CompletionsDataSource {
   }) => _guard(() async {
     final response = await _dio.get<Object?>(
       ApiEndpoints.clientCompletions,
-      queryParameters: {
-        'from': from.toUtc().toIso8601String(),
-        'to': to.toUtc().toIso8601String(),
-      },
+      queryParameters: CompletionsRangeRequest(
+        from: from,
+        to: to,
+      ).toQueryParameters(),
     );
     return DayCompletionModel.listFromJson(_object(response.data));
   });
