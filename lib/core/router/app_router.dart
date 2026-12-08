@@ -6,6 +6,7 @@ import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/router/tab_routes.dart';
+import 'package:mentorix_app/core/router/arena_routes.dart';
 import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/features/auth/domain/entities/app_mode.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
@@ -144,6 +145,9 @@ GoRouter createAppRouter({
       ),
       // Отметка дня поверх оболочки, без панели.
       completeDayRoute(),
+      // Таймер блока (S-13) и раскрытие места (S-18) — тоже поверх оболочки.
+      workoutTimerRoute(),
+      arenaRevealRoute(),
       // Профиль и настройки тренера и администратора — вне оболочки, без панели.
       GoRoute(
         path: RouteNames.accountProfile,

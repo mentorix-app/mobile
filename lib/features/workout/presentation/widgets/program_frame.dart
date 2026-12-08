@@ -12,7 +12,7 @@ class ProgramFrame extends StatelessWidget {
   const ProgramFrame({
     super.key,
     required this.child,
-    this.backFallback = RouteNames.home,
+    this.backFallback = RouteNames.trainers,
     this.title,
     this.showBack = true,
   });

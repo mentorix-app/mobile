@@ -82,6 +82,26 @@ abstract final class RouteNames {
   static String completeDayPath(String trainerId, String dayKey) =>
       '${workoutDayPath(trainerId, dayKey)}/complete';
 
+  /// Таймер блока (S-13): поверх оболочки, без панели. Блок дня приходит в
+  /// `extra` (`DayBlockRef`); без него маршрут ведёт на экран дня.
+  static const workoutTimer = '/trainers/:trainerId/days/:dayKey/timer';
+
+  static String workoutTimerPath(String trainerId, String dayKey) =>
+      '${workoutDayPath(trainerId, dayKey)}/timer';
+
+  /// Рейтинг комплекса (S-16) внутри вкладки «Арена». Параметр — `leaderboard_id`.
+  static const arenaLeaderboard = '/arena/:leaderboardId';
+
+  static String arenaLeaderboardPath(String leaderboardId) =>
+      '/arena/${Uri.encodeComponent(leaderboardId)}';
+
+  /// Раскрытие места (S-18): поверх оболочки, `ArenaRevealArgs` в `extra`;
+  /// без него маршрут ведёт в рейтинг.
+  static const arenaReveal = '/arena/:leaderboardId/reveal';
+
+  static String arenaRevealPath(String leaderboardId) =>
+      '${arenaLeaderboardPath(leaderboardId)}/reveal';
+
   /// Экраны клиента с тренировками: тренеры, Арена и статистика. Клиент
   /// попадает на них только после онбординга.
   static bool isWorkoutLocation(String location) =>

@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/features/timer/presentation/screens/timer_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
+import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
@@ -14,7 +16,9 @@ import 'package:mentorix_app/features/workout/presentation/widgets/program_scope
 /// Один `ProgramCubit` на программу, день и отметку: его создаёт [ProgramScope] у
 /// `ShellRoute`. Программа и день — внутри вкладки, панель видна. Отметка —
 /// [completeDayRoute], поверх оболочки.
-List<RouteBase> workoutRoutes() => [
+List<RouteBase> workoutRoutes({
+  DayScreenActions dayActions = const DayScreenActions(),
+}) => [
   ShellRoute(
     builder: (context, state, child) => ProgramScope(
       trainerId: state.pathParameters['trainerId']!,
@@ -30,6 +34,7 @@ List<RouteBase> workoutRoutes() => [
         builder: (context, state) => DayScreen(
           trainerId: state.pathParameters['trainerId']!,
           dayKey: state.pathParameters['dayKey']!,
+          actions: dayActions,
         ),
       ),
     ],
@@ -58,4 +63,27 @@ GoRoute completeDayRoute() => GoRoute(
       dayKey: state.pathParameters['dayKey']!,
     ),
   ),
+);
+
+/// Таймер блока (S-13): поверх оболочки, без панели. Блок приходит в `extra`
+/// ([DayBlockRef]); без него (восстановление экрана системой) — экран дня.
+/// «Записать результат» закрывает таймер и отдаёт итог тому, кто его открыл.
+GoRoute workoutTimerRoute() => GoRoute(
+  path: RouteNames.workoutTimer,
+  redirect: (context, state) => state.extra is DayBlockRef
+      ? null
+      : RouteNames.workoutDayPath(
+          state.pathParameters['trainerId']!,
+          state.pathParameters['dayKey']!,
+        ),
+  builder: (context, state) {
+    final ref = state.extra! as DayBlockRef;
+
+    return TimerScreen(
+      block: ref.block,
+      onFinished: ref.block.leaderboard == null
+          ? null
+          : (result) => context.pop(result),
+    );
+  },
 );

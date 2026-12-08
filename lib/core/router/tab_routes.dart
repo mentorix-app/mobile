@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
+import 'package:mentorix_app/core/router/arena_routes.dart';
+import 'package:mentorix_app/core/router/day_integration.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/core/widgets/feature_placeholder_screen.dart';
@@ -51,19 +53,11 @@ List<RouteBase> shellTabRoutes(
       ),
     ),
     // Программа и день (S-10, S-11) — зона program, `workout_routes.dart`.
-    ...workoutRoutes(),
+    ...workoutRoutes(dayActions: buildDayScreenActions(flags)),
   ],
-  // S-15 «Арена» и её дочерние S-16/S-18: заменить заглушку на ArenaScreen
-  // (ветка arena), дочерние маршруты — в `routes:` этого GoRoute.
-  ShellTab.arena => [
-    GoRoute(
-      path: RouteNames.arena,
-      builder: (context, state) => FeaturePlaceholderScreen(
-        title: AppLocalizations.of(context).navArena,
-        icon: Icons.emoji_events_rounded,
-      ),
-    ),
-  ],
+  // S-15 «Арена» и рейтинг S-16 внутри вкладки; S-18 — поверх оболочки
+  // (`arenaRevealRoute` в роутере).
+  ShellTab.arena => [arenaTabRoute()],
   // S-19: календарь месяца (ветка today/calendar) встаёт сегментом
   // «Тренировки» внутри ProgressScreen (зона program) — либо ProgressScreen
   // оборачивается здесь экраном с сегментами «Тренировки / Здоровье».
