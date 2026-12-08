@@ -142,6 +142,8 @@ class _InviteScreenState extends State<InviteScreen> {
           ? l10n.inviteAcceptedNoName
           : l10n.inviteAccepted(trainerName),
     );
-    context.go(RouteNames.home);
+    // На список тренеров: там видна карточка нового тренера (и после
+    // онбординга, и из «Добавить тренера по коду»).
+    context.go(RouteNames.trainers);
   }
 }
