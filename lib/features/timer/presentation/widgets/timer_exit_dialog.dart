@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// «Остановить таймер?» на Liquid Glass (`GlassDialog`, подход
@@ -12,7 +13,8 @@ class TimerExitDialog extends StatelessWidget {
         context: context,
         barrierDismissible: false,
         barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black54,
+        // Затемнение — токен фона темы, а не свой цвет.
+        barrierColor: context.themeExt.background.withValues(alpha: 0.6),
         // Прозрачный Material под стеклом: стиль текста приложения.
         pageBuilder: (_, _, _) => const Material(
           type: MaterialType.transparency,
