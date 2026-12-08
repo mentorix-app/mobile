@@ -1093,6 +1093,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week {week}: {done} of {total}'**
   String statsWeekProgress(int week, int done, int total);
+
+  /// No description provided for @arenaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena'**
+  String get arenaTitle;
+
+  /// No description provided for @arenaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Results of workouts from your programs'**
+  String get arenaSubtitle;
+
+  /// No description provided for @arenaFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get arenaFilterAll;
+
+  /// No description provided for @arenaNoTrainerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No trainer yet'**
+  String get arenaNoTrainerTitle;
+
+  /// No description provided for @arenaNoTrainerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena appears when a trainer assigns you a program.'**
+  String get arenaNoTrainerBody;
+
+  /// No description provided for @arenaNoBoardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Arena workouts in your programs yet'**
+  String get arenaNoBoardsTitle;
+
+  /// No description provided for @arenaNoBoardsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When the trainer turns Arena on for a workout, its leaderboard shows up here.'**
+  String get arenaNoBoardsBody;
+
+  /// No description provided for @arenaWeekDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'W{week} D{day}'**
+  String arenaWeekDayShort(int week, int day);
+
+  /// No description provided for @arenaScoreTypeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get arenaScoreTypeTime;
+
+  /// No description provided for @arenaScoreTypeRoundsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'rounds'**
+  String get arenaScoreTypeRoundsReps;
+
+  /// No description provided for @arenaScoreTypeReps.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get arenaScoreTypeReps;
+
+  /// No description provided for @arenaScoreTypeLoadKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get arenaScoreTypeLoadKg;
+
+  /// No description provided for @arenaScoreTypeDistanceM.
+  ///
+  /// In en, this message translates to:
+  /// **'meters'**
+  String get arenaScoreTypeDistanceM;
+
+  /// No description provided for @arenaScoreTypeCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal'**
+  String get arenaScoreTypeCalories;
+
+  /// No description provided for @arenaRankOf.
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank} of {total}'**
+  String arenaRankOf(int rank, int total);
+
+  /// No description provided for @arenaSubmittedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{submitted} of {total}'**
+  String arenaSubmittedOf(int submitted, int total);
+
+  /// No description provided for @arenaDeltaDown.
+  ///
+  /// In en, this message translates to:
+  /// **'↓{count} overtaken'**
+  String arenaDeltaDown(int count);
+
+  /// No description provided for @arenaDeltaUp.
+  ///
+  /// In en, this message translates to:
+  /// **'↑{count}'**
+  String arenaDeltaUp(int count);
+
+  /// No description provided for @arenaReactionsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} 🔥'**
+  String arenaReactionsNew(int count);
+
+  /// No description provided for @arenaLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks after your result'**
+  String get arenaLockedHint;
+
+  /// No description provided for @arenaOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Week {week} · Day {day}'**
+  String arenaOpenDay(int week, int day);
+
+  /// No description provided for @arenaHiddenStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed by the trainer'**
+  String get arenaHiddenStatus;
+
+  /// No description provided for @arenaLockedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{submitted} of {total} already done'**
+  String arenaLockedDone(int submitted, int total);
+
+  /// No description provided for @arenaLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaderboard opens once you log your result in the workout'**
+  String get arenaLockedBody;
+
+  /// No description provided for @arenaEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has done it yet'**
+  String get arenaEmptyTitle;
+
+  /// No description provided for @arenaEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The workout is in Week {week} · Day {day}. The first result sets the bar for everyone else'**
+  String arenaEmptyBody(int week, int day);
+
+  /// No description provided for @arenaEmptyParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}} · {submitted} done so far'**
+  String arenaEmptyParticipants(int count, int submitted);
+
+  /// No description provided for @arenaHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result was removed by the trainer'**
+  String get arenaHiddenTitle;
+
+  /// No description provided for @arenaHiddenReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: “{reason}”.'**
+  String arenaHiddenReason(String reason);
+
+  /// No description provided for @arenaHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can fix your result in the workout — the trainer will see the edit and decide whether to restore it.'**
+  String get arenaHiddenBody;
+
+  /// No description provided for @arenaHiddenFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result is not in the leaderboard, but the leaderboard is open to you'**
+  String get arenaHiddenFootnote;
+
+  /// No description provided for @arenaNotSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet: {count}'**
+  String arenaNotSubmitted(int count);
+
+  /// No description provided for @arenaRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap someone else\'s row — 🔥 or report'**
+  String get arenaRowHint;
+
+  /// No description provided for @arenaYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get arenaYou;
+
+  /// No description provided for @arenaNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The trainer turned this workout off'**
+  String get arenaNotFoundTitle;
+
+  /// No description provided for @arenaOpenWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workout'**
+  String get arenaOpenWorkout;
+
+  /// No description provided for @arenaMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get arenaMoreActions;
+
+  /// No description provided for @arenaReactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Give 🔥'**
+  String get arenaReactAction;
+
+  /// No description provided for @arenaUnreactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back 🔥'**
+  String get arenaUnreactAction;
+
+  /// No description provided for @arenaReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get arenaReportAction;
+
+  /// No description provided for @arenaReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong?'**
+  String get arenaReportTitle;
+
+  /// No description provided for @arenaReportReasonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate name'**
+  String get arenaReportReasonName;
+
+  /// No description provided for @arenaReportReasonAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate photo'**
+  String get arenaReportReasonAvatar;
+
+  /// No description provided for @arenaReportReasonFake.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake result'**
+  String get arenaReportReasonFake;
+
+  /// No description provided for @arenaReportReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get arenaReportReasonOther;
+
+  /// No description provided for @arenaReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. The trainer will look into it'**
+  String get arenaReportSent;
+
+  /// No description provided for @arenaScoreCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'CAP {reps}'**
+  String arenaScoreCapped(String reps);
+
+  /// No description provided for @arenaUnitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String arenaUnitKg(String value);
+
+  /// No description provided for @arenaUnitMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} m'**
+  String arenaUnitMeters(String value);
+
+  /// No description provided for @arenaUnitKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal'**
+  String arenaUnitKcal(String value);
+
+  /// No description provided for @arenaResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get arenaResultTitle;
+
+  /// No description provided for @arenaCapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'cap {time}'**
+  String arenaCapLabel(String time);
+
+  /// No description provided for @arenaTimeFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get arenaTimeFinished;
+
+  /// No description provided for @arenaTimeCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit the cap'**
+  String get arenaTimeCapped;
+
+  /// No description provided for @arenaCappedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How many reps did you get in {time}?'**
+  String arenaCappedQuestion(String time);
+
+  /// No description provided for @arenaCappedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such results rank below everyone who finished, and among themselves by reps'**
+  String get arenaCappedHint;
+
+  /// No description provided for @arenaFromTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'⏱ from the timer'**
+  String get arenaFromTimer;
+
+  /// No description provided for @arenaMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get arenaMinutesLabel;
+
+  /// No description provided for @arenaSecondsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'sec'**
+  String get arenaSecondsLabel;
+
+  /// No description provided for @arenaRoundsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full rounds'**
+  String get arenaRoundsLabel;
+
+  /// No description provided for @arenaRoundRepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps in the partial round'**
+  String get arenaRoundRepsLabel;
+
+  /// No description provided for @arenaTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {value}'**
+  String arenaTotal(String value);
+
+  /// No description provided for @arenaRepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get arenaRepsLabel;
+
+  /// No description provided for @arenaLoadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, kg'**
+  String get arenaLoadLabel;
+
+  /// No description provided for @arenaDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance, m'**
+  String get arenaDistanceLabel;
+
+  /// No description provided for @arenaCaloriesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories, kcal'**
+  String get arenaCaloriesLabel;
+
+  /// No description provided for @arenaDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get arenaDecrease;
+
+  /// No description provided for @arenaIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get arenaIncrease;
+
+  /// No description provided for @arenaNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: only you and the trainer see it'**
+  String get arenaNoteHint;
+
+  /// No description provided for @arenaVisibilityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Program athletes and the trainer will see the result'**
+  String get arenaVisibilityHint;
+
+  /// No description provided for @arenaSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit result'**
+  String get arenaSubmitAction;
+
+  /// No description provided for @arenaDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete result'**
+  String get arenaDeleteAction;
+
+  /// No description provided for @arenaDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your result?'**
+  String get arenaDeleteConfirmTitle;
+
+  /// No description provided for @arenaDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaderboard will lock again.'**
+  String get arenaDeleteConfirmBody;
+
+  /// No description provided for @arenaDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Result deleted'**
+  String get arenaDeleted;
+
+  /// No description provided for @arenaErrorMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a result'**
+  String get arenaErrorMissing;
+
+  /// No description provided for @arenaErrorTimeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time from 0:01 to 24:00:00'**
+  String get arenaErrorTimeRange;
+
+  /// No description provided for @arenaErrorTimeOverCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Time can\'t be over the cap {time}'**
+  String arenaErrorTimeOverCap(String time);
+
+  /// No description provided for @arenaErrorCapNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout has no time cap'**
+  String get arenaErrorCapNotAllowed;
+
+  /// No description provided for @arenaErrorCappedReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reps from 0 to 100,000'**
+  String get arenaErrorCappedReps;
+
+  /// No description provided for @arenaErrorRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds: from 0 to 1,000'**
+  String get arenaErrorRounds;
+
+  /// No description provided for @arenaErrorRoundReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps: from 0 to 9,999'**
+  String get arenaErrorRoundReps;
+
+  /// No description provided for @arenaErrorReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reps from 1 to 100,000'**
+  String get arenaErrorReps;
+
+  /// No description provided for @arenaErrorLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from 0.25 to 1,000 kg'**
+  String get arenaErrorLoad;
+
+  /// No description provided for @arenaErrorLoadStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight goes in 0.25 kg steps'**
+  String get arenaErrorLoadStep;
+
+  /// No description provided for @arenaErrorDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a distance from 1 to 1,000,000 m'**
+  String get arenaErrorDistance;
+
+  /// No description provided for @arenaErrorCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter calories from 1 to 100,000'**
+  String get arenaErrorCalories;
+
+  /// No description provided for @arenaErrorNoteTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long'**
+  String get arenaErrorNoteTooLong;
+
+  /// No description provided for @arenaErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The trainer turned this workout off'**
+  String get arenaErrorNotFound;
+
+  /// No description provided for @arenaErrorInvalidScore.
+  ///
+  /// In en, this message translates to:
+  /// **'The result was not accepted. Check the value'**
+  String get arenaErrorInvalidScore;
+
+  /// No description provided for @arenaErrorProgramChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The program was updated. Your value is kept — check the day and submit again'**
+  String get arenaErrorProgramChanged;
+
+  /// No description provided for @arenaErrorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your own result first'**
+  String get arenaErrorLocked;
+
+  /// No description provided for @arenaErrorOwnResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t give 🔥 to yourself'**
+  String get arenaErrorOwnResult;
+
+  /// No description provided for @arenaRevealPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · your place'**
+  String arenaRevealPlace(String title);
+
+  /// No description provided for @arenaRevealGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold!'**
+  String get arenaRevealGold;
+
+  /// No description provided for @arenaRevealSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver!'**
+  String get arenaRevealSilver;
+
+  /// No description provided for @arenaRevealBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze!'**
+  String get arenaRevealBronze;
+
+  /// No description provided for @arenaRevealBetterThan.
+  ///
+  /// In en, this message translates to:
+  /// **'Better than {percent}% of the program\'s athletes'**
+  String arenaRevealBetterThan(int percent);
+
+  /// No description provided for @arenaRevealYourResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get arenaRevealYourResult;
+
+  /// No description provided for @arenaRevealToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'To #{rank} ({name})'**
+  String arenaRevealToNext(int rank, String name);
+
+  /// No description provided for @arenaRevealLeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Leader ({name})'**
+  String arenaRevealLeader(String name);
+
+  /// No description provided for @arenaRevealOpenLeaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open leaderboard'**
+  String get arenaRevealOpenLeaderboard;
+
+  /// No description provided for @arenaRevealDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get arenaRevealDone;
 }
 
 class _AppLocalizationsDelegate

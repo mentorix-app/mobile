@@ -599,4 +599,376 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Week $week: $done of $total';
   }
+
+  @override
+  String get arenaTitle => 'Arena';
+
+  @override
+  String get arenaSubtitle => 'Results of workouts from your programs';
+
+  @override
+  String get arenaFilterAll => 'All';
+
+  @override
+  String get arenaNoTrainerTitle => 'No trainer yet';
+
+  @override
+  String get arenaNoTrainerBody =>
+      'Arena appears when a trainer assigns you a program.';
+
+  @override
+  String get arenaNoBoardsTitle => 'No Arena workouts in your programs yet';
+
+  @override
+  String get arenaNoBoardsBody =>
+      'When the trainer turns Arena on for a workout, its leaderboard shows up here.';
+
+  @override
+  String arenaWeekDayShort(int week, int day) {
+    return 'W$week D$day';
+  }
+
+  @override
+  String get arenaScoreTypeTime => 'time';
+
+  @override
+  String get arenaScoreTypeRoundsReps => 'rounds';
+
+  @override
+  String get arenaScoreTypeReps => 'reps';
+
+  @override
+  String get arenaScoreTypeLoadKg => 'kg';
+
+  @override
+  String get arenaScoreTypeDistanceM => 'meters';
+
+  @override
+  String get arenaScoreTypeCalories => 'kcal';
+
+  @override
+  String arenaRankOf(int rank, int total) {
+    return '#$rank of $total';
+  }
+
+  @override
+  String arenaSubmittedOf(int submitted, int total) {
+    return '$submitted of $total';
+  }
+
+  @override
+  String arenaDeltaDown(int count) {
+    return '↓$count overtaken';
+  }
+
+  @override
+  String arenaDeltaUp(int count) {
+    return '↑$count';
+  }
+
+  @override
+  String arenaReactionsNew(int count) {
+    return '+$count 🔥';
+  }
+
+  @override
+  String get arenaLockedHint => 'Unlocks after your result';
+
+  @override
+  String arenaOpenDay(int week, int day) {
+    return 'Open Week $week · Day $day';
+  }
+
+  @override
+  String get arenaHiddenStatus => 'Removed by the trainer';
+
+  @override
+  String arenaLockedDone(int submitted, int total) {
+    return '$submitted of $total already done';
+  }
+
+  @override
+  String get arenaLockedBody =>
+      'The leaderboard opens once you log your result in the workout';
+
+  @override
+  String get arenaEmptyTitle => 'Nobody has done it yet';
+
+  @override
+  String arenaEmptyBody(int week, int day) {
+    return 'The workout is in Week $week · Day $day. The first result sets the bar for everyone else';
+  }
+
+  @override
+  String arenaEmptyParticipants(int count, int submitted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0 · $submitted done so far';
+  }
+
+  @override
+  String get arenaHiddenTitle => 'Your result was removed by the trainer';
+
+  @override
+  String arenaHiddenReason(String reason) {
+    return 'Reason: “$reason”.';
+  }
+
+  @override
+  String get arenaHiddenBody =>
+      'You can fix your result in the workout — the trainer will see the edit and decide whether to restore it.';
+
+  @override
+  String get arenaHiddenFootnote =>
+      'Your result is not in the leaderboard, but the leaderboard is open to you';
+
+  @override
+  String arenaNotSubmitted(int count) {
+    return 'Not done yet: $count';
+  }
+
+  @override
+  String get arenaRowHint => 'Tap someone else\'s row — 🔥 or report';
+
+  @override
+  String get arenaYou => 'You';
+
+  @override
+  String get arenaNotFoundTitle => 'The trainer turned this workout off';
+
+  @override
+  String get arenaOpenWorkout => 'Open workout';
+
+  @override
+  String get arenaMoreActions => 'More';
+
+  @override
+  String get arenaReactAction => 'Give 🔥';
+
+  @override
+  String get arenaUnreactAction => 'Take back 🔥';
+
+  @override
+  String get arenaReportAction => 'Report';
+
+  @override
+  String get arenaReportTitle => 'What\'s wrong?';
+
+  @override
+  String get arenaReportReasonName => 'Inappropriate name';
+
+  @override
+  String get arenaReportReasonAvatar => 'Inappropriate photo';
+
+  @override
+  String get arenaReportReasonFake => 'Fake result';
+
+  @override
+  String get arenaReportReasonOther => 'Something else';
+
+  @override
+  String get arenaReportSent => 'Report sent. The trainer will look into it';
+
+  @override
+  String arenaScoreCapped(String reps) {
+    return 'CAP $reps';
+  }
+
+  @override
+  String arenaUnitKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String arenaUnitMeters(String value) {
+    return '$value m';
+  }
+
+  @override
+  String arenaUnitKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String get arenaResultTitle => 'Your result';
+
+  @override
+  String arenaCapLabel(String time) {
+    return 'cap $time';
+  }
+
+  @override
+  String get arenaTimeFinished => 'Finished';
+
+  @override
+  String get arenaTimeCapped => 'Hit the cap';
+
+  @override
+  String arenaCappedQuestion(String time) {
+    return 'How many reps did you get in $time?';
+  }
+
+  @override
+  String get arenaCappedHint =>
+      'Such results rank below everyone who finished, and among themselves by reps';
+
+  @override
+  String get arenaFromTimer => '⏱ from the timer';
+
+  @override
+  String get arenaMinutesLabel => 'min';
+
+  @override
+  String get arenaSecondsLabel => 'sec';
+
+  @override
+  String get arenaRoundsLabel => 'Full rounds';
+
+  @override
+  String get arenaRoundRepsLabel => 'Reps in the partial round';
+
+  @override
+  String arenaTotal(String value) {
+    return 'Total: $value';
+  }
+
+  @override
+  String get arenaRepsLabel => 'Reps';
+
+  @override
+  String get arenaLoadLabel => 'Weight, kg';
+
+  @override
+  String get arenaDistanceLabel => 'Distance, m';
+
+  @override
+  String get arenaCaloriesLabel => 'Calories, kcal';
+
+  @override
+  String get arenaDecrease => 'Decrease';
+
+  @override
+  String get arenaIncrease => 'Increase';
+
+  @override
+  String get arenaNoteHint => 'Note: only you and the trainer see it';
+
+  @override
+  String get arenaVisibilityHint =>
+      'Program athletes and the trainer will see the result';
+
+  @override
+  String get arenaSubmitAction => 'Submit result';
+
+  @override
+  String get arenaDeleteAction => 'Delete result';
+
+  @override
+  String get arenaDeleteConfirmTitle => 'Delete your result?';
+
+  @override
+  String get arenaDeleteConfirmBody => 'The leaderboard will lock again.';
+
+  @override
+  String get arenaDeleted => 'Result deleted';
+
+  @override
+  String get arenaErrorMissing => 'Enter a result';
+
+  @override
+  String get arenaErrorTimeRange => 'Enter a time from 0:01 to 24:00:00';
+
+  @override
+  String arenaErrorTimeOverCap(String time) {
+    return 'Time can\'t be over the cap $time';
+  }
+
+  @override
+  String get arenaErrorCapNotAllowed => 'This workout has no time cap';
+
+  @override
+  String get arenaErrorCappedReps => 'Enter reps from 0 to 100,000';
+
+  @override
+  String get arenaErrorRounds => 'Rounds: from 0 to 1,000';
+
+  @override
+  String get arenaErrorRoundReps => 'Reps: from 0 to 9,999';
+
+  @override
+  String get arenaErrorReps => 'Enter reps from 1 to 100,000';
+
+  @override
+  String get arenaErrorLoad => 'Enter a weight from 0.25 to 1,000 kg';
+
+  @override
+  String get arenaErrorLoadStep => 'Weight goes in 0.25 kg steps';
+
+  @override
+  String get arenaErrorDistance => 'Enter a distance from 1 to 1,000,000 m';
+
+  @override
+  String get arenaErrorCalories => 'Enter calories from 1 to 100,000';
+
+  @override
+  String get arenaErrorNoteTooLong => 'The note is too long';
+
+  @override
+  String get arenaErrorNotFound => 'The trainer turned this workout off';
+
+  @override
+  String get arenaErrorInvalidScore =>
+      'The result was not accepted. Check the value';
+
+  @override
+  String get arenaErrorProgramChanged =>
+      'The program was updated. Your value is kept — check the day and submit again';
+
+  @override
+  String get arenaErrorLocked => 'Log your own result first';
+
+  @override
+  String get arenaErrorOwnResult => 'You can\'t give 🔥 to yourself';
+
+  @override
+  String arenaRevealPlace(String title) {
+    return '$title · your place';
+  }
+
+  @override
+  String get arenaRevealGold => 'Gold!';
+
+  @override
+  String get arenaRevealSilver => 'Silver!';
+
+  @override
+  String get arenaRevealBronze => 'Bronze!';
+
+  @override
+  String arenaRevealBetterThan(int percent) {
+    return 'Better than $percent% of the program\'s athletes';
+  }
+
+  @override
+  String get arenaRevealYourResult => 'Your result';
+
+  @override
+  String arenaRevealToNext(int rank, String name) {
+    return 'To #$rank ($name)';
+  }
+
+  @override
+  String arenaRevealLeader(String name) {
+    return 'Leader ($name)';
+  }
+
+  @override
+  String get arenaRevealOpenLeaderboard => 'Open leaderboard';
+
+  @override
+  String get arenaRevealDone => 'Done';
 }
