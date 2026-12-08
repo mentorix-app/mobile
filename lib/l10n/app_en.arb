@@ -369,5 +369,7 @@
   "profileNotifications": "Notifications",
   "profileHealthApple": "Apple Health",
   "profileHealthConnect": "Health Connect",
-  "profileValueSoon": "Soon"
+  "profileValueSoon": "Soon",
+  "saveAction": "Save",
+  "doneAction": "Done"
 }

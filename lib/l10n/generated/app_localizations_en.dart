@@ -687,4 +687,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileValueSoon => 'Soon';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get doneAction => 'Done';
 }

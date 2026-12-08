@@ -1237,6 +1237,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Soon'**
   String get profileValueSoon;
+
+  /// No description provided for @saveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAction;
+
+  /// No description provided for @doneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneAction;
 }
 
 class _AppLocalizationsDelegate

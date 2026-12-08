@@ -198,5 +198,7 @@
   "profileNotifications": "Уведомления",
   "profileHealthApple": "Apple Health",
   "profileHealthConnect": "Health Connect",
-  "profileValueSoon": "Скоро"
+  "profileValueSoon": "Скоро",
+  "saveAction": "Сохранить",
+  "doneAction": "Готово"
 }

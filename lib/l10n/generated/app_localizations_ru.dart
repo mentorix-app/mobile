@@ -686,4 +686,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileValueSoon => 'Скоро';
+
+  @override
+  String get saveAction => 'Сохранить';
+
+  @override
+  String get doneAction => 'Готово';
 }
