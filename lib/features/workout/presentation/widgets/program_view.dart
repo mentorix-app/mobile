@@ -10,21 +10,23 @@ import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/domain/usecases/find_next_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
+import 'package:mentorix_app/features/workout/presentation/program_map.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_header.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/program_map_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/rest_day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/week_heading.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/week_selector.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Назначенная программа: крупное название (сворачивается при прокрутке), под ним
-/// тренер и прогресс, выбор недели и дни выбранной недели. Левый край всего
-/// содержимого один — `AppSpacing.lg`.
+/// Назначенная программа (S-10): крупное название (сворачивается при прокрутке),
+/// под ним тренер и прогресс, карта недель и дней (R-10.5, вместо чипов недель)
+/// и дни выбранной недели. Левый край всего содержимого один — `AppSpacing.lg`.
 ///
 /// Пока пользователь неделю не выбрал, показывается стартовая — первая с
-/// невыполненным тренировочным днём (если все выполнены — последняя). Выбор
-/// хранится здесь и переживает обновление данных; если выбранной недели больше
-/// нет (программу поменяли), возвращается стартовая.
+/// невыполненным тренировочным днём (если все выполнены — последняя). Неделя
+/// выбирается тапом по её подписи на карте; выбор хранится здесь и переживает
+/// обновление данных; если выбранной недели больше нет (программу поменяли),
+/// возвращается стартовая.
 class ProgramView extends StatefulWidget {
   const ProgramView({super.key, required this.data, required this.onRefresh});
 
@@ -65,6 +67,7 @@ class _ProgramViewState extends State<ProgramView> {
   Widget build(BuildContext context) {
     final data = widget.data;
     final next = const FindNextWorkoutDay()(data);
+    final map = ProgramMap.of(data);
     final l10n = AppLocalizations.of(context);
     final title = localizedName(
       name: data.program!.name,
@@ -115,15 +118,24 @@ class _ProgramViewState extends State<ProgramView> {
                 ),
               ),
             ),
-            if (data.weeks.length > 1)
-              SliverToBoxAdapter(
-                child: WeekSelector(
-                  weekNumbers: [for (final w in data.weeks) w.weekNumber],
-                  selected: current,
-                  onSelected: (number) => _selectedWeek.value = number,
+            if (data.weeks.isNotEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  0,
+                  AppSpacing.lg,
+                  AppSpacing.xl,
                 ),
-              )
-            else if (current != null)
+                sliver: SliverToBoxAdapter(
+                  child: ProgramMapCard(
+                    map: map,
+                    selectedWeek: current,
+                    onSelectWeek: (number) => _selectedWeek.value = number,
+                    onOpenDay: (day) => _openDay(context, day),
+                  ),
+                ),
+              ),
+            if (current != null)
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 sliver: SliverToBoxAdapter(child: WeekHeading(weekNumber: current)),
@@ -138,11 +150,20 @@ class _ProgramViewState extends State<ProgramView> {
                   final key = ValueKey('$current/${day.dayKey}/${day.dayNumber}');
 
                   return day.isRest
-                      ? RestDayCard(key: key, dayNumber: day.dayNumber)
+                      ? RestDayCard(
+                          key: key,
+                          dayNumber: day.dayNumber,
+                          hasNote: day.hasTrainerNote,
+                          onTap: day.hasTrainerNote && day.dayKey.isNotEmpty
+                              ? () => _openDay(context, day)
+                              : null,
+                        )
                       : DayCard(
                           key: key,
                           day: day,
                           completed: data.isCompleted(day),
+                          completedAt: data.completedAtFor(day),
+                          isNext: next != null && identical(next.day, day),
                           // Без ключа день не открыть: адрес строится по `day_key`.
                           onTap: day.dayKey.isEmpty
                               ? null

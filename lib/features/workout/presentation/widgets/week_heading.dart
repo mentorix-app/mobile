@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Заголовок «Неделя N» над днями, когда в программе одна неделя и выбирать
-/// нечего.
+/// Заголовок «Неделя N» над списком дней выбранной недели под картой программы.
 class WeekHeading extends StatelessWidget {
   const WeekHeading({super.key, required this.weekNumber});
 
