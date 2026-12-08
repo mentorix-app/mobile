@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
+import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart';
+import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_fold_painter.dart';
+import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_metrics.dart';
+import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
+
+/// Большой стикер (MOB-DS.2): белая обводка, радиус 20, загнутый угол, тень,
+/// лёгкий наклон, эмодзи слева. Текст — [child] (в редакторе — поле ввода).
+/// Выглядит как наклейка, а не как переписка с тренером (D-27).
+class BigSticker extends StatelessWidget {
+  const BigSticker({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.child,
+    this.caption,
+    this.tiltRadians = 0,
+  });
+
+  final StickerIcon icon;
+  final StickerColor color;
+  final Widget child;
+
+  /// Подпись над текстом («Мой стикер · сегодня»).
+  final String? caption;
+
+  /// Наклон: −1,5°…+1,2° в списках, 0 в редакторе.
+  final double tiltRadians;
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = TodayPalette.sticker(color);
+    final textTheme = Theme.of(context).textTheme;
+    final radius = BorderRadius.circular(StickerMetrics.radius);
+
+    final body = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: TodayPalette.stickerInk.withValues(alpha: 0.22),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Container(
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: radius,
+            border: Border.all(
+              color: TodayPalette.stickerOutline,
+              width: StickerMetrics.outline,
+            ),
+          ),
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  AppSpacing.xl,
+                  AppSpacing.md,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ExcludeSemantics(
+                      child: Text(
+                        icon.emoji,
+                        style: const TextStyle(
+                          fontSize: StickerMetrics.emojiSize,
+                          height: 1.1,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: DefaultTextStyle.merge(
+                        style: textTheme.bodyLarge?.copyWith(
+                          color: TodayPalette.stickerInk,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (caption != null)
+                              Text(
+                                caption!,
+                                style: textTheme.labelMedium?.copyWith(
+                                  color: TodayPalette.stickerInk.withValues(
+                                    alpha: 0.7,
+                                  ),
+                                ),
+                              ),
+                            child,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                width: StickerMetrics.fold,
+                height: StickerMetrics.fold,
+                child: CustomPaint(
+                  painter: StickerFoldPainter(
+                    color: fill,
+                    shade: TodayPalette.stickerInk.withValues(alpha: 0.18),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    return tiltRadians == 0
+        ? body
+        : Transform.rotate(angle: tiltRadians, child: body);
+  }
+}

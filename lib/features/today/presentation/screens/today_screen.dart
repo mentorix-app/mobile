@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
+import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
+import 'package:mentorix_app/features/today/domain/entities/arena_change.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/arena_changes_cubit.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/last_reply_cubit.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubit.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/week_strip_cubit.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/arena_changes_card.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/health_connect_card.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/last_reply_card.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/my_sticker_today_card.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/next_workout_section.dart';
+import 'package:mentorix_app/features/today/presentation/widgets/week_strip_card.dart';
+import 'package:mentorix_app/l10n/generated/app_localizations.dart';
+
+/// «Сегодня» S-08 — корень вкладки. Блоки грузятся независимо, у каждого свой
+/// скелетон и своя ошибка (MOB-7.2). Кубиты создаёт `TodayRouteBuilders.today`.
+/// Контент уходит под стеклянную панель, последняя строка — над ней.
+class TodayScreen extends StatelessWidget {
+  const TodayScreen({super.key, this.onOpenArena});
+
+  /// Тап по строке «Арена · с прошлого раза» — маршрут ветки arena.
+  final ValueChanged<ArenaChange>? onOpenArena;
+
+  Future<void> _refresh(BuildContext context) => Future.wait([
+    context.read<WeekStripCubit>().refresh(),
+    context.read<NextWorkoutCubit>().load(),
+    context.read<ArenaChangesCubit>().load(),
+    context.read<LastReplyCubit>().load(force: true),
+  ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final date = toBeginningOfSentenceCase(
+      DateFormat('EEEE, d MMMM', l10n.localeName).format(DateTime.now()),
+    );
+
+    const gap = SizedBox(height: AppSpacing.md);
+
+    return Scaffold(
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: AdaptiveRefreshScrollView(
+          onRefresh: () => _refresh(context),
+          headerSlivers: [LargeTitleSliverAppBar(title: l10n.todayTitle)],
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              sliver: SliverList.list(
+                children: [
+                  Text(
+                    date,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: context.themeExt.mutedForeground,
+                    ),
+                  ),
+                  gap,
+                  const WeekStripCard(),
+                  gap,
+                  const MyStickerTodayCard(),
+                  gap,
+                  const NextWorkoutSection(),
+                  gap,
+                  const HealthConnectCard(),
+                  ArenaChangesCard(onOpen: onOpenArena),
+                  const LastReplyCard(),
+                  gap,
+                ],
+              ),
+            ),
+            const SliverBottomBarInset(),
+          ],
+        ),
+      ),
+    );
+  }
+}

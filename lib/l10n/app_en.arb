@@ -4,7 +4,6 @@
   "@appTitle": {
     "description": "Application name, shown in the task switcher"
   },
-
   "settingsTitle": "Settings",
   "settingsOpenAction": "Settings",
   "navWorkouts": "Workouts",
@@ -14,16 +13,13 @@
   "themeOptionSystem": "System",
   "themeOptionLight": "Light",
   "themeOptionDark": "Dark",
-
   "retryAction": "Try again",
   "continueAction": "Continue",
-
   "loginTitle": "Sign in",
   "loginSubtitle": "Sign in to continue",
   "signInWithGoogle": "Continue with Google",
   "signInWithApple": "Continue with Apple",
   "loginTelegramHint": "Already training via Telegram? Sign in with Google or Apple, then link Telegram on the next step.",
-
   "telegramOfferTitle": "Do you already train via Telegram?",
   "telegramOfferBody": "Link it to continue with your existing account and data.",
   "telegramLinkAction": "Link Telegram",
@@ -35,7 +31,6 @@
   "telegramStep3": "Come back here and enter the code.",
   "telegramOpenBotAction": "Open bot",
   "telegramCodeSpentHint": "The code was already used or has expired. Get a new one in the bot.",
-
   "inviteTitle": "Trainer invitation",
   "inviteBody": "Paste the invitation link or code you received from your trainer.",
   "inviteHint": "Link or code",
@@ -50,7 +45,6 @@
     }
   },
   "inviteAcceptedNoName": "Invitation accepted",
-
   "trainersTitle": "My trainers",
   "trainerDefaultName": "Trainer",
   "trainersEmptyTitle": "No trainer yet",
@@ -75,7 +69,6 @@
   "deleteAccountDialogTitle": "Delete account?",
   "deleteAccountDialogBody": "Everything will be deleted: your link with the trainer, programs, workout marks and trainer comments, and the Telegram link. The account and its data cannot be restored.",
   "deleteAccountConfirmAction": "Delete permanently",
-
   "errorNetwork": "No connection or the server is waking up. Check your connection and try again.",
   "errorServerUnavailable": "The service is temporarily unavailable. Try again later.",
   "errorTooManyRequests": "Too many attempts. Wait a bit and try again.",
@@ -112,7 +105,6 @@
   "trainerOpenDashboardAction": "Open dashboard",
   "adminWebOnlyTitle": "Administration is only available in the web dashboard",
   "errorOpenDashboard": "Could not open the browser.",
-
   "programTitle": "Program",
   "programNotAssignedTitle": "No program assigned",
   "programNotAssignedBody": "Your trainer hasn't assigned a program yet. Pull down to refresh.",
@@ -643,5 +635,234 @@
   "@arenaOfTotal": {"placeholders": {"total": {"type": "int"}}},
 
   "saveAction": "Save",
-  "doneAction": "Done"
+  "doneAction": "Done",
+
+  "todayTitle": "Today",
+  "todayWeekRange": "{from} – {to}",
+  "@todayWeekRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWeekWorkouts": "{count, plural, =0{No workouts this week} =1{1 workout this week} other{{count} workouts this week}}",
+  "@todayWeekWorkouts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayWeekLegendWorkout": "workout",
+  "todayWeekLegendSticker": "sticker",
+  "todayWeekLegendTap": "tap a day for details",
+  "todayStickerHint": "Tap a day to add a sticker",
+  "todayWeekError": "Couldn't load the week",
+  "todayWeekPrevious": "Previous week",
+  "todayWeekNext": "Next week",
+  "todayMyStickerLabel": "My sticker · today",
+  "todayNextWorkoutLabel": "Next workout",
+  "todayNextWorkoutProgress": "{done} of {total}",
+  "@todayNextWorkoutProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayNextWorkoutDay": "Week {week} · Day {day}",
+  "@todayNextWorkoutDay": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todayNextWorkoutOpen": "Open workout",
+  "todayNextWorkoutOpenProgram": "Open program",
+  "todayNextWorkoutNoProgram": "Your coach hasn't assigned a program yet",
+  "todayNextWorkoutFinished": "Program complete — your coach will assign the next one",
+  "todayNextWorkoutNoTrainer": "No coach yet",
+  "todayNextWorkoutNoTrainerBody": "Enter your coach's code to get a program",
+  "todayNextWorkoutEnterCode": "Enter coach code",
+  "todayNextWorkoutError": "Couldn't load the next workout",
+  "todayHealthTitleIos": "Connect Apple Health",
+  "todayHealthTitleAndroid": "Connect Health Connect",
+  "todayHealthBody": "Steps, active calories and sleep — right here",
+  "todayHealthSoon": "Soon",
+  "todayArenaTitle": "Arena · since last time",
+  "todayArenaAll": "All",
+  "todayArenaRank": "now #{rank} of {total}",
+  "@todayArenaRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayArenaReactions": "+{count} 🔥",
+  "@todayArenaReactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayLastReplyTitle": "Latest coach reply",
+  "todayLastReplyError": "Couldn't load coach replies",
+  "todayErrorNetwork": "No connection. Check the internet and try again.",
+  "todayErrorServer": "The service is temporarily unavailable. Try again later.",
+  "todayErrorTooManyRequests": "Too many requests. Wait a minute and try again.",
+  "todayErrorSession": "Your session has expired. Sign in again.",
+  "todayErrorGeneric": "Something went wrong. Try again.",
+  "calendarTitle": "Calendar",
+  "calendarPrevMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarLegendWorkout": "workout",
+  "calendarLegendArena": "Arena",
+  "calendarLegendAwaiting": "awaiting reply",
+  "calendarLegendSticker": "my sticker",
+  "calendarError": "Couldn't load the calendar",
+  "calendarErrorNotFound": "This workout is no longer available",
+  "calendarDayWorkoutsA11y": "{count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}",
+  "@calendarDayWorkoutsA11y": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDayAwaitingA11y": "awaiting coach reply",
+  "calendarDayTodayA11y": "today",
+  "calendarSheetMySticker": "My sticker · only you see it",
+  "calendarSheetWorkouts": "Workout · your coach sees it",
+  "calendarSheetNoWorkouts": "No workouts logged this day",
+  "calendarCompletionWeekDay": "Week {week} · Day {day}",
+  "@calendarCompletionWeekDay": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarCompletionYourReview": "Your review",
+  "calendarCompletionAwaiting": "Waiting for the coach's reply",
+  "calendarCompletionOpenDay": "Open day",
+  "calendarCompletionArenaRank": "🏆 {title} · #{rank} of {total}",
+  "@calendarCompletionArenaRank": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarCompletionArenaTitle": "🏆 {title}",
+  "@calendarCompletionArenaTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "stickerAdd": "Add a sticker",
+  "stickerA11y": "sticker: {text}",
+  "@stickerA11y": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "stickerEditorHint": "Plans, reminders, your own activity…",
+  "stickerEditorDone": "Done",
+  "stickerEditorRemove": "Peel off",
+  "stickerEditorRemoveTitle": "Peel off the sticker?",
+  "stickerEditorRemoveBody": "It will disappear from the week and the calendar.",
+  "stickerEditorCancel": "Cancel",
+  "stickerEditorCounter": "{count} / {max}",
+  "@stickerEditorCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "stickerEditorIcons": "Emoji",
+  "stickerEditorColors": "Colour",
+  "stickerColorYellow": "Yellow",
+  "stickerColorLime": "Lime",
+  "stickerColorSky": "Sky blue",
+  "stickerColorPink": "Pink",
+  "stickerColorViolet": "Violet",
+  "stickerIconRun": "Running",
+  "stickerIconSwim": "Swimming",
+  "stickerIconFootball": "Football",
+  "stickerIconYoga": "Yoga",
+  "stickerIconBike": "Cycling",
+  "stickerIconGym": "Gym",
+  "stickerIconHike": "Hiking",
+  "stickerIconBirthday": "Birthday",
+  "stickerIconWeight": "Weigh-in",
+  "stickerIconSleep": "Sleep",
+  "stickerIconTarget": "Goal",
+  "stickerIconSparkles": "Sparkles",
+  "stickerErrorOffline": "No connection, sticker not saved",
+  "stickerErrorInvalid": "Sticker not saved: text from 1 to 200 characters",
+  "stickerErrorGeneric": "Couldn't save the sticker. Try again.",
+  "remindersTitle": "Notifications",
+  "remindersChannelLabel": "Where notifications arrive",
+  "remindersChannelPush": "Push notifications",
+  "remindersChannelTelegram": "In Telegram",
+  "remindersChannelNone": "Nowhere — link Telegram",
+  "remindersChannelAndroidNone": "Link Telegram to get notifications",
+  "remindersChannelPushOff": "Push is off in iPhone settings",
+  "remindersChannelEnablePush": "Enable push",
+  "remindersChannelLinkTelegram": "Link Telegram",
+  "remindersCategoriesLabel": "What to notify about",
+  "remindersCategoriesNote": "Applies to both push and Telegram",
+  "remindersCategoryTrainerReplies": "Coach replies",
+  "remindersCategoryProgramUpdates": "New or updated program",
+  "remindersCategoryLeaderboardNew": "New Arena workouts",
+  "remindersCategoryLeaderboardOvertaken": "Someone overtook you",
+  "remindersCategoryLeaderboardReactions": "🔥 on your results",
+  "remindersWorkoutLabel": "Workout reminder",
+  "remindersWorkoutSwitch": "Remind me to train",
+  "remindersWorkoutNote": "Works on this phone. Programs have no dates, so pick the days you train.",
+  "remindersWorkoutDays": "Days",
+  "remindersWorkoutTime": "Time",
+  "remindersTimeHours": "Hours",
+  "remindersTimeMinutes": "Minutes",
+  "remindersTimeIncrease": "Increase",
+  "remindersTimeDecrease": "Decrease",
+  "remindersTimeAm": "AM",
+  "remindersTimePm": "PM",
+  "remindersPermissionDenied": "Notifications are off for Mentorix. Turn them on in system settings.",
+  "remindersChannelName": "Workout reminders",
+  "remindersNotificationTitle": "Time to train",
+  "remindersNotificationBody": "Your next workout is waiting in Mentorix"
 }

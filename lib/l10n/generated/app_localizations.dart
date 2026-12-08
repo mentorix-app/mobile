@@ -2443,6 +2443,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get doneAction;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayTitle;
+
+  /// No description provided for @todayWeekRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String todayWeekRange(String from, String to);
+
+  /// No description provided for @todayWeekWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No workouts this week} =1{1 workout this week} other{{count} workouts this week}}'**
+  String todayWeekWorkouts(int count);
+
+  /// No description provided for @todayWeekLegendWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'workout'**
+  String get todayWeekLegendWorkout;
+
+  /// No description provided for @todayWeekLegendSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'sticker'**
+  String get todayWeekLegendSticker;
+
+  /// No description provided for @todayWeekLegendTap.
+  ///
+  /// In en, this message translates to:
+  /// **'tap a day for details'**
+  String get todayWeekLegendTap;
+
+  /// No description provided for @todayStickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to add a sticker'**
+  String get todayStickerHint;
+
+  /// No description provided for @todayWeekError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the week'**
+  String get todayWeekError;
+
+  /// No description provided for @todayWeekPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get todayWeekPrevious;
+
+  /// No description provided for @todayWeekNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get todayWeekNext;
+
+  /// No description provided for @todayMyStickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'My sticker · today'**
+  String get todayMyStickerLabel;
+
+  /// No description provided for @todayNextWorkoutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next workout'**
+  String get todayNextWorkoutLabel;
+
+  /// No description provided for @todayNextWorkoutProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String todayNextWorkoutProgress(int done, int total);
+
+  /// No description provided for @todayNextWorkoutDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} · Day {day}'**
+  String todayNextWorkoutDay(int week, int day);
+
+  /// No description provided for @todayNextWorkoutOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workout'**
+  String get todayNextWorkoutOpen;
+
+  /// No description provided for @todayNextWorkoutOpenProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Open program'**
+  String get todayNextWorkoutOpenProgram;
+
+  /// No description provided for @todayNextWorkoutNoProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach hasn\'t assigned a program yet'**
+  String get todayNextWorkoutNoProgram;
+
+  /// No description provided for @todayNextWorkoutFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Program complete — your coach will assign the next one'**
+  String get todayNextWorkoutFinished;
+
+  /// No description provided for @todayNextWorkoutNoTrainer.
+  ///
+  /// In en, this message translates to:
+  /// **'No coach yet'**
+  String get todayNextWorkoutNoTrainer;
+
+  /// No description provided for @todayNextWorkoutNoTrainerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your coach\'s code to get a program'**
+  String get todayNextWorkoutNoTrainerBody;
+
+  /// No description provided for @todayNextWorkoutEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter coach code'**
+  String get todayNextWorkoutEnterCode;
+
+  /// No description provided for @todayNextWorkoutError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the next workout'**
+  String get todayNextWorkoutError;
+
+  /// No description provided for @todayHealthTitleIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Apple Health'**
+  String get todayHealthTitleIos;
+
+  /// No description provided for @todayHealthTitleAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Health Connect'**
+  String get todayHealthTitleAndroid;
+
+  /// No description provided for @todayHealthBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps, active calories and sleep — right here'**
+  String get todayHealthBody;
+
+  /// No description provided for @todayHealthSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get todayHealthSoon;
+
+  /// No description provided for @todayArenaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena · since last time'**
+  String get todayArenaTitle;
+
+  /// No description provided for @todayArenaAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get todayArenaAll;
+
+  /// No description provided for @todayArenaRank.
+  ///
+  /// In en, this message translates to:
+  /// **'now #{rank} of {total}'**
+  String todayArenaRank(int rank, int total);
+
+  /// No description provided for @todayArenaReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} 🔥'**
+  String todayArenaReactions(int count);
+
+  /// No description provided for @todayLastReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest coach reply'**
+  String get todayLastReplyTitle;
+
+  /// No description provided for @todayLastReplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load coach replies'**
+  String get todayLastReplyError;
+
+  /// No description provided for @todayErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check the internet and try again.'**
+  String get todayErrorNetwork;
+
+  /// No description provided for @todayErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is temporarily unavailable. Try again later.'**
+  String get todayErrorServer;
+
+  /// No description provided for @todayErrorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Wait a minute and try again.'**
+  String get todayErrorTooManyRequests;
+
+  /// No description provided for @todayErrorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get todayErrorSession;
+
+  /// No description provided for @todayErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get todayErrorGeneric;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPrevMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarLegendWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'workout'**
+  String get calendarLegendWorkout;
+
+  /// No description provided for @calendarLegendArena.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena'**
+  String get calendarLegendArena;
+
+  /// No description provided for @calendarLegendAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'awaiting reply'**
+  String get calendarLegendAwaiting;
+
+  /// No description provided for @calendarLegendSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'my sticker'**
+  String get calendarLegendSticker;
+
+  /// No description provided for @calendarError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the calendar'**
+  String get calendarError;
+
+  /// No description provided for @calendarErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout is no longer available'**
+  String get calendarErrorNotFound;
+
+  /// No description provided for @calendarDayWorkoutsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}'**
+  String calendarDayWorkoutsA11y(int count);
+
+  /// No description provided for @calendarDayAwaitingA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'awaiting coach reply'**
+  String get calendarDayAwaitingA11y;
+
+  /// No description provided for @calendarDayTodayA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get calendarDayTodayA11y;
+
+  /// No description provided for @calendarSheetMySticker.
+  ///
+  /// In en, this message translates to:
+  /// **'My sticker · only you see it'**
+  String get calendarSheetMySticker;
+
+  /// No description provided for @calendarSheetWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout · your coach sees it'**
+  String get calendarSheetWorkouts;
+
+  /// No description provided for @calendarSheetNoWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts logged this day'**
+  String get calendarSheetNoWorkouts;
+
+  /// No description provided for @calendarCompletionWeekDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} · Day {day}'**
+  String calendarCompletionWeekDay(int week, int day);
+
+  /// No description provided for @calendarCompletionYourReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review'**
+  String get calendarCompletionYourReview;
+
+  /// No description provided for @calendarCompletionAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the coach\'s reply'**
+  String get calendarCompletionAwaiting;
+
+  /// No description provided for @calendarCompletionOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open day'**
+  String get calendarCompletionOpenDay;
+
+  /// No description provided for @calendarCompletionArenaRank.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 {title} · #{rank} of {total}'**
+  String calendarCompletionArenaRank(String title, int rank, int total);
+
+  /// No description provided for @calendarCompletionArenaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 {title}'**
+  String calendarCompletionArenaTitle(String title);
+
+  /// No description provided for @stickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sticker'**
+  String get stickerAdd;
+
+  /// No description provided for @stickerA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'sticker: {text}'**
+  String stickerA11y(String text);
+
+  /// No description provided for @stickerEditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, reminders, your own activity…'**
+  String get stickerEditorHint;
+
+  /// No description provided for @stickerEditorDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stickerEditorDone;
+
+  /// No description provided for @stickerEditorRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Peel off'**
+  String get stickerEditorRemove;
+
+  /// No description provided for @stickerEditorRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Peel off the sticker?'**
+  String get stickerEditorRemoveTitle;
+
+  /// No description provided for @stickerEditorRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will disappear from the week and the calendar.'**
+  String get stickerEditorRemoveBody;
+
+  /// No description provided for @stickerEditorCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get stickerEditorCancel;
+
+  /// No description provided for @stickerEditorCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String stickerEditorCounter(int count, int max);
+
+  /// No description provided for @stickerEditorIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get stickerEditorIcons;
+
+  /// No description provided for @stickerEditorColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get stickerEditorColors;
+
+  /// No description provided for @stickerColorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get stickerColorYellow;
+
+  /// No description provided for @stickerColorLime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lime'**
+  String get stickerColorLime;
+
+  /// No description provided for @stickerColorSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky blue'**
+  String get stickerColorSky;
+
+  /// No description provided for @stickerColorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get stickerColorPink;
+
+  /// No description provided for @stickerColorViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get stickerColorViolet;
+
+  /// No description provided for @stickerIconRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get stickerIconRun;
+
+  /// No description provided for @stickerIconSwim.
+  ///
+  /// In en, this message translates to:
+  /// **'Swimming'**
+  String get stickerIconSwim;
+
+  /// No description provided for @stickerIconFootball.
+  ///
+  /// In en, this message translates to:
+  /// **'Football'**
+  String get stickerIconFootball;
+
+  /// No description provided for @stickerIconYoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get stickerIconYoga;
+
+  /// No description provided for @stickerIconBike.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycling'**
+  String get stickerIconBike;
+
+  /// No description provided for @stickerIconGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get stickerIconGym;
+
+  /// No description provided for @stickerIconHike.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiking'**
+  String get stickerIconHike;
+
+  /// No description provided for @stickerIconBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get stickerIconBirthday;
+
+  /// No description provided for @stickerIconWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh-in'**
+  String get stickerIconWeight;
+
+  /// No description provided for @stickerIconSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get stickerIconSleep;
+
+  /// No description provided for @stickerIconTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get stickerIconTarget;
+
+  /// No description provided for @stickerIconSparkles.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkles'**
+  String get stickerIconSparkles;
+
+  /// No description provided for @stickerErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, sticker not saved'**
+  String get stickerErrorOffline;
+
+  /// No description provided for @stickerErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker not saved: text from 1 to 200 characters'**
+  String get stickerErrorInvalid;
+
+  /// No description provided for @stickerErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the sticker. Try again.'**
+  String get stickerErrorGeneric;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersChannelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where notifications arrive'**
+  String get remindersChannelLabel;
+
+  /// No description provided for @remindersChannelPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get remindersChannelPush;
+
+  /// No description provided for @remindersChannelTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'In Telegram'**
+  String get remindersChannelTelegram;
+
+  /// No description provided for @remindersChannelNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nowhere — link Telegram'**
+  String get remindersChannelNone;
+
+  /// No description provided for @remindersChannelAndroidNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Telegram to get notifications'**
+  String get remindersChannelAndroidNone;
+
+  /// No description provided for @remindersChannelPushOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Push is off in iPhone settings'**
+  String get remindersChannelPushOff;
+
+  /// No description provided for @remindersChannelEnablePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable push'**
+  String get remindersChannelEnablePush;
+
+  /// No description provided for @remindersChannelLinkTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Telegram'**
+  String get remindersChannelLinkTelegram;
+
+  /// No description provided for @remindersCategoriesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What to notify about'**
+  String get remindersCategoriesLabel;
+
+  /// No description provided for @remindersCategoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to both push and Telegram'**
+  String get remindersCategoriesNote;
+
+  /// No description provided for @remindersCategoryTrainerReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach replies'**
+  String get remindersCategoryTrainerReplies;
+
+  /// No description provided for @remindersCategoryProgramUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'New or updated program'**
+  String get remindersCategoryProgramUpdates;
+
+  /// No description provided for @remindersCategoryLeaderboardNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Arena workouts'**
+  String get remindersCategoryLeaderboardNew;
+
+  /// No description provided for @remindersCategoryLeaderboardOvertaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone overtook you'**
+  String get remindersCategoryLeaderboardOvertaken;
+
+  /// No description provided for @remindersCategoryLeaderboardReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'🔥 on your results'**
+  String get remindersCategoryLeaderboardReactions;
+
+  /// No description provided for @remindersWorkoutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout reminder'**
+  String get remindersWorkoutLabel;
+
+  /// No description provided for @remindersWorkoutSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to train'**
+  String get remindersWorkoutSwitch;
+
+  /// No description provided for @remindersWorkoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Works on this phone. Programs have no dates, so pick the days you train.'**
+  String get remindersWorkoutNote;
+
+  /// No description provided for @remindersWorkoutDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get remindersWorkoutDays;
+
+  /// No description provided for @remindersWorkoutTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get remindersWorkoutTime;
+
+  /// No description provided for @remindersTimeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get remindersTimeHours;
+
+  /// No description provided for @remindersTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get remindersTimeMinutes;
+
+  /// No description provided for @remindersTimeIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get remindersTimeIncrease;
+
+  /// No description provided for @remindersTimeDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get remindersTimeDecrease;
+
+  /// No description provided for @remindersTimeAm.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get remindersTimeAm;
+
+  /// No description provided for @remindersTimePm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get remindersTimePm;
+
+  /// No description provided for @remindersPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Mentorix. Turn them on in system settings.'**
+  String get remindersPermissionDenied;
+
+  /// No description provided for @remindersChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout reminders'**
+  String get remindersChannelName;
+
+  /// No description provided for @remindersNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to train'**
+  String get remindersNotificationTitle;
+
+  /// No description provided for @remindersNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next workout is waiting in Mentorix'**
+  String get remindersNotificationBody;
 }
 
 class _AppLocalizationsDelegate
