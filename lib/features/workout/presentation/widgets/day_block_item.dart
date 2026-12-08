@@ -3,12 +3,14 @@ import 'package:mentorix_app/features/workout/domain/entities/program_exercise.d
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/arena_block_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_view.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/collapsible_day_block.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_sheet.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_note_sticker.dart';
 
 /// Один блок дня на своём месте: заметка тренера — стикером (F11), комплекс
 /// Арены — карточкой с рамкой-градиентом (если Арена включена), остальное —
-/// обычным блоком. Тап по упражнению открывает лист S-12. На заметке нет ни
+/// обычным блоком (в выполненном дне — свёрнутым). Тап по упражнению открывает
+/// лист S-12. На заметке нет ни
 /// таймера, ни Арены (MOB-11.3).
 class DayBlockItem extends StatelessWidget {
   const DayBlockItem({
@@ -45,10 +47,15 @@ class DayBlockItem extends StatelessWidget {
     }
 
     final onOpenTimer = actions.onOpenTimer;
-    return BlockView(
+    final full = BlockView(
       block: block,
       onOpenTimer: onOpenTimer == null ? null : () => onOpenTimer(context, ref),
       onOpenExercise: openExercise,
     );
+    // В выполненном дне блоки свёрнуты (S-11); комплекс Арены — нет: в нём
+    // место в рейтинге и «Изменить».
+    return ref.dayCompleted
+        ? CollapsibleDayBlock(block: block, expanded: full)
+        : full;
   }
 }
