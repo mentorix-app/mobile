@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// «Выйти» и «Удалить аккаунт» внизу экрана профиля. Индикатор удаления — под
@@ -29,18 +30,15 @@ class ProfileActions extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        OutlinedButton(
+        AppButton(
+          label: l10n.logoutAction,
           onPressed: busy ? null : onLogout,
-          child: Text(l10n.logoutAction),
         ),
-        const SizedBox(height: AppSpacing.md),
-        OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: tokens.destructive,
-            side: BorderSide(color: tokens.destructive),
-          ),
+        const SizedBox(height: AppSpacing.sm),
+        AppButton(
+          label: l10n.deleteAccountAction,
+          foregroundColor: tokens.destructive,
           onPressed: busy ? null : onDelete,
-          child: Text(l10n.deleteAccountAction),
         ),
         SizedBox(
           height: AppSpacing.xs,

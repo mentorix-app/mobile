@@ -38,6 +38,30 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
+  /* Brand tokens from the logo (Mentorix v1.0, spec section 5). Same in both
+     themes except the *-text variants: darker shades for text on light
+     backgrounds (WCAG AA 4.5:1). */
+  --brand-navy: #263449;
+  --brand-sky: #0ea5e9;
+  --brand-sky-light: #38bdf8;
+  /* Spec suggested #0284c7, but it gives 4.1:1 on white; sky-700 gives 5.9:1. */
+  --brand-sky-deep: #0369a1;
+  --brand-sky-text: var(--brand-sky-deep);
+  --brand-lime: #84cc16;
+  --success: var(--brand-lime);
+  --success-text: #4d7c0f;
+  --arena-gradient: linear-gradient(135deg, var(--brand-sky), var(--brand-lime));
+  --medal-gold: #facc15;
+  --medal-silver: #cbd5e1;
+  --medal-bronze: #d97706;
+  --sticker-yellow: #fde047;
+  --sticker-lime: #bef264;
+  --sticker-sky: #7dd3fc;
+  --sticker-pink: #f9a8d4;
+  --sticker-violet: #c4b5fd;
+  --sticker-ink: #1c1917;
+  --sticker-trainer: #f1f5f9;
+
   /* App layout tokens — change in one place to retune the shell. */
   --app-header-height: 56px;
   --app-content-px: 1.5rem;
@@ -104,6 +128,10 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /* On dark backgrounds the bright brand shades are readable as text. */
+  --brand-sky-text: #38bdf8;
+  --success-text: #84cc16;
 }
 
 @theme inline {

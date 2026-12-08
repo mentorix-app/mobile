@@ -14,6 +14,7 @@ import 'package:mentorix_app/features/profile/presentation/widgets/account_delet
 import 'package:mentorix_app/features/profile/presentation/widgets/delete_account_dialog.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_actions.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_details.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_overview.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Имя, почта, Telegram, выход и удаление аккаунта. «Выйти» и «Удалить аккаунт»
@@ -24,10 +25,17 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 /// «назад») и профиль тренера или администратора вне оболочки ([account]: свои
 /// пути, «назад» от `AppBar`, настройки открываются значком на экране-заглушке).
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, this.account = false});
+  const ProfileScreen({
+    super.key,
+    this.account = false,
+    this.showHealth = true,
+  });
 
   /// Профиль тренера или администратора: пути `/account/...`, без панели.
   final bool account;
+
+  /// Строки Health (флаг `health`, C-11). Только во вкладке клиента.
+  final bool showHealth;
 
   Future<void> _confirmAndDelete(BuildContext context) async {
     final cubit = context.read<AccountDeletionCubit>();
@@ -73,7 +81,14 @@ class ProfileScreen extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 400),
                         child: Padding(
                           padding: const EdgeInsets.all(AppSpacing.lg),
-                          child: ProfileDetails(account: account, busy: busy),
+                          // Клиент — S-25 (аватар и сгруппированный список);
+                          // тренер и администратор — прежний короткий профиль.
+                          child: account
+                              ? ProfileDetails(account: true, busy: busy)
+                              : ProfileOverview(
+                                  busy: busy,
+                                  showHealth: showHealth,
+                                ),
                         ),
                       ),
                     ),

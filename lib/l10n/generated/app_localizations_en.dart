@@ -599,4 +599,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Week $week: $done of $total';
   }
+
+  @override
+  String get navToday => 'Today';
+
+  @override
+  String get navArena => 'Arena';
+
+  @override
+  String get shellComingSoon => 'Coming soon';
+
+  @override
+  String get shellUpdateTitle => 'Update the app';
+
+  @override
+  String get shellUpdateBody =>
+      'This version of Mentorix is no longer supported. Update the app to keep training — your data is safe.';
+
+  @override
+  String get shellUpdateOpenAppStore => 'Open App Store';
+
+  @override
+  String get shellUpdateOpenGooglePlay => 'Open Google Play';
+
+  @override
+  String get trainersNoProgram => 'Your trainer hasn\'t assigned a program yet';
+
+  @override
+  String get trainersProgressLabel => 'Progress';
+
+  @override
+  String trainersProgressValue(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get trainersNextLabel => 'Next';
+
+  @override
+  String trainersNextDay(int week, int day) {
+    return 'Week $week · Day $day';
+  }
+
+  @override
+  String get trainersArenaChip => '🏆 Arena';
+
+  @override
+  String trainersLastWorkout(String when) {
+    return 'Last workout: $when';
+  }
+
+  @override
+  String get trainersLastWorkoutToday => 'today';
+
+  @override
+  String get trainersLastWorkoutYesterday => 'yesterday';
+
+  @override
+  String trainersLastWorkoutDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '$count day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainersAddByCode => 'Add a trainer by code';
+
+  @override
+  String get profileArenaVisibility =>
+      'Athletes in your programs see your name and photo in the Arena';
+
+  @override
+  String get profileHealthSharing => 'Trainer access to Health';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileHealthApple => 'Apple Health';
+
+  @override
+  String get profileHealthConnect => 'Health Connect';
+
+  @override
+  String get profileValueSoon => 'Soon';
 }

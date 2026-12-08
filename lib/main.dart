@@ -8,6 +8,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/di/service_locator.dart';
 import 'package:mentorix_app/core/startup/precache_splash_logos.dart';
+import 'package:mentorix_app/core/theme/app_glass_theme.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
@@ -25,6 +26,8 @@ Future<void> main() async {
     LiquidGlassWidgets.wrap(
       // Выбор темы в приложении, а не только системная тема телефона.
       brightnessResolver: Theme.maybeBrightnessOf,
+      // Видимый край стекла в светлой теме; см. AppGlassTheme.
+      theme: AppGlassTheme.data,
       child: MultiBlocProvider(
         providers: [
           BlocProvider<ThemeCubit>(create: (_) => GetIt.I<ThemeCubit>()),

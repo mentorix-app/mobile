@@ -596,4 +596,94 @@ class AppLocalizationsRu extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Неделя $week: $done из $total';
   }
+
+  @override
+  String get navToday => 'Сегодня';
+
+  @override
+  String get navArena => 'Арена';
+
+  @override
+  String get shellComingSoon => 'Скоро';
+
+  @override
+  String get shellUpdateTitle => 'Обновите приложение';
+
+  @override
+  String get shellUpdateBody =>
+      'Эта версия Mentorix больше не поддерживается. Обновите приложение, чтобы продолжить тренировки — данные сохранятся.';
+
+  @override
+  String get shellUpdateOpenAppStore => 'Открыть App Store';
+
+  @override
+  String get shellUpdateOpenGooglePlay => 'Открыть Google Play';
+
+  @override
+  String get trainersNoProgram => 'Тренер ещё не назначил программу';
+
+  @override
+  String get trainersProgressLabel => 'Прогресс';
+
+  @override
+  String trainersProgressValue(int done, int total) {
+    return '$done из $total';
+  }
+
+  @override
+  String get trainersNextLabel => 'Далее';
+
+  @override
+  String trainersNextDay(int week, int day) {
+    return 'Неделя $week · День $day';
+  }
+
+  @override
+  String get trainersArenaChip => '🏆 Арена';
+
+  @override
+  String trainersLastWorkout(String when) {
+    return 'Последняя тренировка: $when';
+  }
+
+  @override
+  String get trainersLastWorkoutToday => 'сегодня';
+
+  @override
+  String get trainersLastWorkoutYesterday => 'вчера';
+
+  @override
+  String trainersLastWorkoutDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня назад',
+      many: '$count дней назад',
+      few: '$count дня назад',
+      one: '$count день назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainersAddByCode => 'Добавить тренера по коду';
+
+  @override
+  String get profileArenaVisibility =>
+      'Имя и фото видят атлеты твоих программ в Арене';
+
+  @override
+  String get profileHealthSharing => 'Доступ тренеров к Health';
+
+  @override
+  String get profileNotifications => 'Уведомления';
+
+  @override
+  String get profileHealthApple => 'Apple Health';
+
+  @override
+  String get profileHealthConnect => 'Health Connect';
+
+  @override
+  String get profileValueSoon => 'Скоро';
 }

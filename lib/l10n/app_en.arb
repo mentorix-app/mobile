@@ -340,5 +340,34 @@
         "type": "int"
       }
     }
-  }
+  },
+
+  "navToday": "Today",
+  "navArena": "Arena",
+  "shellComingSoon": "Coming soon",
+  "shellUpdateTitle": "Update the app",
+  "shellUpdateBody": "This version of Mentorix is no longer supported. Update the app to keep training — your data is safe.",
+  "shellUpdateOpenAppStore": "Open App Store",
+  "shellUpdateOpenGooglePlay": "Open Google Play",
+  "trainersNoProgram": "Your trainer hasn't assigned a program yet",
+  "trainersProgressLabel": "Progress",
+  "trainersProgressValue": "{done} of {total}",
+  "@trainersProgressValue": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "trainersNextLabel": "Next",
+  "trainersNextDay": "Week {week} · Day {day}",
+  "@trainersNextDay": {"placeholders": {"week": {"type": "int"}, "day": {"type": "int"}}},
+  "trainersArenaChip": "🏆 Arena",
+  "trainersLastWorkout": "Last workout: {when}",
+  "@trainersLastWorkout": {"placeholders": {"when": {"type": "String"}}},
+  "trainersLastWorkoutToday": "today",
+  "trainersLastWorkoutYesterday": "yesterday",
+  "trainersLastWorkoutDaysAgo": "{count, plural, one{{count} day ago} other{{count} days ago}}",
+  "@trainersLastWorkoutDaysAgo": {"placeholders": {"count": {"type": "int"}}},
+  "trainersAddByCode": "Add a trainer by code",
+  "profileArenaVisibility": "Athletes in your programs see your name and photo in the Arena",
+  "profileHealthSharing": "Trainer access to Health",
+  "profileNotifications": "Notifications",
+  "profileHealthApple": "Apple Health",
+  "profileHealthConnect": "Health Connect",
+  "profileValueSoon": "Soon"
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_brand_palette.dart';
 import 'package:mentorix_app/core/theme/app_colors.dart';
 import 'package:mentorix_app/core/theme/app_light_colors.dart';
 
@@ -32,6 +33,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.chart3,
     required this.chart4,
     required this.chart5,
+    required this.brand,
   });
 
   static const light = AppThemeExtension(
@@ -58,6 +60,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     chart3: AppLightColors.chart3,
     chart4: AppLightColors.chart4,
     chart5: AppLightColors.chart5,
+    brand: AppBrandPalette.light,
   );
 
   static const dark = AppThemeExtension(
@@ -84,6 +87,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     chart3: AppColors.chart3,
     chart4: AppColors.chart4,
     chart5: AppColors.chart5,
+    brand: AppBrandPalette.dark,
   );
 
   final Color background;
@@ -110,6 +114,9 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color chart4;
   final Color chart5;
 
+  /// Фирменные цвета логотипа, медали, стикеры, градиент Арены.
+  final AppBrandPalette brand;
+
   @override
   AppThemeExtension copyWith({
     Color? background,
@@ -135,6 +142,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? chart3,
     Color? chart4,
     Color? chart5,
+    AppBrandPalette? brand,
   }) {
     return AppThemeExtension(
       background: background ?? this.background,
@@ -160,6 +168,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       chart3: chart3 ?? this.chart3,
       chart4: chart4 ?? this.chart4,
       chart5: chart5 ?? this.chart5,
+      brand: brand ?? this.brand,
     );
   }
 
@@ -202,6 +211,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       chart3: Color.lerp(chart3, other.chart3, t)!,
       chart4: Color.lerp(chart4, other.chart4, t)!,
       chart5: Color.lerp(chart5, other.chart5, t)!,
+      brand: AppBrandPalette.lerp(brand, other.brand, t),
     );
   }
 }
