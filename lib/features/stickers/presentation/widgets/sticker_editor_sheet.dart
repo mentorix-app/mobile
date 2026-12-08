@@ -94,7 +94,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
 
   void _close() {
     HapticFeedback.lightImpact();
-    Navigator.of(context).pop();
+    Navigator.of(context).maybePop();
   }
 
   @override
