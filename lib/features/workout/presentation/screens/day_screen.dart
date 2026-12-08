@@ -4,6 +4,7 @@ import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
+import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_state.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_skeleton.dart';
@@ -20,11 +21,22 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 ///
 /// Нет дня в этой версии программы (тренер её поменял) — «Этого дня больше нет»
 /// без «Повторить». Обновляется свайпом вниз.
+///
+/// [actions] — что подключается снаружи, в `builder` маршрута дня: таймер
+/// (ветка timer), ввод результата и статус Арены (ветка arena), детали
+/// выполненного дня. По умолчанию — ничего: кнопок «Таймер» и «Внести
+/// результат» нет.
 class DayScreen extends StatelessWidget {
-  const DayScreen({super.key, required this.trainerId, required this.dayKey});
+  const DayScreen({
+    super.key,
+    required this.trainerId,
+    required this.dayKey,
+    this.actions = const DayScreenActions(),
+  });
 
   final String trainerId;
   final String dayKey;
+  final DayScreenActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +82,7 @@ class DayScreen extends StatelessWidget {
             dayKey: dayKey,
             located: located,
             data: data,
+            actions: actions,
             onRefresh: cubit.refresh,
           ),
         },

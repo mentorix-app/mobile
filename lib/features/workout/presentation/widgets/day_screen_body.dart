@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/snack_bar_bottom_inset.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
+import 'package:mentorix_app/features/workout/domain/usecases/find_next_workout_day.dart';
+import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_view.dart';
@@ -24,6 +26,7 @@ class DayScreenBody extends StatelessWidget {
     required this.located,
     required this.data,
     required this.onRefresh,
+    this.actions = const DayScreenActions(),
   });
 
   final String trainerId;
@@ -32,11 +35,16 @@ class DayScreenBody extends StatelessWidget {
   final TrainerProgram data;
   final Future<void> Function() onRefresh;
 
+  /// Таймер, ввод результата Арены и статус комплекса — снаружи (S-11).
+  final DayScreenActions actions;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final day = located.day;
-    final title = l10n.workoutDayTitle(located.weekNumber, day.dayNumber);
+    final title = day.isRest
+        ? l10n.programDayRestTitle(day.dayNumber)
+        : l10n.workoutDayTitle(located.weekNumber, day.dayNumber);
     final completed = data.isCompleted(day);
     final canComplete = !completed && data.completionTargetFor(dayKey) != null;
 
@@ -56,13 +64,17 @@ class DayScreenBody extends StatelessWidget {
             ? RestDayView(
                 title: title,
                 trainerId: trainerId,
+                day: day,
+                trainerName: data.trainerName,
+                next: const FindNextWorkoutDay()(data),
                 onRefresh: onRefresh,
               )
             : DayView(
                 title: title,
                 trainerId: trainerId,
-                day: day,
-                completed: completed,
+                located: located,
+                data: data,
+                actions: actions,
                 onRefresh: onRefresh,
               ),
       ),
