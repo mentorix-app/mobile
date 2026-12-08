@@ -1093,6 +1093,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week {week}: {done} of {total}'**
   String statsWeekProgress(int week, int done, int total);
+
+  /// No description provided for @navToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// No description provided for @navArena.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena'**
+  String get navArena;
+
+  /// No description provided for @shellComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get shellComingSoon;
+
+  /// No description provided for @shellUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app'**
+  String get shellUpdateTitle;
+
+  /// No description provided for @shellUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Mentorix is no longer supported. Update the app to keep training — your data is safe.'**
+  String get shellUpdateBody;
+
+  /// No description provided for @shellUpdateOpenAppStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Open App Store'**
+  String get shellUpdateOpenAppStore;
+
+  /// No description provided for @shellUpdateOpenGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Play'**
+  String get shellUpdateOpenGooglePlay;
+
+  /// No description provided for @trainersNoProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trainer hasn\'t assigned a program yet'**
+  String get trainersNoProgram;
+
+  /// No description provided for @trainersProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get trainersProgressLabel;
+
+  /// No description provided for @trainersProgressValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String trainersProgressValue(int done, int total);
+
+  /// No description provided for @trainersNextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get trainersNextLabel;
+
+  /// No description provided for @trainersNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} · Day {day}'**
+  String trainersNextDay(int week, int day);
+
+  /// No description provided for @trainersArenaChip.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Arena'**
+  String get trainersArenaChip;
+
+  /// No description provided for @trainersLastWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Last workout: {when}'**
+  String trainersLastWorkout(String when);
+
+  /// No description provided for @trainersLastWorkoutToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get trainersLastWorkoutToday;
+
+  /// No description provided for @trainersLastWorkoutYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get trainersLastWorkoutYesterday;
+
+  /// No description provided for @trainersLastWorkoutDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day ago} other{{count} days ago}}'**
+  String trainersLastWorkoutDaysAgo(int count);
+
+  /// No description provided for @trainersAddByCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a trainer by code'**
+  String get trainersAddByCode;
+
+  /// No description provided for @profileArenaVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Athletes in your programs see your name and photo in the Arena'**
+  String get profileArenaVisibility;
+
+  /// No description provided for @profileHealthSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer access to Health'**
+  String get profileHealthSharing;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotifications;
+
+  /// No description provided for @profileHealthApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Health'**
+  String get profileHealthApple;
+
+  /// No description provided for @profileHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get profileHealthConnect;
+
+  /// No description provided for @profileValueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get profileValueSoon;
 }
 
 class _AppLocalizationsDelegate
