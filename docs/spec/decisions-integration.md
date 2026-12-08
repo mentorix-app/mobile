@@ -33,28 +33,38 @@
 - I-06. S-27 подключён в `/profile/notifications`, «Сегодня» — корень `/`, «Арена с
   прошлого раза» ведёт в рейтинг (только при флаге `arena`).
 - I-07. DI: `registerTimerFeature`, `registerArenaFeature`, `registerTodayFeature` в
-  `configureDependencies()` после репозиториев программы; `initTodayFeature` в
-  `main()` до `runApp`. Фейки Арены и «Сегодня» включены по умолчанию
+  `configureDependencies()` после репозиториев программы; `LocalNotifications` —
+  в `main()` до `runApp` (I-13). Фейки Арены и «Сегодня» включены по умолчанию
   (`ARENA_FAKE`, `TODAY_FAKE_DATA`), сводки тренеров — `USE_FAKE_DATA` (по умолчанию
   выключен).
 - I-08. `ProgramFrame` по умолчанию возвращает на `/trainers`, а не на «Сегодня».
 - I-09. `widget_test.dart`: при включённых флагах `today`/`arena` обвязка регистрирует
   обе фичи на фейках; сценарий пяти вкладок проверяет настоящие «Сегодня» и табло.
 
+- I-10. Общие обёртки вместо временных в фичах: `AppButton` (виды `glass` /
+  `primary` / `arena`, `expand: false` — по ширине подписи), `AppConfirmDialog` (+ `body`,
+  `barrierDismissible`, прокрутка `AppDialogScrollBody` при крупном шрифте),
+  `AppSegmentedControl`, `AppSwitchTile`. `TimerGlassButton`, `TimerSegmentedControl`,
+  `ProgramGlassButton`, `ArenaActionButton`, `TimerExitDialog` удалены. Своими остаются
+  виды, которых у общих нет: выбираемые чипы (`ReminderDayChip`, `StickerEmojiRow`),
+  круглая кнопка таймера `TimerCircleButton`, прокручиваемые сегменты
+  `ArenaProgramFilter`.
+- I-11. Палитры `program_palette.dart`, `arena_palette.dart`, `today_palette.dart`
+  удалены — цвета из `context.themeExt.brand`. Недостающие токены сначала добавлены в
+  `globals.css`: `on-brand`, `on-medal`, `sticker-outline`, `sticker-shadow`,
+  `sticker-fold-shade`, `sticker-fold-paper`.
+- I-12. Константы фич перенесены в общие: ключи → `StorageKeys`, пути → `ApiEndpoints`,
+  коды Арены → `ApiErrorCodes`. Строки ключей не менялись — сохранённое читается.
+  `ApiEndpoints.clientSticker(dayKey)` принимает готовую дату `YYYY-MM-DD`: ядро не
+  зависит от фичи календаря. Ключ `today_sticker_hint_shown` не перенесён — подсказки
+  MOB-6.3 в коде нет, заведём вместе с ней.
+- I-13. Один `LocalNotifications` (`lib/core/notifications/`): плагин, часовой пояс,
+  реестр id; инициализация один раз в `main()`, таймер и напоминания берут экземпляр из
+  `get_it`. Исправляет BUGS №5 (общие id 7100) и №6 (сброс `tz.local` в UTC второй
+  инициализацией).
+
 ## Не сделано при сборке (следующий этап)
 
-- Перевести временные обёртки фич на общие из `lib/core/widgets`:
-  `TimerGlassButton`/`TimerCircleButton`/`TimerSegmentedControl`, `ProgramGlassButton`,
-  `ArenaActionButton`, прямые `Glass*` в today/arena; `confirm_completion_dialog` — на
-  `AppConfirmDialog`.
-- Временные палитры `program_palette.dart`, `arena_palette.dart`, `today_palette.dart` —
-  на `context.themeExt.brand` (значения совпадают с разделом 5, кроме текста sky:
-  в теме `#0369A1` ради AA).
-- Константы фич — в общие: `TimerStorageKeys`, `ArenaStorageKeys`, `TodayStorageKeys`,
-  `RemindersStorageKeys` → `StorageKeys`; `ArenaEndpoints`, `CompletionsEndpoints`,
-  `StickersEndpoints` → `ApiEndpoints`; `ArenaErrorCodes` → `ApiErrorCodes`.
-- Одна инициализация `flutter_local_notifications` на приложение: сейчас таймер
-  инициализирует плагин лениво и может перезаписать колбэк нажатия напоминаний.
 - Офлайн-кэш программы (MOB-7.3, `OfflineReadCacheInterceptor`) не подключён к `Dio`;
   при подключении — `clear()` при выходе и удалении аккаунта.
 - `arenaStatusBuilder` и `completionDetailsBuilder` дня (статус комплекса, текст
