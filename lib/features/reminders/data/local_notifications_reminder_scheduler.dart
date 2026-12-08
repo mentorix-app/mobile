@@ -2,13 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/reminder_settings.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/push_permission_source.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 /// Еженедельные локальные напоминания через `flutter_local_notifications`
@@ -18,46 +17,26 @@ import 'package:timezone/timezone.dart' as tz;
 /// отдельного разрешения).
 ///
 /// Идентификаторы [baseId]…[baseId]+6 — свой диапазон, чтобы не задеть
-/// уведомления таймера. [init] вызывается один раз до `runApp`.
+/// уведомления таймера. Плагин и часовой пояс общие с таймером
+/// ([LocalNotifications]), поднимаются один раз до `runApp`.
 class LocalNotificationsReminderScheduler
     implements ReminderScheduler, PushPermissionSource {
-  LocalNotificationsReminderScheduler({
-    FlutterLocalNotificationsPlugin? plugin,
+  LocalNotificationsReminderScheduler(
+    this._notifications, {
     Locale Function()? locale,
-  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
-       _locale = locale ?? (() => PlatformDispatcher.instance.locale);
+  }) : _locale = locale ?? (() => PlatformDispatcher.instance.locale);
 
-  final FlutterLocalNotificationsPlugin _plugin;
+  final LocalNotifications _notifications;
   final Locale Function() _locale;
 
-  static const baseId = 7100;
+  static const baseId = LocalNotifications.reminderFirstId;
   static const _channelId = 'workout_reminders';
 
-  var _ready = false;
+  FlutterLocalNotificationsPlugin get _plugin => _notifications.plugin;
 
-  /// Часовой пояс устройства и плагин. Разрешение здесь **не** спрашивается:
-  /// только когда атлет включает напоминание (CLAUDE.md, раздел 9).
-  Future<void> init() async {
-    if (_ready) return;
-    try {
-      tz_data.initializeTimeZones();
-      final local = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(local.identifier));
-      await _plugin.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-          iOS: DarwinInitializationSettings(
-            requestAlertPermission: false,
-            requestBadgePermission: false,
-            requestSoundPermission: false,
-          ),
-        ),
-      );
-      _ready = true;
-    } on Object catch (e, st) {
-      AppLogger.error('Reminders init failed', e, st);
-    }
-  }
+  /// Плагин готов. Разрешение здесь **не** спрашивается: только когда атлет
+  /// включает напоминание (CLAUDE.md, раздел 9).
+  Future<bool> init() => _notifications.ensureInitialized();
 
   @override
   Future<bool> requestPermission() async {
@@ -122,7 +101,7 @@ class LocalNotificationsReminderScheduler
   @override
   Future<void> schedule(ReminderSettings settings) async {
     await cancelAll();
-    if (!settings.isActive || !_ready) return;
+    if (!settings.isActive || !await init()) return;
 
     final l10n = lookupAppLocalizations(_supported(_locale()));
     final details = NotificationDetails(

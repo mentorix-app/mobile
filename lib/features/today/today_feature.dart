@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mentorix_app/core/di/service_locator.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_remote_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
@@ -75,7 +76,7 @@ void registerTodayFeature(
 
   // --- напоминания ------------------------------------------------------------
   getIt.registerLazySingleton<LocalNotificationsReminderScheduler>(
-    LocalNotificationsReminderScheduler.new,
+    () => LocalNotificationsReminderScheduler(getIt<LocalNotifications>()),
   );
   getIt.registerLazySingleton<ReminderScheduler>(
     () => getIt<LocalNotificationsReminderScheduler>(),
@@ -139,8 +140,3 @@ void registerTodayFeature(
     ),
   );
 }
-
-/// Часовой пояс и плагин уведомлений — один раз в `main()` до `runApp`, после
-/// `configureDependencies()`. Разрешение здесь не спрашивается.
-Future<void> initTodayFeature(GetIt getIt) =>
-    getIt<LocalNotificationsReminderScheduler>().init();

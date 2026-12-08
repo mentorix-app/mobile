@@ -44,18 +44,18 @@
 ## Уведомления
 
 - `flutter_local_notifications` + `timezone`. Время — абсолютный момент в UTC, поэтому часовой пояс устройства (`flutter_timezone`) не нужен.
-- При уходе в фон планируются уведомления на ближайшие границы фаз (до 20, id 7100–7119 — чужие уведомления, например напоминания, не трогаются), при возврате снимаются.
+- При уходе в фон планируются уведомления на ближайшие границы фаз (до 20, id 7200–7219 — чужие уведомления, например напоминания, не трогаются), при возврате снимаются.
 - Плагин инициализируется лениво внутри `LocalTimerNotifications` — правка `main.dart` не нужна. Если фича напоминаний (today) инициализирует плагин раньше со своим колбэком нажатия — повторная инициализация таймером его перезапишет; при слиянии лучше один общий `initialize` в `main.dart`, а таймер перестанет инициализировать сам (одна строка в `_ensureInitialized`).
 - Разрешение спрашивается при первом старте таймера (CLAUDE.md §9).
 - Android: `inexactAllowWhileIdle`, как у таймера отдыха Addicted Gym: точные будильники требуют `SCHEDULE_EXACT_ALARM`, Google Play его таймеру тренировок не даёт. Уведомление в фоне может опоздать; на экране время точное. Это локальные уведомления, не push — правило «push только iOS» не нарушается.
 
 ## Хранилище
 
-- Ключи — `TimerStorageKeys` в `lib/features/timer/data/` (`timer_session`, `timer_countdown_sec`, `timer_muted`, `timer_rest_sec`). `StorageKeys` в `lib/core` — чужая зона; **при слиянии перенести ключи в `StorageKeys`**. Секретов нет.
+- Ключи — `TimerStorageKeys` в `lib/features/timer/data/` (`timer_session`, `timer_countdown_sec`, `timer_muted`, `timer_rest_sec`). `StorageKeys` в `lib/core` — чужая зона; **при слиянии перенести ключи в `StorageKeys`**. Секретов нет. → Перенесено при сборке (`decisions-integration.md`, I-12).
 
 ## Дизайн
 
-- Liquid Glass, как в Addicted Gym: кнопки (`GlassButton.custom`), иконки-кнопки (`GlassIconButton`), сегменты 0/5/10 и 1:00/1:30/2:00/3:00/Свой (`GlassSegmentedControl`), диалог выхода (`GlassDialog`). Общих обёрток (`AppButton`, `AppConfirmDialog`, `AppSegmentedControl`) в `lib/core` пока нет — их переносит агент shell; в фиче Glass*-виджеты пакета напрямую плюс три локальных обёртки с другими именами: `TimerGlassButton`, `TimerCircleButton`, `TimerSegmentedControl`. **При сборке заменить на общие.**
+- Liquid Glass, как в Addicted Gym: кнопки (`GlassButton.custom`), иконки-кнопки (`GlassIconButton`), сегменты 0/5/10 и 1:00/1:30/2:00/3:00/Свой (`GlassSegmentedControl`), диалог выхода (`GlassDialog`). Общих обёрток (`AppButton`, `AppConfirmDialog`, `AppSegmentedControl`) в `lib/core` пока нет — их переносит агент shell; в фиче Glass*-виджеты пакета напрямую плюс три локальных обёртки с другими именами: `TimerGlassButton`, `TimerCircleButton`, `TimerSegmentedControl`. **При сборке заменить на общие.** → Заменены, кроме `TimerCircleButton` (I-10).
 - Счётчик раундов — карточка `Material`+`InkWell` (тап и долгое нажатие); на стекло не переведён: у `GlassButton` нет долгого нажатия.
 - Кольцо — `CustomPaint` по образцу `AppActivityRings` (Addicted Gym): дуга `primary`, дорожка `muted`. Градиент sky→lime из концепта ждёт токенов `brand-sky`/`brand-lime` (MOB-DS.1, агент shell) — тогда заменить цвет дуги.
 - Крупные цифры — `displaySmall` в `FittedBox` по ширине кольца (своего размера шрифта не заводим; крупный системный шрифт раскладку не ломает). Цифры табличные.

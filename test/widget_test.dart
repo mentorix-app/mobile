@@ -23,6 +23,7 @@ import 'package:mentorix_app/core/logging/app_talker.dart';
 import 'package:mentorix_app/core/logging/debug_log.dart';
 import 'package:mentorix_app/core/network/api_error_details.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
@@ -192,6 +193,7 @@ void main() {
       GetIt.I
         ..registerSingleton<SharedPreferences>(prefs)
         ..registerLazySingleton<Dio>(Dio.new, instanceName: DioNames.api)
+        ..registerLazySingleton<LocalNotifications>(LocalNotifications.new)
         ..registerLazySingleton<WorkoutRepository>(
           () => FakeWorkoutRepository()..trainersResult = trainers,
         );

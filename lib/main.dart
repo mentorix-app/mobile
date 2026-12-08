@@ -7,18 +7,19 @@ import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/di/service_locator.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/core/startup/precache_splash_logos.dart';
 import 'package:mentorix_app/core/theme/app_glass_theme.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
-import 'package:mentorix_app/features/today/today_feature.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  // Часовой пояс и плагин локальных уведомлений (напоминания F3, таймер F2).
-  await initTodayFeature(GetIt.I);
+  // Часовой пояс и плагин локальных уведомлений (напоминания F3, таймер F2) —
+  // один раз до runApp. Разрешение здесь не спрашивается.
+  await GetIt.I<LocalNotifications>().ensureInitialized();
   await precacheSplashLogos();
   // Загружает и прогревает шейдеры стекла: у нижней панели нет пустого первого
   // кадра.

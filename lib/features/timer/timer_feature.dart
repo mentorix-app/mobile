@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/features/timer/data/audio_timer_feedback.dart';
 import 'package:mentorix_app/features/timer/data/local_timer_notifications.dart';
 import 'package:mentorix_app/features/timer/data/shared_prefs_timer_store.dart';
@@ -10,7 +11,8 @@ import 'package:mentorix_app/features/timer/presentation/cubit/timer_cubit.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Регистрация фичи «Таймер» (F2) в `get_it`. Вызвать из
-/// `setupServiceLocator` после регистрации `SharedPreferences`.
+/// `setupServiceLocator` после регистрации `SharedPreferences` и
+/// `LocalNotifications`.
 void registerTimerFeature(GetIt getIt) {
   getIt
     ..registerLazySingleton<TimerStore>(
@@ -18,7 +20,9 @@ void registerTimerFeature(GetIt getIt) {
     )
     ..registerLazySingleton<TimerFeedback>(AudioTimerFeedback.new)
     ..registerLazySingleton<ScreenAwake>(() => const WakelockScreenAwake())
-    ..registerLazySingleton<TimerNotifications>(LocalTimerNotifications.new)
+    ..registerLazySingleton<TimerNotifications>(
+      () => LocalTimerNotifications(getIt<LocalNotifications>()),
+    )
     ..registerFactoryParam<TimerCubit, TimerConfig, void>(
       (config, _) => TimerCubit(
         config: config,

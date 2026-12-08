@@ -1,15 +1,14 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/features/timer/domain/timer_effects.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 /// [TimerNotifications] на `flutter_local_notifications`.
 ///
-/// Плагин инициализируется лениво при первом обращении, поэтому в `main.dart`
-/// ничего добавлять не нужно; если фича напоминаний инициализирует его раньше,
-/// повторная инициализация безвредна. Время уведомлений — абсолютный момент,
-/// поэтому часовой пояс устройства не нужен: планируется в UTC.
+/// Плагин общий с напоминаниями и инициализируется один раз
+/// ([LocalNotifications]). Время уведомлений — абсолютный момент, поэтому
+/// часовой пояс устройства не нужен: планируется в UTC.
 ///
 /// Id таймера — [firstId]…[firstId] + [maxAlerts] − 1, чужие уведомления
 /// (напоминания) не снимаются.
@@ -18,31 +17,22 @@ import 'package:timezone/timezone.dart' as tz;
 /// требуют `SCHEDULE_EXACT_ALARM`, который Google Play таймеру тренировок не
 /// даёт. Уведомление может опоздать; на экране таймер точный всегда.
 class LocalTimerNotifications implements TimerNotifications {
-  LocalTimerNotifications([FlutterLocalNotificationsPlugin? plugin])
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  LocalTimerNotifications(this._notifications);
 
-  static const firstId = 7100;
+  static const firstId = LocalNotifications.timerFirstId;
   static const maxAlerts = 20;
   static const _channelId = 'timer';
   static const _channelName = 'Timer';
 
-  final FlutterLocalNotificationsPlugin _plugin;
-  Future<void>? _initializing;
+  final LocalNotifications _notifications;
 
-  Future<void> _ensureInitialized() => _initializing ??= _initialize();
+  FlutterLocalNotificationsPlugin get _plugin => _notifications.plugin;
 
-  Future<void> _initialize() async {
-    tz_data.initializeTimeZones();
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-    );
+  /// Плагин не поднялся — бросает, чтобы вызов ушёл в `catch` и в лог.
+  Future<void> _ensureInitialized() async {
+    if (!await _notifications.ensureInitialized()) {
+      throw StateError('Local notifications are not initialized');
+    }
   }
 
   @override

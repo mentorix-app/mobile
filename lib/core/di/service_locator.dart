@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/network/dio_factory.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
+import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
@@ -184,6 +185,8 @@ Future<void> configureDependencies() async {
   // --- v1.0: таймер (F2), Арена (F1), «Сегодня»/календарь/стикеры/напоминания
   // (F6, F7, F10). Фейки Арены и «Сегодня» — флаги ARENA_FAKE / TODAY_FAKE_DATA
   // (по умолчанию включены, пока BE-1/BE-6/BE-10 не на stage).
+  // Плагин локальных уведомлений один на таймер и напоминания.
+  getIt.registerLazySingleton<LocalNotifications>(LocalNotifications.new);
   registerTimerFeature(getIt);
   registerArenaFeature(getIt);
   registerTodayFeature(getIt);
