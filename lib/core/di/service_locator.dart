@@ -38,6 +38,13 @@ import 'package:mentorix_app/features/workout/presentation/cubit/completion_cubi
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mentorix_app/core/config/feature_flags.dart';
+import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_datasource.dart';
+import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_fake_datasource.dart';
+import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_remote_datasource.dart';
+import 'package:mentorix_app/features/trainers/data/repositories/trainer_summaries_repository_impl.dart';
+import 'package:mentorix_app/features/trainers/domain/repositories/trainer_summaries_repository.dart';
+import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
 
 /// Имена экземпляров `Dio` в `get_it`.
 abstract final class DioNames {
@@ -63,6 +70,8 @@ Future<void> configureDependencies() async {
   getIt.registerSingleton<FlutterSecureStorage>(
     TokenStorage.secureStorageOptions,
   );
+  // Флаги фич (C-11): пока из сборки, позже — из GET /app/config (BE-8.1).
+  getIt.registerSingleton<FeatureFlags>(FeatureFlags.fromEnvironment);
   getIt.registerLazySingleton<TokenStorage>(
     () => TokenStorage(
       getIt<FlutterSecureStorage>(),
@@ -169,6 +178,24 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  // --- тренеры (S-09): сводки программ ---------------------------------------
+  getIt.registerLazySingleton<TrainerSummariesDataSource>(
+    () => getIt<FeatureFlags>().useFakeData
+        ? TrainerSummariesFakeDataSource()
+        : TrainerSummariesRemoteDataSource(
+            apiDio: getIt<Dio>(instanceName: DioNames.api),
+          ),
+  );
+  getIt.registerLazySingleton<TrainerSummariesRepository>(
+    () => TrainerSummariesRepositoryImpl(
+      getIt<TrainerSummariesDataSource>(),
+      getIt<WorkoutRepository>(),
+    ),
+  );
+  getIt.registerFactory<TrainerSummariesCubit>(
+    () => TrainerSummariesCubit(getIt<TrainerSummariesRepository>()),
+  );
+
   // --- тема ------------------------------------------------------------------
   getIt.registerLazySingleton<ThemeRepository>(
     () => ThemeRepositoryImpl(getIt<SharedPreferences>()),
@@ -184,6 +211,7 @@ Future<void> configureDependencies() async {
     () => createAppRouter(
       session: getIt<SessionCubit>(),
       flow: getIt<OnboardingFlow>(),
+      flags: getIt<FeatureFlags>(),
     ),
   );
 }

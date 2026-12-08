@@ -8,14 +8,31 @@ abstract final class RouteNames {
   /// «Как вас зовут?»: первый шаг после входа, если имя пустое (все роли).
   static const onboardingName = '/onboarding/name';
 
-  /// Вкладка «Тренировки» (список тренеров): корень первой ветки оболочки.
+  /// Вкладка «Сегодня» (S-08): корень первой ветки оболочки и экран, куда
+  /// клиент попадает после онбординга. Флаг `today` выключен — маршрут ведёт
+  /// на [trainers].
   static const home = '/';
+
+  /// Вкладка «Тренировки» (S-09): тренеры клиента.
+  static const trainers = '/trainers';
+
+  /// Вкладка «Арена» (S-15): табло рейтингов.
+  static const arena = '/arena';
 
   /// Вкладка «Профиль» клиента.
   static const profile = '/profile';
 
   /// Тема и язык внутри вкладки «Профиль».
   static const settings = '/profile/settings';
+
+  /// S-26 «Доступ тренеров к Health» (заглушка до F4/F5).
+  static const profileSharing = '/profile/sharing';
+
+  /// S-27 «Уведомления» (экран из ветки today).
+  static const profileNotifications = '/profile/notifications';
+
+  /// S-28 «Health» (заглушка до F5).
+  static const profileHealth = '/profile/health';
 
   /// Привязка Telegram из профиля: тот же экран ввода кода, что в онбординге
   /// ([telegramCode]), но успех возвращает в профиль, а не ведёт к приглашению.
@@ -65,10 +82,14 @@ abstract final class RouteNames {
   static String completeDayPath(String trainerId, String dayKey) =>
       '${workoutDayPath(trainerId, dayKey)}/complete';
 
-  /// Экраны клиента с тренировками: тренеры и статистика. Клиент попадает на них
-  /// только после онбординга.
+  /// Экраны клиента с тренировками: тренеры, Арена и статистика. Клиент
+  /// попадает на них только после онбординга.
   static bool isWorkoutLocation(String location) =>
-      location.startsWith('/trainers/') || location.startsWith('/progress');
+      location == trainers ||
+      location.startsWith('$trainers/') ||
+      location == arena ||
+      location.startsWith('$arena/') ||
+      location.startsWith('/progress');
 
   /// Профиль, настройки и привязка Telegram вне оболочки (тренер, администратор).
   static bool isAccountLocation(String location) =>

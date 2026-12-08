@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/router/tab_routes.dart';
 import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/features/auth/domain/entities/app_mode.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
@@ -21,24 +23,26 @@ import 'package:mentorix_app/features/auth/presentation/screens/splash_screen.da
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_code_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_offer_screen.dart';
 import 'package:mentorix_app/features/auth/presentation/session_refresh_listenable.dart';
-import 'package:mentorix_app/features/home/presentation/screens/home_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/cubit/dashboard_link_cubit.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/admin_web_only_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/shell/presentation/screens/main_shell.dart';
+import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/progress_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/screens/stats_screen.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/stats_scope.dart';
 
 /// Роутер зависит от сессии: куда можно попасть, решает [SessionCubit],
 /// а порядок экранов после входа — [OnboardingFlow].
+///
+/// [flags] решают, какие вкладки есть в оболочке (C-11).
 GoRouter createAppRouter({
   required SessionCubit session,
   required OnboardingFlow flow,
+  FeatureFlags flags = FeatureFlags.fromEnvironment,
 }) {
+  final tabs = ShellTab.enabled(flags);
+
   String? redirect(BuildContext context, GoRouterState state) {
     final location = state.matchedLocation;
 
@@ -100,75 +104,31 @@ GoRouter createAppRouter({
           child: const InviteScreen(),
         ),
       ),
-      // Оболочка клиента: три вкладки, у каждой свой стек и прокрутка.
+      // «Сегодня» выключена флагом: корень `/` ведёт на «Тренировки».
+      if (!tabs.contains(ShellTab.today))
+        GoRoute(
+          path: RouteNames.home,
+          redirect: (context, state) => RouteNames.trainers,
+        ),
+      // Оболочка клиента (S-07): вкладки по флагам, у каждой свой стек и
+      // прокрутка. Экраны вкладок — в `tab_routes.dart`.
       StatefulShellRoute.indexedStack(
         // Список тренеров общий для вкладок «Тренировки» и «Прогресс».
         builder: (context, state, navigationShell) => BlocProvider(
           create: (_) => GetIt.I<TrainersCubit>()..load(),
-          child: MainShell(navigationShell: navigationShell),
+          child: MainShell(navigationShell: navigationShell, tabs: tabs),
         ),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: RouteNames.home,
-                builder: (context, state) => const HomeScreen(),
+          for (final tab in tabs)
+            StatefulShellBranch(
+              routes: shellTabRoutes(
+                tab,
+                flags: flags,
+                rootNavigatorKey: rootNavigatorKey,
+                nameScreen: _nameScreen,
+                telegramScreen: _telegramLinkScreen,
               ),
-              ...workoutRoutes(),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: RouteNames.progress,
-                builder: (context, state) => const ProgressScreen(),
-              ),
-              GoRoute(
-                path: RouteNames.progressStats,
-                builder: (context, state) {
-                  final trainerId = state.pathParameters['trainerId']!;
-
-                  return StatsScope(
-                    trainerId: trainerId,
-                    child: StatsScreen(trainerId: trainerId),
-                  );
-                },
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: RouteNames.profile,
-                builder: (context, state) => BlocProvider(
-                  create: (_) => GetIt.I<AccountDeletionCubit>(),
-                  child: const ProfileScreen(),
-                ),
-                routes: [
-                  GoRoute(
-                    path: 'settings',
-                    builder: (context, state) => const SettingsScreen(),
-                  ),
-                  // Привязка Telegram: клавиатура, поэтому поверх оболочки, без
-                  // панели. Свой TelegramLinkCubit и тот же экран ввода кода;
-                  // после успеха — назад в профиль (профиль к тому времени уже
-                  // обновлён через /auth/me).
-                  // Изменение имени: тоже поле ввода, поэтому поверх оболочки.
-                  GoRoute(
-                    path: 'name',
-                    parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) => _nameScreen(editing: true),
-                  ),
-                  GoRoute(
-                    path: 'telegram',
-                    parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) =>
-                        _telegramLinkScreen(context, RouteNames.profile),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
         ],
       ),
       GoRoute(
