@@ -4,6 +4,7 @@ import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
@@ -11,7 +12,6 @@ import 'package:mentorix_app/features/workout/presentation/block_type_label.dart
 import 'package:mentorix_app/features/workout/presentation/exercise_volume.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_video_preview.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_glass_button.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_avatar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/volume_chips.dart';
@@ -176,12 +176,13 @@ class ExerciseSheet extends StatelessWidget {
             ],
             if (video != null) ...[
               const SizedBox(height: AppSpacing.md),
-              ProgramGlassButton(
+              AppButton(
                 label: isYoutube(video)
                     ? l10n.exerciseOpenYoutube
                     : l10n.exerciseOpenVideo,
-                icon: Icons.open_in_new,
+                icon: const Icon(Icons.open_in_new),
                 onPressed: () => _openVideo(context, video),
+                height: AppButton.compactHeight,
               ),
             ],
           ],

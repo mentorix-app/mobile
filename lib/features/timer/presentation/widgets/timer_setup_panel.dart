@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/timer/domain/timer_config.dart';
 import 'package:mentorix_app/features/timer/domain/timer_mode.dart';
 import 'package:mentorix_app/features/timer/presentation/cubit/timer_cubit.dart';
 import 'package:mentorix_app/features/timer/presentation/cubit/timer_state.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_countdown_selector.dart';
-import 'package:mentorix_app/features/timer/presentation/widgets/timer_glass_button.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_rest_selector.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -31,9 +31,9 @@ class TimerSetupPanel extends StatelessWidget {
         else
           TimerCountdownSelector(value: state.countdownSec),
         const SizedBox(height: AppSpacing.xl),
-        TimerGlassButton(
-          primary: true,
-          icon: Icons.play_arrow_rounded,
+        AppButton(
+          variant: AppButtonVariant.primary,
+          icon: const Icon(Icons.play_arrow_rounded),
           label: l10n.timerStart,
           onPressed: () {
             HapticFeedback.mediumImpact();

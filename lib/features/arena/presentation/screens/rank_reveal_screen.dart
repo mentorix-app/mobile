@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/arena_ranking.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
-import 'package:mentorix_app/features/arena/presentation/widgets/arena_action_button.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_confetti.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_medal.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/rank_reveal_number.dart';
@@ -134,13 +134,13 @@ class RankRevealScreen extends StatelessWidget {
                       ArenaScoreFormat.format(leader.score, b.scoreType, l10n),
                     ),
                   const Spacer(),
-                  ArenaActionButton(
+                  AppButton(
                     label: l10n.arenaRevealOpenLeaderboard,
-                    accent: true,
+                    variant: AppButtonVariant.arena,
                     onPressed: onOpenLeaderboard,
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  ArenaActionButton(label: l10n.arenaRevealDone, onPressed: onDone),
+                  AppButton(label: l10n.arenaRevealDone, onPressed: onDone),
                 ],
               ),
             ),

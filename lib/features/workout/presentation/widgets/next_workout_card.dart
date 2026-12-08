@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/workout/domain/usecases/find_next_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_glass_button.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -61,7 +61,7 @@ class NextWorkoutCard extends StatelessWidget {
             ],
             if (onOpen != null) ...[
               const SizedBox(height: AppSpacing.md),
-              ProgramGlassButton(label: l10n.dayNextWorkoutOpen, onPressed: onOpen!),
+              AppButton(label: l10n.dayNextWorkoutOpen, onPressed: onOpen!, height: AppButton.compactHeight),
             ],
           ],
         ),

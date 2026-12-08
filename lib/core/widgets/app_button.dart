@@ -2,10 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
-/// Основная кнопка на стекле во всю ширину (`GlassButton.custom`), высота 56.
-/// [onPressed] `null` — кнопка приглушена; [isLoading] — индикатор вместо
-/// иконки, нажатия игнорируются. [foregroundColor] — цвет подписи (по
-/// умолчанию `foreground`; для удаления — `destructive`). Из Addicted Gym.
+/// Вид [AppButton].
+enum AppButtonVariant {
+  /// Стекло с подписью `foreground` — обычная кнопка.
+  glass,
+
+  /// Заливка `primary`, подпись `primary-foreground` — главное действие экрана.
+  primary,
+
+  /// Заливка `arena-gradient`, подпись `on-medal` — главная кнопка Арены.
+  arena,
+}
+
+/// Основная кнопка на стекле во всю ширину (`GlassButton.custom`), высота
+/// [defaultHeight] (компактная — [compactHeight]). [onPressed] `null` — кнопка
+/// приглушена; [isLoading] — индикатор вместо иконки, нажатия игнорируются.
+/// [foregroundColor] — цвет подписи (по умолчанию из [variant]; для удаления —
+/// `destructive`). Из Addicted Gym.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -14,6 +27,8 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.foregroundColor,
     this.icon,
+    this.variant = AppButtonVariant.glass,
+    this.height = defaultHeight,
   });
 
   final String label;
@@ -21,14 +36,25 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
   final Color? foregroundColor;
   final Widget? icon;
+  final AppButtonVariant variant;
+  final double height;
 
-  static const double height = 56;
+  static const double defaultHeight = 56;
+
+  /// Кнопки внутри карточек (блок дня, лист упражнения).
+  static const double compactHeight = 44;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.themeExt;
     final enabled = onPressed != null && !isLoading;
-    final color = foregroundColor ?? tokens.foreground;
+    final color =
+        foregroundColor ??
+        switch (variant) {
+          AppButtonVariant.glass => tokens.foreground,
+          AppButtonVariant.primary => tokens.primaryForeground,
+          AppButtonVariant.arena => tokens.brand.onMedal,
+        };
     final icon = this.icon;
 
     final content = Row(
@@ -72,14 +98,23 @@ class AppButton extends StatelessWidget {
           },
           label: label,
           height: height,
-          shape: const LiquidRoundedSuperellipse(borderRadius: height / 2),
+          shape: LiquidRoundedSuperellipse(borderRadius: height / 2),
           useOwnLayer: true,
           quality: GlassQuality.premium,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: tokens.card.withValues(alpha: 0.35),
+              color: switch (variant) {
+                AppButtonVariant.glass => tokens.card.withValues(alpha: 0.35),
+                AppButtonVariant.primary => tokens.primary,
+                AppButtonVariant.arena => null,
+              },
+              gradient: variant == AppButtonVariant.arena
+                  ? tokens.brand.arenaGradient
+                  : null,
               borderRadius: BorderRadius.circular(height / 2),
-              border: Border.all(color: tokens.border),
+              border: variant == AppButtonVariant.glass
+                  ? Border.all(color: tokens.border)
+                  : null,
             ),
             child: SizedBox(
               width: double.infinity,

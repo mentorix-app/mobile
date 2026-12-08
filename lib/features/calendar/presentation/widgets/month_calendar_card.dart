@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_state.dart';
 import 'package:mentorix_app/features/calendar/presentation/widgets/calendar_day_cell.dart';
@@ -54,11 +54,11 @@ class MonthCalendarCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                GlassIconButton(
-                  icon: Icon(Icons.chevron_left, color: tokens.foreground),
+                AppGlassIconButton(
+                  icon: Icons.chevron_left,
+                  color: tokens.foreground,
+                  
                   onPressed: onPrevious,
-                  useOwnLayer: true,
-                  quality: GlassQuality.premium,
                   semanticLabel: l10n.calendarPrevMonth,
                 ),
                 Expanded(
@@ -72,11 +72,11 @@ class MonthCalendarCard extends StatelessWidget {
                   opacity: state.canGoNext ? 1 : 0.3,
                   child: IgnorePointer(
                     ignoring: !state.canGoNext,
-                    child: GlassIconButton(
-                      icon: Icon(Icons.chevron_right, color: tokens.foreground),
+                    child: AppGlassIconButton(
+                      icon: Icons.chevron_right,
+                      color: tokens.foreground,
+                      
                       onPressed: onNext,
-                      useOwnLayer: true,
-                      quality: GlassQuality.premium,
                       semanticLabel: l10n.calendarNextMonth,
                     ),
                   ),

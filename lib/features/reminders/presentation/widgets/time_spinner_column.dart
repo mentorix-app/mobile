@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Колонка выбора времени: «вверх», двузначное значение, «вниз» (перенесено из
@@ -36,12 +36,12 @@ class TimeSpinnerColumn extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GlassIconButton(
-            icon: Icon(Icons.keyboard_arrow_up, color: tokens.mutedForeground),
+          AppGlassIconButton(
+            icon: Icons.keyboard_arrow_up,
+            color: tokens.mutedForeground,
+            
             onPressed: () => _tap(onIncrement),
             size: 40,
-            useOwnLayer: true,
-            quality: GlassQuality.premium,
             semanticLabel: l10n.remindersTimeIncrease,
           ),
           Text(
@@ -50,12 +50,12 @@ class TimeSpinnerColumn extends StatelessWidget {
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          GlassIconButton(
-            icon: Icon(Icons.keyboard_arrow_down, color: tokens.mutedForeground),
+          AppGlassIconButton(
+            icon: Icons.keyboard_arrow_down,
+            color: tokens.mutedForeground,
+            
             onPressed: () => _tap(onDecrement),
             size: 40,
-            useOwnLayer: true,
-            quality: GlassQuality.premium,
             semanticLabel: l10n.remindersTimeDecrease,
           ),
         ],

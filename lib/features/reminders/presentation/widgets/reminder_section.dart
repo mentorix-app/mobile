@@ -4,7 +4,7 @@ import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/reminder_settings.dart';
-import 'package:mentorix_app/features/reminders/presentation/widgets/glass_switch_tile.dart';
+import 'package:mentorix_app/core/widgets/app_switch_tile.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/reminder_day_chip.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/reminder_time_picker.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -37,7 +37,7 @@ class ReminderSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GlassSwitchTile(
+          AppSwitchTile(
             title: l10n.remindersWorkoutSwitch,
             subtitle: l10n.remindersWorkoutNote,
             value: reminder.enabled,

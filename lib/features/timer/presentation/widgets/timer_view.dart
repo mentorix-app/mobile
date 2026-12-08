@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/features/timer/domain/timer_mode.dart';
 import 'package:mentorix_app/features/timer/domain/timer_result.dart';
 import 'package:mentorix_app/features/timer/presentation/cubit/timer_cubit.dart';
@@ -11,7 +12,6 @@ import 'package:mentorix_app/features/timer/presentation/timer_texts.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_block_card.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_controls.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_dial.dart';
-import 'package:mentorix_app/features/timer/presentation/widgets/timer_exit_dialog.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_header.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_result_panel.dart';
 import 'package:mentorix_app/features/timer/presentation/widgets/timer_round_counter.dart';
@@ -67,7 +67,18 @@ class _TimerViewState extends State<TimerView> {
   Future<void> _close() async {
     final status = _cubit.state.status;
     final active = status == TimerStatus.running || status == TimerStatus.paused;
-    if (active && !await TimerExitDialog.show(context)) return;
+    if (active) {
+      final l10n = AppLocalizations.of(context);
+      final stop = await AppConfirmDialog.show(
+        context,
+        title: l10n.timerExitTitle,
+        content: l10n.timerExitBody,
+        confirmLabel: l10n.timerExitConfirm,
+        cancelLabel: l10n.timerExitCancel,
+        destructive: true,
+      );
+      if (stop != true) return;
+    }
     await _cubit.discard();
     if (mounted) Navigator.of(context).pop();
   }

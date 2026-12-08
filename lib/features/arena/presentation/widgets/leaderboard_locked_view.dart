@@ -1,11 +1,10 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
-import 'package:mentorix_app/features/arena/presentation/widgets/arena_action_button.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_avatar_stack.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/leaderboard_header.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -105,9 +104,9 @@ class LeaderboardLockedView extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.xl),
-          ArenaActionButton(
+          AppButton(
             label: l10n.arenaOpenDay(b.day.weekNumber, b.day.dayNumber),
-            accent: true,
+            variant: AppButtonVariant.arena,
             onPressed: onOpenDay,
           ),
         ],

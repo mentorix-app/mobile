@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/time_spinner_column.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -70,19 +70,16 @@ class ReminderTimePicker extends StatelessWidget {
           const SizedBox(width: AppSpacing.lg),
           SizedBox(
             width: 96,
-            child: GlassSegmentedControl(
-              segments: [
-                GlassSegment(label: l10n.remindersTimeAm),
-                GlassSegment(label: l10n.remindersTimePm),
+            child: AppSegmentedControl<bool>(
+              options: [
+                (l10n.remindersTimeAm, true),
+                (l10n.remindersTimePm, false),
               ],
-              selectedIndex: isAm ? 0 : 1,
-              onSegmentSelected: (index) {
-                final wantAm = index == 0;
+              selected: isAm,
+              onSelected: (wantAm) {
                 if (wantAm == isAm) return;
                 onChanged(wantAm ? hour - 12 : hour + 12, minute);
               },
-              useOwnLayer: true,
-              quality: GlassQuality.premium,
             ),
           ),
         ],

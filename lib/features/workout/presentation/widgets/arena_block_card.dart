@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/gradient_border_card.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_glass_button.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -86,10 +86,11 @@ class ArenaBlockCard extends StatelessWidget {
                 if (onOpenTimer != null)
                   Expanded(
                     flex: 10,
-                    child: ProgramGlassButton(
+                    child: AppButton(
                       label: l10n.dayTimerAction,
-                      icon: Icons.timer_outlined,
+                      icon: const Icon(Icons.timer_outlined),
                       onPressed: () => onOpenTimer(context, ref),
+                      height: AppButton.compactHeight,
                     ),
                   ),
                 if (onOpenTimer != null && onSubmit != null)
@@ -97,10 +98,11 @@ class ArenaBlockCard extends StatelessWidget {
                 if (onSubmit != null)
                   Expanded(
                     flex: 14,
-                    child: ProgramGlassButton(
+                    child: AppButton(
                       label: l10n.dayArenaSubmitAction,
-                      gradient: context.themeExt.brand.arenaGradient,
+                      variant: AppButtonVariant.arena,
                       onPressed: () => onSubmit(context, ref),
+                      height: AppButton.compactHeight,
                     ),
                   ),
               ],

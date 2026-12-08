@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/timer/domain/timer_mode.dart';
 import 'package:mentorix_app/features/timer/domain/timer_result.dart';
 import 'package:mentorix_app/features/timer/presentation/timer_format.dart';
-import 'package:mentorix_app/features/timer/presentation/widgets/timer_glass_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Итог: время (или CAP), раунды и действия. «Записать результат» — только
@@ -59,16 +59,16 @@ class TimerResultPanel extends StatelessWidget {
           ),
         const SizedBox(height: AppSpacing.lg),
         if (onSave case final save?)
-          TimerGlassButton(primary: true, label: l10n.timerResultSave, onPressed: save),
+          AppButton(variant: AppButtonVariant.primary, label: l10n.timerResultSave, onPressed: save),
         if (onAgain case final again?)
-          TimerGlassButton(
-            primary: true,
-            icon: Icons.replay_rounded,
+          AppButton(
+            variant: AppButtonVariant.primary,
+            icon: const Icon(Icons.replay_rounded),
             label: l10n.timerAgain,
             onPressed: again,
           ),
         const SizedBox(height: AppSpacing.sm),
-        TimerGlassButton(label: l10n.timerResultDone, onPressed: onDone),
+        AppButton(label: l10n.timerResultDone, onPressed: onDone),
       ],
     );
   }

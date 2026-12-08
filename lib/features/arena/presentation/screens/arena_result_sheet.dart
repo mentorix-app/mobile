@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
+import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/arena_score_validator.dart';
 import 'package:mentorix_app/features/arena/domain/failures/arena_failure.dart';
@@ -12,7 +13,6 @@ import 'package:mentorix_app/features/arena/presentation/arena_score_error_messa
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_result_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_result_state.dart';
-import 'package:mentorix_app/features/arena/presentation/widgets/arena_action_button.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_result_draft.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_result_form.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_shake.dart';
@@ -70,23 +70,12 @@ class _ArenaResultSheetState extends State<ArenaResultSheet> {
 
   Future<void> _delete(AppLocalizations l10n) async {
     final cubit = context.read<LeaderboardResultCubit>();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => GlassDialog(
-        title: l10n.arenaDeleteConfirmTitle,
-        message: l10n.arenaDeleteConfirmBody,
-        actions: [
-          GlassDialogAction(
-            label: l10n.cancelAction,
-            onPressed: () => Navigator.pop(dialog, false),
-          ),
-          GlassDialogAction(
-            label: l10n.arenaDeleteAction,
-            isDestructive: true,
-            onPressed: () => Navigator.pop(dialog, true),
-          ),
-        ],
-      ),
+    final confirmed = await AppConfirmDialog.show(
+      context,
+      title: l10n.arenaDeleteConfirmTitle,
+      content: l10n.arenaDeleteConfirmBody,
+      confirmLabel: l10n.arenaDeleteAction,
+      destructive: true,
     );
     if (confirmed == true) await cubit.delete(widget.request.leaderboardId);
   }
@@ -193,10 +182,10 @@ class _ArenaResultSheetState extends State<ArenaResultSheet> {
                     style: text.bodySmall?.copyWith(color: ext.mutedForeground),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  ArenaActionButton(
+                  AppButton(
                     label: l10n.arenaSubmitAction,
-                    accent: true,
-                    loading: sending,
+                    variant: AppButtonVariant.arena,
+                    isLoading: sending,
                     onPressed: () => _submit(l10n),
                   ),
                   if (request.currentScore != null) ...[

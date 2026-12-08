@@ -11,7 +11,7 @@ import 'package:mentorix_app/features/reminders/domain/entities/notification_cat
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_cubit.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_state.dart';
 import 'package:mentorix_app/features/reminders/presentation/notification_category_label.dart';
-import 'package:mentorix_app/features/reminders/presentation/widgets/glass_switch_tile.dart';
+import 'package:mentorix_app/core/widgets/app_switch_tile.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/notification_channel_card.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -97,7 +97,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       child: Column(
                         children: [
                           for (final category in NotificationCategory.values)
-                            GlassSwitchTile(
+                            AppSwitchTile(
                               key: ValueKey(category.key),
                               title: category.label(l10n),
                               value: state.isOn(category),

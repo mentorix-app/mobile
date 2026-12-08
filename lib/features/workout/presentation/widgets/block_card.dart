@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_tile.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/expandable_text.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_glass_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Групповой блок (суперсет, EMOM, AMRAP, …): карточка с шапкой (тип и
@@ -58,10 +58,11 @@ class BlockCard extends StatelessWidget {
             ],
             if (onOpenTimer != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              ProgramGlassButton(
+              AppButton(
                 label: AppLocalizations.of(context).dayTimerAction,
-                icon: Icons.timer_outlined,
-                onPressed: onOpenTimer!,
+                icon: const Icon(Icons.timer_outlined),
+                onPressed: onOpenTimer,
+                height: AppButton.compactHeight,
               ),
             ],
           ],

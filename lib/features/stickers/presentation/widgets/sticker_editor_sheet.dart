@@ -5,6 +5,7 @@ import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/sticker_rules.dart';
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
@@ -67,21 +68,13 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
 
   Future<void> _confirmDelete(StickerEditorCubit cubit) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await GlassDialog.show<bool>(
-      context: context,
+    final confirmed = await AppConfirmDialog.show(
+      context,
       title: l10n.stickerEditorRemoveTitle,
-      message: l10n.stickerEditorRemoveBody,
-      actions: [
-        GlassDialogAction(
-          label: l10n.stickerEditorCancel,
-          onPressed: () => Navigator.pop(context, false),
-        ),
-        GlassDialogAction(
-          label: l10n.stickerEditorRemove,
-          isDestructive: true,
-          onPressed: () => Navigator.pop(context, true),
-        ),
-      ],
+      content: l10n.stickerEditorRemoveBody,
+      confirmLabel: l10n.stickerEditorRemove,
+      cancelLabel: l10n.stickerEditorCancel,
+      destructive: true,
     );
     if (confirmed == true) await cubit.delete();
   }

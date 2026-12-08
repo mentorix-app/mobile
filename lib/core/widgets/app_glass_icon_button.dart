@@ -18,7 +18,7 @@ class AppGlassIconButton extends StatelessWidget {
 
   final IconData icon;
   final String semanticLabel;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? color;
   final double size;
   final double iconSize;

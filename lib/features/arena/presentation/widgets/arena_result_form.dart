@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/arena_score_validator.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
@@ -38,28 +37,13 @@ class ArenaResultForm extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (cap != null) ...[
-                GlassSegmentedControl(
-                  key: ValueKey(l10n.localeName),
-                  useOwnLayer: true,
-                  quality: GlassQuality.premium,
-                  selectedIndex: capped ? 1 : 0,
-                  onSegmentSelected: (i) {
-                    HapticFeedback.selectionClick();
-                    draft.capped.value = i == 1;
-                  },
-                  selectedTextStyle: TextStyle(
-                    color: ext.foreground,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  unselectedTextStyle: TextStyle(
-                    color: ext.mutedForeground,
-                    fontSize: 14,
-                  ),
-                  segments: [
-                    GlassSegment(label: l10n.arenaTimeFinished),
-                    GlassSegment(label: l10n.arenaTimeCapped),
+                AppSegmentedControl<bool>(
+                  options: [
+                    (l10n.arenaTimeFinished, false),
+                    (l10n.arenaTimeCapped, true),
                   ],
+                  selected: capped,
+                  onSelected: (value) => draft.capped.value = value,
                 ),
                 const SizedBox(height: AppSpacing.lg),
               ],

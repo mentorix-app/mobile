@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Шапка S-13: ✕, название блока с режимом и параметры, звук вкл/выкл.
@@ -28,12 +28,12 @@ class TimerHeader extends StatelessWidget {
     final ext = context.themeExt;
     return Row(
       children: [
-        GlassIconButton(
+        AppGlassIconButton(
+          icon: Icons.close,
+          color: ext.foreground,
+          iconSize: 20,
           semanticLabel: l10n.timerClose,
-          useOwnLayer: true,
-          quality: GlassQuality.premium,
           onPressed: onClose,
-          icon: Icon(Icons.close, color: ext.foreground, size: 20),
         ),
         Expanded(
           child: Column(
@@ -58,16 +58,12 @@ class TimerHeader extends StatelessWidget {
             ],
           ),
         ),
-        GlassIconButton(
+        AppGlassIconButton(
+          icon: muted ? Icons.volume_off_outlined : Icons.volume_up_outlined,
+          color: ext.foreground,
+          iconSize: 20,
           semanticLabel: muted ? l10n.timerSoundOff : l10n.timerSoundOn,
-          useOwnLayer: true,
-          quality: GlassQuality.premium,
           onPressed: onToggleMute,
-          icon: Icon(
-            muted ? Icons.volume_off_outlined : Icons.volume_up_outlined,
-            color: ext.foreground,
-            size: 20,
-          ),
         ),
       ],
     );

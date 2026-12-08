@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// «− 142 +»: круглые стеклянные кнопки и число между ними, которое можно
@@ -52,11 +53,11 @@ class ArenaNumberStepper extends StatelessWidget {
     final ext = context.themeExt;
     final text = Theme.of(context).textTheme;
     Widget button(IconData icon, String tooltip, int direction) =>
-        GlassIconButton(
-          icon: Icon(icon, color: ext.foreground),
+        AppGlassIconButton(
+          icon: icon,
+          color: ext.foreground,
+          
           semanticLabel: tooltip,
-          useOwnLayer: true,
-          quality: GlassQuality.premium,
           onPressed: () => _step(direction, l10n.localeName),
         );
 

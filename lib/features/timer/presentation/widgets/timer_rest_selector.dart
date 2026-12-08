@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/features/timer/domain/timer_config.dart';
 import 'package:mentorix_app/features/timer/presentation/cubit/timer_cubit.dart';
 import 'package:mentorix_app/features/timer/presentation/timer_format.dart';
-import 'package:mentorix_app/features/timer/presentation/widgets/timer_segmented_control.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Длина таймера отдыха: 60, 90, 120, 180 с или своя — «−/+» по 15 с
@@ -32,7 +32,7 @@ class TimerRestSelector extends StatelessWidget {
           style: textTheme.bodySmall?.copyWith(color: ext.mutedForeground),
         ),
         const SizedBox(height: AppSpacing.sm),
-        TimerSegmentedControl<int?>(
+        AppSegmentedControl<int?>(
           options: [
             for (final seconds in TimerConfig.restPresets)
               (formatTimerSec(seconds), seconds),
@@ -46,14 +46,13 @@ class TimerRestSelector extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Row(
           children: [
-            GlassIconButton(
+            AppGlassIconButton(
+              icon: Icons.remove,
+              color: ext.foreground,
               semanticLabel: l10n.timerRestLess,
-              useOwnLayer: true,
-              quality: GlassQuality.premium,
               onPressed: restSec > TimerConfig.restMinSec
                   ? () => cubit.adjustRest(-TimerConfig.restStepSec)
                   : null,
-              icon: Icon(Icons.remove, color: ext.foreground),
             ),
             Expanded(
               child: Text(
@@ -64,14 +63,13 @@ class TimerRestSelector extends StatelessWidget {
                 ),
               ),
             ),
-            GlassIconButton(
+            AppGlassIconButton(
+              icon: Icons.add,
+              color: ext.foreground,
               semanticLabel: l10n.timerRestMore,
-              useOwnLayer: true,
-              quality: GlassQuality.premium,
               onPressed: restSec < TimerConfig.restMaxSec
                   ? () => cubit.adjustRest(TimerConfig.restStepSec)
                   : null,
-              icon: Icon(Icons.add, color: ext.foreground),
             ),
           ],
         ),

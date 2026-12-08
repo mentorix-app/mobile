@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_switch.dart';
 
-/// Строка с переключателем Liquid Glass (как напоминания в Addicted Gym):
+/// Строка с переключателем [AppSwitch] (как напоминания в Addicted Gym):
 /// тап по всей строке тоже переключает.
-class GlassSwitchTile extends StatelessWidget {
-  const GlassSwitchTile({
+class AppSwitchTile extends StatelessWidget {
+  const AppSwitchTile({
     super.key,
     required this.title,
     required this.value,
@@ -50,16 +50,7 @@ class GlassSwitchTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              GlassSwitch(
-                value: value,
-                onChanged: onChanged,
-                activeColor: tokens.primary,
-                useOwnLayer: true,
-                quality: GlassQuality.premium,
-                width: 50,
-                height: 28,
-                semanticLabel: title,
-              ),
+              AppSwitch(value: value, onChanged: onChanged, semanticLabel: title),
             ],
           ),
         ),
