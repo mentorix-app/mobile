@@ -22,6 +22,7 @@ import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/brand_svg_icon.dart';
 import 'package:mentorix_app/core/widgets/debug_logs_entry.dart';
+import 'package:mentorix_app/core/widgets/feature_placeholder_screen.dart';
 import 'package:mentorix_app/generated/assets.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
@@ -1950,6 +1951,32 @@ void main() {
       expect(app.l10n.navWorkouts, 'Тренировки');
       expect(app.l10n.navProgress, 'Прогресс');
       expect(app.l10n.navProfile, 'Профиль');
+    });
+
+    testWidgets('v1.0: пять вкладок с подписями, «Сегодня» — корень, Арена — заглушка', (tester) async {
+      final app = await pumpApp(
+        tester,
+        trainers: const [testTrainer],
+        flags: const FeatureFlags(),
+      );
+
+      expect(find.byType(FeaturePlaceholderScreen), findsOneWidget);
+      for (final label in [
+        app.l10n.navToday,
+        app.l10n.navWorkouts,
+        app.l10n.navArena,
+        app.l10n.navProgress,
+        app.l10n.navProfile,
+      ]) {
+        expect(find.text(label), findsWidgets, reason: label);
+      }
+
+      await tapTab(tester, Icons.fitness_center_rounded);
+      expect(find.byType(TrainersScreen), findsOneWidget);
+      expect(find.text(app.l10n.trainersAddByCode), findsOneWidget);
+
+      await tapTab(tester, Icons.emoji_events_rounded);
+      expect(routerOf(tester).state.matchedLocation, RouteNames.arena);
     });
 
     testWidgets('тренер и администратор: панели нет', (tester) async {
