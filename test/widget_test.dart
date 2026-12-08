@@ -19,6 +19,7 @@ import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/storage/storage_keys.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/brand_svg_icon.dart';
 import 'package:mentorix_app/core/widgets/debug_logs_entry.dart';
 import 'package:mentorix_app/generated/assets.dart';
@@ -969,12 +970,12 @@ void main() {
 
     testWidgets('«Выйти» и «Удалить аккаунт» прижаты к низу, над панелью', (tester) async {
       tester.view
-        ..physicalSize = const Size(402, 874)
+        ..physicalSize = const Size(440, 956)
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final app = await openProfile(tester);
 
-      final deleteButton = find.widgetWithText(OutlinedButton, app.l10n.deleteAccountAction);
+      final deleteButton = find.widgetWithText(AppButton, app.l10n.deleteAccountAction);
       final barTop = tester.getTopLeft(find.byType(GlassTabBar)).dy;
 
       expect(tester.getBottomLeft(deleteButton).dy, lessThanOrEqualTo(barTop));

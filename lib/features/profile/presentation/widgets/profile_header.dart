@@ -32,7 +32,7 @@ class ProfileHeader extends StatelessWidget {
 
     return Column(
       children: [
-        AppUserAvatar(name: name, size: 80, ring: true),
+        AppUserAvatar(name: name, size: 72, ring: true),
         const SizedBox(height: AppSpacing.md),
         Semantics(
           button: onEditName != null,
