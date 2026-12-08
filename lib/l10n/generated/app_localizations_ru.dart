@@ -596,4 +596,194 @@ class AppLocalizationsRu extends AppLocalizations {
   String statsWeekProgress(int week, int done, int total) {
     return 'Неделя $week: $done из $total';
   }
+
+  @override
+  String get timerTitle => 'Таймер';
+
+  @override
+  String get timerModeForTime => 'For Time';
+
+  @override
+  String get timerModeAmrap => 'AMRAP';
+
+  @override
+  String get timerModeEmom => 'EMOM';
+
+  @override
+  String get timerModeIntervals => 'Интервалы';
+
+  @override
+  String get timerModeStopwatch => 'Секундомер';
+
+  @override
+  String get timerModeRest => 'Таймер отдыха';
+
+  @override
+  String timerCapParam(String time) {
+    return 'кэп $time';
+  }
+
+  @override
+  String timerRoundsParam(int count) {
+    return 'раундов: $count';
+  }
+
+  @override
+  String timerIntervalsParam(String work, String rest) {
+    return '$work работа / $rest отдых';
+  }
+
+  @override
+  String get timerPhaseGetReady => 'ПРИГОТОВЬТЕСЬ';
+
+  @override
+  String get timerPhaseElapsed => 'ПРОШЛО';
+
+  @override
+  String get timerPhaseRemaining => 'ОСТАЛОСЬ';
+
+  @override
+  String get timerPhaseWork => 'РАБОТА';
+
+  @override
+  String get timerPhaseRest => 'ОТДЫХ';
+
+  @override
+  String get timerPhaseDone => 'ГОТОВО';
+
+  @override
+  String get timerPhaseCapped => 'КЭП';
+
+  @override
+  String timerUntilCap(String time) {
+    return '$time до кэпа';
+  }
+
+  @override
+  String timerRoundOf(int round, int total) {
+    return 'Раунд $round из $total';
+  }
+
+  @override
+  String timerRoundOpen(int round) {
+    return 'Раунд $round';
+  }
+
+  @override
+  String get timerRoundChip => 'Раунд';
+
+  @override
+  String get timerRoundsChip => 'Раунды';
+
+  @override
+  String get timerTapNextRound => 'тап — следующий';
+
+  @override
+  String get timerTapAddRound => 'тап — +1 раунд';
+
+  @override
+  String get timerRoundCounterHint =>
+      'Тап — следующий раунд, удерживать — отменить';
+
+  @override
+  String get timerCountdownLabel => 'Отсчёт перед стартом';
+
+  @override
+  String timerSeconds(int seconds) {
+    return '$seconds с';
+  }
+
+  @override
+  String get timerRestLabel => 'Длина отдыха';
+
+  @override
+  String get timerRestCustom => 'Свой';
+
+  @override
+  String get timerRestLess => 'Короче отдых';
+
+  @override
+  String get timerRestMore => 'Длиннее отдых';
+
+  @override
+  String get timerStart => 'Старт';
+
+  @override
+  String get timerPause => 'Пауза';
+
+  @override
+  String get timerResume => 'Продолжить';
+
+  @override
+  String get timerFinish => 'Финиш';
+
+  @override
+  String get timerFinishHint => 'Записать время';
+
+  @override
+  String get timerKeepAwakeNote =>
+      'Экран не гаснет · звук и вибрация на смене интервала';
+
+  @override
+  String get timerSoundOn => 'Звук включён';
+
+  @override
+  String get timerSoundOff => 'Звук выключен';
+
+  @override
+  String get timerClose => 'Закрыть';
+
+  @override
+  String get timerInstructionTitle => 'ИНСТРУКЦИЯ ТРЕНЕРА';
+
+  @override
+  String get timerExitTitle => 'Остановить таймер?';
+
+  @override
+  String get timerExitBody => 'Время не сохранится.';
+
+  @override
+  String get timerExitConfirm => 'Остановить';
+
+  @override
+  String get timerExitCancel => 'Продолжить';
+
+  @override
+  String get timerResultTitle => 'Итог';
+
+  @override
+  String get timerResultCapped => 'CAP — кэп истёк';
+
+  @override
+  String timerResultRounds(int count) {
+    return 'Раундов: $count';
+  }
+
+  @override
+  String get timerResultSave => 'Записать результат';
+
+  @override
+  String get timerResultDone => 'Готово';
+
+  @override
+  String get timerAgain => 'Ещё раз';
+
+  @override
+  String get timerNotifStart => 'Старт!';
+
+  @override
+  String timerNotifWork(int round) {
+    return 'Работа — раунд $round';
+  }
+
+  @override
+  String timerNotifMinute(int round) {
+    return 'Минута $round';
+  }
+
+  @override
+  String get timerNotifRest => 'Отдых';
+
+  @override
+  String get timerNotifEnd => 'Время вышло';
 }

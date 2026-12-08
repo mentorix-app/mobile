@@ -340,5 +340,91 @@
         "type": "int"
       }
     }
-  }
+  },
+  "timerTitle": "Timer",
+  "timerModeForTime": "For Time",
+  "timerModeAmrap": "AMRAP",
+  "timerModeEmom": "EMOM",
+  "timerModeIntervals": "Intervals",
+  "timerModeStopwatch": "Stopwatch",
+  "timerModeRest": "Rest timer",
+  "timerCapParam": "cap {time}",
+  "@timerCapParam": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "timerRoundsParam": "{count} rounds",
+  "@timerRoundsParam": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "timerIntervalsParam": "{work} work / {rest} rest",
+  "@timerIntervalsParam": {
+    "placeholders": {"work": {"type": "String"}, "rest": {"type": "String"}}
+  },
+  "timerPhaseGetReady": "GET READY",
+  "timerPhaseElapsed": "ELAPSED",
+  "timerPhaseRemaining": "REMAINING",
+  "timerPhaseWork": "WORK",
+  "timerPhaseRest": "REST",
+  "timerPhaseDone": "DONE",
+  "timerPhaseCapped": "TIME CAP",
+  "timerUntilCap": "{time} to cap",
+  "@timerUntilCap": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "timerRoundOf": "Round {round} of {total}",
+  "@timerRoundOf": {
+    "placeholders": {"round": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "timerRoundOpen": "Round {round}",
+  "@timerRoundOpen": {
+    "placeholders": {"round": {"type": "int"}}
+  },
+  "timerRoundChip": "Round",
+  "timerRoundsChip": "Rounds",
+  "timerTapNextRound": "tap — next round",
+  "timerTapAddRound": "tap — +1 round",
+  "timerRoundCounterHint": "Tap for the next round, hold to undo",
+  "timerCountdownLabel": "Countdown before start",
+  "timerSeconds": "{seconds} s",
+  "@timerSeconds": {
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "timerRestLabel": "Rest length",
+  "timerRestCustom": "Custom",
+  "timerRestLess": "Shorter rest",
+  "timerRestMore": "Longer rest",
+  "timerStart": "Start",
+  "timerPause": "Pause",
+  "timerResume": "Resume",
+  "timerFinish": "Finish",
+  "timerFinishHint": "Record time",
+  "timerKeepAwakeNote": "Screen stays on · sound and vibration on intervals",
+  "timerSoundOn": "Sound on",
+  "timerSoundOff": "Sound off",
+  "timerClose": "Close",
+  "timerInstructionTitle": "COACH'S INSTRUCTION",
+  "timerExitTitle": "Stop the timer?",
+  "timerExitBody": "The time will not be saved.",
+  "timerExitConfirm": "Stop",
+  "timerExitCancel": "Keep going",
+  "timerResultTitle": "Result",
+  "timerResultCapped": "CAP — time cap reached",
+  "timerResultRounds": "Rounds: {count}",
+  "@timerResultRounds": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "timerResultSave": "Add to result",
+  "timerResultDone": "Done",
+  "timerAgain": "Again",
+  "timerNotifStart": "Go!",
+  "timerNotifWork": "Work — round {round}",
+  "@timerNotifWork": {
+    "placeholders": {"round": {"type": "int"}}
+  },
+  "timerNotifMinute": "Minute {round}",
+  "@timerNotifMinute": {
+    "placeholders": {"round": {"type": "int"}}
+  },
+  "timerNotifRest": "Rest",
+  "timerNotifEnd": "Time's up"
 }
