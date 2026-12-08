@@ -19,15 +19,12 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 import '../../helpers/workout_builders.dart';
 
 class _FakeLauncher implements ExternalLinkLauncher {
-  _FakeLauncher({this.result = true});
-
-  final bool result;
   final opened = <Uri>[];
 
   @override
   Future<bool> open(Uri uri) async {
     opened.add(uri);
-    return result;
+    return true;
   }
 }
 
