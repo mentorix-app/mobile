@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mentorix Mobile v1.0 — UI concept</title>
+<style>
+:root{
+  --bg:#0A0A0A;--card:#171717;--muted:#262626;--fg:#FAFAFA;--mfg:#A1A1A1;--border:rgba(255,255,255,.10);
+  --navy:#263449;--sky:#0EA5E9;--sky2:#38BDF8;--lime:#84CC16;--blue:#1447E6;--red:#FF6467;
+  --gold:#FACC15;--silver:#CBD5E1;--bronze:#D97706;
+  --grad:linear-gradient(135deg,var(--sky) 0%,var(--lime) 100%);
+}
+.light{--bg:#FFFFFF;--card:#FFFFFF;--muted:#F5F5F5;--fg:#0A0A0A;--mfg:#737373;--border:#E5E5E5;--red:#E7000B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:#0d0f13;color:#FAFAFA;padding:48px 40px 80px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.6px}
+h2{font-size:22px;font-weight:700;margin:56px 0 6px;letter-spacing:-.3px}
+.lead{color:#A1A1A1;font-size:15px;margin-top:6px;max-width:980px;line-height:1.5}
+.sec-note{color:#A1A1A1;font-size:13px;margin-bottom:22px}
+.row{display:flex;gap:44px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:#A1A1A1;margin-top:18px;text-align:center;max-width:390px;line-height:1.45}
+.cap b{color:#FAFAFA}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.palette{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.sw{width:132px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#171717}
+.sw .c{height:64px}
+.sw .t{padding:8px 10px;font-size:11px;line-height:1.4;color:#A1A1A1}
+.sw .t b{display:block;color:#FAFAFA;font-size:12px}
+.phone{width:390px;height:844px;border-radius:56px;background:var(--bg);color:var(--fg);position:relative;overflow:hidden;
+  box-shadow:0 0 0 11px #1c1c1f,0 0 0 12px #3a3a3f,0 40px 80px rgba(0,0,0,.55)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:5}
+.status{height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 32px 0;font-weight:600;font-size:16px}
+.status .r{display:flex;gap:6px;align-items:center;font-size:12px}
+.content{padding:0 16px}
+.ltitle{font-size:34px;font-weight:700;letter-spacing:-.6px}
+.sub{color:var(--mfg);font-size:13px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
+.arena-b{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:4px 8px;border-radius:999px;background:var(--muted);color:var(--mfg);text-transform:uppercase}
+.chip.g{background:var(--grad);color:#0A0A0A}
+.chip.lime{background:rgba(132,204,22,.16);color:var(--lime)}
+.light .chip.lime{color:#4d7c0f}
+.chip.sky{background:rgba(14,165,233,.16);color:var(--sky2)}
+.light .chip.sky{color:#0369a1}
+.chip.red{background:rgba(255,100,103,.15);color:var(--red)}
+.btn{height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
+.btn.pri{background:var(--fg);color:var(--bg)}
+.btn.ar{background:var(--grad);color:#0A0A0A}
+.btn.gh{background:var(--muted);color:var(--fg)}
+.btn.sm{height:38px;font-size:13.5px;border-radius:11px;padding:0 14px}
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;letter-spacing:-.4px;font-weight:700;color:#fff;border:2px solid var(--card);flex:none}
+.stack{display:flex}.stack .av{margin-left:-9px}.stack .av:first-child{margin-left:0}
+.a1{background:#7c3aed}.a2{background:#db2777}.a3{background:#0891b2}.a4{background:#ea580c}.a5{background:#16a34a}.a6{background:#2563eb}.me{background:var(--navy)}
+.av.pic{background:radial-gradient(circle at 50% 36%,#f2c9a5 0 23%,transparent 24%),radial-gradient(ellipse at 50% 100%,#334155 0 46%,transparent 47%),#7dd3fc}
+.av.pic2{background-color:#c4b5fd}.av.pic3{background-color:#fda4af}
+.av.anon{background:#3f3f46;color:#a1a1aa}
+.sep{height:1px;background:var(--border);margin:12px 0}
+.flex{display:flex;align-items:center}.between{justify-content:space-between}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}
+.mt4{margin-top:4px}.mt6{margin-top:6px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.b{font-weight:700}.sb{font-weight:600}.mf{color:var(--mfg)}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}.f17{font-size:17px}.f20{font-size:20px}.f22{font-size:22px}
+.num{font-variant-numeric:tabular-nums}
+.tabbar{position:absolute;left:14px;right:14px;bottom:26px;height:66px;border-radius:33px;background:rgba(38,38,38,.55);
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-around;align-items:center;padding:0 6px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.light .tabbar{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.07);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--mfg);width:68px;padding:7px 0;border-radius:24px}
+.tab.on{color:var(--fg);background:rgba(255,255,255,.10)}
+.light .tab.on{background:rgba(0,0,0,.05)}
+.tab .i{width:22px;height:22px}
+.tab.arena.on{color:var(--lime)}
+.light .tab.arena.on{color:#4d7c0f}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:var(--fg);opacity:.85}
+.ring{position:relative;width:76px;height:76px}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.ring .v small{font-size:9.5px;color:var(--mfg);font-weight:600}
+.hero{border-radius:20px;padding:16px;background:radial-gradient(120% 140% at 100% 0%,rgba(14,165,233,.35) 0%,rgba(38,52,73,0) 55%),linear-gradient(160deg,#2d3e57 0%,#263449 60%,#1b2535 100%);color:#F8FAFC;border:1px solid rgba(255,255,255,.08)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:3px}
+.ex{display:flex;align-items:center;gap:12px}
+.thumb{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#333,#1d1d1d);display:flex;align-items:center;justify-content:center;color:#d4d4d4;flex:none;border:1px solid var(--border)}
+.light .thumb{background:linear-gradient(135deg,#eee,#dcdcdc);color:#555}
+.lr{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px}
+.lr .rk{width:22px;text-align:center;font-weight:700;color:var(--mfg);font-variant-numeric:tabular-nums}
+.lr .nm{flex:1;font-weight:600;font-size:14.5px}
+.lr .sc{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.lr .fire{font-size:12px;color:var(--mfg);width:34px;text-align:right}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:10px}
+.pc{width:104px;display:flex;flex-direction:column;align-items:center}
+.pc .av{width:54px;height:54px;font-size:16px;border-width:3px}
+.pc .nm{font-size:13px;font-weight:600;margin-top:6px}
+.pc .sc{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.ped{width:100%;border-radius:14px 14px 6px 6px;margin-top:8px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:800;font-size:20px;color:#0A0A0A}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1c1c;border-radius:28px 28px 0 0;padding:10px 18px 34px;border-top:1px solid rgba(255,255,255,.08)}
+.grab{width:38px;height:5px;border-radius:3px;background:#4a4a4a;margin:0 auto 14px}
+.seg{display:flex;background:var(--muted);border-radius:12px;padding:3px}
+.seg div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 0;border-radius:9px;color:var(--mfg)}
+.seg div.on{background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.light .seg div.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.wheel{display:flex;justify-content:center;align-items:center;gap:6px;position:relative;margin:16px 0 8px;height:150px}
+.wheel .hl{position:absolute;left:30px;right:30px;top:52px;height:46px;border-radius:12px;background:rgba(255,255,255,.07)}
+.wcol{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;z-index:1;width:84px}
+.wcol span{height:46px;line-height:46px;font-size:22px;color:#5c5c5c}
+.wcol span.on{font-size:36px;font-weight:800;color:#FAFAFA}
+.wcol span.f{font-size:17px;color:#3c3c3c}
+.input{border:1px solid var(--border);background:var(--muted);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mfg)}
+.timer-wrap{display:flex;flex-direction:column;align-items:center}
+.bigring{position:relative;width:300px;height:300px;margin-top:20px}
+.bigring svg{transform:rotate(-90deg)}
+.bigring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bigring .t{font-size:78px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.circbtn{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.cf{position:absolute;width:8px;height:14px;border-radius:2px;opacity:.9}
+.desk{width:1000px;border-radius:14px;overflow:hidden;background:#fff;color:#0A0A0A;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid #2a2a2a}
+.chrome{height:38px;background:#f1f1f1;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:7px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;display:block}
+.dbody{display:flex;min-height:500px}
+.side{width:200px;background:#FAFAFA;border-right:1px solid #E5E5E5;padding:16px 12px;font-size:13.5px}
+.side .it{padding:8px 10px;border-radius:8px;color:#404040;display:flex;gap:8px;align-items:center}
+.side .it.on{background:#F0F0F0;color:#0A0A0A;font-weight:600}
+.dmain{flex:1;padding:22px 26px;background:#fff}
+.dcard{border:1px solid #E5E5E5;border-radius:12px;padding:14px 16px;background:#fff}
+.lab{font-size:12px;font-weight:600;color:#404040;margin-bottom:6px}
+.fld{border:1px solid #E5E5E5;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 10px;font-size:13.5px;justify-content:space-between}
+.toggle{width:38px;height:22px;border-radius:11px;background:var(--grad);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:12px;color:#737373;font-weight:600;padding:9px 10px;border-bottom:1px solid #E5E5E5}
+.tbl td{padding:10px;border-bottom:1px solid #F0F0F0}
+.dbtn{border:1px solid #E5E5E5;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;display:inline-block}
+.tabs{display:flex;gap:4px;background:#F5F5F5;border-radius:10px;padding:3px;width:max-content}
+.tabs div{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#737373}
+.tabs div.on{background:#fff;color:#0A0A0A;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.medal{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#0A0A0A}
+.light{--sky2:#0284c7;--lime:#65a30d}
+/* flow */
+.flowwrap{background:#111318;border:1px solid #23262d;border-radius:18px;padding:22px;width:1340px}
+.lane-title{font-size:11.5px;font-weight:700;letter-spacing:.6px;color:#8b8f98;text-transform:uppercase;margin-bottom:10px}
+.hrow{display:flex;align-items:center}
+.hrow .node{flex:1}
+.node{background:#1b1e24;border:1.5px solid #2c3039;border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.35;color:#e5e7eb;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.node small{color:#8b8f98;font-size:11px;display:block}
+.node .id{font-size:10px;font-weight:700;color:#6b7280;letter-spacing:.3px}
+.node.new{border-color:rgba(132,204,22,.6)}
+.node.chg{border-color:rgba(56,189,248,.6)}
+.node.opt{border-style:dashed}
+.node.ar{background:linear-gradient(#1b1e24,#1b1e24) padding-box,var(--grad) border-box;border-color:transparent}
+.node.stkn{border-color:rgba(253,224,71,.65)}
+.jump{display:block;margin-top:3px;font-size:10.5px;color:#38BDF8;font-weight:600}
+.harr{width:22px;height:2px;background:#4b5563;position:relative;flex:none;margin:0 2px}
+.harr:after{content:"";position:absolute;right:-2px;top:-4px;border-left:7px solid #4b5563;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.varr{width:2px;height:14px;background:#4b5563;margin:2px auto 7px;position:relative;flex:none}
+.varr:after{content:"";position:absolute;bottom:-6px;left:-4px;border-top:7px solid #4b5563;border-left:5px solid transparent;border-right:5px solid transparent}
+.shellbox{border:1px solid #2c3039;border-radius:16px;padding:14px;background:#0d0f13}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.col{display:flex;flex-direction:column}
+.tabhead{background:#262a33;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;color:#fff;display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:10px}
+.branch{border:1px dashed #3a3f4a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.branch .lbl{font-size:10px;color:#8b8f98;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.legend{display:flex;gap:18px;font-size:12px;color:#9ca3af;margin-top:16px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:12px;border-radius:4px;border:1.5px solid #2c3039;display:inline-block;background:#1b1e24}
+.swim{display:grid;grid-template-columns:140px repeat(8,minmax(0,1fr));gap:8px}
+.lanehdr{font-size:12px;font-weight:700;color:#cbd5e1;display:flex;align-items:center;padding:8px 10px;background:#1b1e24;border-radius:10px}
+.step{background:#1b1e24;border:1px solid #2c3039;border-radius:10px;padding:8px;font-size:11.5px;line-height:1.4;color:#e5e7eb}
+.step b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#0a0a0a;align-items:center;justify-content:center;font-size:11px;margin-right:4px}
+.step code{font-size:10.5px;color:#7dd3fc;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.lanesep{grid-column:1/-1;height:1px;background:#23262d}
+/* mobile widgets */
+.tg{width:46px;height:28px;border-radius:14px;background:#3a3a3a;position:relative;flex:none}
+.light .tg{background:#e5e5e5}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tg.on{background:#84CC16}
+.tg.on:after{left:21px}
+.group{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.gi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--border);font-size:15px}
+.gi:first-child{border-top:none}
+.gi .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.gi .ic svg{width:17px;height:17px}
+.gi .v{margin-left:auto;color:var(--mfg);font-size:14px;display:flex;align-items:center;gap:4px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--muted);border-radius:16px;padding:10px 12px}
+.stepper .pm{width:46px;height:46px;border-radius:12px;background:#333;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:500;color:#FAFAFA}
+.stepper .val{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+.stepper .val small{display:block;font-size:12px;font-weight:600;color:var(--mfg)}
+.banner{border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4}
+.video{height:200px;border-radius:16px;background:radial-gradient(80% 90% at 30% 30%,#3b4a63 0%,#1b2230 60%,#0f141d 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video .pl{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#0A0A0A}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:15px}
+.check:first-child{border-top:none}
+/* week strip */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:10px}
+.wd{text-align:center}
+.wd .l{font-size:11px;color:var(--mfg);font-weight:600}
+.wd .n{width:36px;height:36px;margin:5px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.wd .n.today{background:var(--fg);color:var(--bg)}
+.wd .n.prog{background:rgba(132,204,22,.18);color:var(--lime)}
+.wd .n.diary{background:rgba(14,165,233,.16);color:var(--sky2)}
+.wd .n.future{color:var(--mfg)}
+.dots{display:flex;gap:3px;justify-content:center;height:6px;margin-top:5px}
+.dots i{width:5px;height:5px;border-radius:50%;display:block}
+.dl{background:#84CC16}.ds{background:#0EA5E9}.dg{background:linear-gradient(135deg,#0EA5E9,#84CC16)}
+/* program map */
+.pmap{display:grid;grid-template-columns:30px repeat(7,1fr);gap:4px;align-items:center}
+.pmap .h{font-size:10px;font-weight:700;color:var(--mfg);text-align:center}
+.pmap .w{font-size:11px;font-weight:700;color:var(--mfg)}
+.pmap .w.cur{color:var(--fg)}
+.mc{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;position:relative;background:var(--muted);color:var(--mfg);font-variant-numeric:tabular-nums}
+.mc.done{background:rgba(132,204,22,.2);color:var(--lime)}
+.mc.rest{background:transparent;border:1px dashed var(--border);color:transparent}
+.mc.next{background:transparent;border:1.5px solid var(--sky);color:var(--sky2)}
+.mc .t{position:absolute;top:-6px;right:-5px;font-size:11px;line-height:1}
+.rowhl{grid-column:1/-1;height:0}
+.dayrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--border)}
+.dayrow:first-child{border-top:none}
+.dayrow .dn{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none;background:var(--muted);color:var(--mfg)}
+/* month calendar */
+.mon{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.mon .h{font-size:10.5px;color:var(--mfg);font-weight:600;padding-bottom:2px}
+.mon .c{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;position:relative;font-variant-numeric:tabular-nums;color:var(--fg)}
+.mon .c.o{color:var(--mfg);opacity:.45;font-weight:500}
+.mon .c.prog{background:rgba(132,204,22,.2);color:var(--lime)}
+.mon .c.diary{background:rgba(14,165,233,.18);color:var(--sky2)}
+.mon .c.sel{box-shadow:inset 0 0 0 2px var(--fg)}
+.mon .c.today{background:var(--fg);color:var(--bg)}
+.mon .c .rp{position:absolute;top:2px;right:3px;width:6px;height:6px;border-radius:50%;background:#FACC15}
+.mon .c .ar{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;line-height:1}
+.bubble{border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45}
+/* sticker draft */
+.stkw{position:relative;transform:rotate(-1.5deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.stkw.tr{transform:rotate(1.2deg)}
+.stkw.flat{transform:none}
+.light .stkw{filter:drop-shadow(0 5px 9px rgba(0,0,0,.16))}
+.stk{--c:#FDE047;background:#fff;border-radius:20px;padding:4px;-webkit-mask:linear-gradient(315deg,transparent 20px,#000 20.5px);mask:linear-gradient(315deg,transparent 20px,#000 20.5px)}
+.stk .in{background:var(--c);border-radius:16px;padding:11px 18px 13px 12px;display:flex;gap:10px;align-items:flex-start;color:#1C1917}
+.stk .em{font-size:28px;line-height:1;flex:none;margin-top:1px;font-style:normal}
+.stk .tx{flex:1;min-width:0;font-size:14px;line-height:1.4;font-weight:600}
+.stk .m{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:rgba(28,25,23,.55);margin-bottom:2px}
+.stk.y{--c:#FDE047}.stk.l{--c:#BEF264}.stk.s{--c:#7DD3FC}.stk.p{--c:#F9A8D4}.stk.v{--c:#C4B5FD}
+.stk.tr{--c:#F1F5F9}
+.stk .tav{width:30px;height:30px;border-radius:50%;background:#263449;color:#F8FAFC;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.stk.tr .m{color:#475569}
+.mc.rest .t{color:var(--fg)}
+.restban{display:flex;gap:10px;align-items:center;background:var(--muted);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.35}
+.dnote{position:relative;filter:drop-shadow(0 4px 8px rgba(15,23,42,.12))}
+.dnote .stk{border:1px solid #E2E8F0;padding:3px}
+.dnote .stk .in{padding:12px 34px 12px 12px}
+.stkw .fold{position:absolute;right:0;bottom:0;width:28px;height:28px;border-top-left-radius:9px;background:linear-gradient(315deg,transparent 50%,#cfcac6 50%,#f5f5f4 85%)}
+.caret{display:inline-block;width:2px;height:16px;background:#0EA5E9;vertical-align:-3px;margin-left:1px}
+.es{position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1;font-style:normal;transform:rotate(-12deg);z-index:2;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.es.inl{position:relative;display:inline-flex;margin-right:5px;width:19px;height:19px;font-size:11px}
+.wd .n.hs{position:relative}
+.wd .n .es{top:-8px;right:-9px}
+.mon .c .es{top:-2px;right:-2px;width:18px;height:18px;font-size:10.5px}
+.stk-add{border:2px dashed rgba(253,224,71,.6);border-radius:20px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px;color:#FDE047;font-weight:600;font-size:15px}
+.emo{display:flex;gap:6px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.emo span{flex:none;width:37px;height:37px;border-radius:11px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:20px}
+.emo span.on{box-shadow:inset 0 0 0 2px #FAFAFA;background:#333}
+.sw5{display:flex;gap:10px}
+.sw5 i{width:26px;height:26px;border-radius:50%;display:block}
+.sw5 i.on{box-shadow:0 0 0 2px #1c1c1c,0 0 0 4px #FAFAFA}
+.slbl{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mfg)}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#2b2b2d;padding:0 3px}
+.kb .pr{display:flex;justify-content:space-around;height:44px;align-items:center;color:#e5e5e5;font-size:15px;border-bottom:1px solid rgba(255,255,255,.06)}
+.kb .r{display:flex;gap:5px;margin-top:11px;padding:0 2px}
+.kb .k{flex:1;height:42px;border-radius:6px;background:#6b6b6e;color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.kb .k.fn{flex:1.45;background:#47474a;font-size:15px}
+.kb .k.sp{flex:5;font-size:15px}
+.sq{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#14161b;padding:18px 22px;font-size:13.5px;line-height:1.55;color:#d4d4d4}
+.sq h3{font-size:14px;color:#FAFAFA;margin-bottom:8px}
+.sq ol,.sq ul{padding-left:18px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+.cmp th,.cmp td{text-align:left;padding:7px 10px 7px 0;border-top:1px solid rgba(255,255,255,.08);vertical-align:top}
+.cmp tr:first-child th{border-top:none;color:#FAFAFA}
+.cmp td:first-child{color:#8a8a8a;width:120px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="dumb" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="heartp" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+</svg>
+
+<h1>Mentorix Mobile v1.0 — UI concept</h1>
+<p class="lead">Концепт ключевых экранов приложения атлета (включая стикеры на день и заметку тренера) и доработок дашборда. Основа — токены <code>globals.css</code> (нейтральная OKLCH-палитра, общая с дашбордом), Inter, навигация Liquid Glass. Акценты — фирменные цвета логотипа Mentorix. Тренировочные экраны dark-first, светлая тема поддерживается полностью.</p>
+
+<div class="palette" id="palette">
+  <div class="sw"><div class="c" style="background:#0A0A0A;border-bottom:1px solid #222"></div><div class="t"><b>background</b>oklch(0.145 0 0)</div></div>
+  <div class="sw"><div class="c" style="background:#171717"></div><div class="t"><b>card</b>oklch(0.205 0 0)</div></div>
+  <div class="sw"><div class="c" style="background:#262626"></div><div class="t"><b>muted</b>oklch(0.269 0 0)</div></div>
+  <div class="sw"><div class="c" style="background:#FAFAFA"></div><div class="t"><b>foreground</b>oklch(0.985 0 0)</div></div>
+  <div class="sw"><div class="c" style="background:#263449"></div><div class="t"><b>brand-navy</b>#263449 · новое</div></div>
+  <div class="sw"><div class="c" style="background:#0EA5E9"></div><div class="t"><b>brand-sky</b>#0EA5E9 · новое</div></div>
+  <div class="sw"><div class="c" style="background:#38BDF8"></div><div class="t"><b>brand-sky-light</b>#38BDF8 · новое</div></div>
+  <div class="sw"><div class="c" style="background:#84CC16"></div><div class="t"><b>brand-lime / success</b>#84CC16 · новое</div></div>
+  <div class="sw"><div class="c" style="background:linear-gradient(135deg,#0EA5E9,#84CC16)"></div><div class="t"><b>arena-gradient</b>sky → lime · новое</div></div>
+  <div class="sw"><div class="c" style="background:#1447E6"></div><div class="t"><b>sidebar-primary (dark)</b>oklch(0.488 0.243 264)</div></div>
+  <div class="sw"><div class="c" style="display:flex"><span style="flex:1;background:#FACC15"></span><span style="flex:1;background:#CBD5E1"></span><span style="flex:1;background:#D97706"></span></div><div class="t"><b>medal gold/silver/bronze</b>новое</div></div>
+  <div class="sw"><div class="c" style="display:flex"><span style="flex:1;background:#FDE047"></span><span style="flex:1;background:#BEF264"></span><span style="flex:1;background:#7DD3FC"></span><span style="flex:1;background:#F9A8D4"></span><span style="flex:1;background:#C4B5FD"></span></div><div class="t"><b>sticker-*</b>5 цветов стикера · новое</div></div>
+  <div class="sw"><div class="c" style="background:#FF6467"></div><div class="t"><b>destructive (dark)</b>oklch(0.704 0.191 22)</div></div>
+</div>
+
+<h2>0. Флоу-схема</h2>
+<p class="sec-note">Навигация приложения атлета (S-xx — номера экранов из спецификации) и жизненный цикл Арены по ролям.</p>
+<div class="flowwrap" id="flow">
+  <div class="lane-title">Онбординг — есть, добавляется шаг Health</div>
+  <div class="hrow">
+    <div class="node"><span class="id">S-01</span>Сплеш</div><div class="harr"></div>
+    <div class="node"><span class="id">S-02</span>Вход Google / Apple</div><div class="harr"></div>
+    <div class="node"><span class="id">S-03</span>Как вас зовут?</div><div class="harr"></div>
+    <div class="node opt"><span class="id">S-04</span>Telegram<small>опционально</small></div><div class="harr"></div>
+    <div class="node"><span class="id">S-05</span>Код тренера<small>если нет тренеров</small></div><div class="harr"></div>
+    <div class="node new opt"><span class="id">S-06</span>Подключить Health<small>можно пропустить</small></div><div class="harr"></div>
+    <div class="node chg"><span class="id">S-07</span>Оболочка<small>3 → 5 табов</small></div>
+  </div>
+  <div class="varr" style="margin:10px auto 14px"></div>
+  <div class="shellbox">
+    <div class="lane-title">Оболочка — 5 табов (Liquid Glass)</div>
+    <div class="cols">
+      <div class="col">
+        <div class="tabhead"><svg class="i" style="width:16px"><use href="#home"/></svg>Сегодня</div>
+        <div class="node new"><span class="id">S-08</span>Сегодня<small>полоса недели со стикерами, мой стикер, следующая тренировка, Health</small></div>
+        <div class="varr"></div>
+        <div class="branch"><span class="lbl">С экрана</span>
+          <div class="node">Полоса недели: тап по дню<span class="jump">→ S-32 что сделано и стикер</span></div>
+          <div class="node stkn">Мой стикер на сегодня<span class="jump">→ S-22 редактор стикера</span></div>
+          <div class="node">Следующая тренировка<span class="jump">→ Тренировки · День</span></div>
+          <div class="node ar">Арена: изменения мест<span class="jump">→ Арена · Рейтинг</span></div>
+          <div class="node">Health<span class="jump">→ Прогресс · Здоровье</span></div>
+          <div class="node">Ответ тренера<span class="jump">→ Статистика S-20</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="tabhead"><svg class="i" style="width:16px"><use href="#dumb"/></svg>Тренировки</div>
+        <div class="node chg"><span class="id">S-09</span>Тренеры<small>программа, прогресс, «далее» у каждого</small></div>
+        <div class="varr"></div>
+        <div class="node chg"><span class="id">S-10</span>Программа: карта недель<small>сделано с датой, отдых, далее, 🏆, 📝 заметка в дне отдыха</small><span class="jump">график → Статистика S-20</span></div>
+        <div class="varr"></div>
+        <div class="node chg"><span class="id">S-11</span>День<small>блок Арены, таймер, видео, заметка тренера; день отдыха — без отметки</small></div>
+        <div class="varr"></div>
+        <div class="branch"><span class="lbl">Из дня — единственное место ввода данных тренировки</span>
+          <div class="node new"><span class="id">S-12</span>Упражнение: видео</div>
+          <div class="node new"><span class="id">S-13</span>Таймер<span class="jump">→ Ввод результата Арены</span></div>
+          <div class="node ar"><span class="id">S-17</span>Результат комплекса Арены<span class="jump">→ S-18 место → Рейтинг</span></div>
+          <div class="node"><span class="id">S-14</span>Результат тренировки<span class="jump">→ подтверждение → день выполнен</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="tabhead" style="color:#a3e635"><svg class="i" style="width:16px"><use href="#trophy"/></svg>Арена</div>
+        <div class="node new"><span class="id">S-15</span>Табло результатов<small>рейтинги из моих программ</small></div>
+        <div class="varr"></div>
+        <div class="branch"><span class="lbl">Рейтинг комплекса</span>
+          <div class="node ar"><span class="id">S-16</span>Нет моего результата: закрыт<small>N закрыли + аватары</small><span class="jump">→ Тренировки · День</span></div>
+          <div class="node ar"><span class="id">S-16</span>Есть результат: открыт<small>🔥 · жалоба · «изменить» ведёт в день</small></div>
+        </div>
+        <div class="varr"></div>
+        <div class="node opt">Результат вносится, исправляется и удаляется только в дне программы (S-11 → S-17)</div>
+      </div>
+      <div class="col">
+        <div class="tabhead"><svg class="i" style="width:16px"><use href="#chart"/></svg>Прогресс</div>
+        <div class="node chg"><span class="id">S-19</span>Тренировки | Здоровье<small>календарь месяца: отметки и стикеры</small><span class="jump">тап по дню → S-32</span></div>
+        <div class="varr"></div>
+        <div class="node chg"><span class="id">S-20</span>Статистика тренера<small>+ места в Арене</small></div>
+        <div class="varr"></div>
+        <div class="node new"><span class="id">S-21</span>Здоровье<small>шаги, сон, пульс, вес</small></div>
+      </div>
+      <div class="col">
+        <div class="tabhead"><svg class="i" style="width:16px"><use href="#user"/></svg>Профиль</div>
+        <div class="node chg"><span class="id">S-25</span>Профиль<small>фото, имя</small></div>
+        <div class="varr"></div>
+        <div class="branch"><span class="lbl">Строки профиля</span>
+          <div class="node new"><span class="id">S-26</span>Доступ тренеров к Health</div>
+          <div class="node new"><span class="id">S-27</span>Уведомления</div>
+          <div class="node new"><span class="id">S-28</span>Health</div>
+          <div class="node">Telegram</div>
+          <div class="node"><span class="id">S-29</span>Настройки</div>
+          <div class="node">Выйти · Удалить аккаунт</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lane-title" style="margin-top:18px">Стикер на день (F6) — личная заметка атлета, видит только он</div>
+  <div class="hrow">
+    <div class="node chg"><span class="id">S-08 · S-19</span>Тап по дню<small>неделя или календарь, любая дата</small></div><div class="harr"></div>
+    <div class="node chg"><span class="id">S-32</span>Лист дня<small>мой стикер + отметки дня; пустой день — «Приклеить стикер»</small></div><div class="harr"></div>
+    <div class="node new stkn"><span class="id">S-22</span>Редактор стикера<small>эмодзи, цвет, текст до 200 символов</small></div><div class="harr"></div>
+    <div class="node stkn">Стикер на дне<small>эмодзи на неделе и в календаре, «Мой стикер» на S-08, блок в S-32</small></div>
+  </div>
+  <div class="node opt" style="margin-top:10px">В тренировочном дне (S-11) стикера нет: там только отзыв о тренировке, который видит тренер (S-14)</div>
+  <div class="lane-title" style="margin-top:18px">Входы извне · push только на iOS (APNs), на Android — те же уведомления в Telegram-боте, без Firebase</div>
+  <div class="hrow" style="gap:10px">
+    <div class="node opt">Push / Telegram «Тебя обогнали», «Новый комплекс»<span class="jump">→ Арена · Рейтинг</span></div>
+    <div class="node opt">Push / Telegram «Тренер ответил»<span class="jump">→ S-32 эта отметка</span></div>
+    <div class="node opt">Push / Telegram «Новая программа»<span class="jump">→ Тренировки · Программа</span></div>
+    <div class="node opt">Ссылка из Telegram /open/arena/:id<span class="jump">→ Рейтинг или страница стора</span></div>
+    <div class="node opt">Версия устарела по конфигу бэкенда<span class="jump">→ S-30 «Обновите приложение»</span></div>
+  </div>
+  <div class="legend">
+    <span><i></i>есть</span>
+    <span><i style="border-color:rgba(132,204,22,.7)"></i>новый экран</span>
+    <span><i style="border-color:rgba(56,189,248,.7)"></i>меняется</span>
+    <span><i style="border:1.5px solid transparent;background:linear-gradient(#1b1e24,#1b1e24) padding-box,linear-gradient(135deg,#0EA5E9,#84CC16) border-box"></i>Арена</span>
+    <span><i style="border-color:rgba(253,224,71,.75)"></i>стикер</span>
+    <span><i style="border-style:dashed"></i>опционально / вход извне</span>
+    <span>S-01…S-05 и S-29 (настройки) — уже есть в приложении, не меняются, в макетах не показаны</span>
+  </div>
+</div>
+
+<div class="flowwrap" id="flow-arena" style="margin-top:22px">
+  <div class="lane-title">Жизненный цикл Арены по ролям (шаги 1 → 8)</div>
+  <div class="swim">
+    <div class="lanehdr">Тренер · дашборд</div>
+    <div class="step"><b>1</b>Включает Арену на блоке: название «Fran», тип «Время»<br><code>PUT …/blocks/{id}/leaderboard</code></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div class="step"><b>8</b>Вкладка «Арена» в аналитике: видит всех, «Снять» с причиной или «Вернуть», жалобы</div>
+    <div class="lanesep"></div>
+    <div class="lanehdr">Бэкенд</div>
+    <div></div>
+    <div class="step"><b>2</b>Создаёт leaderboard по <code>(program_id, block_key)</code> — сразу, без публикации; <code>leaderboard_new</code> → outbox</div>
+    <div></div><div></div>
+    <div class="step"><b>5</b><code>PUT …/result</code>: валидация, <code>rank_value</code>, место #3; «обогнали» → outbox</div>
+    <div></div><div></div><div></div>
+    <div class="lanesep"></div>
+    <div class="lanehdr">Атлет · мобилка</div>
+    <div></div><div></div>
+    <div class="step"><b>3</b>Push на iOS или Telegram на Android «🏆 Новый комплекс». В дне программы у блока 🏆 и «9 из 12 закрыли»; рейтинг закрыт</div>
+    <div class="step"><b>4</b>Делает тренировку: таймер For Time → «Финиш» 7:48 → лист результата в дне</div>
+    <div></div>
+    <div class="step"><b>6</b>Раскрытие места «#3 из 10» → полный рейтинг, 🔥 другим</div>
+    <div></div><div></div>
+    <div class="lanesep"></div>
+    <div class="lanehdr">Другие атлеты</div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div class="step"><b>7</b>Push (iOS) или Telegram (Android) «Тебя обогнали» (≤1 в сутки на комплекс); автору — 🔥 пачкой; бейдж на табе «Арена»</div>
+    <div></div>
+  </div>
+</div>
+
+<h2>1. Тренировки: тренеры → программа → статистика, календарь</h2>
+<p class="sec-note">Основной путь атлета. Программа не привязана к датам: карта показывает порядок недель и дней, а даты появляются у сделанного — по дате отметки, как в календаре дашборда.</p>
+<div class="row" id="s-train">
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle mt4">Тренировки</div>
+    <div class="f13 mf">Твои тренеры и их программы</div>
+    <div class="card mt14">
+      <div class="flex gap12"><div class="av a6" style="width:46px;height:46px;font-size:15px;border:none">АС</div>
+        <div style="flex:1"><div class="sb f15">Алексей Смирнов</div><div class="f13 mf">Сила 8 недель</div></div><svg class="i" style="color:var(--mfg)"><use href="#chev"/></svg></div>
+      <div class="flex between f12 mf mt12"><span>Прогресс</span><span class="num">6 из 32</span></div>
+      <div class="bar mt6" style="background:var(--muted)"><i style="width:19%"></i></div>
+      <div class="flex between mt12"><div><div class="f12 mf">Далее</div><div class="sb f14">Неделя 2 · День 3</div></div><span class="chip g">🏆 Fran</span></div>
+      <div class="f12 mf mt8">Последняя тренировка: вчера</div>
+    </div>
+    <div class="card mt10">
+      <div class="flex gap12"><div class="av a2" style="width:46px;height:46px;font-size:15px;border:none">ОБ</div>
+        <div style="flex:1"><div class="sb f15">Ольга Брагина</div><div class="f13 mf">Мобильность</div></div><svg class="i" style="color:var(--mfg)"><use href="#chev"/></svg></div>
+      <div class="flex between f12 mf mt12"><span>Прогресс</span><span class="num">3 из 12</span></div>
+      <div class="bar mt6" style="background:var(--muted)"><i style="width:25%"></i></div>
+      <div class="flex between mt12"><div><div class="f12 mf">Далее</div><div class="sb f14">Неделя 2 · День 1</div></div></div>
+      <div class="f12 mf mt8">Последняя тренировка: неделю назад</div>
+    </div>
+    <div class="card mt10">
+      <div class="flex gap12"><div class="av a3" style="width:46px;height:46px;font-size:15px;border:none">ИВ</div>
+        <div style="flex:1"><div class="sb f15">Игорь Ветров</div><div class="f13 mf">Тренер ещё не назначил программу</div></div></div>
+    </div>
+    <div class="btn mt10" style="border:1.5px dashed var(--border);color:var(--mfg)"><svg class="i"><use href="#plus"/></svg>Добавить тренера по коду</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-09 Тренеры.</b> По каждому тренеру сразу видно программу, прогресс, следующую тренировку и есть ли в ней Арена. Без программы — понятная заглушка. Тап — карта программы (S-10).</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between"><div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Тренеры</div><svg class="i" style="color:var(--mfg)"><use href="#chart"/></svg></div>
+    <div class="ltitle mt6" style="font-size:30px">Сила 8 недель</div>
+    <div class="f13 mf">Алексей Смирнов · Набор массы · Средний</div>
+    <div class="flex between f12 mf mt12"><span>Выполнено</span><span class="num">6 из 32 тренировок</span></div>
+    <div class="bar mt6" style="background:var(--muted)"><i style="width:19%"></i></div>
+    <div class="card mt12" style="padding:10px 10px 8px">
+      <div class="pmap">
+        <span></span><span class="h">Д1</span><span class="h">Д2</span><span class="h">Д3</span><span class="h">Д4</span><span class="h">Д5</span><span class="h">Д6</span><span class="h">Д7</span>
+        <span class="w">Н1</span><span class="mc done">16.11</span><span class="mc rest"></span><span class="mc done">18.11</span><span class="mc rest"></span><span class="mc done">20.11<span class="t">🏆</span></span><span class="mc done">21.11<span class="t">🏆</span></span><span class="mc rest"></span>
+      </div>
+      <div class="pmap" style="background:rgba(14,165,233,.08);border-radius:10px;padding:3px 0;margin:3px -4px 0;padding-left:4px;padding-right:4px">
+        <span class="w cur">Н2</span><span class="mc done">23.11</span><span class="mc done">25.11</span><span class="mc next">далее<span class="t">🏆</span></span><span class="mc rest"><span class="t">📝</span></span><span class="mc">Д5</span><span class="mc rest"></span><span class="mc rest"></span>
+      </div>
+      <div class="pmap" style="margin-top:4px">
+        <span class="w">Н3</span><span class="mc">Д1<span class="t">🏆</span></span><span class="mc rest"></span><span class="mc">Д3</span><span class="mc rest"></span><span class="mc">Д5</span><span class="mc">Д6</span><span class="mc rest"></span>
+        <span class="w">Н4</span><span class="mc">Д1</span><span class="mc rest"></span><span class="mc">Д3</span><span class="mc rest"></span><span class="mc">Д5</span><span class="mc">Д6<span class="t">🏆</span></span><span class="mc rest"></span>
+        <span class="w">Н5</span><span class="mc">Д1</span><span class="mc rest"></span><span class="mc">Д3</span><span class="mc rest"></span><span class="mc">Д5</span><span class="mc">Д6</span><span class="mc rest"></span>
+        <span class="w" style="opacity:.6">…</span><span class="f12 mf" style="grid-column:2/-1">ещё 3 недели</span>
+      </div>
+      <div class="flex gap10 f12 mf mt8" style="justify-content:center;flex-wrap:wrap"><span><b style="color:var(--lime)">■</b> выполнено, дата</span><span>⬚ отдых</span><span><b style="color:var(--sky2)">□</b> далее</span><span>🏆 Арена</span><span>📝 заметка</span></div>
+    </div>
+    <div class="sb f15 mt14">Неделя 2</div>
+    <div class="card mt8" style="padding:0">
+      <div class="dayrow"><span class="dn" style="background:rgba(132,204,22,.2);color:var(--lime)">✓</span><div style="flex:1"><div class="sb f14">День 1</div><div class="f12 mf">Выполнено 23 нояб · 5 упражнений · Strength</div></div><svg class="i" style="color:var(--mfg);width:16px"><use href="#chev"/></svg></div>
+      <div class="dayrow"><span class="dn" style="background:rgba(132,204,22,.2);color:var(--lime)">✓</span><div style="flex:1"><div class="sb f14">День 2</div><div class="f12 mf">Выполнено 25 нояб · 4 упражнения · Superset</div></div><svg class="i" style="color:var(--mfg);width:16px"><use href="#chev"/></svg></div>
+      <div class="dayrow" style="background:rgba(14,165,233,.08)"><span class="dn" style="border:1.5px solid var(--sky);background:transparent;color:var(--sky2)">3</span><div style="flex:1"><div class="sb f14">День 3 <span class="chip g" style="margin-left:4px">🏆 Fran</span></div><div class="f12 mf">Далее · 3 блока · Strength · For Time · AMRAP</div></div><svg class="i" style="color:var(--mfg);width:16px"><use href="#chev"/></svg></div>
+      <div class="dayrow" style="opacity:.6"><span class="dn">—</span><div style="flex:1"><div class="f14">День 4 · отдых</div><div class="f12 mf">📝 заметка тренера</div></div><svg class="i" style="color:var(--mfg);width:16px"><use href="#chev"/></svg></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-10 Программа: карта.</b> Строка — неделя, клетка — день. Сделанное — зелёным с датой отметки, отдых — пунктиром (📝 — в нём заметка тренера), следующая — синей рамкой, 🏆 — в дне есть комплекс Арены. Тап по клетке или по строке ниже открывает день. Иконка графика — статистика.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Сила 8 недель</div>
+    <div class="ltitle mt6" style="font-size:30px">Статистика</div>
+    <div class="f13 mf">Алексей Смирнов</div>
+    <div class="card mt14">
+      <div class="flex gap12">
+        <div class="ring" style="width:72px;height:72px"><svg width="72" height="72"><circle cx="36" cy="36" r="30" stroke="rgba(132,204,22,.18)" stroke-width="8" fill="none"/><circle cx="36" cy="36" r="30" stroke="#84CC16" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="152"/></svg><div class="v">19%</div></div>
+        <div style="flex:1"><div class="sb f15">6 из 32 тренировок</div><div class="f12 mf mt4">Программа назначена 16 ноября</div>
+          <div class="flex gap6 mt8"><span class="chip lime">🔥 2 недели подряд</span><span class="chip">6 за 30 дней</span></div></div>
+      </div>
+      <div class="f12 mf sb mt14">ПО НЕДЕЛЯМ</div>
+      <div style="display:flex;gap:8px;align-items:flex-end;height:56px;margin-top:8px">
+        <div style="flex:1;text-align:center"><div style="height:44px;background:#84CC16;border-radius:5px"></div></div>
+        <div style="flex:1;text-align:center"><div style="height:22px;background:#84CC16;border-radius:5px"></div></div>
+        <div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div><div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div><div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div><div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div><div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div><div style="flex:1"><div style="height:3px;background:var(--muted);border-radius:2px"></div></div>
+      </div>
+      <div class="flex between f12 mf mt6" style="padding:0 4px"><span>Н1 4/4</span><span>Н2 2/4</span><span>Н3</span><span>…</span><span>Н8</span></div>
+    </div>
+    <div class="card mt10" style="padding:6px 14px">
+      <div class="sb f14" style="padding:6px 0">Мои места в Арене</div>
+      <div class="flex between" style="padding:7px 0;border-top:1px solid var(--border)"><span class="f14"><span class="medal" style="background:var(--silver);width:20px;height:20px;font-size:11px;margin-right:6px">2</span>Cindy</span><span class="b num">18+7</span></div>
+      <div class="flex between" style="padding:7px 0;border-top:1px solid var(--border)"><span class="f14"><span class="medal" style="background:var(--muted);color:var(--fg);width:20px;height:20px;font-size:11px;margin-right:6px">5</span>Гребля 2 км</span><span class="b num">7:41</span></div>
+    </div>
+    <div class="sb f15 mt14">История</div>
+    <div class="card mt8">
+      <div class="flex between"><span class="sb f14">Неделя 2 · День 2</span><span class="f12 mf">25 нояб, 19:40</span></div>
+      <div class="bubble mt8" style="background:var(--muted)">Суперсеты зашли, жим 4×8 по 70, последний подход тяжело</div>
+      <div class="bubble mt6" style="background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.3)"><span class="f12 sb" style="color:var(--sky2)">Алексей</span><br>Отлично! На следующей неделе пробуем 72,5</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab on"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-20 Статистика тренера.</b> То, что есть сейчас (прогресс, недели, история с ответами тренера), в новом виде + места в Арене этой программы.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle mt4">Прогресс</div>
+    <div class="seg mt10"><div class="on">Тренировки</div><div>Здоровье</div></div>
+    <div class="flex gap8 mt10">
+      <div class="card" style="flex:1;padding:8px 10px;display:flex;align-items:center;gap:8px"><div class="av a6" style="width:26px;height:26px;font-size:9px;border:none">АС</div><span class="f13 sb" style="flex:1">Статистика</span><svg class="i" style="width:14px;color:var(--mfg)"><use href="#chev"/></svg></div>
+      <div class="card" style="flex:1;padding:8px 10px;display:flex;align-items:center;gap:8px"><div class="av a2" style="width:26px;height:26px;font-size:9px;border:none">ОБ</div><span class="f13 sb" style="flex:1">Статистика</span><svg class="i" style="width:14px;color:var(--mfg)"><use href="#chev"/></svg></div>
+    </div>
+    <div class="card mt10" style="padding:12px">
+      <div class="flex between"><svg class="i" style="color:var(--mfg)"><use href="#back"/></svg><span class="sb f15">Ноябрь 2026</span><svg class="i" style="color:var(--mfg)"><use href="#chev"/></svg></div>
+      <div class="mon mt10">
+        <span class="h">Пн</span><span class="h">Вт</span><span class="h">Ср</span><span class="h">Чт</span><span class="h">Пт</span><span class="h">Сб</span><span class="h">Вс</span>
+        <span class="c o">26</span><span class="c o">27</span><span class="c o">28</span><span class="c o">29</span><span class="c o">30</span><span class="c o">31</span><span class="c">1<i class="es">🚴</i></span>
+        <span class="c">2</span><span class="c">3</span><span class="c">4</span><span class="c prog">5</span><span class="c">6</span><span class="c">7</span><span class="c">8<i class="es">🏃</i></span>
+        <span class="c">9</span><span class="c">10</span><span class="c prog">11<span class="ar">🏆</span></span><span class="c">12<i class="es">🧘</i></span><span class="c">13</span><span class="c">14</span><span class="c">15<i class="es">🏃</i></span>
+        <span class="c prog">16</span><span class="c">17</span><span class="c prog">18<i class="rp"></i></span><span class="c prog">19</span><span class="c prog">20<span class="ar">🏆</span></span><span class="c prog sel">21<span class="ar">🏆</span></span><span class="c">22<i class="es">🏃</i></span>
+        <span class="c prog">23</span><span class="c">24<i class="es">🏊</i></span><span class="c prog">25<i class="es">🎂</i></span><span class="c today">26<i class="es">⚽</i></span><span class="c">27</span><span class="c">28<i class="es">🏃</i></span><span class="c">29</span>
+      </div>
+      <div class="flex gap10 f12 mf mt8" style="justify-content:center;flex-wrap:wrap"><span><b style="color:var(--lime)">■</b> тренировка</span><span>🏆 Арена</span><span><b style="color:#FACC15">●</b> ждёт ответа</span><span style="display:inline-flex;align-items:center"><i class="es inl">🏃</i>мой стикер</span></div>
+    </div>
+    <div class="sb f14 mt12">Суббота, 21 ноября</div>
+    <div class="card mt8" style="padding:10px 12px">
+      <div class="flex between"><span class="sb f14">Неделя 1 · День 6</span><span class="f12 mf">Сила 8 недель</span></div>
+      <div class="f13 mf mt4">«Cindy на одном дыхании, последние раунды тяжело» · 💬 тренер ответил</div>
+      <div class="flex between mt8" style="padding-top:8px;border-top:1px solid var(--border)"><span class="sb f13">🏆 Cindy</span><span class="b f13 num">18+7 · #2 из 8</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab on"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-19 Прогресс: календарь.</b> Как календарь в дашборде: подсвечены дни, когда отмечена тренировка (по всем тренерам, включая отметки из Telegram); эмодзи в углу — мои стикеры (F6). Тап по дню — что было сделано и стикер. Жёлтая точка — тренер ещё не ответил. Сверху — переход к статистике каждого тренера (S-20).</div>
+</div>
+</div>
+
+<h2>2. Тренировочный день: «Сегодня» → День → Таймер → Отметка</h2>
+<p class="sec-note">Все данные тренировки атлет вносит только здесь, внутри тренировочного дня программы: результат комплекса Арены и результат тренировки. Соревновательный блок выделен градиентной рамкой Арены. Стикер на день — личная заметка, а не данные тренировки (раздел 9).</p>
+<div class="row" id="s1">
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between mt4">
+      <div><div class="sub">Четверг, 26 ноября</div><div class="ltitle">Сегодня</div></div>
+      <div class="av me" style="width:40px;height:40px;font-size:14px;border:none">МК</div>
+    </div>
+    <div class="card mt10" style="padding:12px 10px 10px">
+      <div class="flex between" style="padding:0 4px"><span class="sb f14">23 – 29 ноября</span><span class="chip lime">2 тренировки на неделе</span></div>
+      <div class="wk">
+        <div class="wd"><div class="l">Пн</div><div class="n prog">23</div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l">Вт</div><div class="n future hs">24<i class="es">🏊</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Ср</div><div class="n prog hs">25<i class="es">🎂</i></div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l" style="color:var(--fg)">Чт</div><div class="n today hs">26<i class="es">⚽</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Пт</div><div class="n future">27</div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Сб</div><div class="n future hs">28<i class="es">🏃</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Вс</div><div class="n future">29</div><div class="dots"></div></div>
+      </div>
+      <div class="flex gap10 f12 mf mt6" style="justify-content:center;white-space:nowrap"><span class="flex gap6"><i class="dl" style="width:6px;height:6px;border-radius:50%;display:block"></i>тренировка</span><span style="display:inline-flex;align-items:center"><i class="es inl">⚽</i>стикер</span><span>· тап по дню — подробности</span></div>
+    </div>
+    <div class="stkw mt10"><div class="stk y"><div class="in"><span class="em">⚽</span><div class="tx"><div class="m">Мой стикер · сегодня</div>Футбол в 20:00, взять бутсы!</div></div></div><i class="fold"></i></div>
+    <div class="hero mt10">
+      <div class="flex between"><span class="f12" style="opacity:.75">Следующая тренировка</span><span class="f12" style="opacity:.75">6 из 32</span></div>
+      <div class="f22 b mt6" style="letter-spacing:-.3px">Неделя 2 · День 3</div>
+      <div class="f13 mt4" style="opacity:.75">Сила 8 недель · Алексей Смирнов</div>
+      <div class="flex gap6 mt10" style="flex-wrap:wrap"><span class="chip" style="background:rgba(255,255,255,.12);color:#e2e8f0">Strength</span><span class="chip" style="background:rgba(255,255,255,.12);color:#e2e8f0">For Time</span><span class="chip" style="background:rgba(255,255,255,.12);color:#e2e8f0">AMRAP</span><span class="chip g">🏆 Fran</span></div>
+      <div class="btn mt12" style="background:#F8FAFC;color:#0A0A0A"><svg class="i"><use href="#play"/></svg>Открыть тренировку</div>
+    </div>
+    <div class="card mt10" style="padding:10px 14px">
+      <div class="flex between">
+        <div><div class="f12 mf sb">Шаги</div><div class="sb f15 num">6 412</div><div style="width:84px;height:4px;border-radius:2px;background:rgba(132,204,22,.2);margin-top:4px"><div style="width:80%;height:100%;border-radius:2px;background:#84CC16"></div></div></div>
+        <div><div class="f12 mf sb">Активные</div><div class="sb f15 num">380 ккал</div><div style="width:84px;height:4px;border-radius:2px;background:rgba(14,165,233,.2);margin-top:4px"><div style="width:63%;height:100%;border-radius:2px;background:#0EA5E9"></div></div></div>
+        <div><div class="f12 mf sb">Сон</div><div class="sb f15 num">7ч 12м</div><div style="width:84px;height:4px;border-radius:2px;background:rgba(59,108,255,.25);margin-top:4px"><div style="width:90%;height:100%;border-radius:2px;background:#3b6cff"></div></div></div>
+      </div>
+    </div>
+    <div class="card mt8" style="padding:6px 14px">
+      <div class="flex between" style="padding:6px 0"><span class="sb f14">Арена · с прошлого раза</span><span class="f13" style="color:var(--sky2)">Все</span></div>
+      <div class="flex gap10" style="padding:7px 0;border-top:1px solid var(--border)"><span style="font-size:18px">🏆</span><div class="f13" style="flex:1;line-height:1.35"><b>Гребля 2 км</b><div class="f12 mf">теперь ты #5 из 9</div></div><span class="chip red">↓1</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-08 Сегодня.</b> Текущая неделя с выделенным днём: точки — дни с отмеченной тренировкой, эмодзи в углу — мои стикеры (F6). Тап по дню — S-32. Под неделей — мой стикер на сегодня (тап — редактор S-22), следующая тренировка по порядку программы, Health, изменения мест в Арене; при прокрутке — последний ответ тренера.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Сила 8 недель</div>
+    <div class="ltitle mt6" style="font-size:30px">День 3</div>
+    <div class="sub">Неделя 2 · 3 блока</div>
+    <div class="card mt14">
+      <div class="flex between"><span class="chip">Strength</span><span class="f12 mf">5 подходов</span></div>
+      <div class="ex mt10"><div class="thumb"><svg class="i"><use href="#play"/></svg></div>
+        <div style="flex:1"><div class="sb f15">Присед со штангой</div><div class="f13 mf">5 × 5 · 75% от 1ПМ</div></div>
+        <div class="btn gh sm"><svg class="i" style="width:16px"><use href="#timer"/></svg>Отдых</div></div>
+    </div>
+    <div class="card arena-b mt10">
+      <div class="flex between"><div class="flex gap6"><span class="chip g">🏆 Арена</span><span class="chip">For Time</span></div><span class="f12 mf">3 раунда · кэп 12:00</span></div>
+      <div class="f20 b mt8">Fran</div>
+      <div class="f13 mf">21-15-9 повторений</div>
+      <div class="ex mt10"><div class="thumb" style="width:38px;height:38px"><svg class="i" style="width:16px"><use href="#play"/></svg></div><div style="flex:1"><div class="sb f14">Трастеры</div><div class="f12 mf">43 кг</div></div></div>
+      <div class="ex mt8"><div class="thumb" style="width:38px;height:38px"><svg class="i" style="width:16px"><use href="#play"/></svg></div><div style="flex:1"><div class="sb f14">Подтягивания</div><div class="f12 mf">киппинг разрешён</div></div></div>
+      <div class="sep"></div>
+      <div class="flex gap8"><div class="stack"><div class="av pic"></div><div class="av anon"><svg class="i" style="width:14px;height:14px"><use href="#user"/></svg></div><div class="av pic pic2"></div><div class="av" style="background:#3f3f46;color:#d4d4d8">+6</div></div><span class="f13 mf">9 из 12 закрыли</span></div>
+      <div class="flex gap8 mt12"><div class="btn gh sm" style="flex:1"><svg class="i" style="width:16px"><use href="#timer"/></svg>Таймер</div><div class="btn ar sm" style="flex:1.4">Внести результат</div></div>
+    </div>
+    <div class="card mt10">
+      <div class="flex between"><span class="chip">AMRAP</span><span class="f12 mf">12 мин</span></div>
+      <div class="f14 sb mt8">10 бёрпи · 12 становых с гантелями</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:104px"><div class="btn pri"><svg class="i"><use href="#check"/></svg>Отметить выполненной</div></div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-11 День тренировки.</b> Единственное место ввода данных тренировки: у комплекса Арены — «Таймер» и «Внести результат», внизу — «Отметить выполненной» (результат всей тренировки). Видео техники — по тапу на превью. Кнопки стикера здесь нет.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between"><div class="btn gh sm" style="width:38px;padding:0">✕</div><div style="text-align:center"><div class="sb f15">Fran · For Time</div><div class="f12 mf">кэп 12:00</div></div><div class="btn gh sm" style="width:38px;padding:0">♪</div></div>
+    <div class="timer-wrap">
+      <div class="bigring">
+        <svg width="300" height="300"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#84CC16"/></linearGradient></defs>
+          <circle cx="150" cy="150" r="136" stroke="#1f1f1f" stroke-width="14" fill="none"/>
+          <circle cx="150" cy="150" r="136" stroke="url(#tg)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="854" stroke-dashoffset="300"/></svg>
+        <div class="v"><div class="f13 mf sb">ПРОШЛО</div><div class="t">07:48</div><div class="f15 mf">4:12 до кэпа</div></div>
+      </div>
+      <div class="flex gap8 mt16"><span class="chip">Раунд</span><span class="f22 b">3 / 3</span><span class="f12 mf">тап — следующий</span></div>
+      <div class="card mt14" style="width:100%">
+        <div class="f12 mf sb">ИНСТРУКЦИЯ ТРЕНЕРА</div>
+        <div class="f15 sb mt4">21-15-9</div>
+        <div class="flex between mt8"><span class="f14">Трастеры</span><span class="f12 mf">43 кг</span></div>
+        <div class="flex between mt6"><span class="f14">Подтягивания</span><span class="f12 mf">киппинг разрешён</span></div>
+      </div>
+      <div class="flex mt20" style="justify-content:center;gap:40px">
+        <div style="text-align:center"><div class="circbtn" style="background:#262626">❚❚</div><div class="f12 mf mt6">Пауза</div></div>
+        <div style="text-align:center"><div class="circbtn" style="background:var(--grad);color:#0A0A0A">Финиш</div><div class="f12 mf mt6">Записать время</div></div>
+      </div>
+      <div class="f12 mf mt16">Экран не гаснет · звук и вибрация на кэпе</div>
+    </div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-13 Таймер.</b> Режим и параметры — из настроек блока (For Time: раунды и кэп). Упражнения и инструкция тренера показываются как есть: повторы по раундам из текста не разбираются. «Финиш» открывает ввод результата Арены (S-17) с готовым временем, если тип результата — время.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between"><div class="btn gh sm" style="width:38px;padding:0">✕</div><span class="sb f15">Результат тренировки</span><span style="width:38px"></span></div>
+    <div class="f13 mf mt14" style="text-align:center">Сила 8 недель · Неделя 2 · День 3</div>
+    <div class="f14 mt16" style="line-height:1.45">Как прошла тренировка? Напишите, что сделали, с каким весом и как себя чувствовали.</div>
+    <div class="card mt12" style="min-height:150px;padding:12px 14px;border-color:rgba(14,165,233,.6)">
+      <div class="f15" style="line-height:1.5">Присед 5×5 по 100, всё чисто. Fran за 7:48, подтягивания разбивал 8+7+6. Под конец было тяжело.</div>
+    </div>
+    <div class="f12 mf mt6" style="text-align:right">104 / 1000</div>
+    <div class="card arena-b mt12" style="padding:10px 12px">
+      <div class="flex between"><span class="sb f14">🏆 Fran</span><span class="chip lime">✓ внесён</span></div>
+      <div class="f13 mf mt4">7:48 · #3 из 10 — результат комплекса уже в Арене</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:40px"><div class="btn pri">Далее</div></div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-14 Результат тренировки.</b> Как сейчас: текст обязателен (до 1000 символов), открывается кнопкой «Отметить выполненной». Новое — карточка Арены: если результат комплекса ещё не внесён, здесь «Внести сейчас» (не обязательно).</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.3">
+    <div class="flex between"><div class="btn gh sm" style="width:38px;padding:0">✕</div><span class="sb f15">Результат тренировки</span><span style="width:38px"></span></div>
+    <div class="card mt16" style="height:180px"></div>
+  </div>
+  <div class="dim"></div>
+  <div style="position:absolute;left:28px;right:28px;top:250px;background:#232323;border-radius:22px;padding:22px 20px;border:1px solid rgba(255,255,255,.08)">
+    <div class="f20 b">Отметить выполненной?</div>
+    <div class="f14 mf mt8" style="line-height:1.45">Отменить отметку и изменить результат будет нельзя. Тренер увидит:</div>
+    <div class="bubble mt12" style="background:#2e2e2e">Присед 5×5 по 100, всё чисто. Fran за 7:48, подтягивания разбивал 8+7+6. Под конец было тяжело.</div>
+    <div class="flex gap8 mt16"><div class="btn gh" style="flex:1">Назад</div><div class="btn pri" style="flex:1">Отметить</div></div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-14 · Подтверждение.</b> Без изменений: отметку нельзя отменить, поэтому перед отправкой атлет видит текст, который получит тренер.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Сила 8 недель</div>
+    <div class="ltitle mt6" style="font-size:30px">День 3</div>
+    <div class="sub">Неделя 2 · 3 блока</div>
+    <div class="card mt14" style="border-color:rgba(132,204,22,.45)">
+      <div class="flex between"><span class="sb f15" style="color:var(--lime)">✓ Выполнено</span><span class="f12 mf">26 нояб, 19:40</span></div>
+      <div class="bubble mt10" style="background:var(--muted)">Присед 5×5 по 100, всё чисто. Fran за 7:48, подтягивания разбивал 8+7+6. Под конец было тяжело.</div>
+      <div class="flex gap8 mt10 f13 mf"><i style="width:8px;height:8px;border-radius:50%;background:#FACC15;display:block"></i>Тренер ещё не ответил — придёт уведомление</div>
+    </div>
+    <div class="card mt10" style="padding:10px 14px">
+      <div class="flex between"><span class="chip">Strength</span><span class="f13 mf">Присед со штангой · 5 × 5</span></div>
+    </div>
+    <div class="card arena-b mt10" style="padding:10px 14px">
+      <div class="flex between"><div class="flex gap6"><span class="chip g">🏆 Арена</span><span class="sb f15">Fran</span></div><span class="b num">7:48</span></div>
+      <div class="flex between mt8"><span class="f13 mf">Твоё место <span style="color:var(--sky2)">#3 из 10 ›</span></span><span class="sb f13" style="color:var(--sky2)">Изменить ⋯</span></div>
+    </div>
+    <div class="card mt10" style="padding:10px 14px">
+      <div class="flex between"><span class="chip">AMRAP</span><span class="f13 mf">12 мин · бёрпи, становая</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:104px"><div class="btn gh">Все результаты тренировок</div></div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-11 · День выполнен.</b> Вместо кнопки отметки — результат и статус ответа тренера; блоки свёрнуты. У комплекса Арены — место (тап — рейтинг) и «Изменить ⋯» (исправить или удалить результат комплекса). Результат тренировки, как сейчас, не меняется. Внизу — «Все результаты тренировок».</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between mt4">
+      <div><div class="sub">Четверг, 26 ноября</div><div class="ltitle">Сегодня</div></div>
+      <div class="av me" style="width:40px;height:40px;font-size:14px;border:none">МК</div>
+    </div>
+    <div class="card mt10" style="padding:12px 10px 10px">
+      <div class="flex between" style="padding:0 4px"><span class="sb f14">23 – 29 ноября</span><span class="chip lime">2 тренировки на неделе</span></div>
+      <div class="wk">
+        <div class="wd"><div class="l">Пн</div><div class="n prog">23</div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l">Вт</div><div class="n future hs">24<i class="es">🏊</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l" style="color:var(--fg)">Ср</div><div class="n prog hs" style="box-shadow:inset 0 0 0 2px var(--fg)">25<i class="es">🎂</i></div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l">Чт</div><div class="n today hs">26<i class="es">⚽</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Пт</div><div class="n future">27</div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Сб</div><div class="n future hs">28<i class="es">🏃</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Вс</div><div class="n future">29</div><div class="dots"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet" style="top:250px">
+    <div class="grab"></div>
+    <div class="f20 b">Среда, 25 ноября</div>
+    <div class="f13 mf">1 тренировка · 1 стикер</div>
+    <div class="slbl mt16">Мой стикер · видишь только ты</div>
+    <div class="stkw mt8"><div class="stk p"><div class="in"><span class="em">🎂</span><div class="tx">ДР у Лены в 19:00 — заказать торт и купить цветы</div></div></div><i class="fold"></i></div>
+    <div class="slbl mt20">Тренировка · видит тренер</div>
+    <div class="card mt8" style="background:#232323">
+      <div class="flex between"><span class="sb f15">Неделя 2 · День 2</span><span class="f12 mf">19:40</span></div>
+      <div class="f12 mf">Сила 8 недель · Алексей Смирнов</div>
+      <div class="bubble mt10" style="background:#2e2e2e"><span class="f12 sb mf">Твой отзыв</span><br>Суперсеты зашли, жим 4×8 по 70, последний подход тяжело</div>
+      <div class="bubble mt6" style="background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.3)"><span class="f12 sb" style="color:var(--sky2)">Алексей</span><br>Отлично! На следующей неделе пробуем 72,5</div>
+    </div>
+    <div class="btn gh mt14">Открыть день</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-32 День: что сделано и стикер.</b> Лист по тапу на любой день полосы недели (S-08), календаря (S-19) или по push «Тренер ответил». Сверху — мой стикер (видит только атлет), ниже — отметки дня: твой отзыв, ответ тренера, результаты Арены. «Открыть день» — только для текущей программы. День без отметок и стикера — кнопка «Приклеить стикер» (раздел 9).</div>
+</div>
+</div>
+
+<h2>3. Арена: результат вносится в тренировке → место → рейтинг</h2>
+<p class="sec-note">Комплекс выполняется и результат вносится в дне программы (S-11). Арена только показывает результаты: до своего результата рейтинг закрыт, после — открыт полностью, с именами.</p>
+<div class="row" id="s2">
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.35">
+    <div class="ltitle" style="font-size:30px">День 3</div>
+    <div class="card arena-b mt14" style="height:220px"></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="f20 b">Твой результат</div>
+    <div class="f13 mf">Fran · For Time · кэп 12:00</div>
+    <div class="seg mt14"><div class="on">Уложился</div><div>Не уложился в кэп</div></div>
+    <div class="wheel">
+      <div class="hl"></div>
+      <div class="wcol"><span>06</span><span class="on">07</span><span>08</span></div>
+      <div style="font-size:34px;font-weight:800;z-index:1">:</div>
+      <div class="wcol"><span>47</span><span class="on">48</span><span>49</span></div>
+    </div>
+    <div class="flex gap6" style="justify-content:center"><span class="chip sky">⏱ из таймера</span></div>
+    <div class="input mt14">Заметка: видят только ты и тренер</div>
+    <div class="flex gap8 mt12 f13 mf"><svg class="i" style="width:18px"><use href="#users"/></svg>Результат увидят атлеты программы и тренер</div>
+    <div class="btn ar mt14">Отправить результат</div>
+  </div>
+</div>
+<div class="cap"><b>S-17 Ввод результата Арены.</b> Лист открывается только из дня программы: кнопкой «Внести результат» у комплекса или «Финиш» таймера. Форма под тип: время / раунды+повторы / кг / повторы / метры / ккал. Другие варианты — в разделе 5.</div>
+</div>
+
+<div>
+<div class="phone" style="background:radial-gradient(90% 60% at 50% 32%,rgba(217,119,6,.28) 0%,rgba(10,10,10,0) 70%),#0A0A0A">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <span class="cf" style="left:60px;top:120px;background:#84CC16;transform:rotate(25deg)"></span>
+  <span class="cf" style="left:110px;top:190px;background:#0EA5E9;transform:rotate(-30deg)"></span>
+  <span class="cf" style="left:300px;top:140px;background:#FACC15;transform:rotate(60deg)"></span>
+  <span class="cf" style="left:330px;top:230px;background:#38BDF8;transform:rotate(10deg)"></span>
+  <span class="cf" style="left:40px;top:300px;background:#FACC15;transform:rotate(80deg)"></span>
+  <span class="cf" style="left:260px;top:95px;background:#84CC16;transform:rotate(-55deg)"></span>
+  <span class="cf" style="left:180px;top:110px;background:#D97706;transform:rotate(35deg)"></span>
+  <span class="cf" style="left:345px;top:330px;background:#84CC16;transform:rotate(-15deg)"></span>
+  <div class="content" style="display:flex;flex-direction:column;align-items:center;padding-top:96px">
+    <div style="width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f59e0b,#b45309);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(217,119,6,.25),0 20px 50px rgba(217,119,6,.35)">
+      <span style="font-size:72px;font-weight:900;color:#0A0A0A">3</span></div>
+    <div class="f13 mf sb mt20">FRAN · ТВОЁ МЕСТО</div>
+    <div style="font-size:44px;font-weight:800;letter-spacing:-1px">#3 из 10</div>
+    <div class="f15 mf">Бронза! Лучше 70% атлетов программы</div>
+    <div class="card mt20" style="width:100%">
+      <div class="flex between"><span class="mf f14">Твоё время</span><span class="b f17 num">7:48</span></div>
+      <div class="sep"></div>
+      <div class="flex between"><span class="mf f14">До 2-го места (Анна К.)</span><span class="b f17 num" style="color:var(--sky2)">−0:41</span></div>
+      <div class="sep"></div>
+      <div class="flex between"><span class="mf f14">Лидер (Дмитрий П.)</span><span class="b f17 num">6:12</span></div>
+    </div>
+    <div class="btn pri mt20" style="width:100%">Открыть рейтинг</div>
+    <div class="card mt10" style="width:100%;display:flex;gap:12px;align-items:center">
+      <div style="width:40px;height:40px;border-radius:12px;background:rgba(14,165,233,.16);color:#38BDF8;display:flex;align-items:center;justify-content:center;flex:none"><svg class="i"><use href="#bell"/></svg></div>
+      <div style="flex:1"><div class="sb f14">Сообщить, если тебя обгонят?</div><div class="f12 mf">Настраивается в профиле</div></div>
+      <div class="btn sm" style="background:#0EA5E9;color:#fff">Включить</div>
+    </div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-18 Раскрытие места + S-31.</b> Анимация, медаль для топ-3, хаптик, сколько до следующего места. Здесь же — контекстный запрос уведомлений: на iOS «Включить» — системное разрешение на push; на Android — «Уведомления приходят в Telegram — привязать?» (если Telegram ещё не привязан).</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Арена</div>
+    <div class="ltitle mt6" style="font-size:30px">Fran</div>
+    <div class="flex gap6 mt4"><span class="chip">For Time</span><span class="chip">3 раунда</span><span class="chip">кэп 12:00</span></div>
+    <div class="f12 mf mt6">«Сила 8 недель» · Неделя 2 · День 3</div>
+    <div style="filter:blur(7px);opacity:.55">
+      <div class="podium">
+        <div class="pc"><div class="av" style="background:#3f3f46"></div><div class="nm" style="width:52px;height:10px;border-radius:5px;background:#3f3f46"></div><div class="sc" style="width:40px;height:12px;border-radius:5px;background:#52525b;margin-top:4px"></div><div class="ped" style="height:60px;background:var(--silver)">2</div></div>
+        <div class="pc"><div class="av" style="background:#3f3f46"></div><div class="nm" style="width:52px;height:10px;border-radius:5px;background:#3f3f46"></div><div class="sc" style="width:40px;height:12px;border-radius:5px;background:#52525b;margin-top:4px"></div><div class="ped" style="height:84px;background:var(--gold)">1</div></div>
+        <div class="pc"><div class="av" style="background:#3f3f46"></div><div class="nm" style="width:52px;height:10px;border-radius:5px;background:#3f3f46"></div><div class="sc" style="width:40px;height:12px;border-radius:5px;background:#52525b;margin-top:4px"></div><div class="ped" style="height:44px;background:var(--bronze)">3</div></div>
+      </div>
+      <div class="lr mt8"><span class="rk">4</span><div class="av" style="background:#3f3f46"></div><span class="nm"><i style="display:block;width:110px;height:10px;border-radius:5px;background:#3f3f46"></i></span><span class="sc"><i style="display:block;width:38px;height:10px;border-radius:5px;background:#52525b"></i></span></div>
+      <div class="lr"><span class="rk">5</span><div class="av" style="background:#3f3f46"></div><span class="nm"><i style="display:block;width:90px;height:10px;border-radius:5px;background:#3f3f46"></i></span><span class="sc"><i style="display:block;width:38px;height:10px;border-radius:5px;background:#52525b"></i></span></div>
+      <div class="lr"><span class="rk">6</span><div class="av" style="background:#3f3f46"></div><span class="nm"><i style="display:block;width:120px;height:10px;border-radius:5px;background:#3f3f46"></i></span><span class="sc"><i style="display:block;width:38px;height:10px;border-radius:5px;background:#52525b"></i></span></div>
+    </div>
+    <div class="card arena-b" style="position:absolute;left:16px;right:16px;top:300px;text-align:center;padding:22px 18px">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--muted);display:flex;align-items:center;justify-content:center;margin:0 auto"><svg class="i" style="width:24px;height:24px"><use href="#lock"/></svg></div>
+      <div class="f20 b mt10">9 из 12 уже закрыли</div>
+      <div class="stack mt10" style="justify-content:center"><div class="av pic"></div><div class="av anon"><svg class="i" style="width:14px;height:14px"><use href="#user"/></svg></div><div class="av pic pic2"></div><div class="av pic pic3"></div><div class="av anon"><svg class="i" style="width:14px;height:14px"><use href="#user"/></svg></div><div class="av" style="background:#3f3f46;color:#d4d4d8">+4</div></div>
+      <div class="f14 mf mt10" style="line-height:1.45">Рейтинг откроется, когда ты внесёшь свой результат в тренировке</div>
+      <div class="btn pri mt14"><svg class="i" style="width:18px"><use href="#dumb"/></svg>Открыть Неделю 2 · День 3</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena on"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-16 Рейтинг закрыт.</b> Только тизер: сколько закрыли и кто. Размытый фон — заглушка: имён и результатов в закрытом рейтинге бэкенд не отдаёт (R-1.11). Вносить результат здесь нельзя — кнопка ведёт в день программы, где этот комплекс.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between"><div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Арена</div><svg class="i" style="color:var(--mfg)"><use href="#more"/></svg></div>
+    <div class="flex between mt6"><div class="ltitle" style="font-size:30px">Fran</div><span class="chip">10 из 12</span></div>
+    <div class="flex gap6 mt4"><span class="chip">For Time</span><span class="chip">3 раунда</span><span class="chip">кэп 12:00</span></div>
+    <div class="podium">
+      <div class="pc"><div class="av a2" style="box-shadow:0 0 0 3px var(--silver)">АК</div><div class="nm">Анна К.</div><div class="sc">7:07</div><div class="ped" style="height:58px;background:linear-gradient(180deg,#e2e8f0,#94a3b8)">2</div></div>
+      <div class="pc"><div class="av a1" style="box-shadow:0 0 0 3px var(--gold)">ДП</div><div class="nm">Дмитрий П.</div><div class="sc">6:12</div><div class="ped" style="height:82px;background:linear-gradient(180deg,#fde047,#ca8a04)">1</div></div>
+      <div class="pc"><div class="av me" style="box-shadow:0 0 0 3px var(--sky)">МК</div><div class="nm" style="color:var(--sky2)">Вы</div><div class="sc">7:48</div><div class="ped" style="height:42px;background:linear-gradient(180deg,#f59e0b,#b45309)">3</div></div>
+    </div>
+    <div class="mt10">
+      <div class="lr"><span class="rk">4</span><div class="av a3">ИС</div><span class="nm">Игорь С.</span><span class="sc">8:15</span><span class="fire">🔥 3</span></div>
+      <div class="lr"><span class="rk">5</span><div class="av a5">МЛ</div><span class="nm">Мария Л.</span><span class="sc">8:40</span><span class="fire">🔥 5</span></div>
+      <div class="lr"><span class="rk">6</span><div class="av a6">ОТ</div><span class="nm">Олег Т.</span><span class="sc">9:58</span><span class="fire">🔥 1</span></div>
+      <div class="lr"><span class="rk">7</span><div class="av a4">СВ</div><span class="nm">Сергей В.</span><span class="sc">11:20</span><span class="fire"></span></div>
+      <div class="lr"><span class="rk">8</span><div class="av a2">КН</div><span class="nm">Катя Н.</span><span class="sc"><span class="chip red" style="margin-right:6px">cap</span>142</span><span class="fire">🔥 2</span></div>
+      <div class="lr"><span class="rk">9</span><div class="av a1">ПР</div><span class="nm">Павел Р.</span><span class="sc"><span class="chip red" style="margin-right:6px">cap</span>118</span><span class="fire"></span></div>
+      <div class="lr"><span class="rk">10</span><div class="av a5">ЛФ</div><span class="nm">Лена Ф.</span><span class="sc"><span class="chip red" style="margin-right:6px">cap</span>96</span><span class="fire">🔥 1</span></div>
+    </div>
+    <div class="f12 mf mt4" style="text-align:center">Ещё не закрыли: 1 · Тап по чужой строке — 🔥 или пожаловаться</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena on"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-16 Рейтинг открыт.</b> «10 из 12» — 10 в рейтинге из 12 участников; результаты, снятые тренером, другим атлетам не показываются и не считаются. Подиум, общее место при равенстве, CAP ниже финишировавших, 🔥 и жалоба по тапу на чужую строку. Свой результат меняется только в тренировке: ⋯ → «Открыть тренировку».</div>
+</div>
+</div>
+
+<h2>4. Таб «Арена», Прогресс → Здоровье, настройки Health (светлая тема)</h2>
+<p class="sec-note">Все табы поддерживают обе темы; здесь — светлая, как в дашборде по умолчанию.</p>
+<div class="row" id="s3">
+
+<div>
+<div class="phone light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle">Арена</div>
+    <div class="f13 mf">Результаты комплексов из твоих программ</div>
+    <div class="flex gap6 mt10"><span class="chip" style="background:#0A0A0A;color:#fff">Все</span><span class="chip">Сила 8 недель</span><span class="chip">Мобильность</span></div>
+    <div class="card arena-b mt12" style="padding:12px 14px">
+      <div class="flex between"><div><div class="f17 b">Гребля 2 км</div><div class="f12 mf">Сила 8 недель · Н1 Д5 · время</div></div><div style="text-align:right"><div class="f20 b num">#5<span class="f12 mf" style="font-weight:600"> из 9</span></div><div class="f12 sb" style="color:var(--red)">↓1 обогнали</div></div></div>
+      <div class="flex between f13 mt10 num" style="padding-top:8px;border-top:1px solid var(--border)"><span><span class="medal" style="background:var(--gold);width:18px;height:18px;font-size:10px">1</span> Дмитрий 6:58</span><span><span class="medal" style="background:var(--silver);width:18px;height:18px;font-size:10px">2</span> Анна 7:10</span><span><span class="medal" style="background:var(--bronze);width:18px;height:18px;font-size:10px">3</span> Игорь 7:22</span></div>
+    </div>
+    <div class="card mt10" style="padding:12px 14px">
+      <div class="flex between"><div><div class="f17 b">Fran</div><div class="f12 mf">Сила 8 недель · Н2 Д3 · время</div></div><div class="flex gap6 f13 mf"><svg class="i" style="width:16px"><use href="#lock"/></svg>9 из 12</div></div>
+      <div class="f13 mf mt8">Откроется после твоего результата</div>
+      <div class="f13 sb mt6" style="color:var(--sky2)">Открыть Неделю 2 · День 3 →</div>
+    </div>
+    <div class="card arena-b mt10" style="padding:12px 14px">
+      <div class="flex between"><div><div class="f17 b">Cindy</div><div class="f12 mf">Сила 8 недель · Н1 Д6 · раунды</div></div><div style="text-align:right"><div class="f20 b num">#2<span class="f12 mf" style="font-weight:600"> из 8</span></div><div class="f12 mf">18+7</div></div></div>
+    </div>
+    <div class="card arena-b mt10" style="padding:12px 14px">
+      <div class="flex between"><div><div class="f17 b">Murph</div><div class="f12 mf">Мобильность · Н2 Д1 · время</div></div><div style="text-align:right"><div class="f20 b num">#1<span class="f12 mf" style="font-weight:600"> из 4</span></div><div class="f12 mf">38:10</div></div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena on"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-15 Таб Арена.</b> Табло результатов: рейтинги всех комплексов из моих программ, сверху — где что-то изменилось. Закрытые рейтинги ведут в тренировку, а не просят результат здесь.</div>
+</div>
+
+<div>
+<div class="phone light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle">Прогресс</div>
+    <div class="seg mt10"><div>Тренировки</div><div class="on">Здоровье</div></div>
+    <div class="card mt14">
+      <div class="flex between"><span class="sb f14">Шаги · неделя</span><span class="f12 mf">цель 8 000</span></div>
+      <div class="f22 b mt4 num">7 840 <span class="f13 mf" style="font-weight:500">в среднем / день</span></div>
+      <div style="position:relative;height:110px;margin-top:10px;display:flex;align-items:flex-end;gap:12px;padding:0 4px">
+        <div style="position:absolute;left:0;right:0;bottom:72px;border-top:1.5px dashed #d4d4d4"></div>
+        <div style="flex:1;height:62%;background:#84CC16;border-radius:6px"></div>
+        <div style="flex:1;height:84%;background:#84CC16;border-radius:6px"></div>
+        <div style="flex:1;height:48%;background:rgba(132,204,22,.45);border-radius:6px"></div>
+        <div style="flex:1;height:92%;background:#84CC16;border-radius:6px"></div>
+        <div style="flex:1;height:70%;background:#84CC16;border-radius:6px"></div>
+        <div style="flex:1;height:100%;background:#84CC16;border-radius:6px"></div>
+        <div style="flex:1;height:52%;background:rgba(132,204,22,.45);border-radius:6px"></div>
+      </div>
+      <div class="flex between f12 mf mt6" style="padding:0 8px"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+    </div>
+    <div class="flex gap10 mt10">
+      <div class="card" style="flex:1"><div class="f12 mf sb">Сон</div><div class="f20 b num">7ч 05м</div>
+        <svg width="140" height="34" class="mt6"><polyline fill="none" stroke="#1447E6" stroke-width="2.5" stroke-linecap="round" points="2,22 22,18 42,26 62,12 82,16 102,8 122,14 138,10"/></svg></div>
+      <div class="card" style="flex:1"><div class="f12 mf sb">Пульс покоя</div><div class="f20 b num">58 <span class="f12 mf">уд/мин</span></div>
+        <svg width="140" height="34" class="mt6"><polyline fill="none" stroke="#E7000B" stroke-width="2.5" stroke-linecap="round" points="2,12 22,14 42,10 62,16 82,18 102,20 122,22 138,24"/></svg></div>
+    </div>
+    <div class="card mt10">
+      <div class="flex between"><span class="f12 mf sb">Вес</span><span class="chip lime">−0,6 кг за месяц</span></div>
+      <div class="f20 b num">78,4 кг</div>
+      <svg width="330" height="40" class="mt6"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9" stop-opacity=".25"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></linearGradient></defs><path d="M2,10 L50,12 L100,11 L150,16 L200,18 L250,22 L300,24 L328,27 L328,40 L2,40Z" fill="url(#wg)"/><polyline fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round" points="2,10 50,12 100,11 150,16 200,18 250,22 300,24 328,27"/></svg>
+    </div>
+    <div class="flex gap8 mt10 f12 mf"><svg class="i" style="width:16px"><use href="#lock"/></svg>Тренер Алексей С. видит эти данные · изменить</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab on"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-21 Прогресс → Здоровье.</b> Дневные агрегаты из Health. Явная плашка, какой тренер видит данные.</div>
+</div>
+
+<div>
+<div class="phone light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:#0284c7"><svg class="i"><use href="#back"/></svg>Профиль</div>
+    <div class="ltitle mt6" style="font-size:30px">Apple Health</div>
+    <div class="card mt14" style="display:flex;gap:12px;align-items:center">
+      <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ff6b6b,#e7000b);display:flex;align-items:center;justify-content:center;color:#fff;flex:none"><svg class="i"><use href="#heartp"/></svg></div>
+      <div style="flex:1"><div class="sb f15">Подключено</div><div class="f12 mf">Синхронизация сегодня, 9:38 · последние 30 дней</div></div>
+    </div>
+    <div class="f12 mf sb mt16">ЧТО ЧИТАЕМ</div>
+    <div class="group mt8" style="padding:0 14px">
+      <div class="check"><span style="flex:1">👣 Шаги</span><span class="f13" style="color:#4d7c0f">разрешено</span></div>
+      <div class="check"><span style="flex:1">🔥 Активные калории</span><span class="f13" style="color:#4d7c0f">разрешено</span></div>
+      <div class="check"><span style="flex:1">❤ Пульс</span><span class="f13" style="color:#4d7c0f">разрешено</span></div>
+      <div class="check"><span style="flex:1">🌙 Сон</span><span class="f13" style="color:#4d7c0f">разрешено</span></div>
+      <div class="check"><span style="flex:1">⚖ Вес</span><span class="f13" style="color:#0284c7">разрешить</span></div>
+    </div>
+    <div class="f12 mf mt8" style="line-height:1.45">Разрешения меняются в настройках iOS. Только чтение — Mentorix ничего не записывает в Health.</div>
+    <div class="group mt14">
+      <div class="gi">Кто из тренеров видит данные<span class="v">1 из 3<svg class="i" style="width:16px"><use href="#chev"/></svg></span></div>
+      <div class="gi">Отключить Health</div>
+      <div class="gi" style="color:var(--red)">Удалить мои данные Health с сервера</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab on"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-28 Health.</b> Из профиля: что подключено и когда синхронизировано, какие тренеры видят данные (S-26), отключение и удаление данных с сервера.</div>
+</div>
+</div>
+
+<h2>5. Состояния Арены</h2>
+<p class="sec-note">Другие формы ввода результата, пустой рейтинг и результат, снятый тренером.</p>
+<div class="row" id="s5">
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.35"><div class="ltitle" style="font-size:30px">Fran</div><div class="card arena-b mt14" style="height:160px"></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="f20 b">Твой результат</div>
+    <div class="f13 mf">Fran · For Time · кэп 12:00</div>
+    <div class="seg mt14"><div>Уложился</div><div class="on">Не уложился в кэп</div></div>
+    <div class="f14 mf mt16" style="text-align:center">Сколько повторений успел за 12:00?</div>
+    <div class="stepper mt10"><div class="pm">−</div><div class="val">142<small>повторений</small></div><div class="pm">+</div></div>
+    <div class="banner mt12" style="background:rgba(255,100,103,.10);color:#fca5a5"><span class="b">CAP</span><span>Такие результаты идут ниже всех, кто уложился, а между собой — по числу повторений</span></div>
+    <div class="input mt12">Заметка: видят только ты и тренер</div>
+    <div class="btn ar mt14">Отправить результат</div>
+  </div>
+</div>
+<div class="cap"><b>S-17 · Время, не уложился в кэп.</b> Переключатель доступен, только если у блока задан кэп. Ввод — повторы.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.35"><div class="ltitle" style="font-size:30px">Cindy</div><div class="card arena-b mt14" style="height:160px"></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="f20 b">Твой результат</div>
+    <div class="f13 mf">Cindy · AMRAP 20 мин</div>
+    <div class="f13 mf sb mt16">Полных раундов</div>
+    <div class="stepper mt6"><div class="pm">−</div><div class="val">18</div><div class="pm">+</div></div>
+    <div class="f13 mf sb mt12">Повторений в неполном раунде</div>
+    <div class="stepper mt6"><div class="pm">−</div><div class="val">7</div><div class="pm">+</div></div>
+    <div class="flex between mt12"><span class="chip sky">⏱ раунды из таймера</span><span class="f15">Итог: <b class="num">18+7</b></span></div>
+    <div class="btn ar mt14">Отправить результат</div>
+  </div>
+</div>
+<div class="cap"><b>S-17 · Раунды + повторы.</b> Для AMRAP. Раунды подставляет тап-счётчик таймера.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Арена</div>
+    <div class="ltitle mt6" style="font-size:30px">1ПМ приседа</div>
+    <div class="flex gap6 mt4"><span class="chip">Strength</span><span class="chip">Max · кг</span></div>
+    <div class="f12 mf mt6">«Сила 8 недель» · Неделя 3 · День 1</div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:70px">
+      <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box;border:3px solid transparent;display:flex;align-items:center;justify-content:center;color:var(--lime)"><svg class="i" style="width:52px;height:52px;stroke-width:1.6"><use href="#trophy"/></svg></div>
+      <div class="f22 b mt20">Пока никто не закрыл</div>
+      <div class="f14 mf mt8" style="text-align:center;line-height:1.45;max-width:300px">Комплекс в тренировке Неделя 3 · День 1. Первый результат задаст планку остальным</div>
+      <div class="f13 mf mt16">12 участников · пока 0 закрыли</div>
+    </div>
+    <div class="btn pri" style="margin-top:56px"><svg class="i" style="width:18px"><use href="#dumb"/></svg>Открыть Неделю 3 · День 1</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena on"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-16 · Пустой рейтинг.</b> Ни одного результата: видны участники и где этот комплекс в программе.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Арена</div>
+    <div class="flex between mt6"><div class="ltitle" style="font-size:30px">Fran</div><span class="chip">10 из 12</span></div>
+    <div class="banner mt10" style="background:rgba(250,204,21,.10);border:1px solid rgba(250,204,21,.35)">
+      <span style="font-size:18px">⚠</span>
+      <div><div class="b f14">Твой результат снят тренером</div><div class="mf mt4">Причина: «не тот вес на трастерах». Исправить результат можно в тренировке — тренер увидит правку и решит, вернуть ли его.</div>
+      <div class="btn gh sm mt10" style="width:max-content">Открыть Неделю 2 · День 3</div></div>
+    </div>
+    <div class="mt10">
+      <div class="lr"><span class="medal" style="background:var(--gold)">1</span><div class="av a1">ДП</div><span class="nm">Дмитрий П.</span><span class="sc">6:12</span><span class="fire">🔥 7</span></div>
+      <div class="lr"><span class="medal" style="background:var(--silver)">2</span><div class="av a2">АК</div><span class="nm">Анна К.</span><span class="sc">7:07</span><span class="fire">🔥 4</span></div>
+      <div class="lr"><span class="medal" style="background:var(--bronze)">3</span><div class="av me">МК</div><span class="nm">Максим К.</span><span class="sc">7:48</span><span class="fire">🔥 2</span></div>
+      <div class="lr"><span class="rk">4</span><div class="av a3">ИС</div><span class="nm">Игорь С.</span><span class="sc">8:15</span><span class="fire">🔥 3</span></div>
+      <div class="lr"><span class="rk">5</span><div class="av a5">МЛ</div><span class="nm">Мария Л.</span><span class="sc">8:40</span><span class="fire">🔥 5</span></div>
+      <div class="lr"><span class="rk">6</span><div class="av a6">ОТ</div><span class="nm">Олег Т.</span><span class="sc">9:58</span><span class="fire">🔥 1</span></div>
+    </div>
+    <div class="lr mt8" style="border:1px dashed var(--border);opacity:.6"><span class="rk">—</span><div class="av a4">РБ</div><span class="nm">Вы (Роман Б.)</span><span class="sc"><s>4:02</s></span><span class="fire"></span></div>
+    <div class="f12 mf mt8" style="text-align:center">Твоего результата нет в рейтинге, но сам рейтинг тебе доступен</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena on"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-16 · Снят тренером.</b> Вид глазами Романа: причина видна автору, рейтинг открыт, своей строки в нём нет. Исправить можно только в тренировке; правка не возвращает результат автоматически — решает тренер.</div>
+</div>
+</div>
+
+<h2>6. Профиль, разрешения, упражнение, уведомления</h2>
+<p class="sec-note">Онбординг Health, профиль с фото, доступ тренеров к данным и лист упражнения с видео.</p>
+<div class="row" id="s6">
+
+<div>
+<div class="phone light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 mt4" style="justify-content:center"><span style="width:22px;height:5px;border-radius:3px;background:#d4d4d4"></span><span style="width:22px;height:5px;border-radius:3px;background:#d4d4d4"></span><span style="width:22px;height:5px;border-radius:3px;background:#d4d4d4"></span><span style="width:22px;height:5px;border-radius:3px;background:#d4d4d4"></span><span style="width:22px;height:5px;border-radius:3px;background:#0A0A0A"></span></div>
+    <div style="width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#ff6b6b,#e7000b);display:flex;align-items:center;justify-content:center;color:#fff;margin:34px auto 0;box-shadow:0 12px 30px rgba(231,0,11,.25)"><svg class="i" style="width:42px;height:42px"><use href="#heartp"/></svg></div>
+    <div class="ltitle mt20" style="font-size:28px;text-align:center">Подключи Apple Health</div>
+    <div class="f14 mf mt8" style="text-align:center;line-height:1.45">Шаги, калории и сон — на главном экране, графики — в «Прогрессе»</div>
+    <div class="group mt20" style="padding:0 14px">
+      <div class="check"><span style="color:#65a30d">👣</span><span style="flex:1">Шаги</span><div class="tg on"></div></div>
+      <div class="check"><span>🔥</span><span style="flex:1">Активные калории</span><div class="tg on"></div></div>
+      <div class="check"><span style="color:#e7000b">❤</span><span style="flex:1">Пульс</span><div class="tg on"></div></div>
+      <div class="check"><span>🌙</span><span style="flex:1">Сон</span><div class="tg on"></div></div>
+      <div class="check"><span>⚖</span><span style="flex:1">Вес</span><div class="tg"></div></div>
+    </div>
+    <div class="flex gap8 mt14 f12 mf" style="line-height:1.45;align-items:flex-start"><svg class="i" style="width:16px;margin-top:1px"><use href="#shield"/></svg><span>Только чтение. Тренер увидит эти данные, только если ты сам откроешь ему доступ в профиле.</span></div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:40px">
+    <div class="btn pri">Подключить</div>
+    <div class="f15 sb mt14" style="text-align:center;color:var(--mfg)">Позже</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-06 Health в онбординге.</b> Можно пропустить. Набор данных выбирает атлет, дальше — системный диалог iOS / Android.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle">Профиль</div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:10px">
+      <div style="position:relative">
+        <div class="av me" style="width:92px;height:92px;font-size:30px;border:3px solid transparent;background:linear-gradient(#263449,#263449) padding-box,var(--grad) border-box">МК</div>
+        <div style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:#FAFAFA;color:#0A0A0A;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)"><svg class="i" style="width:16px"><use href="#camera"/></svg></div>
+      </div>
+      <div class="f20 b mt10">Максим Куликов</div>
+      <div class="f13 mf">max.kulikov@icloud.com</div>
+      <div class="flex gap6 mt8 f12 mf"><svg class="i" style="width:14px"><use href="#users"/></svg>Имя и фото видят атлеты твоих программ в Арене</div>
+    </div>
+    <div class="group mt16">
+      <div class="gi"><div class="ic" style="background:#0EA5E9"><svg class="i"><use href="#shield"/></svg></div>Доступ тренеров к Health<span class="v">1 из 3<svg class="i" style="width:16px"><use href="#chev"/></svg></span></div>
+      <div class="gi"><div class="ic" style="background:#ea580c"><svg class="i"><use href="#bell"/></svg></div>Уведомления<span class="v">Вкл.<svg class="i" style="width:16px"><use href="#chev"/></svg></span></div>
+      <div class="gi"><div class="ic" style="background:#e7000b"><svg class="i"><use href="#heartp"/></svg></div>Apple Health<span class="v" style="color:var(--lime)">Подключено<svg class="i" style="width:16px;color:var(--mfg)"><use href="#chev"/></svg></span></div>
+      <div class="gi"><div class="ic" style="background:#229ED9"><svg class="i"><use href="#send"/></svg></div>Telegram<span class="v">Привязан<svg class="i" style="width:16px"><use href="#chev"/></svg></span></div>
+      <div class="gi"><div class="ic" style="background:#525252"><svg class="i"><use href="#gear"/></svg></div>Настройки<span class="v">Тема, язык<svg class="i" style="width:16px"><use href="#chev"/></svg></span></div>
+    </div>
+    <div class="group mt14">
+      <div class="gi">Выйти</div>
+      <div class="gi" style="color:var(--red)">Удалить аккаунт</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab on"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-25 Профиль.</b> Фото (своё → из Telegram → инициалы), предупреждение о видимости в Арене, новые строки: доступ к Health, уведомления, Health.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Профиль</div>
+    <div class="ltitle mt6" style="font-size:30px">Доступ к Health</div>
+    <div class="f13 mf mt4" style="line-height:1.45">Какой тренер видит твои шаги, сон, пульс и вес. Результаты тренировок и Арены это не меняет — их тренер видит всегда.</div>
+    <div class="group mt16">
+      <div class="gi"><div class="av a6" style="width:36px;height:36px;font-size:12px;border:none">АС</div><div style="flex:1"><div class="sb f15">Алексей Смирнов</div><div class="f12 mf">Сила 8 недель</div></div><div class="tg on"></div></div>
+      <div class="gi"><div class="av a2" style="width:36px;height:36px;font-size:12px;border:none">ОБ</div><div style="flex:1"><div class="sb f15">Ольга Брагина</div><div class="f12 mf">Мобильность</div></div><div class="tg"></div></div>
+      <div class="gi"><div class="av a3" style="width:36px;height:36px;font-size:12px;border:none">ИВ</div><div style="flex:1"><div class="sb f15">Игорь Ветров</div><div class="f12 mf">программы пока нет</div></div><div class="tg"></div></div>
+    </div>
+    <div class="flex gap8 mt14 f12 mf" style="line-height:1.45;align-items:flex-start"><svg class="i" style="width:16px;margin-top:1px"><use href="#shield"/></svg><span>По умолчанию выключено. Выключишь — тренер сразу перестанет видеть данные Health.</span></div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab on"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-26 Доступ к Health.</b> Согласие отдельно на каждого тренера. Без него дашборд показывает «Клиент не открыл доступ».</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.35"><div class="ltitle" style="font-size:30px">День 3</div></div>
+  <div class="dim"></div>
+  <div class="sheet" style="top:96px">
+    <div class="grab"></div>
+    <div class="video">
+      <div class="pl"><svg class="i" style="width:26px;height:26px;fill:#0A0A0A"><use href="#play"/></svg></div>
+      <span style="position:absolute;left:12px;bottom:10px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px">▶ YouTube</span>
+      <span style="position:absolute;right:12px;bottom:10px;font-size:11px;font-weight:600;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px">0:48</span>
+    </div>
+    <div class="f22 b mt14">Трастеры</div>
+    <div class="flex gap6 mt6"><span class="chip">For Time · Fran</span><span class="chip">Штанга</span></div>
+    <div class="f13 mf sb mt16">ТЕХНИКА</div>
+    <div class="f14 mt6" style="line-height:1.5;color:#d4d4d4">Фронтальный присед с выходом в жим над головой одним движением. Локти высоко, вес на пятках, штанга идёт вверх за счёт ног.</div>
+    <div class="card mt14" style="background:#232323">
+      <div class="flex gap8"><div class="av a6" style="width:26px;height:26px;font-size:10px">АС</div><span class="f12 mf sb">Инструкция тренера</span></div>
+      <div class="f14 mt8" style="line-height:1.45">43 кг. Штангу между повторами не бросать. Если темп падает — разбивай 21 на 12 + 9.</div>
+    </div>
+    <div class="btn gh mt14">Открыть в YouTube</div>
+  </div>
+</div>
+<div class="cap"><b>S-12 Упражнение.</b> Видео и описание из каталога (новые поля в API), подходы и инструкция тренера из блока.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Профиль</div>
+    <div class="ltitle mt6" style="font-size:30px">Уведомления</div>
+    <div class="group mt10">
+      <div class="gi"><div class="ic" style="background:#ea580c"><svg class="i"><use href="#bell"/></svg></div>Куда приходят<span class="v">Push на iPhone</span></div>
+    </div>
+    <div class="f12 mf mt6" style="line-height:1.4;padding:0 4px">На Android — «В Telegram» или «Привяжите Telegram, чтобы получать уведомления»</div>
+    <div class="f12 mf sb mt12">ТРЕНЕР И ПРОГРАММА</div>
+    <div class="group mt8">
+      <div class="gi"><div style="flex:1"><div class="f15">Тренер ответил на тренировку</div></div><div class="tg on"></div></div>
+      <div class="gi"><div style="flex:1"><div class="f15">Новая или обновлённая программа</div></div><div class="tg on"></div></div>
+    </div>
+    <div class="f12 mf sb mt14">АРЕНА</div>
+    <div class="group mt8">
+      <div class="gi"><div style="flex:1"><div class="f15">Новый комплекс в программе</div></div><div class="tg on"></div></div>
+      <div class="gi"><div style="flex:1"><div class="f15">Тебя обогнали</div><div class="f12 mf">не чаще раза в день на комплекс</div></div><div class="tg on"></div></div>
+      <div class="gi"><div style="flex:1"><div class="f15">🔥 на твои результаты</div></div><div class="tg"></div></div>
+    </div>
+    <div class="f12 mf sb mt14">НАПОМИНАНИЕ О ТРЕНИРОВКЕ</div>
+    <div class="card mt8" style="padding:12px 14px">
+      <div class="flex gap6" style="justify-content:space-between"><span class="chip" style="background:var(--fg);color:var(--bg)">Пн</span><span class="chip">Вт</span><span class="chip" style="background:var(--fg);color:var(--bg)">Ср</span><span class="chip">Чт</span><span class="chip" style="background:var(--fg);color:var(--bg)">Пт</span><span class="chip">Сб</span><span class="chip">Вс</span></div>
+      <div class="flex between mt12"><span class="f15">Время</span><span class="sb f15">19:00</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab on"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-27 Уведомления.</b> Сверху — канал: на iOS push; если уведомления на iPhone выключены — «В Telegram» и ссылка «Включить push». На Android push нет — уведомления приходят в Telegram-бот (без Firebase). Категории действуют на оба канала. Напоминание — локальное, по выбранным дням и времени: в программе нет дат, поэтому атлет сам выбирает, когда тренируется.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:150px">
+    <svg width="96" height="96" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#263449"/><rect x="27" y="39" width="5" height="11" rx="1" fill="#0EA5E9"/><rect x="35" y="33" width="5" height="17" rx="1" fill="#38BDF8"/><rect x="43" y="25" width="5" height="25" rx="1" fill="#84CC16"/><path d="M18 45V23L31 36L47 20" stroke="#F8FAFC" stroke-width="7" fill="none"/></svg>
+    <div class="f22 b mt20">Обновите приложение</div>
+    <div class="f14 mf mt8" style="line-height:1.45;max-width:300px">Эта версия Mentorix больше не поддерживается. Обновите приложение, чтобы продолжить тренировки — данные сохранятся.</div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:48px"><div class="btn pri">Открыть App Store</div></div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-30 Обновите приложение.</b> Показывается, если версия ниже минимальной из конфига нашего бэкенда (<code>GET /app/config</code>, вместо Remote Config). Нужен, чтобы безопасно менять API после релиза.</div>
+</div>
+</div>
+
+<h2>7. Светлая и тёмная темы</h2>
+<p class="sec-note">Одни и те же экраны в обеих темах. Акценты Арены одинаковые, текстовые акценты на светлом фоне темнее для контраста.</p>
+<div class="row" id="s7">
+  <div><div data-clone="#s1 > div:nth-child(2) .phone" data-theme="dark"></div><div class="cap"><b>S-11 День</b> · тёмная</div></div>
+  <div><div data-clone="#s1 > div:nth-child(2) .phone" data-theme="light"></div><div class="cap"><b>S-11 День</b> · светлая</div></div>
+  <div><div data-clone="#s2 > div:nth-child(4) .phone" data-theme="dark"></div><div class="cap"><b>S-16 Рейтинг</b> · тёмная</div></div>
+  <div><div data-clone="#s2 > div:nth-child(4) .phone" data-theme="light"></div><div class="cap"><b>S-16 Рейтинг</b> · светлая</div></div>
+</div>
+
+<h2>8. Доработки дашборда тренера</h2>
+<p class="sec-note">Настройка Арены в существующей карточке блока (<code>BlockSettingsFields</code>) и новая вкладка «Арена» в аналитике программы.</p>
+<div id="s4">
+
+<div class="desk">
+  <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:14px;font-size:12px;color:#737373">dashboard · Программы / Сила 8 недель / Структура</span></div>
+  <div class="dbody">
+    <div class="side">
+      <div class="flex gap8" style="padding:4px 8px 14px"><svg width="24" height="24" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#263449"/><rect x="27" y="39" width="5" height="11" rx="1" fill="#0EA5E9"/><rect x="35" y="33" width="5" height="17" rx="1" fill="#38BDF8"/><rect x="43" y="25" width="5" height="25" rx="1" fill="#84CC16"/><path d="M18 45V23L31 36L47 20" stroke="#F8FAFC" stroke-width="7" fill="none"/></svg><b>Mentorix</b></div>
+      <div class="it">Дашборд</div><div class="it">Клиенты</div><div class="it">Упражнения</div><div class="it on">Программы</div><div class="it">Аналитика</div><div class="it">Подписка</div>
+    </div>
+    <div class="dmain">
+      <div class="flex between"><div><div style="font-size:12px;color:#737373">Неделя 2 · День 3</div><div style="font-size:20px;font-weight:700">Структура программы</div></div><div class="flex gap8"><span class="dbtn">Предпросмотр</span><span class="dbtn" style="background:#171717;color:#fff;border-color:#171717">Опубликовать обновление</span></div></div>
+      <div class="dcard mt14" style="border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#0EA5E9,#84CC16) border-box">
+        <div class="flex between"><div class="flex gap8"><span style="font-weight:700;font-size:15px">Fran</span><span class="medal" style="background:linear-gradient(135deg,#0EA5E9,#84CC16);width:auto;padding:0 8px;border-radius:999px;font-size:11px;height:22px">🏆 АРЕНА</span></div><span style="color:#737373;font-size:13px">⋮</span></div>
+        <div class="flex gap12 mt12">
+          <div style="flex:1"><div class="lab">Формат</div><div class="fld">For Time <span style="color:#a1a1a1">▾</span></div></div>
+          <div style="width:120px"><div class="lab">Раунды</div><div class="fld">3</div></div>
+          <div style="width:140px"><div class="lab">Кэп по времени</div><div class="fld">12:00</div></div>
+          <div style="flex:1"><div class="lab">Видимость</div><div class="fld">Все клиенты программы <span style="color:#a1a1a1">▾</span></div></div>
+        </div>
+        <div class="mt14" style="background:#f7fee7;border:1px solid #d9f99d;border-radius:10px;padding:12px 14px">
+          <div class="flex between"><div><div style="font-weight:700;font-size:14px">🏆 Арена — соревновательный комплекс</div><div style="font-size:12.5px;color:#525252;margin-top:2px">Атлеты программы вносят результат и видят рейтинг после своего результата</div></div><div class="toggle"></div></div>
+          <div class="flex gap12 mt12">
+            <div style="width:190px"><div class="lab">Название комплекса</div><div class="fld">Fran</div></div>
+            <div style="width:240px"><div class="lab">Тип результата</div><div class="fld">Время — меньше лучше <span style="color:#a1a1a1">▾</span></div></div>
+            <div style="flex:1;font-size:12.5px;color:#525252;align-self:flex-end;padding-bottom:2px">Сохраняется сразу, без публикации. Тип фиксируется после первого результата.</div>
+          </div>
+        </div>
+        <div class="mt14" style="font-size:13.5px">
+          <div class="flex between" style="padding:8px 0;border-top:1px solid #f0f0f0"><span>⠿ Трастеры</span><span style="color:#737373">инструкция: 43 кг</span></div>
+          <div class="flex between" style="padding:8px 0;border-top:1px solid #f0f0f0"><span>⠿ Подтягивания</span><span style="color:#737373">инструкция: киппинг разрешён</span></div>
+          <div style="padding:8px 0;border-top:1px solid #f0f0f0;color:#737373">Инструкция блока: 21-15-9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cap" style="max-width:1000px;text-align:left;margin-bottom:34px">Конструктор: тумблер Арены и тип результата рядом с форматом блока. Доступно и для одиночного упражнения (например, 1ПМ).</div>
+
+<div class="desk">
+  <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:14px;font-size:12px;color:#737373">dashboard · Аналитика / Сила 8 недель / Арена</span></div>
+  <div class="dbody">
+    <div class="side">
+      <div class="flex gap8" style="padding:4px 8px 14px"><svg width="24" height="24" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#263449"/><rect x="27" y="39" width="5" height="11" rx="1" fill="#0EA5E9"/><rect x="35" y="33" width="5" height="17" rx="1" fill="#38BDF8"/><rect x="43" y="25" width="5" height="25" rx="1" fill="#84CC16"/><path d="M18 45V23L31 36L47 20" stroke="#F8FAFC" stroke-width="7" fill="none"/></svg><b>Mentorix</b></div>
+      <div class="it">Дашборд</div><div class="it">Клиенты</div><div class="it">Упражнения</div><div class="it">Программы</div><div class="it on">Аналитика</div><div class="it">Подписка</div>
+    </div>
+    <div class="dmain">
+      <div style="font-size:20px;font-weight:700">Сила 8 недель</div>
+      <div class="tabs mt10"><div>Обзор</div><div>Результаты недели</div><div class="on">🏆 Арена</div></div>
+      <div class="flex gap12 mt14" style="align-items:flex-start">
+        <div style="width:230px">
+          <div class="dcard" style="padding:10px;border-color:#84CC16;background:#f7fee7"><div style="font-weight:700;font-size:14px">Fran</div><div style="font-size:12px;color:#737373">Н2 Д3 · For Time · 10/12</div></div>
+          <div class="dcard mt8" style="padding:10px"><div style="font-weight:600;font-size:14px">1ПМ приседа</div><div style="font-size:12px;color:#737373">Н3 Д1 · кг · 6/12</div></div>
+          <div class="dcard mt8" style="padding:10px"><div style="font-weight:600;font-size:14px">Cindy</div><div style="font-size:12px;color:#737373">Н4 Д2 · AMRAP · 8/12</div></div>
+        </div>
+        <div class="dcard" style="flex:1;padding:6px 8px">
+          <table class="tbl">
+            <tr><th>#</th><th>Атлет</th><th>Результат</th><th>Дата</th><th>Версия</th><th>🔥</th><th></th></tr>
+            <tr><td><span class="medal" style="background:#FACC15">1</span></td><td>Дмитрий П.</td><td><b>6:12</b></td><td>21 ноя</td><td>v4</td><td>7</td><td><span class="dbtn">Снять</span></td></tr>
+            <tr><td><span class="medal" style="background:#CBD5E1">2</span></td><td>Анна К.</td><td><b>7:07</b></td><td>22 ноя</td><td>v4</td><td>4</td><td><span class="dbtn">Снять</span></td></tr>
+            <tr><td><span class="medal" style="background:#D97706">3</span></td><td>Максим К.</td><td><b>7:48</b></td><td>26 ноя</td><td>v4</td><td>2</td><td><span class="dbtn">Снять</span></td></tr>
+            <tr><td>4</td><td>Игорь С.</td><td><b>8:15</b></td><td>20 ноя</td><td>v3</td><td>3</td><td><span class="dbtn" style="color:#E7000B;border-color:#fecaca">⚑ 1 жалоба</span></td></tr>
+            <tr style="color:#a1a1a1"><td>—</td><td>Роман Б.</td><td><s>4:02</s></td><td>19 ноя</td><td>v3</td><td>0</td><td><span class="dbtn">Вернуть</span> <span style="font-size:12px">снят: «не тот вес»</span></td></tr>
+            <tr><td>8</td><td>Катя Н.</td><td><span style="color:#E7000B;font-weight:700;font-size:11px">CAP</span> <b>142</b></td><td>23 ноя</td><td>v4</td><td>2</td><td><span class="dbtn">Снять</span></td></tr>
+          </table>
+          <div style="font-size:12.5px;color:#737373;padding:10px">Не закрыли: Вера Д. · Тренер видит все результаты, включая снятые</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cap" style="max-width:1000px;text-align:left">Аналитика программы → Арена: рейтинг по каждому комплексу, модерация «Снять / Вернуть» с причиной, жалобы, кто ещё не закрыл.</div>
+</div>
+
+<h2>9. Стикер на день (F6)</h2>
+<p class="sec-note" style="max-width:1000px;line-height:1.5">Вместо собственных программ атлет клеит на любую дату стикер: эмодзи, цвет и текст до 200 символов — свои планы, напоминания, своя активность. Видит только сам атлет. Стикер — не данные тренировки: в тренировочном дне (S-11) его нет, тренеру, в статистику и в Арену он не попадает.<br>Путь: <b style="color:#FAFAFA">S-08 или S-19 → тап по дню → S-32 → «Приклеить стикер» → S-22 → стикер на неделе, в календаре и в листе дня.</b></p>
+<div class="row" id="s9">
+
+<div><div data-clone="#s1 > div:nth-child(1) .phone" data-theme="dark"></div><div class="cap"><b>Шаг 1 · S-08 Сегодня.</b> Эмодзи в углу дня — стикер на этот день, под неделей — стикер на сегодня. Тап по любому дню открывает лист дня; например, по пятнице, где пока ничего нет.</div></div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex between mt4">
+      <div><div class="sub">Четверг, 26 ноября</div><div class="ltitle">Сегодня</div></div>
+      <div class="av me" style="width:40px;height:40px;font-size:14px;border:none">МК</div>
+    </div>
+    <div class="card mt10" style="padding:12px 10px 10px">
+      <div class="flex between" style="padding:0 4px"><span class="sb f14">23 – 29 ноября</span><span class="chip lime">2 тренировки на неделе</span></div>
+      <div class="wk">
+        <div class="wd"><div class="l">Пн</div><div class="n prog">23</div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l">Вт</div><div class="n future hs">24<i class="es">🏊</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Ср</div><div class="n prog hs">25<i class="es">🎂</i></div><div class="dots"><i class="dl"></i></div></div>
+        <div class="wd"><div class="l">Чт</div><div class="n today hs">26<i class="es">⚽</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l" style="color:var(--fg)">Пт</div><div class="n future" style="box-shadow:inset 0 0 0 2px var(--fg);color:var(--fg)">27</div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Сб</div><div class="n future hs">28<i class="es">🏃</i></div><div class="dots"></div></div>
+        <div class="wd"><div class="l">Вс</div><div class="n future">29</div><div class="dots"></div></div>
+      </div>
+    </div>
+    <div class="stkw mt10"><div class="stk y"><div class="in"><span class="em">⚽</span><div class="tx"><div class="m">Мой стикер · сегодня</div>Футбол в 20:00, взять бутсы!</div></div></div><i class="fold"></i></div>
+    <div class="hero mt10">
+      <div class="flex between"><span class="f12" style="opacity:.75">Следующая тренировка</span><span class="f12" style="opacity:.75">6 из 32</span></div>
+      <div class="f22 b mt6" style="letter-spacing:-.3px">Неделя 2 · День 3</div>
+      <div class="f13 mt4" style="opacity:.75">Сила 8 недель · Алексей Смирнов</div>
+      <div class="btn mt12" style="background:#F8FAFC;color:#0A0A0A"><svg class="i"><use href="#play"/></svg>Открыть тренировку</div>
+    </div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet" style="top:566px">
+    <div class="grab"></div>
+    <div class="f20 b">Пятница, 27 ноября</div>
+    <div class="f13 mf">Тренировок нет</div>
+    <div class="stk-add mt16"><span style="font-size:22px">✨</span>Приклеить стикер</div>
+    <div class="f13 mf mt12" style="line-height:1.45">Свои планы, напоминание или своя активность — до 200 символов. Стикер видишь только ты.</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>Шаг 2 · S-32 Пустой день.</b> Нет ни отметок, ни стикера — кнопка «Приклеить стикер». Она есть на любом дне: с тренировкой и без, даже если у атлета нет тренера или программы.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content" style="opacity:.35">
+    <div class="ltitle" style="margin-top:28px">Сегодня</div>
+    <div class="card mt10" style="height:120px"></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet" style="top:208px;bottom:300px;padding-bottom:14px">
+    <div class="grab"></div>
+    <div class="flex between f15"><span style="color:var(--sky2)">Отмена</span><span class="sb">Суббота, 28 ноября</span><span class="b" style="color:var(--sky2)">Готово</span></div>
+    <div class="stkw flat mt16"><div class="stk l"><div class="in"><span class="em">🏃</span><div class="tx">Бег 8 км с клубом, сбор в 8:30 у входа в парк. Темп спокойный, пульс до 145. После — завтрак и баня. Взять часы, гель, сухую футболку и полотенце. Вечером позвонить маме!<span class="caret"></span></div></div></div><i class="fold"></i></div>
+    <div class="emo mt16"><span class="on">🏃</span><span>🏊</span><span>⚽</span><span>🧘</span><span>🚴</span><span>🏋️</span><span>🥾</span><span>🎂</span><span>⚖️</span><span>💤</span><span>🎯</span><span>✨</span></div>
+    <div class="flex between mt12">
+      <div class="sw5"><i style="background:#FDE047"></i><i class="on" style="background:#BEF264"></i><i style="background:#7DD3FC"></i><i style="background:#F9A8D4"></i><i style="background:#C4B5FD"></i></div>
+      <span class="sb f13 num mf">170 / 200</span>
+    </div>
+    <div class="flex between mt14 f13"><span class="mf">Видишь только ты</span><span class="sb" style="color:var(--red)">Отклеить</span></div>
+  </div>
+  <div class="kb">
+    <div class="pr"><span>«маме»</span><span>мамой</span><span>маму</span></div>
+    <div class="r"><span class="k">й</span><span class="k">ц</span><span class="k">у</span><span class="k">к</span><span class="k">е</span><span class="k">н</span><span class="k">г</span><span class="k">ш</span><span class="k">щ</span><span class="k">з</span><span class="k">х</span></div>
+    <div class="r"><span class="k">ф</span><span class="k">ы</span><span class="k">в</span><span class="k">а</span><span class="k">п</span><span class="k">р</span><span class="k">о</span><span class="k">л</span><span class="k">д</span><span class="k">ж</span><span class="k">э</span></div>
+    <div class="r"><span class="k fn">⇧</span><span class="k">я</span><span class="k">ч</span><span class="k">с</span><span class="k">м</span><span class="k">и</span><span class="k">т</span><span class="k">ь</span><span class="k">б</span><span class="k">ю</span><span class="k fn">⌫</span></div>
+    <div class="r"><span class="k fn">123</span><span class="k fn">☺</span><span class="k sp">пробел</span><span class="k fn" style="flex:2.2">ввод</span></div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>Шаг 3 · S-22 Редактор стикера.</b> Эмодзи из набора (он же значок на неделе и в календаре, ряд прокручивается), цвет и текст прямо на стикере. Счётчик желтеет от 180 символов, больше 200 ввести нельзя. «Готово» — сохранить; «Отклеить» (только у существующего стикера) — удалить с подтверждением.</div>
+</div>
+
+<div><div data-clone="#s1 > div:nth-child(7) .phone" data-theme="dark"></div><div class="cap"><b>Шаг 4 · S-32 День с тренировкой и стикером.</b> Два разных блока с подписями: «Мой стикер» — наклейка, видит только атлет; «Тренировка» — отзыв и ответ тренера, как переписка. Кнопки стикера в тренировочном дне (S-11) нет.</div></div>
+
+<div>
+<div class="phone light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="ltitle mt4">Прогресс</div>
+    <div class="seg mt10"><div class="on">Тренировки</div><div>Здоровье</div></div>
+    <div class="card mt10" style="padding:12px">
+      <div class="flex between"><svg class="i" style="color:var(--mfg)"><use href="#back"/></svg><span class="sb f15">Ноябрь 2026</span><svg class="i" style="color:var(--mfg)"><use href="#chev"/></svg></div>
+      <div class="mon mt10">
+        <span class="h">Пн</span><span class="h">Вт</span><span class="h">Ср</span><span class="h">Чт</span><span class="h">Пт</span><span class="h">Сб</span><span class="h">Вс</span>
+        <span class="c o">26</span><span class="c o">27</span><span class="c o">28</span><span class="c o">29</span><span class="c o">30</span><span class="c o">31</span><span class="c">1<i class="es">🚴</i></span>
+        <span class="c">2</span><span class="c">3</span><span class="c">4</span><span class="c prog">5</span><span class="c">6</span><span class="c">7</span><span class="c">8<i class="es">🏃</i></span>
+        <span class="c">9</span><span class="c">10</span><span class="c prog">11<span class="ar">🏆</span></span><span class="c">12<i class="es">🧘</i></span><span class="c">13</span><span class="c">14</span><span class="c">15<i class="es">🏃</i></span>
+        <span class="c prog">16</span><span class="c">17</span><span class="c prog">18<i class="rp"></i></span><span class="c prog">19</span><span class="c prog">20<span class="ar">🏆</span></span><span class="c prog">21<span class="ar">🏆</span></span><span class="c sel">22<i class="es">🏃</i></span>
+        <span class="c prog">23</span><span class="c">24<i class="es">🏊</i></span><span class="c prog">25<i class="es">🎂</i></span><span class="c today">26<i class="es">⚽</i></span><span class="c">27</span><span class="c">28<i class="es">🏃</i></span><span class="c">29</span>
+      </div>
+      <div class="flex gap10 f12 mf mt8" style="justify-content:center;flex-wrap:wrap"><span><b style="color:var(--lime)">■</b> тренировка</span><span>🏆 Арена</span><span><b style="color:#FACC15">●</b> ждёт ответа</span><span style="display:inline-flex;align-items:center"><i class="es inl">🏃</i>мой стикер</span></div>
+    </div>
+    <div class="sb f14 mt12">Воскресенье, 22 ноября</div>
+    <div class="f12 mf">Тренировок нет</div>
+    <div class="stkw tr mt10"><div class="stk s"><div class="in"><span class="em">🏃</span><div class="tx">Забег 10 км с беговым клубом в парке. Следующий старт — 13 декабря, записаться до пятницы</div></div></div><i class="fold"></i></div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab on"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>Шаг 5 · S-19 Календарь.</b> Зелёные дни — тренировки от тренера, эмодзи в углу — свои стикеры. По месяцу видно, чем атлет занимался между тренировками. Тап по дню — под календарём то же, что в S-32: стикер и отметки дня. Светлая тема.</div>
+</div>
+
+</div>
+
+<div class="flex gap12 mt20" style="align-items:stretch;max-width:1300px;flex-wrap:wrap">
+  <div class="sq" style="flex:1.5;min-width:420px">
+    <h3>Стикер ≠ отзыв о тренировке</h3>
+    <table class="cmp">
+      <tr><th></th><th>Отзыв о тренировке (как сейчас)</th><th>Стикер (F6)</th></tr>
+      <tr><td>Где пишется</td><td>Только в тренировочном дне, кнопка «Отметить выполненной» (S-11 → S-14)</td><td>На любой дате через лист дня (S-32 → S-22) или карточку «Мой стикер» на S-08</td></tr>
+      <tr><td>О чём</td><td>Как прошла тренировка программы</td><td>Свои планы, напоминания, своя активность</td></tr>
+      <tr><td>Кто видит</td><td>Тренер, отвечает на него</td><td>Только атлет</td></tr>
+      <tr><td>На что влияет</td><td>Прогресс и статистика программы</td><td>Ни на что</td></tr>
+      <tr><td>Как выглядит</td><td>Переписка с тренером: серое сообщение и ответ</td><td>Цветная наклейка с эмодзи и загнутым уголком</td></tr>
+      <tr><td>Изменить</td><td>Нельзя</td><td>Можно в любой момент, можно отклеить</td></tr>
+    </table>
+  </div>
+  <div class="sq" style="flex:1;min-width:300px">
+    <h3>Правила (R-6.x)</h3>
+    <ul>
+      <li>Один стикер на дату календаря. К дню программы не привязан: программы не привязаны к датам (D-24).</li>
+      <li>Любая дата: прошлая, сегодня, будущая (до года вперёд).</li>
+      <li>Эмодзи — из набора 12, цвет — из 5, текст — 1…200 символов.</li>
+      <li>Видит только атлет. Не меняет статистику, «N тренировок на неделе», Арену; не уходит в Telegram.</li>
+      <li>Работает без тренера и без программы.</li>
+      <li>Хранится на сервере — одинаковый на всех устройствах атлета.</li>
+    </ul>
+  </div>
+  <div class="sq" style="flex:1;min-width:300px">
+    <h3>Бэкенд (BE-6.x)</h3>
+    <ul>
+      <li>Таблица <code>client_day_stickers</code>: атлет, дата, эмодзи, цвет, текст, время изменения; ключ — атлет + дата.</li>
+      <li><code>GET /client/stickers?from=&amp;to=</code></li>
+      <li><code>PUT /client/stickers/{date}</code> — создать или заменить</li>
+      <li><code>DELETE /client/stickers/{date}</code> — отклеить</li>
+      <li>Удаляются вместе с аккаунтом. Тренерских эндпоинтов нет.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>10. Заметка тренера (F11)</h2>
+<p class="sec-note" style="max-width:1000px;line-height:1.5">Новый тип блока <code>note</code>: тренер пишет в дне текст до 1000 символов без упражнений. Атлет видит его в дне программы как стикер тренера — светлый, с аватаром и именем тренера, чтобы не путать с личным цветным стикером (раздел 9). День, где только заметки, — день отдыха: его не отмечают, в «N из M» он не входит.<br>Путь: <b style="color:#FAFAFA">дашборд: «+ Заметка» в дне → публикация и синхронизация → у атлета S-11 и S-10, в боте — текст в сообщении дня.</b></p>
+<div id="s10">
+
+<div class="desk">
+  <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:14px;font-size:12px;color:#737373">dashboard · Программы / Сила 8 недель / Структура</span></div>
+  <div class="dbody">
+    <div class="side">
+      <div class="flex gap8" style="padding:4px 8px 14px"><svg width="24" height="24" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#263449"/><rect x="27" y="39" width="5" height="11" rx="1" fill="#0EA5E9"/><rect x="35" y="33" width="5" height="17" rx="1" fill="#38BDF8"/><rect x="43" y="25" width="5" height="25" rx="1" fill="#84CC16"/><path d="M18 45V23L31 36L47 20" stroke="#F8FAFC" stroke-width="7" fill="none"/></svg><b>Mentorix</b></div>
+      <div class="it">Дашборд</div><div class="it">Клиенты</div><div class="it">Упражнения</div><div class="it on">Программы</div><div class="it">Аналитика</div><div class="it">Подписка</div>
+    </div>
+    <div class="dmain">
+      <div class="flex between"><div><div style="font-size:12px;color:#737373">Неделя 2</div><div style="font-size:20px;font-weight:700">Структура программы</div></div><div class="flex gap8"><span class="dbtn">Предпросмотр</span><span class="dbtn" style="background:#171717;color:#fff;border-color:#171717">Опубликовать обновление</span></div></div>
+      <div class="flex gap12 mt14" style="align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:14px">День 3</div>
+          <div class="stkw flat dnote mt8"><div class="stk tr"><div class="in"><span class="tav">АС</span><div class="tx"><div class="m flex between"><span>📝 Заметка · видна атлетам после публикации</span><span>⋮</span></div>Сегодня без отказа: оставь 1–2 повтора в запасе. Перед Fran — 10 минут гребли в лёгком темпе.<div class="flex between mt8" style="font-size:12px;font-weight:500;color:#64748b"><span>Видимость: все клиенты программы ▾</span><span>93 / 1000</span></div></div></div></div><i class="fold"></i></div>
+          <div class="dcard mt10" style="padding:10px 14px"><div class="flex between"><span style="font-weight:600;font-size:14px">Strength · Присед со штангой</span><span style="color:#737373;font-size:13px">5 × 5 · ⋮</span></div></div>
+          <div class="dcard mt8" style="padding:10px 14px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#0EA5E9,#84CC16) border-box"><div class="flex between"><span style="font-weight:600;font-size:14px">🏆 Fran · For Time</span><span style="color:#737373;font-size:13px">3 раунда · ⋮</span></div></div>
+          <div class="flex gap8 mt10"><span class="dbtn">+ Упражнение</span><span class="dbtn" style="background:#F1F5F9;border-color:#CBD5E1">+ Заметка</span></div>
+        </div>
+        <div style="width:300px">
+          <div style="font-weight:700;font-size:14px">День 4 <span style="color:#737373;font-weight:500">· отдых</span></div>
+          <div class="stkw flat dnote mt8"><div class="stk tr"><div class="in"><span class="tav">АС</span><div class="tx"><div class="m flex between"><span>📝 Заметка</span><span>⋮</span></div>Отдых. Прогулка 40 минут в спокойном темпе, растяжка 10 минут. Ложись до 23:00 — в пятницу тяжёлый присед.<div class="flex between mt8" style="font-size:12px;font-weight:500;color:#64748b"><span>Все клиенты ▾</span><span>106 / 1000</span></div></div></div></div><i class="fold"></i></div>
+          <div style="font-size:12.5px;color:#737373;margin-top:10px;line-height:1.45">Только заметки — день отдыха: атлеты его не отмечают, в «N из M» и в матрицу «Результаты недели» он не входит.</div>
+          <div class="flex gap8 mt10"><span class="dbtn">+ Упражнение</span><span class="dbtn" style="background:#F1F5F9;border-color:#CBD5E1">+ Заметка</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cap" style="max-width:1000px;text-align:left;margin-bottom:34px">Конструктор: в каждом дне «+ Упражнение» и «+ Заметка». Заметка — светлый стикер с текстом, счётчиком и видимостью по клиентам, перетаскивается как блок. В её меню нет Арены, «Объединить» и «Разгруппировать».</div>
+</div>
+
+<div class="row" id="s10m">
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Сила 8 недель</div>
+    <div class="ltitle mt6" style="font-size:30px">День 3</div>
+    <div class="sub">Неделя 2 · 3 блока</div>
+    <div class="stkw flat mt14"><div class="stk tr"><div class="in"><span class="tav">АС</span><div class="tx"><div class="m">Алексей · заметка тренера</div>Сегодня без отказа: оставь 1–2 повтора в запасе. Перед Fran — 10 минут гребли в лёгком темпе.</div></div></div><i class="fold"></i></div>
+    <div class="card mt12">
+      <div class="flex between"><span class="chip">Strength</span><span class="f12 mf">5 подходов</span></div>
+      <div class="ex mt10"><div class="thumb"><svg class="i"><use href="#play"/></svg></div>
+        <div style="flex:1"><div class="sb f15">Присед со штангой</div><div class="f13 mf">5 × 5 · 75% от 1ПМ</div></div>
+        <div class="btn gh sm"><svg class="i" style="width:16px"><use href="#timer"/></svg>Отдых</div></div>
+    </div>
+    <div class="card arena-b mt10">
+      <div class="flex between"><div class="flex gap6"><span class="chip g">🏆 Арена</span><span class="chip">For Time</span></div><span class="f12 mf">3 раунда · кэп 12:00</span></div>
+      <div class="f20 b mt8">Fran</div>
+      <div class="f13 mf">21-15-9 · трастеры 43 кг, подтягивания</div>
+      <div class="sep"></div>
+      <div class="flex gap8"><div class="stack"><div class="av pic"></div><div class="av anon"><svg class="i" style="width:14px;height:14px"><use href="#user"/></svg></div><div class="av pic pic2"></div><div class="av" style="background:#3f3f46;color:#d4d4d8">+6</div></div><span class="f13 mf">9 из 12 закрыли</span></div>
+      <div class="flex gap8 mt12"><div class="btn gh sm" style="flex:1"><svg class="i" style="width:16px"><use href="#timer"/></svg>Таймер</div><div class="btn ar sm" style="flex:1.4">Внести результат</div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:104px"><div class="btn pri"><svg class="i"><use href="#check"/></svg>Отметить выполненной</div></div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-11 · Заметка тренера в дне.</b> Стикер тренера стоит там, где тренер поставил его в конструкторе. Светлый, с аватаром и именем тренера — не путается с личным цветным стикером атлета. Длинный текст сворачивается, «Ещё» раскрывает. Таймера и Арены на заметке нет.</div>
+</div>
+
+<div>
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r">●●● 5G ▮</span></div>
+  <div class="content">
+    <div class="flex gap6 f15" style="color:var(--sky2)"><svg class="i"><use href="#back"/></svg>Сила 8 недель</div>
+    <div class="ltitle mt6" style="font-size:30px">День 4</div>
+    <div class="sub">Неделя 2 · отдых</div>
+    <div class="restban mt14"><span style="font-size:22px">😌</span><div><b>День отдыха</b><div class="f12 mf mt4">Отмечать не нужно, в прогресс не входит</div></div></div>
+    <div class="stkw flat mt14"><div class="stk tr"><div class="in"><span class="tav">АС</span><div class="tx"><div class="m">Алексей · заметка тренера</div>Отдых. Прогулка 40 минут в спокойном темпе, растяжка 10 минут. Ложись до 23:00 — в пятницу тяжёлый присед.</div></div></div><i class="fold"></i></div>
+    <div class="card mt16">
+      <div class="f12 mf sb">Следующая тренировка</div>
+      <div class="flex between mt6"><div><div class="sb f15">Неделя 2 · День 3</div><div class="f12 mf">Strength · For Time</div></div><span class="chip g">🏆 Fran</span></div>
+      <div class="btn gh sm mt12">Открыть</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Сегодня</div>
+    <div class="tab on"><svg class="i"><use href="#dumb"/></svg>Тренировки</div>
+    <div class="tab arena"><svg class="i"><use href="#trophy"/></svg>Арена</div>
+    <div class="tab"><svg class="i"><use href="#chart"/></svg>Прогресс</div>
+    <div class="tab"><svg class="i"><use href="#user"/></svg>Профиль</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+<div class="cap"><b>S-11 · День отдыха с заметкой.</b> В дне только заметка — это отдых: кнопки «Отметить выполненной» нет, ниже — следующая тренировка по порядку программы. В Telegram-боте — «Отдых» и текст заметки, без кнопки отметки.</div>
+</div>
+
+<div><div data-clone="#s-train > div:nth-child(2) .phone" data-theme="dark"></div><div class="cap"><b>S-10 · Отдых с заметкой на карте.</b> Клетка отдыха с 📝 (Неделя 2 · День 4) и строка «День 4 · отдых · заметка тренера»; тап открывает день с заметкой.</div></div>
+
+</div>
+
+<div class="flex gap12 mt20" style="align-items:stretch;max-width:1300px;flex-wrap:wrap">
+  <div class="sq" style="flex:1.5;min-width:420px">
+    <h3>Заметка тренера ≠ мой стикер</h3>
+    <table class="cmp">
+      <tr><th></th><th>Заметка тренера (F11)</th><th>Мой стикер (F6)</th></tr>
+      <tr><td>Кто пишет</td><td>Тренер в конструкторе дашборда</td><td>Атлет в приложении</td></tr>
+      <tr><td>Где висит</td><td>В дне программы, среди блоков</td><td>На дате календаря</td></tr>
+      <tr><td>Кто видит</td><td>Атлеты программы (с учётом видимости блока)</td><td>Только атлет</td></tr>
+      <tr><td>Как выглядит</td><td>Светлый стикер с аватаром и именем тренера</td><td>Цветной стикер с эмодзи</td></tr>
+      <tr><td>Длина</td><td>До 1000 символов</td><td>До 200 символов</td></tr>
+      <tr><td>Когда меняется</td><td>После публикации и синхронизации</td><td>Сразу</td></tr>
+    </table>
+  </div>
+  <div class="sq" style="flex:1;min-width:300px">
+    <h3>Правила (R-11.x)</h3>
+    <ul>
+      <li>Тип блока <code>note</code>: текст в поле <code>instruction</code>, 1…1000 символов, без упражнений.</li>
+      <li>Видимость, порядок, перемещение, копирование — как у блока. Публикуется вместе с программой.</li>
+      <li>Нельзя: упражнения, «Объединить», Арену, таймер.</li>
+      <li>День без блоков с упражнениями — отдых: не отмечается, не входит в «N из M» и «следующую тренировку».</li>
+      <li>Бот: текст заметки в сообщении дня; день только с заметками — «Отдых».</li>
+    </ul>
+  </div>
+  <div class="sq" style="flex:1;min-width:300px">
+    <h3>Бэкенд (BE-11.x)</h3>
+    <ul>
+      <li><code>note</code> в типах блока.</li>
+      <li>Создание без упражнения: <code>POST …/days/{day_id}/blocks</code> <code>{block_type: "note", instruction}</code>; правка текста — <code>PATCH</code> блока.</li>
+      <li>Определение тренировочного дня — для отметок, прогресса, <code>next_day</code>, аналитики и бота.</li>
+      <li>Клиентский API: блок <code>note</code> с <code>instruction</code> и <code>exercises: []</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-clone]').forEach(function (slot) {
+  var src = document.querySelector(slot.getAttribute('data-clone'));
+  if (!src) return;
+  var copy = src.cloneNode(true);
+  copy.classList.toggle('light', slot.getAttribute('data-theme') === 'light');
+  slot.replaceWith(copy);
+});
+</script>
+</body>
+</html>
