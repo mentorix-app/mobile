@@ -19,7 +19,9 @@ import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_da
 import 'package:mentorix_app/features/stickers/data/datasources/stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/datasources/stickers_remote_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
+import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/repositories/stickers_repository.dart';
+import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
 import 'package:mentorix_app/features/today/data/cache/offline_read_cache_interceptor.dart';
 import 'package:mentorix_app/features/today/data/datasources/empty_arena_changes_source.dart';
 import 'package:mentorix_app/features/today/data/datasources/workout_next_workout_source.dart';
@@ -117,6 +119,13 @@ void registerTodayFeature(
     () => DaySheetCubit(
       completions: getIt<CompletionsRepository>(),
       stickers: getIt<StickersRepository>(),
+    ),
+  );
+  getIt.registerFactoryParam<StickerEditorCubit, DateTime, DaySticker?>(
+    (date, existing) => StickerEditorCubit(
+      repository: getIt<StickersRepository>(),
+      date: date,
+      existing: existing,
     ),
   );
   // Параметр — привязан ли Telegram (из `SessionCubit` в builder маршрута).

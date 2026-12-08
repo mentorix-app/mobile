@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';
+import 'package:mentorix_app/features/stickers/presentation/sticker_labels.dart';
+import 'package:mentorix_app/features/today/presentation/theme/today_palette.dart';
+import 'package:mentorix_app/l10n/generated/app_localizations.dart';
+
+/// Пять цветов стикера (D-29). Равные слоты через `Expanded` (CLAUDE.md, 7).
+class StickerColorRow extends StatelessWidget {
+  const StickerColorRow({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final StickerColor selected;
+  final ValueChanged<StickerColor> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = context.themeExt;
+
+    return Row(
+      children: [
+        for (final color in StickerColor.values)
+          Expanded(
+            key: ValueKey(color.key),
+            child: Semantics(
+              button: true,
+              selected: color == selected,
+              label: color.label(l10n),
+              excludeSemantics: true,
+              child: InkResponse(
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  onSelected(color);
+                },
+                radius: 26,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                  child: Center(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: TodayPalette.sticker(color),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: color == selected
+                              ? tokens.foreground
+                              : TodayPalette.stickerOutline,
+                          width: color == selected ? 3 : 2,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
