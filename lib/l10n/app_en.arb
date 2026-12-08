@@ -468,5 +468,7 @@
   "arenaRevealLeader": "Leader ({name})",
   "@arenaRevealLeader": {"placeholders": {"name": {"type": "String"}}},
   "arenaRevealOpenLeaderboard": "Open leaderboard",
-  "arenaRevealDone": "Done"
+  "arenaRevealDone": "Done",
+  "arenaOfTotal": "of {total}",
+  "@arenaOfTotal": {"placeholders": {"total": {"type": "int"}}}
 }

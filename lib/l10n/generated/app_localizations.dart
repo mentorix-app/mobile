@@ -1711,6 +1711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get arenaRevealDone;
+
+  /// No description provided for @arenaOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String arenaOfTotal(int total);
 }
 
 class _AppLocalizationsDelegate

@@ -277,5 +277,6 @@
   "arenaRevealToNext": "До {rank}-го места ({name})",
   "arenaRevealLeader": "Лидер ({name})",
   "arenaRevealOpenLeaderboard": "Открыть рейтинг",
-  "arenaRevealDone": "Готово"
+  "arenaRevealDone": "Готово",
+  "arenaOfTotal": "из {total}"
 }

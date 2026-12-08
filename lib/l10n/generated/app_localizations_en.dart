@@ -971,4 +971,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arenaRevealDone => 'Done';
+
+  @override
+  String arenaOfTotal(int total) {
+    return 'of $total';
+  }
 }

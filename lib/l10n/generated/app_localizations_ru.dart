@@ -970,4 +970,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get arenaRevealDone => 'Готово';
+
+  @override
+  String arenaOfTotal(int total) {
+    return 'из $total';
+  }
 }
