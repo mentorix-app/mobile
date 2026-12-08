@@ -50,14 +50,10 @@ class NextWorkoutSection extends StatelessWidget {
             ),
           );
         }
-        if (items.length == 1) {
-          return SizedBox(
-            height: _height,
-            child: NextWorkoutCard(item: items.first),
-          );
-        }
+        if (items.length == 1) return NextWorkoutCard(item: items.first);
+        // Карусели нужна высота: базовая, растущая с размером шрифта.
         return SizedBox(
-          height: _height,
+          height: MediaQuery.textScalerOf(context).scale(_height) + 40,
           child: NextWorkoutCarousel(items: items),
         );
       },

@@ -105,7 +105,7 @@ class NextWorkoutCard extends StatelessWidget {
               ],
             ),
           ],
-          const Spacer(),
+          const SizedBox(height: AppSpacing.md),
           if (item.kind != NextWorkoutKind.noProgram)
             GlassButton.custom(
               onTap: () => isNext

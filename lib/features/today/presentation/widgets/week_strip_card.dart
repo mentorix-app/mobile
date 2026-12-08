@@ -66,11 +66,15 @@ class _WeekStripCardState extends State<WeekStripCard> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                  child: Row(
+                  // Wrap: на узком экране и крупном шрифте чип уходит под
+                  // диапазон дат, а не за край.
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
                     children: [
-                      Expanded(
-                        child: Text(range, style: textTheme.titleSmall),
-                      ),
+                      Text(range, style: textTheme.titleSmall),
                       if (state.status == LoadStatus.loading &&
                           state.weekCompletions == 0)
                         const SkeletonBox(width: 120, height: 22)
