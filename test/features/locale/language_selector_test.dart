@@ -7,7 +7,7 @@ import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
 import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
-import 'package:mentorix_app/features/locale/presentation/widgets/language_selector.dart';
+import 'package:mentorix_app/features/settings/presentation/widgets/language_section.dart';
 import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -47,7 +47,7 @@ void main() {
               GoRoute(
                 path: '/',
                 builder: (_, _) => const Scaffold(
-                  body: SafeArea(child: SingleChildScrollView(child: LanguageSelector())),
+                  body: SafeArea(child: SingleChildScrollView(child: LanguageSection())),
                 ),
               ),
             ],
@@ -64,14 +64,14 @@ void main() {
   );
 
   bool isSelected(WidgetTester tester, String label) => find
-      .descendant(of: optionRow(label), matching: find.byIcon(Icons.check))
+      .descendant(of: optionRow(label), matching: find.byIcon(Icons.check_rounded))
       .evaluate()
       .isNotEmpty;
 
   testWidgets('три варианта; названия языков на своих языках', (tester) async {
     await pumpSelector(tester);
 
-    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('LANGUAGE'), findsOneWidget);
     expect(find.text('System'), findsOneWidget);
     expect(find.text('Русский'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
@@ -80,7 +80,7 @@ void main() {
   testWidgets('системный русский: «Системный», «Русский» и «English» без перевода', (tester) async {
     await pumpSelector(tester, system: const Locale('ru'));
 
-    expect(find.text('Язык'), findsOneWidget);
+    expect(find.text('ЯЗЫК'), findsOneWidget);
     expect(find.text('Системный'), findsOneWidget);
     expect(find.text('Русский'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Русский'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Язык'), findsOneWidget);
+    expect(find.text('ЯЗЫК'), findsOneWidget);
     expect(find.text('Системный'), findsOneWidget);
     expect(isSelected(tester, 'Русский'), isTrue);
     expect(prefs.getString(StorageKeys.localeMode), 'ru');
@@ -112,7 +112,7 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('LANGUAGE'), findsOneWidget);
     expect(find.text('System'), findsOneWidget);
     expect(isSelected(tester, 'English'), isTrue);
     expect(prefs.getString(StorageKeys.localeMode), 'en');
@@ -120,26 +120,26 @@ void main() {
 
   testWidgets('«Системный» возвращает язык телефона', (tester) async {
     await pumpSelector(tester, system: const Locale('ru'), stored: {StorageKeys.localeMode: 'en'});
-    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('LANGUAGE'), findsOneWidget);
 
     await tester.tap(find.text('System'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Язык'), findsOneWidget);
+    expect(find.text('ЯЗЫК'), findsOneWidget);
     expect(prefs.getString(StorageKeys.localeMode), 'system');
   });
 
   testWidgets('неподдерживаемый язык телефона — английский', (tester) async {
     await pumpSelector(tester, system: const Locale('de'));
 
-    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('LANGUAGE'), findsOneWidget);
     expect(isSelected(tester, 'System'), isTrue);
   });
 
   testWidgets('сохранённый язык виден с первого кадра, телефон на другом языке', (tester) async {
     await pumpSelector(tester, system: const Locale('en'), stored: {StorageKeys.localeMode: 'ru'});
 
-    expect(find.text('Язык'), findsOneWidget);
+    expect(find.text('ЯЗЫК'), findsOneWidget);
     expect(isSelected(tester, 'Русский'), isTrue);
   });
 

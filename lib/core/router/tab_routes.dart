@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/settings/presentation/settings_route_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -12,7 +13,6 @@ import 'package:mentorix_app/features/calendar/presentation/screens/progress_cal
 import 'package:mentorix_app/features/today/presentation/today_route_builders.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
-import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
 import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
 import 'package:mentorix_app/features/trainers/presentation/screens/trainers_screen.dart';
@@ -94,7 +94,7 @@ List<RouteBase> shellTabRoutes(
       routes: [
         GoRoute(
           path: 'settings',
-          builder: (context, state) => const SettingsScreen(),
+          builder: (context, state) => buildSettingsScreen(),
         ),
         // S-27 «Уведомления»: напоминания и категории (пока на устройстве).
         GoRoute(

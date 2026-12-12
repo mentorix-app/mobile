@@ -27,6 +27,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsSectionLanguage => 'Language';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get settingsAboutVersion => 'Version';
+
+  @override
+  String get settingsAboutPrivacy => 'Privacy Policy';
+
+  @override
+  String get settingsAboutTerms => 'Terms of Use';
+
+  @override
+  String get settingsLinkOpenFailed => 'Couldn\'t open the link';
+
+  @override
   String get settingsThemeLabel => 'Theme';
 
   @override

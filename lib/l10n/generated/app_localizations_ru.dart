@@ -27,6 +27,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Профиль';
 
   @override
+  String get settingsSectionAppearance => 'Оформление';
+
+  @override
+  String get settingsSectionLanguage => 'Язык';
+
+  @override
+  String get settingsSectionAbout => 'О приложении';
+
+  @override
+  String get settingsAboutVersion => 'Версия';
+
+  @override
+  String get settingsAboutPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get settingsAboutTerms => 'Условия использования';
+
+  @override
+  String get settingsLinkOpenFailed => 'Не удалось открыть ссылку';
+
+  @override
   String get settingsThemeLabel => 'Тема';
 
   @override

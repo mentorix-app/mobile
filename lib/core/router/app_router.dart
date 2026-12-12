@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/settings/presentation/settings_route_builder.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -30,7 +31,6 @@ import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/shell/presentation/screens/main_shell.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
-import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 
 /// Роутер зависит от сессии: куда можно попасть, решает [SessionCubit],
@@ -160,7 +160,7 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: RouteNames.accountSettings,
-        builder: (context, state) => const SettingsScreen(),
+        builder: (context, state) => buildSettingsScreen(),
       ),
       GoRoute(
         path: RouteNames.accountName,

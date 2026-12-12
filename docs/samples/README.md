@@ -10,13 +10,14 @@
 | `client_analytics_empty.json` | `GET /client/trainers/{trainer_id}/analytics`, **до первой отметки** (пустая статистика) |
 | `client_analytics.json` | то же, **после первой отметки** (запись с результатом и, если тренер ответил, с его ответом). Кнопка debug-экрана копирует **настоящий** ответ: `result_text` и текст тренера в нём не замаскированы (маска `***` бывает только в журнале запросов), поэтому перед коммитом личный текст заменяет человек |
 
-## Новые образцы (2026-12-12): ещё не сняты
+## Образцы F8, F10, F6 не снимаем (2026-12-12)
 
-Кнопки на debug-экране добавлены, файлы нужно снять на устройстве с аккаунтом, у которого
-есть отметки: `app_config.json` (`GET /app/config`), `client_completions.json`
-(`GET /client/completions`, 30 дней), `client_completion.json` (`GET /client/completions/{id}`),
-`client_stickers.json` (`GET /client/stickers`, −30…+30 дней). В `client_trainers.json` и
-`client_program.json` теперь есть `program_summary`, `avatar_url`, `completion_id` — снять заново.
+Источник правды по ответам `GET /app/config`, `GET /client/completions`,
+`GET /client/completions/{id}` и `GET /client/stickers` — `docs/api/openapi.yaml`
+(свежий контракт бэкенда). Отдельных файлов-образцов для них нет. Кнопки на debug-экране
+остаются: ими можно снять живой ответ, если понадобится сверить модель. Образцы
+`client_trainers.json` и `client_program.json` старые (без `program_summary`, `avatar_url`,
+`completion_id`); сверять с контрактом.
 
 ## Как снять
 

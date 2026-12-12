@@ -56,7 +56,7 @@ import 'package:mentorix_app/features/auth/presentation/screens/telegram_code_sc
 import 'package:mentorix_app/features/auth/presentation/screens/telegram_offer_screen.dart';
 import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
 import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
-import 'package:mentorix_app/features/locale/presentation/widgets/language_selector.dart';
+import 'package:mentorix_app/features/settings/presentation/widgets/language_section.dart';
 import 'package:mentorix_app/features/mode/presentation/cubit/dashboard_link_cubit.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/admin_web_only_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only_screen.dart';
@@ -64,7 +64,7 @@ import 'package:mentorix_app/features/profile/presentation/screens/profile_scree
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
-import 'package:mentorix_app/features/theme/presentation/widgets/theme_selector.dart';
+import 'package:mentorix_app/features/settings/presentation/widgets/appearance_section.dart';
 import 'package:mentorix_app/features/today/presentation/screens/today_screen.dart';
 import 'package:mentorix_app/features/today/today_feature.dart';
 import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
@@ -298,7 +298,7 @@ void main() {
 
     /// Вариант внутри блока «Тема»: в английском «System» есть и у языка.
     Finder themeOption(String label) =>
-        find.descendant(of: find.byType(ThemeSelector), matching: find.text(label));
+        find.descendant(of: find.byType(AppearanceSection), matching: find.text(label));
 
     Future<void> openSettings(WidgetTester tester, _Harness app) async {
       // Настройки клиента — строка во вкладке «Профиль».
@@ -320,8 +320,8 @@ void main() {
       expect(find.byIcon(Icons.brightness_auto_outlined), findsNothing);
       await openSettings(tester, app);
 
-      expect(find.text(app.l10n.settingsThemeLabel), findsOneWidget);
-      expect(find.text(app.l10n.profileLanguageLabel), findsOneWidget);
+      expect(find.text(app.l10n.settingsSectionAppearance.toUpperCase()), findsOneWidget);
+      expect(find.text(app.l10n.settingsSectionLanguage.toUpperCase()), findsOneWidget);
     });
 
     testWidgets('выбор темы применяется сразу и сохраняется', (tester) async {
@@ -349,13 +349,10 @@ void main() {
       final app = await pumpApp(tester, stored: {StorageKeys.themeMode: 'light'});
       await openSettings(tester, app);
 
-      Finder check(String label) => find.descendant(
-        of: find.ancestor(of: themeOption(label), matching: find.byType(InkWell)),
-        matching: find.byIcon(Icons.check),
-      );
-      expect(check(app.l10n.themeOptionLight), findsOneWidget);
-      expect(check(app.l10n.themeOptionDark), findsNothing);
-      expect(check(app.l10n.themeOptionSystem), findsNothing);
+      final selected = tester
+          .widget<SegmentedButton<ThemeMode>>(find.byType(SegmentedButton<ThemeMode>))
+          .selected;
+      expect(selected, {ThemeMode.light});
     });
 
     testWidgets('смена языка в настройках перерисовывает экран без перезапуска', (tester) async {
@@ -366,8 +363,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Настройки'), findsWidgets);
-      expect(find.text('Тема'), findsOneWidget);
-      expect(find.text('Язык'), findsOneWidget);
+      expect(find.text('ОФОРМЛЕНИЕ'), findsOneWidget);
+      expect(find.text('ЯЗЫК'), findsOneWidget);
       expect(app.prefs.getString(StorageKeys.localeMode), 'ru');
     });
 
@@ -531,7 +528,7 @@ void main() {
     testWidgets('в профиле выбора языка нет — он в настройках', (tester) async {
       await openProfile(tester, profile: testProfile);
 
-      expect(find.byType(LanguageSelector), findsNothing);
+      expect(find.byType(LanguageSection), findsNothing);
     });
 
     testWidgets('привязан: «Привязан» без кнопки', (tester) async {

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/network/dio_factory.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/notifications/local_notifications.dart';
+import 'package:mentorix_app/core/platform/app_info.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
@@ -190,6 +191,9 @@ Future<void> configureDependencies() async {
 
   // --- конфигурация приложения (F8): один экземпляр на приложение ---------------
   final packageInfo = await PackageInfo.fromPlatform();
+  getIt.registerSingleton<AppInfo>(
+    AppInfo(version: packageInfo.version, buildNumber: packageInfo.buildNumber),
+  );
   getIt.registerLazySingleton<AppConfigRepository>(
     () => AppConfigRepositoryImpl(
       dataSource: AppConfigRemoteDataSource(

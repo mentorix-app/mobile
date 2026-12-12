@@ -107,6 +107,11 @@ abstract final class AppDimens {
   /// Подложка иконки в строке меню.
   static const double menuIconBox = 30;
 
+  /// Превью темы в настройках.
+  static const double themePreviewHeight = 72;
+  static const double themePreviewWidth = 112;
+  static const double themePreviewLine = 6;
+
   static const double avatarLg = 72;
 
   /// Медаль у строки в табло.
