@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:mentorix_app/core/config/api_endpoints.dart';
+import 'package:mentorix_app/features/calendar/data/models/completions_range_request.dart';
+import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
+import 'package:mentorix_app/features/stickers/data/models/stickers_range_request.dart';
 
 /// Ответ API, снятый для `docs/samples/`: путь, статус и тело как пришло.
 class DebugSample {
@@ -45,6 +48,41 @@ class DebugSampleFetcher {
     ApiEndpoints.clientTrainerAnalytics,
   );
 
+  /// `GET /app/config` (F8), без токена.
+  Future<DebugSample> appConfig() => _get(ApiEndpoints.appConfig);
+
+  /// `GET /client/completions` за последние 30 дней (F10).
+  Future<DebugSample> completions() => _get(
+    ApiEndpoints.clientCompletions,
+    query: CompletionsRangeRequest(from: _today(-30), to: _today(1))
+        .toQueryParameters(),
+  );
+
+  /// `GET /client/completions/{id}` для самой свежей отметки за 30 дней.
+  Future<DebugSample> completion() async {
+    final list = await completions();
+    final id = _firstString(list.body, 'items', 'completion_id');
+    if (id == null) {
+      return DebugSample(
+        path: list.path,
+        status: null,
+        body: 'no completions in the last 30 days',
+      );
+    }
+
+    return _get(ApiEndpoints.clientCompletion(id));
+  }
+
+  /// `GET /client/stickers`: от 30 дней назад до 30 дней вперёд (F6).
+  Future<DebugSample> stickers() => _get(
+    ApiEndpoints.clientStickers,
+    query: StickersRangeRequest(from: _today(-30), to: _today(30))
+        .toQueryParameters(),
+  );
+
+  static DateTime _today(int shiftDays) =>
+      CalendarDate.addDays(CalendarDate.dateOnly(DateTime.now()), shiftDays);
+
   Future<DebugSample> _forFirstTrainer(String Function(String id) path) async {
     final trainerId = _firstTrainerId((await trainers()).body);
     if (trainerId == null) {
@@ -61,9 +99,10 @@ class DebugSampleFetcher {
   /// `ResponseType.plain` — тело приходит строкой без разбора, ровно как с
   /// сервера. `validateStatus` пропускает любой статус: ошибка API — тоже
   /// образец (например, 403 `client_not_linked`).
-  Future<DebugSample> _get(String path) async {
+  Future<DebugSample> _get(String path, {Map<String, dynamic>? query}) async {
     final response = await _dio.get<String>(
       path,
+      queryParameters: query,
       options: Options(
         responseType: ResponseType.plain,
         validateStatus: (_) => true,
@@ -77,14 +116,18 @@ class DebugSampleFetcher {
     );
   }
 
-  static String? _firstTrainerId(String body) {
+  static String? _firstTrainerId(String body) =>
+      _firstString(body, 'items', 'trainer_id');
+
+  /// Строка [key] первого элемента списка [list] в теле ответа.
+  static String? _firstString(String body, String list, String key) {
     try {
       final json = jsonDecode(body);
-      final items = json is Map ? json['items'] : null;
+      final items = json is Map ? json[list] : null;
       if (items is! List || items.isEmpty) return null;
 
       final first = items.first;
-      final id = first is Map ? first['trainer_id'] : null;
+      final id = first is Map ? first[key] : null;
       return id is String && id.isNotEmpty ? id : null;
     } on FormatException {
       return null;

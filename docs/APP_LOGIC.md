@@ -499,6 +499,33 @@ Telegram, приглашение не найдено / просрочено / и
   системных настройках не предлагает русский. Android 13+: `res/xml/locales_config.xml` и
   `android:localeConfig` в манифесте — тот же выбор в системных настройках приложения.
 
+## Конфигурация приложения и данные v1.0 с сервера
+
+- **`GET /app/config`** (F8, публичный: `skipAuthKey`). `AppConfigCubit` — `registerLazySingleton`
+  (его видят и гейт, и фичи). Старт: начальное состояние из кэша (`StorageKeys.appConfig`) или
+  значений по умолчанию, затем `load()`; возврат в приложение — `onResumed()` не чаще раза в 5
+  минут (`AppConfigGate` следит за жизненным циклом). Ошибка сети или разбора состояние не
+  меняет. Версия сравнивается с `package_info_plus` по `min_supported_version.ios/android`
+  (`compareVersions`, суффикс сборки не учитывается); ниже минимума — `AppConfigGate` в
+  `MaterialApp.builder` показывает S-30 вместо роутера.
+- **Флаги.** `FeatureFlags.withConfig(config)` = локальный флаг И флаг сервера. Локально Арена
+  и Health выключены (`FEATURE_ARENA`, `FEATURE_HEALTH` — только для разработки). Таймер
+  читается при каждом открытии дня (`workoutRoutes(dayActions: …)`), стикеры — через
+  `stickersEnabled(context)`; без `AppConfigCubit` в дереве (тесты) стикеры включены.
+- **Сводки тренеров** — только `program_summary` из `GET /client/trainers`
+  (`TrainerSummariesRepositoryImpl` без загрузки программ); нет сводки — `unknown` (карточка без
+  прогресса, на «Сегодня» пропускается). `avatar_url` склеивается с `API_BASE_URL`
+  (`TrainerSummaryModel.absoluteAvatarUrl`).
+- **`completed_days`:** `day_key` → `completed_at` и `completion_id`; по id карточка
+  «Выполнено» грузит отметку (`CompletionDetailsCubit`, `GET /client/completions/{id}`).
+- **Отметки:** `CompletionsRangeRequest` — RFC 3339 в UTC, `from` включительно, `to`
+  исключительно, окно ≤ 93 дня; группировка по локальному дню устройства.
+- **Стикеры:** даты `YYYY-MM-DD` обе включительно; PUT идемпотентен, DELETE даёт 204 и без
+  стикера; иконки (`StickerIcon`) и цвета (`StickerColor`) — один маппинг ключ → эмодзи / токен
+  `sticker-*`, неизвестный ключ → `sparkles` / `yellow`.
+- **Фейки.** Из приложения убраны; двойники отметок и стикеров лежат в `test/helpers/`. Фейк
+  Арены (`ARENA_FAKE`, по умолчанию включён) остаётся, вкладка скрыта.
+
 ## Навигация
 
 - Маршруты вне оболочки: `/splash`, `/login`, `/onboarding/telegram`,

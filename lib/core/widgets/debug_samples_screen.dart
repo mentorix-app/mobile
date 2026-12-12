@@ -82,6 +82,26 @@ class _DebugSamplesScreenState extends State<DebugSamplesScreen> {
                   onPressed: busy ? null : () => _run(widget.fetcher.analytics),
                   child: const Text('GET /client/trainers/{id}/analytics'),
                 ),
+                const SizedBox(height: AppSpacing.md),
+                OutlinedButton(
+                  onPressed: busy ? null : () => _run(widget.fetcher.appConfig),
+                  child: const Text('GET /app/config'),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                OutlinedButton(
+                  onPressed: busy ? null : () => _run(widget.fetcher.completions),
+                  child: const Text('GET /client/completions (30 дн.)'),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                OutlinedButton(
+                  onPressed: busy ? null : () => _run(widget.fetcher.completion),
+                  child: const Text('GET /client/completions/{id}'),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                OutlinedButton(
+                  onPressed: busy ? null : () => _run(widget.fetcher.stickers),
+                  child: const Text('GET /client/stickers (−30…+30 дн.)'),
+                ),
                 SizedBox(
                   height: AppSpacing.xs,
                   child: busy ? const LinearProgressIndicator() : null,

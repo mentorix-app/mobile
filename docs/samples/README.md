@@ -10,6 +10,14 @@
 | `client_analytics_empty.json` | `GET /client/trainers/{trainer_id}/analytics`, **до первой отметки** (пустая статистика) |
 | `client_analytics.json` | то же, **после первой отметки** (запись с результатом и, если тренер ответил, с его ответом). Кнопка debug-экрана копирует **настоящий** ответ: `result_text` и текст тренера в нём не замаскированы (маска `***` бывает только в журнале запросов), поэтому перед коммитом личный текст заменяет человек |
 
+## Новые образцы (2026-12-12): ещё не сняты
+
+Кнопки на debug-экране добавлены, файлы нужно снять на устройстве с аккаунтом, у которого
+есть отметки: `app_config.json` (`GET /app/config`), `client_completions.json`
+(`GET /client/completions`, 30 дней), `client_completion.json` (`GET /client/completions/{id}`),
+`client_stickers.json` (`GET /client/stickers`, −30…+30 дней). В `client_trainers.json` и
+`client_program.json` теперь есть `program_summary`, `avatar_url`, `completion_id` — снять заново.
+
 ## Как снять
 
 1. Запустить debug-сборку: `flutter run --dart-define-from-file=config/stage.json`.
