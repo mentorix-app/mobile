@@ -450,7 +450,7 @@ Store» (на Android — «Открыть Google Play»). Закрыть нел
   «Сегодня», в календаре и в листе дня. `arena_enabled` и `health_enabled` учитываются, но
   Арена и Health скрыты, пока у них нет бэкенда.
 - **Ссылка на магазин:** Android — `com.mentorix.mobile`; для iOS нужен адрес App Store
-  (`--dart-define=APP_STORE_URL=…`), пока стоит поиск по названию.
+  (`APP_STORE_URL` в `config/*.json`); пока не задан, кнопка на iOS ничего не открывает.
 - **Платформы:** iOS и Android.
 - **Эндпоинты:** `GET /app/config` (без токена).
 

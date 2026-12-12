@@ -49,9 +49,11 @@ class _AppConfigGateState extends State<AppConfigGate>
       builder: (context, state) => state.updateRequired
           ? UpdateRequiredScreen(
               isIos: isIos,
-              onUpdate: () => GetIt.I<ExternalLinkLauncher>().open(
-                Uri.parse(isIos ? StoreConfig.iosUrl : StoreConfig.androidUrl),
-              ),
+              onUpdate: () {
+                final url = isIos ? StoreConfig.iosUrl : StoreConfig.androidUrl;
+                if (url.isEmpty) return;
+                GetIt.I<ExternalLinkLauncher>().open(Uri.parse(url));
+              },
             )
           : widget.child ?? const SizedBox.shrink(),
     );
