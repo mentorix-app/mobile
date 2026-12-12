@@ -28,11 +28,13 @@ servers:
 
 tags:
   - name: health
+  - name: app
   - name: auth
   - name: admin
   - name: exercises
   - name: programs
   - name: trainer
+  - name: client
   - name: analytics
 
 paths:
@@ -68,71 +70,31 @@ paths:
               schema:
                 $ref: "#/components/schemas/ReadyResponse"
 
-  /auth/register:
-    post:
-      tags: [auth]
-      summary: Register trainer account
-      operationId: register
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/RegisterRequest"
-      responses:
-        "201":
-          description: Registered
-          headers:
-            Set-Cookie:
-              description: HttpOnly refresh token cookie
-              schema:
-                type: string
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/TokenResponse"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "409":
-          description: Email already registered (code `email_taken`)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-
-  /auth/login:
-    post:
-      tags: [auth]
-      summary: Login with email and password
-      operationId: login
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/AuthCredentials"
+  /app/config:
+    get:
+      tags: [app]
+      summary: Minimum supported app versions and feature flags
+      description: >
+        Public; no token needed. Values come from the server environment
+        (`MIN_SUPPORTED_VERSION_IOS`, `MIN_SUPPORTED_VERSION_ANDROID`,
+        `FLAG_ARENA_ENABLED`, `FLAG_HEALTH_ENABLED`, `FLAG_TIMERS_ENABLED`,
+        `FLAG_STICKERS_ENABLED`) and change with a deploy. A minimum version
+        that is not set is `0.0.0` (no app build is refused); a flag that is
+        not set is `true`.
+      operationId: getAppConfig
       responses:
         "200":
-          description: Authenticated
+          description: Current app configuration
           headers:
-            Set-Cookie:
-              description: HttpOnly refresh token cookie
+            Cache-Control:
+              description: Always `public, max-age=300`
               schema:
                 type: string
+                example: public, max-age=300
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TokenResponse"
-        "401":
-          description: Invalid credentials (code `invalid_credentials`)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
+                $ref: "#/components/schemas/AppConfig"
 
   /auth/google:
     post:
@@ -198,7 +160,15 @@ paths:
               schema:
                 $ref: "#/components/schemas/TokenResponse"
         "400":
-          $ref: "#/components/responses/BadRequest"
+          description: >
+            Invalid JSON, empty `id_token` or a `nonce` over 256 characters
+            (code `bad_request`), or `nonce` is empty or absent (code
+            `nonce_required`). The body is checked first, so these answers
+            come before a `503`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "401":
           description: Invalid ID token (code `invalid_id_token`)
           content:
@@ -454,17 +424,27 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     delete:
       tags: [auth]
-      summary: Delete the signed-in client's account
+      summary: Delete the signed-in account
       description: >
         Deletes the account and every row that belongs to it: sign-in methods,
         sessions, trainer links, program assignments, block visibility rules,
         workout completions with the trainer's comments on them, and the
-        invites the client used. No program, version or exercise of the
-        trainer is touched. The call sets no cookie; the app clears its own
-        tokens. An access token issued earlier works until it expires and finds
-        nothing (`GET /auth/me` answers `404`). Signing in again with the same
-        Google or Apple account creates a new empty account. An account whose
-        roles are not exactly client, or that still owns content, is refused.
+        invites the client used. For a trainer it also removes the trainer
+        profile, the trainer's own invites and admin-granted plans. No program,
+        version or exercise of another trainer is touched. The call sets no
+        cookie; the app clears its own tokens. An access token issued earlier
+        works until it expires and finds nothing (`GET /auth/me` answers
+        `404`). Signing in again with the same Google or Apple account creates
+        a new empty account.
+
+        Only an account whose roles are exactly `client`, `trainer` or both can
+        be deleted, and a trainer only while the trainer side holds no business
+        data: no client (blocked ones count), program or exercise they
+        authored or last edited (deleted ones count), program version they
+        published, assignment, workout completion or comment on one, block
+        visibility rule, or plan paid through a store.
+        An admin, an account with no role, and a trainer with business data are
+        refused, and nothing is changed.
 
         An account with a Sign in with Apple identity is revoked at Apple
         first. The app asks Apple for a fresh authorization right before the
@@ -528,9 +508,9 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "409":
           description: >
-            The account's roles are not exactly client, or the database still has
-            rows that reference it (code `account_deletion_unavailable`); nothing
-            was changed
+            The account's roles are not client, trainer or both, its trainer side
+            holds business data, or the database still has rows that reference it
+            (code `account_deletion_unavailable`); nothing was changed
           content:
             application/json:
               schema:
@@ -561,6 +541,69 @@ paths:
             The account has an Apple sign-in and the server cannot revoke it:
             the Apple revocation settings or the Apple client ids are missing
             (code `provider_not_configured`); nothing was changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me/trainer:
+    post:
+      tags: [auth]
+      summary: Become a trainer
+      description: >
+        Gives the signed-in account the `trainer` role next to the roles it
+        already has (a client keeps `client`), creates its trainer profile and
+        records the version of the trainer terms the person accepted, with the
+        time of the acceptance. The plan is `free` until an entitlement says
+        otherwise. The call is idempotent and answers with the profile, as
+        `GET /auth/me` does. Repeating it with the same `terms_version` changes
+        nothing and keeps the time of the first acceptance; another version
+        replaces the version and the time. An admin cannot become a trainer.
+        The body is at most 16 KB.
+      operationId: activateTrainer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrainerActivationRequest"
+      responses:
+        "200":
+          description: Profile after the activation, also for a repeated call
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeResponse"
+        "400":
+          description: >
+            Invalid JSON, or `terms_version` missing or not a calendar date in
+            the form `YYYY-MM-DD` (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: >
+            The account is an admin (code `admin_cannot_activate`); nothing was
+            changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: The account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over 16 KB
+        "500":
+          description: Any other failure; the cause is in the log only
           content:
             application/json:
               schema:
@@ -1337,6 +1380,215 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+
+  /client/completions:
+    get:
+      tags: [client]
+      summary: List the signed-in client's workout completions
+      description: >
+        The caller's own marks from every trainer, from both sources (the app and the
+        Telegram bot), newest first (`completed_at`, then `completion_id`, descending).
+        `from` is included and `to` is excluded. Both are required, RFC 3339 with a
+        zone, `from` must be before `to`, and the window may be at most 93 days. Only
+        marks of trainers whose link to the caller is active are returned. Times are in
+        UTC; grouping by day is up to the client. The program fields are the snapshot
+        saved with the mark, not the current program. The list is not paged. An empty
+        `items` array means no mark in the window. No role is required.
+      operationId: clientListCompletions
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: >
+            Start of the window, included. RFC 3339 with a zone. In a query string a `+`
+            offset must be written `%2B`; a raw `+` becomes a space and the request is
+            refused with 400.
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          required: true
+          description: >
+            End of the window, excluded. RFC 3339 with a zone. In a query string a `+`
+            offset must be written `%2B`; a raw `+` becomes a space and the request is
+            refused with 400.
+          schema:
+            type: string
+            format: date-time
+      responses:
+        "200":
+          description: The marks in the window
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientCompletionList"
+        "400":
+          description: >
+            A missing or malformed `from` or `to`, `from` not before `to`, or a window
+            of more than 93 days (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /client/completions/{completion_id}:
+    parameters:
+      - $ref: "#/components/parameters/CompletionId"
+    get:
+      tags: [client]
+      summary: Read one workout completion of the signed-in client
+      description: >
+        The same item as in the list. A mark that is not the caller's, does not exist, or
+        belongs to a trainer whose link to the caller is not active answers `404`.
+      operationId: clientGetCompletion
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The completion
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientCompletion"
+        "400":
+          description: '`completion_id` is not a UUID (code `bad_request`)'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such completion for the caller (code `not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /client/stickers:
+    get:
+      tags: [client]
+      summary: List the signed-in user's day stickers
+      description: >
+        The caller's own stickers with a date from `from` to `to`, both days included,
+        oldest first. Both query parameters are required, `from` may not be after `to`,
+        and the range may hold at most 93 days. Only the author sees a sticker; no
+        role is required. An empty `items` array means no sticker in the range.
+      operationId: clientListStickers
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: First day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: true
+          description: Last day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: The stickers in the range
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientStickerList"
+        "400":
+          description: >
+            A missing or malformed `from` or `to`, `from` after `to`, or a range of more
+            than 93 days (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /client/stickers/{date}:
+    parameters:
+      - $ref: "#/components/parameters/StickerDate"
+    put:
+      tags: [client]
+      summary: Set the sticker of a day
+      description: >
+        Creates the caller's sticker for the day or replaces the one that is there, so
+        repeating a call changes nothing. `created_at` stays from the first write.
+        The day may be in the past without limit and at most 366 days ahead of the
+        caller's own date (the server accepts 367 days ahead of its UTC date). `icon` and
+        `color` must be one of the listed values. `text` is trimmed, then must hold 1
+        to 200 characters (code points, so an emoji counts as one), may not contain
+        control characters other than line breaks and tabs or invisible direction marks,
+        and must show at least one visible character. Only the author sees the sticker;
+        no role is required. The body is limited to 16000 bytes.
+      operationId: clientPutSticker
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientStickerPut"
+      responses:
+        "200":
+          description: The sticker as stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientSticker"
+        "400":
+          description: >
+            Invalid JSON, a malformed date, a date too far ahead, an unknown `icon` or
+            `color`, or an empty, too long or control-character `text` (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The signed-in account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over 16000 bytes (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [client]
+      summary: Remove the sticker of a day
+      description: >
+        Removes the caller's sticker for the day. A day with no sticker answers `204`
+        too, so repeating the call is safe. Only a malformed date is refused.
+      operationId: clientDeleteSticker
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: The day has no sticker now
+        "400":
+          description: The date is not a calendar date as YYYY-MM-DD (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
 
   /client/trainers:
     get:
@@ -2201,8 +2453,8 @@ paths:
       tags: [programs]
       summary: Create program day block
       description: >
-        Creates a single block (one exercise) in the day. Group blocks are
-        created only via merge.
+        Creates a single block (one exercise) or a `note` (free text, no
+        exercise) in the day. Group blocks are created only via merge.
       operationId: createProgramDayBlock
       security:
         - bearerAuth: []
@@ -2237,6 +2489,9 @@ paths:
     put:
       tags: [programs]
       summary: Update exercise in program day block
+      description: >
+        A block of type `emom`, `amrap`, `for_time`, `intervals`, `chipper` or
+        `superset` carries no sets: a non-empty `sets` returns 400.
       operationId: updateProgramBlockExercise
       security:
         - bearerAuth: []
@@ -2290,6 +2545,9 @@ paths:
     post:
       tags: [programs]
       summary: Merge program day blocks into one group
+      description: >
+        The merged block gets the type `skill_work` and no format settings. A
+        `note` cannot take part in a merge: 400.
       operationId: mergeProgramDayBlocks
       security:
         - bearerAuth: []
@@ -2380,6 +2638,8 @@ paths:
     post:
       tags: [programs]
       summary: Split group block into single blocks
+      description: >
+        A `note` cannot be split: 400.
       operationId: ungroupProgramDayBlock
       security:
         - bearerAuth: []
@@ -2405,6 +2665,10 @@ paths:
     post:
       tags: [programs]
       summary: Add exercise to a program day group block
+      description: >
+        A `single` block or a `note` takes no exercise: 400.
+        A block of type `emom`, `amrap`, `for_time`, `intervals`, `chipper` or
+        `superset` carries no sets: a non-empty `sets` returns 400.
       operationId: addProgramBlockExercise
       security:
         - bearerAuth: []
@@ -2462,6 +2726,47 @@ paths:
           description: Forbidden (not owner and not admin)
         "404":
           description: Program, week, or block not found
+
+  /programs/{id}/weeks/{week_id}/blocks/{block_id}/copy:
+    parameters:
+      - $ref: "#/components/parameters/ProgramId"
+      - $ref: "#/components/parameters/ProgramWeekId"
+      - $ref: "#/components/parameters/ProgramDayBlockId"
+    post:
+      tags: [programs]
+      summary: Copy a block to the end of a day of the same program
+      description: >
+        Copies the block with its type, instruction, format settings and all
+        exercises (in order, with sets, reps and instruction). The target day
+        may be any day of any week of the program, the source day included.
+        The copy has its own client rules, copied from the source as separate
+        rows: changing one block's clients later does not change the other.
+        A limited copy may land in a day without a shared block; publishing
+        validates that.
+      operationId: copyProgramDayBlock
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProgramDayBlockCopy"
+      responses:
+        "200":
+          description: Updated program
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgramDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Forbidden (not the program owner, or the program is archived and read-only; no admin override)
+        "404":
+          description: Program, week, block, or target day not found
 
   /programs/{id}/weeks/{week_id}/blocks/{block_id}/clients:
     parameters:
@@ -2536,6 +2841,39 @@ paths:
         "404":
           description: Program, week, block, or exercise item not found
 
+  /programs/{id}/weeks/{week_id}/blocks/{block_id}/exercises/{item_id}/duplicate:
+    parameters:
+      - $ref: "#/components/parameters/ProgramId"
+      - $ref: "#/components/parameters/ProgramWeekId"
+      - $ref: "#/components/parameters/ProgramDayBlockId"
+      - $ref: "#/components/parameters/ProgramDayExerciseId"
+    post:
+      tags: [programs]
+      summary: Duplicate an exercise
+      description: >
+        No request body. In a group block the copy (same exercise, sets, reps
+        and instruction) is inserted right after the original. In a single
+        block the copy becomes a new single block right after the original,
+        with the same instruction and a copy of the client rules.
+      operationId: duplicateProgramBlockExercise
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Updated program
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgramDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Forbidden (not the program owner, or the program is archived and read-only; no admin override)
+        "404":
+          description: Program, week, block, or exercise item not found
+
   /programs/{id}/weeks/{week_id}/blocks/{block_id}/exercises/{item_id}/move:
     parameters:
       - $ref: "#/components/parameters/ProgramId"
@@ -2545,6 +2883,9 @@ paths:
     post:
       tags: [programs]
       summary: Move exercise into another block in the same week
+      description: >
+        Moving into a block of a type without sets (`emom`, `amrap`,
+        `for_time`, `intervals`, `chipper`, `superset`) clears the exercise sets.
       operationId: moveProgramExerciseToBlock
       security:
         - bearerAuth: []
@@ -2669,6 +3010,15 @@ components:
         type: string
         format: uuid
 
+    StickerDate:
+      name: date
+      in: path
+      required: true
+      description: Calendar day of the sticker, YYYY-MM-DD.
+      schema:
+        type: string
+        format: date
+
     CompletionId:
       name: completion_id
       in: path
@@ -2775,6 +3125,12 @@ components:
             $ref: "#/components/schemas/ErrorResponse"
     TooManyRequests:
       description: Rate limit exceeded (code `rate_limited`)
+      headers:
+        Retry-After:
+          description: Whole seconds until the rate-limit window ends, at least 1
+          schema:
+            type: integer
+            minimum: 1
       content:
         application/json:
           schema:
@@ -2814,6 +3170,42 @@ components:
           description: Git commit the running binary was deployed from. Omitted when the deploy platform does not provide it (for example local runs). Not returned by /health/ready.
           example: 0123abcd4567ef890123abcd4567ef890123abcd
 
+    AppConfig:
+      type: object
+      required: [min_supported_version, flags]
+      properties:
+        min_supported_version:
+          $ref: "#/components/schemas/AppConfigMinSupportedVersion"
+        flags:
+          $ref: "#/components/schemas/AppConfigFlags"
+
+    AppConfigMinSupportedVersion:
+      type: object
+      description: Oldest app build per platform that may still run; older builds must update.
+      required: [ios, android]
+      properties:
+        ios:
+          type: string
+          pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+          example: 1.4.0
+        android:
+          type: string
+          pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+          example: 1.4.0
+
+    AppConfigFlags:
+      type: object
+      required: [arena_enabled, health_enabled, timers_enabled, stickers_enabled]
+      properties:
+        arena_enabled:
+          type: boolean
+        health_enabled:
+          type: boolean
+        timers_enabled:
+          type: boolean
+        stickers_enabled:
+          type: boolean
+
     ReadyResponse:
       type: object
       required: [status, checks]
@@ -2827,35 +3219,6 @@ components:
             type: string
             enum: [ok, error, skipped]
 
-    AuthCredentials:
-      type: object
-      required: [email, password]
-      properties:
-        email:
-          type: string
-          format: email
-        password:
-          type: string
-          minLength: 8
-          maxLength: 72
-
-    RegisterRequest:
-      type: object
-      required: [email, password]
-      properties:
-        email:
-          type: string
-          maxLength: 254
-          format: email
-        password:
-          type: string
-          minLength: 8
-          maxLength: 72
-        name:
-          type: string
-          maxLength: 100
-          description: Optional display name; defaults to empty string
-
     IDTokenRequest:
       type: object
       required: [id_token]
@@ -2863,10 +3226,19 @@ components:
         id_token:
           type: string
           description: Google ID token from the app
+        nonce:
+          type: string
+          maxLength: 256
+          description: >
+            Optional raw nonce, at most 256 characters. The app passes its SHA-256 as
+            lowercase hex to Google and sends the raw value here; the token's
+            `nonce` claim must then equal that hash, otherwise `401
+            invalid_id_token`. Empty or absent skips the check. Longer than 256
+            characters answers `400`.
 
     AppleSignInRequest:
       type: object
-      required: [id_token]
+      required: [id_token, nonce]
       properties:
         id_token:
           type: string
@@ -2874,6 +3246,17 @@ components:
         name:
           type: string
           description: Display name the app received from Apple; optional, cut to 100 characters, used when the account is created or fills an empty name of an existing account
+        nonce:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: >
+            Raw nonce, 1 to 256 characters. The app passes its SHA-256 as
+            lowercase hex to Apple and sends the raw value here; the token's
+            `nonce` claim must equal that hash, otherwise `401
+            invalid_id_token`. Empty or absent answers `400 nonce_required`
+            before the token is checked. Longer than 256 characters answers
+            `400`.
 
     DeleteAccountRequest:
       type: object
@@ -2893,6 +3276,18 @@ components:
             Redirect address of the authorization request, an absolute https URL
             without a fragment, at most 2048 characters. Android sends the
             address it gave Apple; iOS sends none
+
+    TrainerActivationRequest:
+      type: object
+      required: [terms_version]
+      properties:
+        terms_version:
+          type: string
+          format: date
+          example: "2026-10-01"
+          description: >
+            Version of the trainer terms the person accepted: a calendar date in
+            the form `YYYY-MM-DD`. Surrounding white space is ignored
 
     TelegramLinkRequest:
       type: object
@@ -2920,7 +3315,7 @@ components:
 
     TokenResponse:
       type: object
-      required: [access_token, token_type, expires_at, user_id, email]
+      required: [access_token, token_type, expires_at, refresh_expires_at, user_id, email]
       properties:
         access_token:
           type: string
@@ -2930,6 +3325,12 @@ components:
         expires_at:
           type: string
           format: date-time
+        refresh_expires_at:
+          type: string
+          format: date-time
+          description: >
+            When the refresh token issued with this response expires. Present
+            whether the refresh token is in the cookie or in the body.
         user_id:
           type: string
           format: uuid
@@ -3444,7 +3845,19 @@ components:
 
     ProgramDayBlock:
       type: object
-      required: [id, block_type, instruction, sort_order, client_user_ids, exercises, created_at]
+      required:
+        - id
+        - block_type
+        - instruction
+        - sort_order
+        - client_user_ids
+        - exercises
+        - created_at
+        - rounds
+        - duration_sec
+        - time_cap_sec
+        - work_sec
+        - rest_sec
       properties:
         id:
           type: string
@@ -3453,6 +3866,9 @@ components:
           $ref: "#/components/schemas/ProgramBlockType"
         instruction:
           type: string
+          description: >-
+            Text of the block. For a `note` it is the note itself, 1 to 1000
+            characters after trimming.
         sort_order:
           type: integer
         client_user_ids:
@@ -3465,11 +3881,42 @@ components:
             format: uuid
         exercises:
           type: array
+          description: Always an array. Empty for a `note`.
           items:
             $ref: "#/components/schemas/ProgramDayExercise"
         created_at:
           type: string
           format: date-time
+        rounds:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 100
+          description: Set only for `emom`, `for_time`, `intervals`, `superset`; null otherwise.
+        duration_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+          description: Set only for `amrap`; null otherwise.
+        time_cap_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+          description: Set only for `for_time`; null otherwise.
+        work_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+          description: Set only for `intervals`; null otherwise.
+        rest_sec:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 86400
+          description: Set only for `intervals`; null otherwise.
 
     ProgramBlockType:
       type: string
@@ -3480,15 +3927,13 @@ components:
         - for_time
         - intervals
         - chipper
-        - ladder
-        - death_by
         - superset
-        - complex
         - skill_work
         - strength
         - conditioning
         - gymnastics
         - weightlifting
+        - note
 
     ProgramBlockGroupType:
       type: string
@@ -3498,16 +3943,13 @@ components:
         - for_time
         - intervals
         - chipper
-        - ladder
-        - death_by
         - superset
-        - complex
         - skill_work
         - strength
         - conditioning
         - gymnastics
         - weightlifting
-      description: Group block types only; `single` is not patchable.
+      description: Group block types only; `single` and `note` are not patchable.
 
     ProgramDay:
       type: object
@@ -3592,13 +4034,12 @@ components:
 
     ProgramDayBlockCreate:
       type: object
-      required: [exercise]
       properties:
         block_type:
           type: string
-          enum: [single]
+          enum: [single, note]
           default: single
-          description: Only `single` is allowed; omit or use default.
+          description: Only `single` and `note` are allowed; omit for `single`.
         sort_order:
           type: integer
           minimum: 1
@@ -3606,9 +4047,17 @@ components:
             Optional 1-based position in the day. Omit to append at the end.
         exercise:
           $ref: "#/components/schemas/ProgramDayExerciseUpsert"
+        instruction:
+          type: string
+          maxLength: 1000
+          description: >
+            Text of a `note`, trimmed before it is stored; 1 to 1000
+            characters after trimming. Required for `note`. Ignored for `single`.
       description: >
-        Adds one exercise to the day as a `single` block. To create a group,
-        add singles and call merge.
+        Adds a `single` block with one exercise, or a `note` with free text and
+        no exercise. `exercise` is required for `single` and not allowed for
+        `note`; `instruction` is required for `note`. To create a group, add
+        singles and call merge.
 
     ProgramDayBlocksReorder:
       type: object
@@ -3655,7 +4104,52 @@ components:
         instruction:
           type: string
           maxLength: 5000
-      description: Patch group block metadata. At least one field required.
+          description: >
+            For a `note`, 1 to 1000 characters after trimming (the trimmed text
+            is stored); an empty text returns 400.
+        rounds:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 100
+        duration_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+        time_cap_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+        work_sec:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 86400
+        rest_sec:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 86400
+      description: >
+        Patch group block metadata. At least one field required. For each of
+        `rounds`, `duration_sec`, `time_cap_sec`, `work_sec` and `rest_sec` an
+        absent key keeps the stored value, `null` clears it and an integer sets
+        it. The resulting block type (the request `block_type`, else the current
+        one) decides which of them apply: `emom` and `superset` take `rounds`;
+        `amrap` takes `duration_sec`; `for_time` takes `rounds` and
+        `time_cap_sec`; `intervals` takes `rounds`, `work_sec` and `rest_sec`;
+        every other type takes none. A non-null value for a field the resulting
+        type does not take returns 400, as does a value out of range. Stored
+        values of a field the new type does not take are reset, and `rounds`
+        carries over between the types that take it. Changing to a type without
+        sets (`emom`, `amrap`, `for_time`, `intervals`, `chipper`, `superset`)
+        clears the sets of the block's exercises.
+
+        A `note` takes only `instruction`. Its type cannot change, and no block
+        becomes a `note` by patch: 400. A format setting with a value returns
+        400.
 
     ProgramDayBlockMove:
       type: object
@@ -3670,6 +4164,15 @@ components:
           description: >
             Optional 1-based position among blocks in the target day.
             Omit to append at the end.
+
+    ProgramDayBlockCopy:
+      type: object
+      required: [target_day_id]
+      properties:
+        target_day_id:
+          type: string
+          format: uuid
+          description: Any day of the program. The copy is appended at its end.
 
     ProgramBlockClientsSet:
       type: object
@@ -4020,7 +4523,7 @@ components:
 
     ClientTrainer:
       type: object
-      required: [trainer_id, trainer_display_name, linked_at]
+      required: [trainer_id, trainer_display_name, linked_at, avatar_url, program_summary]
       properties:
         trainer_id:
           type: string
@@ -4032,6 +4535,81 @@ components:
         linked_at:
           type: string
           format: date-time
+        avatar_url:
+          type: string
+          description: >
+            Signed relative URL of the trainer's photo, valid for 24 hours
+            (`/trainer/clients/{user_id}/avatar?exp=&sig=`, served without a token),
+            or an empty string when the trainer has no photo.
+        program_summary:
+          allOf:
+            - $ref: "#/components/schemas/ClientTrainerProgramSummary"
+          nullable: true
+          description: >
+            Where the caller stands in the program this trainer assigned. Null while
+            the trainer has no active assignment for the caller.
+
+    ClientTrainerNextDay:
+      type: object
+      required: [week_number, day_number, day_key]
+      properties:
+        week_number:
+          type: integer
+        day_number:
+          type: integer
+        day_key:
+          type: string
+          format: uuid
+          description: The `day_key` of the day in `GET /client/trainers/{trainer_id}/program`.
+
+    ClientTrainerProgramSummary:
+      type: object
+      required:
+        - program_id
+        - name
+        - name_ru
+        - total_training_days
+        - completed_days
+        - next_day
+        - last_completed_at
+        - has_leaderboard_next
+      description: >
+        Computed from the same view of the program as
+        `GET /client/trainers/{trainer_id}/program`: blocks limited to other clients are
+        left out, and a day with no exercise (empty, notes only, or only blocks without
+        exercises, as seen by this client) is a rest day. Rest days are neither counted
+        nor offered as the next day. Only the current completion cycle counts, so marks
+        of an earlier assignment are ignored.
+      properties:
+        program_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: Name of the version the caller is on.
+        name_ru:
+          type: string
+        total_training_days:
+          type: integer
+          description: Training days the caller sees; rest days are not counted.
+        completed_days:
+          type: integer
+          description: Training days of the caller's view marked in the current cycle.
+        next_day:
+          allOf:
+            - $ref: "#/components/schemas/ClientTrainerNextDay"
+          nullable: true
+          description: >
+            First training day not marked yet, weeks and days in display order.
+            Null when every training day is done or the program has none.
+        last_completed_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: Latest mark of the current cycle. Null when nothing is marked yet.
+        has_leaderboard_next:
+          type: boolean
+          description: Always `false` until the leaderboard exists.
 
     ClientTrainerListResponse:
       type: object
@@ -4042,6 +4620,59 @@ components:
           description: Newest link first. Empty when the caller has no active trainer link.
           items:
             $ref: "#/components/schemas/ClientTrainer"
+
+    StickerIcon:
+      type: string
+      enum: [run, swim, football, yoga, bike, gym, hike, birthday, weight, sleep, target, sparkles]
+
+    StickerColor:
+      type: string
+      enum: [yellow, lime, sky, pink, violet]
+
+    ClientSticker:
+      type: object
+      required: [date, icon, color, text, created_at, modified_at]
+      properties:
+        date:
+          type: string
+          format: date
+        icon:
+          $ref: "#/components/schemas/StickerIcon"
+        color:
+          $ref: "#/components/schemas/StickerColor"
+        text:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Trimmed text, 1 to 200 characters.
+        created_at:
+          type: string
+          format: date-time
+        modified_at:
+          type: string
+          format: date-time
+
+    ClientStickerPut:
+      type: object
+      required: [icon, color, text]
+      properties:
+        icon:
+          $ref: "#/components/schemas/StickerIcon"
+        color:
+          $ref: "#/components/schemas/StickerColor"
+        text:
+          type: string
+          description: Trimmed by the server, then 1 to 200 characters.
+
+    ClientStickerList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Oldest day first. Empty when there is no sticker in the range.
+          items:
+            $ref: "#/components/schemas/ClientSticker"
 
     ClientProgramAssignment:
       type: object
@@ -4072,10 +4703,10 @@ components:
       type: object
       required: [program_id, name, name_ru, description, description_ru, category, difficulty, preview_image_url, weeks]
       description: >
-        The program as the app shows it. The weeks, days and blocks are the ones of
+        The program as the app shows it. The weeks, days and blocks have the shape of
         `ProgramDetail`, cut to the blocks the caller may see, with `day_key` on every day.
         In a block `client_user_ids` is `[]` for a shared block and only the caller for a
-        block limited to chosen clients.
+        block limited to chosen clients. Exercises also carry the catalog media.
       properties:
         program_id:
           type: string
@@ -4099,15 +4730,274 @@ components:
         weeks:
           type: array
           items:
-            $ref: "#/components/schemas/ProgramWeek"
+            $ref: "#/components/schemas/ClientProgramWeek"
+
+    ClientProgramWeek:
+      type: object
+      required: [id, week_number, sort_order, days, created_at]
+      description: '`ProgramWeek` with `ClientProgramDay` days.'
+      properties:
+        id:
+          type: string
+          format: uuid
+        week_number:
+          type: integer
+        sort_order:
+          type: integer
+        days:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientProgramDay"
+        created_at:
+          type: string
+          format: date-time
+
+    ClientProgramDay:
+      type: object
+      required: [id, day_key, day_number, sort_order, blocks, created_at]
+      description: >
+        `ProgramDay` with `ClientProgramBlock` blocks. A day with no exercise in the
+        blocks the caller sees is a rest day.
+      properties:
+        id:
+          type: string
+          format: uuid
+        day_key:
+          type: string
+          format: uuid
+        day_number:
+          type: integer
+        sort_order:
+          type: integer
+        blocks:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientProgramBlock"
+        created_at:
+          type: string
+          format: date-time
+
+    ClientProgramBlock:
+      type: object
+      required:
+        - id
+        - block_type
+        - instruction
+        - sort_order
+        - client_user_ids
+        - exercises
+        - created_at
+        - rounds
+        - duration_sec
+        - time_cap_sec
+        - work_sec
+        - rest_sec
+      description: '`ProgramDayBlock` with `ClientProgramExercise` exercises.'
+      properties:
+        id:
+          type: string
+          format: uuid
+        block_type:
+          $ref: "#/components/schemas/ProgramBlockType"
+        instruction:
+          type: string
+        sort_order:
+          type: integer
+        client_user_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        exercises:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientProgramExercise"
+        created_at:
+          type: string
+          format: date-time
+        rounds:
+          type: integer
+          nullable: true
+        duration_sec:
+          type: integer
+          nullable: true
+        time_cap_sec:
+          type: integer
+          nullable: true
+        work_sec:
+          type: integer
+          nullable: true
+        rest_sec:
+          type: integer
+          nullable: true
+
+    ClientProgramExercise:
+      type: object
+      required:
+        - id
+        - exercise_id
+        - exercise_name
+        - exercise_name_ru
+        - sort_order
+        - instruction
+        - created_at
+        - video_url
+        - preview_image_url
+        - description
+        - description_ru
+      description: >
+        `ProgramDayExercise` plus the catalog media, read live from the exercise
+        catalog like the names. The four media fields are empty strings when the
+        catalog has none; a deleted catalog exercise still answers with its values.
+      properties:
+        id:
+          type: string
+          format: uuid
+        exercise_id:
+          type: string
+          format: uuid
+        exercise_name:
+          type: string
+        exercise_name_ru:
+          type: string
+        sort_order:
+          type: integer
+        sets:
+          type: string
+          nullable: true
+        reps:
+          type: string
+          nullable: true
+        instruction:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        video_url:
+          type: string
+          description: Only an `https` URL is returned (no user info, at most 2048 characters); an empty string otherwise.
+        preview_image_url:
+          type: string
+          description: Only an `https` URL is returned (no user info, at most 2048 characters); an empty string otherwise.
+        description:
+          type: string
+        description_ru:
+          type: string
 
     ClientCompletedDay:
       type: object
-      required: [day_key]
+      required: [day_key, completed_at, completion_id]
       properties:
         day_key:
           type: string
           format: uuid
+        completed_at:
+          type: string
+          format: date-time
+          description: UTC time of the mark.
+        completion_id:
+          type: string
+          format: uuid
+          description: Read it with `GET /client/completions/{completion_id}`.
+
+    ClientCompletionTrainerComment:
+      type: object
+      required: [text, created_at]
+      properties:
+        text:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ClientLeaderboardResult:
+      type: object
+      required: [leaderboard_id, title, score_type, score, rank, participants_count, submitted_at]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          type: string
+        score:
+          type: object
+          description: The score; its keys depend on `score_type`.
+          additionalProperties: true
+        rank:
+          type: integer
+          nullable: true
+        participants_count:
+          type: integer
+        submitted_at:
+          type: string
+          format: date-time
+
+    ClientCompletion:
+      type: object
+      required:
+        [completion_id, completed_at, trainer_id, trainer_display_name, program_id, program_name,
+         program_name_ru, week_number, day_number, day_key, result_text, trainer_comment,
+         is_current_cycle, leaderboard_results]
+      properties:
+        completion_id:
+          type: string
+          format: uuid
+        completed_at:
+          type: string
+          format: date-time
+          description: UTC
+        trainer_id:
+          type: string
+          format: uuid
+          description: trainers.id
+        trainer_display_name:
+          type: string
+          description: Empty when the trainer has no name.
+        program_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null once the program is deleted; the snapshot names below remain.
+        program_name:
+          type: string
+        program_name_ru:
+          type: string
+        week_number:
+          type: integer
+        day_number:
+          type: integer
+        day_key:
+          type: string
+          format: uuid
+        result_text:
+          type: string
+        trainer_comment:
+          nullable: true
+          description: Null while the trainer has not replied.
+          allOf:
+            - $ref: "#/components/schemas/ClientCompletionTrainerComment"
+        is_current_cycle:
+          type: boolean
+          description: >
+            The mark belongs to the current assignment of that trainer and its day is
+            still in the assigned version.
+        leaderboard_results:
+          type: array
+          description: The caller's Arena results for the day. Always empty until the Arena exists.
+          items:
+            $ref: "#/components/schemas/ClientLeaderboardResult"
+
+    ClientCompletionList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Newest first. Empty when there is no mark in the window.
+          items:
+            $ref: "#/components/schemas/ClientCompletion"
 
     ClientProgramResponse:
       type: object
@@ -4253,8 +5143,9 @@ components:
           format: date-time
           nullable: true
           description: >
-            Latest `client_workout_completions.completed_at` for this client
-            (any trainer). Null when the client has never completed a workout day.
+            Latest `client_workout_completions.completed_at` of this client with this
+            trainer (the trainer's own completions only, not those with other trainers).
+            Null when the client has not completed a workout day with this trainer.
         avatar_url:
           type: string
           description: >
@@ -4356,6 +5247,9 @@ components:
           type: string
           format: date-time
           nullable: true
+          description: >
+            Latest completion of this client with this trainer. Completions with other
+            trainers are not counted.
 
     AnalyticsAssignment:
       type: object
