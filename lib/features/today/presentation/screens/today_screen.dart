@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -66,8 +67,10 @@ class TodayScreen extends StatelessWidget {
                   gap,
                   const WeekStripCard(),
                   gap,
-                  const MyStickerTodayCard(),
-                  gap,
+                  if (stickersEnabled(context)) ...[
+                    const MyStickerTodayCard(),
+                    gap,
+                  ],
                   const NextWorkoutSection(),
                   gap,
                   const HealthConnectCard(),

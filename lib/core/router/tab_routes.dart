@@ -30,6 +30,7 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 List<RouteBase> shellTabRoutes(
   ShellTab tab, {
   required FeatureFlags flags,
+  required FeatureFlags Function() currentFlags,
   required GlobalKey<NavigatorState> rootNavigatorKey,
   required Widget Function({required bool editing}) nameScreen,
   required Widget Function(BuildContext context, String back) telegramScreen,
@@ -57,7 +58,7 @@ List<RouteBase> shellTabRoutes(
       ),
     ),
     // Программа и день (S-10, S-11) — зона program, `workout_routes.dart`.
-    ...workoutRoutes(dayActions: buildDayScreenActions(flags)),
+    ...workoutRoutes(dayActions: () => buildDayScreenActions(currentFlags())),
   ],
   // S-15 «Арена» и рейтинг S-16 внутри вкладки; S-18 — поверх оболочки
   // (`arenaRevealRoute` в роутере).

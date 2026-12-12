@@ -41,6 +41,9 @@ abstract final class StorageKeys {
   /// место и 🔥 в Арене (D-22).
   static const arenaLastSeen = 'arena_last_seen_v1';
 
+  /// JSON последнего ответа `GET /app/config` (F8): на случай, когда сети нет.
+  static const appConfig = 'app_config_v1';
+
   /// Префикс кэша ответов для чтения без сети (MOB-7.3). Дальше — путь запроса
   /// с параметрами; при выходе стираются все ключи с этим префиксом.
   static const offlineCachePrefix = 'today_offline_cache:';

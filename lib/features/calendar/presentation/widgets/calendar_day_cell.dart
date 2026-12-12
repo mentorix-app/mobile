@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
@@ -98,7 +99,7 @@ class CalendarDayCell extends StatelessWidget {
                   ),
                 ),
               ),
-              if (sticker != null)
+              if (sticker != null && stickersEnabled(context))
                 Positioned(
                   top: 0,
                   right: 0,

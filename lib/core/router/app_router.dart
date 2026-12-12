@@ -41,6 +41,7 @@ GoRouter createAppRouter({
   required SessionCubit session,
   required OnboardingFlow flow,
   FeatureFlags flags = FeatureFlags.fromEnvironment,
+  FeatureFlags Function()? currentFlags,
 }) {
   final tabs = ShellTab.enabled(flags);
 
@@ -125,6 +126,7 @@ GoRouter createAppRouter({
               routes: shellTabRoutes(
                 tab,
                 flags: flags,
+                currentFlags: currentFlags ?? () => flags,
                 rootNavigatorKey: rootNavigatorKey,
                 nameScreen: _nameScreen,
                 telegramScreen: _telegramLinkScreen,

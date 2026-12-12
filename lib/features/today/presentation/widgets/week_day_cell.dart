@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
@@ -93,7 +94,7 @@ class WeekDayCell extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (sticker != null)
+                if (sticker != null && stickersEnabled(context))
                   Positioned(
                     top: -6,
                     right: -8,

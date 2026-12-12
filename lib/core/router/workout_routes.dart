@@ -9,6 +9,8 @@ import 'package:mentorix_app/features/workout/presentation/screens/day_screen.da
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_scope.dart';
 
+DayScreenActions _noActions() => const DayScreenActions();
+
 /// Маршруты программы выбранного тренера: программа и день. Лежат в ветке
 /// «Тренировки» оболочки (и в тестовой обвязке) — один источник, чтобы тесты не
 /// расходились с приложением.
@@ -16,8 +18,11 @@ import 'package:mentorix_app/features/workout/presentation/widgets/program_scope
 /// Один `ProgramCubit` на программу, день и отметку: его создаёт [ProgramScope] у
 /// `ShellRoute`. Программа и день — внутри вкладки, панель видна. Отметка —
 /// [completeDayRoute], поверх оболочки.
+///
+/// [dayActions] вызывается при каждом открытии дня: флаги из `GET /app/config`
+/// действуют без перезапуска.
 List<RouteBase> workoutRoutes({
-  DayScreenActions dayActions = const DayScreenActions(),
+  DayScreenActions Function() dayActions = _noActions,
 }) => [
   ShellRoute(
     builder: (context, state, child) => ProgramScope(
@@ -34,7 +39,7 @@ List<RouteBase> workoutRoutes({
         builder: (context, state) => DayScreen(
           trainerId: state.pathParameters['trainerId']!,
           dayKey: state.pathParameters['dayKey']!,
-          actions: dayActions,
+          actions: dayActions(),
         ),
       ),
     ],

@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -43,6 +45,11 @@ import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.d
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
+import 'package:mentorix_app/features/app_config/data/datasources/app_config_remote_data_source.dart';
+import 'package:mentorix_app/features/app_config/data/repositories/app_config_repository_impl.dart';
+import 'package:mentorix_app/features/app_config/domain/repositories/app_config_repository.dart';
+import 'package:mentorix_app/features/app_config/presentation/cubit/app_config_cubit.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_datasource.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_fake_datasource.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_remote_datasource.dart';
@@ -182,6 +189,24 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  // --- конфигурация приложения (F8): один экземпляр на приложение ---------------
+  final packageInfo = await PackageInfo.fromPlatform();
+  getIt.registerLazySingleton<AppConfigRepository>(
+    () => AppConfigRepositoryImpl(
+      dataSource: AppConfigRemoteDataSource(
+        apiDio: getIt<Dio>(instanceName: DioNames.api),
+      ),
+      prefs: getIt<SharedPreferences>(),
+    ),
+  );
+  getIt.registerLazySingleton<AppConfigCubit>(
+    () => AppConfigCubit(
+      repository: getIt<AppConfigRepository>(),
+      currentVersion: packageInfo.version,
+      isIos: Platform.isIOS,
+    ),
+  );
+
   // --- v1.0: таймер (F2), Арена (F1), «Сегодня»/календарь/стикеры/напоминания
   // (F6, F7, F10). Фейки Арены и «Сегодня» — флаги ARENA_FAKE / TODAY_FAKE_DATA
   // (по умолчанию включены, пока BE-1/BE-6/BE-10 не на stage).
@@ -224,7 +249,10 @@ Future<void> configureDependencies() async {
     () => createAppRouter(
       session: getIt<SessionCubit>(),
       flow: getIt<OnboardingFlow>(),
-      flags: getIt<FeatureFlags>(),
+      flags: getIt<FeatureFlags>().withConfig(getIt<AppConfigCubit>().state.config),
+      currentFlags: () => getIt<FeatureFlags>().withConfig(
+        getIt<AppConfigCubit>().state.config,
+      ),
     ),
   );
 }

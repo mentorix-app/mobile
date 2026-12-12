@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
@@ -50,10 +51,11 @@ class CalendarLegend extends StatelessWidget {
           ),
           l10n.calendarLegendAwaiting,
         ),
-        item(
-          const MiniStickerBadge(icon: StickerIcon.run),
-          l10n.calendarLegendSticker,
-        ),
+        if (stickersEnabled(context))
+          item(
+            const MiniStickerBadge(icon: StickerIcon.run),
+            l10n.calendarLegendSticker,
+          ),
       ],
     );
   }

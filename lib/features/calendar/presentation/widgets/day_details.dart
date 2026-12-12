@@ -1,3 +1,4 @@
+import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
@@ -52,13 +53,15 @@ class DayDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DayStickerBlock(
-          status: stickerStatus,
-          sticker: sticker,
-          onEdit: () =>
-              showStickerEditor(context, date: date, existing: sticker),
-        ),
-        const SizedBox(height: AppSpacing.xl),
+        if (stickersEnabled(context)) ...[
+          DayStickerBlock(
+            status: stickerStatus,
+            sticker: sticker,
+            onEdit: () =>
+                showStickerEditor(context, date: date, existing: sticker),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+        ],
         Text(
           l10n.calendarSheetWorkouts,
           style: textTheme.labelMedium?.copyWith(color: tokens.mutedForeground),

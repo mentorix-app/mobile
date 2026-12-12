@@ -10,9 +10,8 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// S-30 «Обновите приложение»: вместо приложения, если версия ниже
 /// `min_supported_version` из `GET /app/config` (MOB-8.2). Пройти дальше
-/// нельзя — в этом и смысл. К конфигу пока не подключён: показывать его
-/// будет гейт над роутером, когда появится BE-8.1. Структура — как
-/// `UpdateRequiredView` в Addicted Gym, оформление — токены Mentorix.
+/// нельзя — в этом и смысл. Показывает его `AppConfigGate` (F8); структура —
+/// как `UpdateRequiredView` в Addicted Gym, оформление — токены Mentorix.
 class UpdateRequiredScreen extends StatelessWidget {
   const UpdateRequiredScreen({
     super.key,

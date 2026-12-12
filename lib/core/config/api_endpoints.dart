@@ -26,6 +26,11 @@ abstract final class ApiEndpoints {
   /// `POST` (Bearer) — привязка Telegram по коду от бота.
   static const authTelegramLink = '/auth/telegram/link';
 
+  // --- конфигурация приложения (F8) -----------------------------------------
+
+  /// `GET` — минимальная версия и флаги. Публичный, без токена.
+  static const appConfig = '/app/config';
+
   // --- клиент ----------------------------------------------------------------
 
   /// `POST` (Bearer) — принять приглашение тренера (токен, `inv_…` или ссылка).
