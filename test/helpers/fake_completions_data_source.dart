@@ -2,7 +2,7 @@ import 'package:mentorix_app/features/calendar/data/datasources/completions_data
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
 import 'package:mentorix_app/features/calendar/domain/failures/completions_failure.dart';
 
-/// Отметки без сервера, пока BE-10.1/10.4 не вышли (флаг `TodayDataConfig`).
+/// Отметки без сервера, (тестовый двойник `CompletionsDataSource`).
 /// Набор — по контракту спеки: несколько отметок за последние недели, одна
 /// ждёт ответа тренера, одна с результатом Арены.
 class FakeCompletionsDataSource implements CompletionsDataSource {

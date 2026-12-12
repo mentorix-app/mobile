@@ -6,7 +6,7 @@ import 'package:mentorix_app/features/stickers/domain/entities/sticker_icon.dart
 import 'package:mentorix_app/features/stickers/domain/failures/sticker_failure.dart';
 import 'package:mentorix_app/features/stickers/domain/sticker_rules.dart';
 
-/// Стикеры в памяти, пока BE-6.x не вышли (флаг `TodayDataConfig`). Проверяет
+/// Стикеры в памяти (тестовый двойник `StickersDataSource`). Проверяет
 /// те же правила, что сервер: на нарушение — [StickerInvalidFailure].
 class FakeStickersDataSource implements StickersDataSource {
   FakeStickersDataSource({

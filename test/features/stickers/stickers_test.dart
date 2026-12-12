@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_data_source.dart';
+import '../../helpers/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/models/day_sticker_model.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';

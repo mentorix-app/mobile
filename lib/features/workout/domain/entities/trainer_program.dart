@@ -28,6 +28,7 @@ class TrainerProgram extends Equatable {
     this.program,
     this.completedDayKeys = const {},
     this.completedAt = const {},
+    this.completionIds = const {},
   });
 
   final String trainerId;
@@ -48,6 +49,14 @@ class TrainerProgram extends Equatable {
   /// программы не показываются, а выполненность по-прежнему берётся из
   /// [completedDayKeys].
   final Map<String, DateTime> completedAt;
+
+  /// `day_key` → `completion_id` отметки: по нему читается результат и ответ
+  /// тренера (`GET /client/completions/{id}`).
+  final Map<String, String> completionIds;
+
+  /// Идентификатор отметки дня или `null`: не выполнен или сервер не прислал.
+  String? completionIdFor(ProgramDay day) =>
+      isCompleted(day) ? completionIds[day.dayKey] : null;
 
   /// Дата отметки дня или `null` (не выполнен или сервер даты не прислал).
   DateTime? completedAtFor(ProgramDay day) =>
@@ -123,5 +132,6 @@ class TrainerProgram extends Equatable {
     program,
     completedDayKeys,
     completedAt,
+    completionIds,
   ];
 }

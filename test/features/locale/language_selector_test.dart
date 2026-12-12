@@ -1,3 +1,4 @@
+import '../../helpers/app_config_fakes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,7 @@ void main() {
         providers: [
           BlocProvider<ThemeCubit>(create: (_) => ThemeCubit(ThemeRepositoryImpl(prefs))),
           BlocProvider<LocaleCubit>(create: (_) => LocaleCubit(LocaleRepositoryImpl(prefs))),
+          BlocProvider(create: (_) => testAppConfigCubit()),
         ],
         child: MentorixApp(
           router: GoRouter(

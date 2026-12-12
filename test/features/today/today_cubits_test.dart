@@ -1,12 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
-import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
+import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.dart';
-import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_data_source.dart';
+import '../../helpers/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
 import 'package:mentorix_app/features/stickers/domain/failures/sticker_failure.dart';
-import 'package:mentorix_app/features/today/data/datasources/workout_next_workout_source.dart';
+import 'package:mentorix_app/features/today/data/datasources/summaries_next_workout_source.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
 import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
 import 'package:mentorix_app/features/today/domain/failures/today_failure.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/last_reply_cubit.dart';
@@ -14,7 +16,7 @@ import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubi
 import 'package:mentorix_app/features/today/presentation/cubit/week_strip_cubit.dart';
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 
-import '../../helpers/workout_builders.dart';
+import '../../helpers/trainer_summaries_fakes.dart';
 import '../../helpers/workout_fakes.dart';
 
 void main() {
@@ -68,40 +70,90 @@ void main() {
     await cubit.close();
   });
 
-  group('WorkoutNextWorkoutSource', () {
-    test('следующий день, без программы, упавшая программа пропущена', () async {
-      final repo = FakeWorkoutRepository()
-        ..trainersResult = const [
-          LinkedTrainer(trainerId: 'aziz', trainerDisplayName: 'Aziz'),
-        ]
-        ..programResult = stageProgram();
-      final items = await WorkoutNextWorkoutSource(repository: repo).load();
-      expect(items.single.kind, NextWorkoutKind.next);
-      expect(items.single.weekNumber, 1);
-      expect(items.single.dayNumber, 1);
-      expect(items.single.totalDays, 3);
+  group('SummariesNextWorkoutSource', () {
+    const trainers = [
+      LinkedTrainer(trainerId: 'aziz', trainerDisplayName: 'Aziz'),
+      LinkedTrainer(trainerId: 'ivan', trainerDisplayName: 'Ivan'),
+      LinkedTrainer(trainerId: 'olga', trainerDisplayName: 'Olga'),
+    ];
 
-      repo.programFailure = const WorkoutNotLinkedFailure();
-      expect(await WorkoutNextWorkoutSource(repository: repo).load(), isEmpty);
+    test('следующий день, без программы, пройдено, без сводки пропущен', () async {
+      final repo = FakeWorkoutRepository()..trainersResult = trainers;
+      final summaries = FakeTrainerSummariesRepository()
+        ..result = const {
+          'aziz': TrainerSummary(
+            trainerId: 'aziz',
+            status: ProgramSummaryStatus.available,
+            program: ProgramSummary(
+              programId: 'p',
+              name: 'Strength',
+              nameRu: 'Сила',
+              totalTrainingDays: 3,
+              completedDays: 1,
+              nextDay: NextProgramDay(weekNumber: 1, dayNumber: 2, dayKey: 'k'),
+            ),
+          ),
+          'ivan': TrainerSummary(
+            trainerId: 'ivan',
+            status: ProgramSummaryStatus.noProgram,
+          ),
+          'olga': TrainerSummary(
+            trainerId: 'olga',
+            status: ProgramSummaryStatus.available,
+            program: ProgramSummary(
+              programId: 'p',
+              name: 'A',
+              nameRu: '',
+              totalTrainingDays: 2,
+              completedDays: 2,
+            ),
+          ),
+        };
+      final source = SummariesNextWorkoutSource(
+        repository: repo,
+        summaries: summaries,
+      );
+
+      final items = await source.load();
+      expect(items.map((e) => e.kind), [
+        NextWorkoutKind.next,
+        NextWorkoutKind.noProgram,
+        NextWorkoutKind.finished,
+      ]);
+      expect(items.first.dayNumber, 2);
+      expect(items.first.completedDays, 1);
+      expect(items.first.totalDays, 3);
+      // Программы тренеров не грузились.
+      expect(repo.programCalls, 0);
+
+      summaries.result = const {};
+      expect(await source.load(), isEmpty);
     });
 
     test('ошибка списка тренеров — TodayFailure', () async {
       final repo = FakeWorkoutRepository()
         ..trainersFailure = const WorkoutNetworkFailure();
       await expectLater(
-        WorkoutNextWorkoutSource(repository: repo).load(),
+        SummariesNextWorkoutSource(
+          repository: repo,
+          summaries: FakeTrainerSummariesRepository(),
+        ).load(),
         throwsA(isA<TodayNetworkFailure>()),
       );
     });
 
     test('кубит сообщает напоминаниям, есть ли программа', () async {
-      final repo = FakeWorkoutRepository()
-        ..trainersResult = const [
-          LinkedTrainer(trainerId: 'aziz', trainerDisplayName: 'Aziz'),
-        ];
+      final repo = FakeWorkoutRepository()..trainersResult = trainers.sublist(1, 2);
+      final summaries = FakeTrainerSummariesRepository()
+        ..result = const {
+          'ivan': TrainerSummary(
+            trainerId: 'ivan',
+            status: ProgramSummaryStatus.noProgram,
+          ),
+        };
       bool? reported;
       final cubit = NextWorkoutCubit(
-        source: WorkoutNextWorkoutSource(repository: repo),
+        source: SummariesNextWorkoutSource(repository: repo, summaries: summaries),
         onProgramsResolved: ({required hasProgram}) async => reported = hasProgram,
       );
       await cubit.load();

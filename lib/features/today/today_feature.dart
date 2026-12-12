@@ -5,10 +5,10 @@ import 'package:mentorix_app/core/di/service_locator.dart';
 import 'package:mentorix_app/core/notifications/local_notifications.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_remote_data_source.dart';
-import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/calendar/domain/repositories/completions_repository.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_cubit.dart';
+import 'package:mentorix_app/features/calendar/presentation/cubit/completion_details_cubit.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/day_sheet_cubit.dart';
 import 'package:mentorix_app/features/reminders/data/local_notifications_reminder_scheduler.dart';
 import 'package:mentorix_app/features/reminders/data/repositories/reminders_repository_impl.dart';
@@ -16,7 +16,6 @@ import 'package:mentorix_app/features/reminders/domain/repositories/push_permiss
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminders_repository.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_cubit.dart';
-import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/datasources/stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/datasources/stickers_remote_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
@@ -25,8 +24,8 @@ import 'package:mentorix_app/features/stickers/domain/repositories/stickers_repo
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
 import 'package:mentorix_app/features/today/data/cache/offline_read_cache_interceptor.dart';
 import 'package:mentorix_app/features/today/data/datasources/empty_arena_changes_source.dart';
-import 'package:mentorix_app/features/today/data/datasources/workout_next_workout_source.dart';
-import 'package:mentorix_app/features/today/data/today_data_config.dart';
+import 'package:mentorix_app/features/today/data/datasources/summaries_next_workout_source.dart';
+import 'package:mentorix_app/features/trainers/domain/repositories/trainer_summaries_repository.dart';
 import 'package:mentorix_app/features/today/domain/repositories/arena_changes_source.dart';
 import 'package:mentorix_app/features/today/domain/repositories/next_workout_source.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/arena_changes_cubit.dart';
@@ -39,33 +38,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Регистрация фич «Сегодня», календаря, стикеров и напоминаний. Вызывается из
 /// `configureDependencies()` **после** регистрации `SharedPreferences`, `Dio`
 /// (`DioNames.api`) и `WorkoutRepository`.
-///
-/// [useFakeData] — подделки вместо BE-6.x и BE-10.x (`TodayDataConfig`).
-void registerTodayFeature(
-  GetIt getIt, {
-  bool useFakeData = TodayDataConfig.useFakeData,
-}) {
+void registerTodayFeature(GetIt getIt) {
   Dio apiDio() => getIt<Dio>(instanceName: DioNames.api);
 
   // --- данные -----------------------------------------------------------------
   getIt.registerLazySingleton<CompletionsDataSource>(
-    () => useFakeData
-        ? FakeCompletionsDataSource()
-        : CompletionsRemoteDataSource(apiDio: apiDio()),
+    () => CompletionsRemoteDataSource(apiDio: apiDio()),
   );
   getIt.registerLazySingleton<CompletionsRepository>(
     () => CompletionsRepositoryImpl(dataSource: getIt<CompletionsDataSource>()),
   );
   getIt.registerLazySingleton<StickersDataSource>(
-    () => useFakeData
-        ? FakeStickersDataSource()
-        : StickersRemoteDataSource(apiDio: apiDio()),
+    () => StickersRemoteDataSource(apiDio: apiDio()),
   );
   getIt.registerLazySingleton<StickersRepository>(
     () => StickersRepositoryImpl(dataSource: getIt<StickersDataSource>()),
   );
   getIt.registerLazySingleton<NextWorkoutSource>(
-    () => WorkoutNextWorkoutSource(repository: getIt<WorkoutRepository>()),
+    () => SummariesNextWorkoutSource(
+      repository: getIt<WorkoutRepository>(),
+      summaries: getIt<TrainerSummariesRepository>(),
+    ),
   );
   getIt.registerLazySingleton<ArenaChangesSource>(
     EmptyArenaChangesSource.new,
@@ -114,6 +107,12 @@ void registerTodayFeature(
     () => CalendarMonthCubit(
       completions: getIt<CompletionsRepository>(),
       stickers: getIt<StickersRepository>(),
+    ),
+  );
+  getIt.registerFactoryParam<CompletionDetailsCubit, String, void>(
+    (completionId, _) => CompletionDetailsCubit(
+      completions: getIt<CompletionsRepository>(),
+      completionId: completionId,
     ),
   );
   getIt.registerFactory<DaySheetCubit>(

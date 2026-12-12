@@ -1,3 +1,4 @@
+import '../../helpers/app_config_fakes.dart';
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -144,6 +145,7 @@ void main() {
               create: (_) => LocaleCubit(LocaleRepositoryImpl(prefs)),
             ),
             BlocProvider<SessionCubit>.value(value: session),
+            BlocProvider(create: (_) => testAppConfigCubit()),
           ],
           child: MentorixApp(
             router: createAppRouter(

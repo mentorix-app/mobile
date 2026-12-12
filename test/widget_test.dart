@@ -17,6 +17,12 @@ import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
+import 'helpers/app_config_fakes.dart';
+import 'helpers/fake_completions_data_source.dart';
+import 'helpers/fake_stickers_data_source.dart';
+import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
+import 'package:mentorix_app/features/stickers/data/datasources/stickers_data_source.dart';
+import 'package:mentorix_app/features/trainers/domain/repositories/trainer_summaries_repository.dart';
 import 'package:mentorix_app/core/config/telegram_config.dart';
 import 'package:mentorix_app/core/di/service_locator.dart';
 import 'package:mentorix_app/core/logging/app_talker.dart';
@@ -197,7 +203,18 @@ void main() {
         ..registerLazySingleton<WorkoutRepository>(
           () => FakeWorkoutRepository()..trainersResult = trainers,
         );
-      registerTodayFeature(GetIt.I, useFakeData: true);
+      registerTodayFeature(GetIt.I);
+      // Сеть в тесте не нужна: источники отметок и стикеров — двойники.
+      GetIt.I
+        ..unregister<CompletionsDataSource>()
+        ..registerLazySingleton<CompletionsDataSource>(
+          FakeCompletionsDataSource.new,
+        )
+        ..unregister<StickersDataSource>()
+        ..registerLazySingleton<StickersDataSource>(FakeStickersDataSource.new)
+        ..registerLazySingleton<TrainerSummariesRepository>(
+          FakeTrainerSummariesRepository.new,
+        );
       registerArenaFeature(GetIt.I, useFake: true);
     }
 
@@ -214,6 +231,7 @@ void main() {
             create: (_) => LocaleCubit(LocaleRepositoryImpl(prefs)),
           ),
           BlocProvider<SessionCubit>.value(value: session),
+          BlocProvider(create: (_) => testAppConfigCubit()),
         ],
         child: MentorixApp(
           router: createAppRouter(session: session, flow: flow, flags: flags),

@@ -1,3 +1,4 @@
+import 'package:mentorix_app/core/config/api_config.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
 import 'package:mentorix_app/features/workout/data/models/json_reading.dart';
@@ -14,7 +15,9 @@ abstract final class TrainerSummaryModel {
     final trainerId = JsonReading.optionalString(json, 'trainer_id');
     if (trainerId == null) return null;
 
-    final avatarUrl = JsonReading.optionalString(json, 'avatar_url');
+    final avatarUrl = absoluteAvatarUrl(
+      JsonReading.optionalString(json, 'avatar_url'),
+    );
     if (!json.containsKey('program_summary')) {
       return TrainerSummary(trainerId: trainerId, avatarUrl: avatarUrl);
     }
@@ -34,6 +37,18 @@ abstract final class TrainerSummaryModel {
       status: ProgramSummaryStatus.available,
       program: programFromJson(summary),
     );
+  }
+
+  /// `avatar_url` приходит относительной подписанной ссылкой (`/…?exp=…&sig=…`,
+  /// 24 часа, без токена): склеивается с `API_BASE_URL`. `""` (после обрезки —
+  /// `null`) — фото нет, рисуются инициалы. Абсолютная ссылка остаётся как есть.
+  static String? absoluteAvatarUrl(String? value, {String? baseUrl}) {
+    if (value == null) return null;
+    if (value.startsWith('http://') || value.startsWith('https://')) {
+      return value;
+    }
+    final base = (baseUrl ?? ApiConfig.baseUrl).replaceAll(RegExp(r'/+$'), '');
+    return value.startsWith('/') ? '$base$value' : '$base/$value';
   }
 
   static ProgramSummary programFromJson(Map<String, dynamic> json) {

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
+import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_cubit.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/day_sheet_cubit.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.dart';
-import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_data_source.dart';
+import '../../helpers/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/sticker_color.dart';

@@ -1,12 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/features/app_update/domain/app_version.dart';
-import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_datasource.dart';
 import 'package:mentorix_app/features/trainers/data/models/trainer_summary_model.dart';
 import 'package:mentorix_app/features/trainers/data/repositories/trainer_summaries_repository_impl.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
 
-import '../../helpers/workout_fakes.dart';
 
 class _Source implements TrainerSummariesDataSource {
   _Source(this.items);
@@ -73,21 +71,27 @@ void main() {
     });
   });
 
-  test('старый бэкенд без сводки: сводка из программы, ошибка — unknown', () async {
-    final workout = FakeWorkoutRepository()
-      ..trainersResult = const [
-        LinkedTrainer(trainerId: 'aziz', trainerDisplayName: 'Aziz'),
-      ];
+  test('сводки только из ответа: тренера нет в ответе — unknown, программы не грузятся', () async {
     final repository = TrainerSummariesRepositoryImpl(
-      _Source(const [TrainerSummary(trainerId: 'aziz')]),
-      workout,
+      _Source(const [
+        TrainerSummary(trainerId: 'aziz', status: ProgramSummaryStatus.noProgram),
+      ]),
     );
 
-    final result = await repository.summaries(['aziz']);
+    final result = await repository.summaries(['aziz', 'ivan']);
 
-    expect(workout.programCalls, 1);
-    // Программы у фейка нет — «тренер не назначил программу».
     expect(result['aziz']!.status, ProgramSummaryStatus.noProgram);
+    expect(result['ivan']!.status, ProgramSummaryStatus.unknown);
+  });
+
+  test('avatar_url: относительная ссылка склеивается с API_BASE_URL', () {
+    String? url(String? v) =>
+        TrainerSummaryModel.absoluteAvatarUrl(v, baseUrl: 'https://api.test/');
+    expect(url('/files/a.jpg?exp=1&sig=x'), 'https://api.test/files/a.jpg?exp=1&sig=x');
+    expect(url('https://cdn.test/a.jpg'), 'https://cdn.test/a.jpg');
+    expect(url(null), isNull);
+    final summary = TrainerSummaryModel.fromJson({'trainer_id': 't', 'avatar_url': ''})!;
+    expect(summary.avatarUrl, isNull);
   });
 
   test('compareVersions и isUpdateRequired', () {

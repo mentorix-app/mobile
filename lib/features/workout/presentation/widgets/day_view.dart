@@ -63,7 +63,10 @@ class DayView extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: CompletedDayCard(
                 completedAt: data.completedAtFor(day),
-                details: details?.call(context, day.dayKey),
+                details: switch (data.completionIdFor(day)) {
+                  final id? when details != null => details(context, id),
+                  _ => null,
+                },
               ),
             ),
           ),

@@ -4,17 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
-import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
+import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/reminders/data/repositories/reminders_repository_impl.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_cubit.dart';
 import 'package:mentorix_app/features/reminders/presentation/screens/notifications_screen.dart';
-import 'package:mentorix_app/features/stickers/data/datasources/fake_stickers_data_source.dart';
+import '../../helpers/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_editor_sheet.dart';
 import 'package:mentorix_app/features/today/data/datasources/empty_arena_changes_source.dart';
-import 'package:mentorix_app/features/today/data/datasources/workout_next_workout_source.dart';
+import 'package:mentorix_app/features/today/data/datasources/summaries_next_workout_source.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/arena_changes_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/last_reply_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubit.dart';
@@ -23,7 +25,7 @@ import 'package:mentorix_app/features/today/presentation/screens/today_screen.da
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helpers/workout_builders.dart';
+import '../../helpers/trainer_summaries_fakes.dart';
 import '../../helpers/workout_fakes.dart';
 import '../reminders/reminders_test.dart' show FakeScheduler;
 
@@ -75,8 +77,22 @@ void main() {
       final workout = FakeWorkoutRepository()
         ..trainersResult = const [
           LinkedTrainer(trainerId: 'aziz', trainerDisplayName: 'Азиз Гейдар'),
-        ]
-        ..programResult = stageProgram();
+        ];
+      final summaries = FakeTrainerSummariesRepository()
+        ..result = const {
+          'aziz': TrainerSummary(
+            trainerId: 'aziz',
+            status: ProgramSummaryStatus.available,
+            program: ProgramSummary(
+              programId: 'p1',
+              name: 'Strength',
+              nameRu: 'Сила',
+              totalTrainingDays: 3,
+              completedDays: 0,
+              nextDay: NextProgramDay(weekNumber: 1, dayNumber: 1, dayKey: 'k1'),
+            ),
+          ),
+        };
 
       await pump(
         tester,
@@ -91,7 +107,10 @@ void main() {
             ),
             BlocProvider(
               create: (_) => NextWorkoutCubit(
-                source: WorkoutNextWorkoutSource(repository: workout),
+                source: SummariesNextWorkoutSource(
+                  repository: workout,
+                  summaries: summaries,
+                ),
               )..load(),
             ),
             BlocProvider(

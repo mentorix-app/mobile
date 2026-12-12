@@ -13,11 +13,10 @@ class FeatureFlags {
     this.health = true,
     this.timers = true,
     this.stickers = true,
-    this.useFakeData = false,
   });
 
   /// Из `--dart-define`: `FEATURE_TODAY`, `FEATURE_ARENA`, `FEATURE_HEALTH`,
-  /// `FEATURE_TIMERS`, `FEATURE_STICKERS`, `USE_FAKE_DATA`. Не заданы — по
+  /// `FEATURE_TIMERS`, `FEATURE_STICKERS`. Не заданы — по
   /// умолчанию всё включено, данные настоящие (как у BE-8.1: нет переменной —
   /// флаг `true`).
   static const fromEnvironment = FeatureFlags(
@@ -28,7 +27,6 @@ class FeatureFlags {
     health: bool.fromEnvironment('FEATURE_HEALTH'),
     timers: bool.fromEnvironment('FEATURE_TIMERS', defaultValue: true),
     stickers: bool.fromEnvironment('FEATURE_STICKERS', defaultValue: true),
-    useFakeData: bool.fromEnvironment('USE_FAKE_DATA'),
   );
 
   /// Локальные флаги и ответ `GET /app/config` (F8): фича видна, только если
@@ -39,7 +37,6 @@ class FeatureFlags {
     health: health && config.healthEnabled,
     timers: timers && config.timersEnabled,
     stickers: stickers && config.stickersEnabled,
-    useFakeData: useFakeData,
   );
 
   /// Вкладка «Сегодня» (S-08, F7).
@@ -56,8 +53,4 @@ class FeatureFlags {
 
   /// Стикеры на день (`stickers_enabled`).
   final bool stickers;
-
-  /// Fake-источники данных вместо API для фич, которых ещё нет на бэкенде
-  /// (сводка программы в S-09 и др.). Только для разработки и показа.
-  final bool useFakeData;
 }

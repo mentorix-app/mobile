@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mentorix_app/features/calendar/data/datasources/fake_completions_data_source.dart';
+import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/models/day_completion_model.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';

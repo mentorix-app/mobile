@@ -34,9 +34,10 @@ typedef DayBlockCallback = void Function(BuildContext context, DayBlockRef ref);
 typedef DayBlockWidgetBuilder =
     Widget Function(BuildContext context, DayBlockRef ref);
 
-/// Строитель содержимого выполненного дня по `day_key`.
+/// Строитель содержимого выполненного дня по `completion_id` из
+/// `completed_days`.
 typedef DayCompletionWidgetBuilder =
-    Widget Function(BuildContext context, String dayKey);
+    Widget Function(BuildContext context, String completionId);
 
 /// Что экран дня (S-11) отдаёт наружу. Подключается в одном месте — в
 /// `builder` маршрута дня (`DayScreen(actions: …)`). Колбэк `null` — кнопки нет.

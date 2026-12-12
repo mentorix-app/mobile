@@ -51,7 +51,6 @@ import 'package:mentorix_app/features/app_config/domain/repositories/app_config_
 import 'package:mentorix_app/features/app_config/presentation/cubit/app_config_cubit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_datasource.dart';
-import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_fake_datasource.dart';
 import 'package:mentorix_app/features/trainers/data/datasources/trainer_summaries_remote_datasource.dart';
 import 'package:mentorix_app/features/trainers/data/repositories/trainer_summaries_repository_impl.dart';
 import 'package:mentorix_app/features/trainers/domain/repositories/trainer_summaries_repository.dart';
@@ -208,8 +207,8 @@ Future<void> configureDependencies() async {
   );
 
   // --- v1.0: таймер (F2), Арена (F1), «Сегодня»/календарь/стикеры/напоминания
-  // (F6, F7, F10). Фейки Арены и «Сегодня» — флаги ARENA_FAKE / TODAY_FAKE_DATA
-  // (по умолчанию включены, пока BE-1/BE-6/BE-10 не на stage).
+  // (F6, F7, F10) — настоящий API. Фейк остался только у Арены: флаг ARENA_FAKE
+  // (по умолчанию включён, пока у Арены нет бэкенда).
   // Плагин локальных уведомлений один на таймер и напоминания.
   getIt.registerLazySingleton<LocalNotifications>(LocalNotifications.new);
   registerTimerFeature(getIt);
@@ -218,17 +217,12 @@ Future<void> configureDependencies() async {
 
   // --- тренеры (S-09): сводки программ ---------------------------------------
   getIt.registerLazySingleton<TrainerSummariesDataSource>(
-    () => getIt<FeatureFlags>().useFakeData
-        ? TrainerSummariesFakeDataSource()
-        : TrainerSummariesRemoteDataSource(
-            apiDio: getIt<Dio>(instanceName: DioNames.api),
-          ),
+    () => TrainerSummariesRemoteDataSource(
+      apiDio: getIt<Dio>(instanceName: DioNames.api),
+    ),
   );
   getIt.registerLazySingleton<TrainerSummariesRepository>(
-    () => TrainerSummariesRepositoryImpl(
-      getIt<TrainerSummariesDataSource>(),
-      getIt<WorkoutRepository>(),
-    ),
+    () => TrainerSummariesRepositoryImpl(getIt<TrainerSummariesDataSource>()),
   );
   getIt.registerFactory<TrainerSummariesCubit>(
     () => TrainerSummariesCubit(getIt<TrainerSummariesRepository>()),

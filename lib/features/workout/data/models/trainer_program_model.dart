@@ -11,6 +11,7 @@ class TrainerProgramModel extends TrainerProgram {
     super.program,
     super.completedDayKeys,
     super.completedAt,
+    super.completionIds,
   });
 
   /// [trainerId] — из пути запроса, а не из ответа.
@@ -44,6 +45,11 @@ class TrainerProgramModel extends TrainerProgram {
         for (final item in completed)
           ?JsonReading.optionalString(item, 'day_key'):
               ?JsonReading.dateTime(item, 'completed_at'),
+      },
+      completionIds: {
+        for (final item in completed)
+          ?JsonReading.optionalString(item, 'day_key'):
+              ?JsonReading.optionalString(item, 'completion_id'),
       },
     );
   }

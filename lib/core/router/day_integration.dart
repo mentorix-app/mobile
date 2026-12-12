@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
+import 'package:mentorix_app/features/calendar/presentation/widgets/completion_details_loader.dart';
 import 'package:mentorix_app/features/timer/domain/timer_result.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
@@ -15,6 +16,8 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 /// рисуется обычным блоком, кнопки «Внести результат» нет.
 DayScreenActions buildDayScreenActions(FeatureFlags flags) => DayScreenActions(
   showArena: flags.arena,
+  completionDetailsBuilder: (context, completionId) =>
+      CompletionDetailsLoader(completionId: completionId),
   onOpenTimer: flags.timers ? (context, ref) => _openTimer(context, ref, flags) : null,
   onSubmitResult: flags.arena ? (context, ref) => _openArenaResult(context, ref) : null,
 );
