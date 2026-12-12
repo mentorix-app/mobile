@@ -112,7 +112,10 @@ class AppMenuItem extends StatelessWidget {
                 trailing
               else ...[
                 if (value case final value?)
-                  Flexible(
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppDimens.menuValueMaxWidth,
+                    ),
                     child: Text(
                       value,
                       textAlign: TextAlign.end,

@@ -516,7 +516,7 @@ void main() {
     }
 
     Finder linkButton(_Harness app) =>
-        find.widgetWithText(OutlinedButton, app.l10n.profileTelegramLinkAction);
+        find.text(app.l10n.profileTelegramLinkAction);
 
     Future<void> submitCode(WidgetTester tester, _Harness app) async {
       await tester.enterText(find.byType(TextField), 'ABCD1234');
@@ -565,7 +565,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(ProfileScreen),
-          matching: find.widgetWithText(OutlinedButton, app.l10n.profileTelegramLinkAction),
+          matching: find.text(app.l10n.profileTelegramLinkAction),
         ),
         findsNothing,
       );
@@ -2146,7 +2146,7 @@ void main() {
       await tapTab(tester, profileTab);
 
       await tester.tap(
-        find.widgetWithText(OutlinedButton, app.l10n.profileTelegramLinkAction),
+        find.text(app.l10n.profileTelegramLinkAction),
       );
       await tester.pumpAndSettle();
 

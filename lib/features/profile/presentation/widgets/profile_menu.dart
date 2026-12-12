@@ -72,15 +72,12 @@ class ProfileMenu extends StatelessWidget {
           icon: Icons.send_rounded,
           accent: brand.skyDeep,
           label: l10n.profileTelegramLabel,
-          value: telegramLinked ? l10n.profileTelegramLinked : null,
+          value: telegramLinked
+              ? l10n.profileTelegramLinked
+              : l10n.profileTelegramLinkAction,
+          valueColor: telegramLinked ? null : brand.skyText,
           subtitle: telegramLinked ? null : l10n.profileTelegramNotLinked,
-          action: telegramLinked
-              ? null
-              : OutlinedButton(
-                  onPressed: onLinkTelegram,
-                  child: Text(l10n.profileTelegramLinkAction),
-                ),
-          showChevron: false,
+          onTap: telegramLinked ? null : onLinkTelegram,
         ),
         AppMenuItem(
           icon: Icons.settings_rounded,

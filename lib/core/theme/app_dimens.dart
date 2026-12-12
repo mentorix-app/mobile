@@ -110,10 +110,8 @@ abstract final class AppDimens {
   /// Строка сгруппированного списка (`AppMenuItem` с подписью и второй строкой).
   static const double menuRowHeight = 56;
 
-  /// Превью темы в настройках.
-  static const double themePreviewHeight = 72;
-  static const double themePreviewWidth = 112;
-  static const double themePreviewLine = 6;
+  /// Предел ширины значения справа в строке списка: длиннее — многоточие.
+  static const double menuValueMaxWidth = 160;
 
   static const double avatarLg = 72;
 
