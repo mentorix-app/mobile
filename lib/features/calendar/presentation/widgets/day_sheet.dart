@@ -95,6 +95,7 @@ class DaySheetBody extends StatelessWidget {
                               stickerStatus: state.stickerStatus,
                               sticker: state.sticker,
                               onRetry: context.read<DaySheetCubit>().refresh,
+                              closeSheetAfterSticker: true,
                               onOpenDay: (completion) {
                                 Navigator.of(context).pop();
                                 CalendarNavigation.openDay(context, completion);

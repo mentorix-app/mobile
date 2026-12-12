@@ -460,8 +460,8 @@ Store» (на Android — «Открыть Google Play»). Закрыть нел
 - **Флаги:** `timers_enabled` скрывает кнопку «Таймер» в дне, `stickers_enabled` — стикеры на
   «Сегодня», в календаре и в листе дня. `arena_enabled` и `health_enabled` учитываются, но
   Арена и Health скрыты, пока у них нет бэкенда.
-- **Ссылка на магазин:** Android — `com.mentorix.mobile`; для iOS нужен адрес App Store
-  (`APP_STORE_URL` в `config/*.json`); пока не задан, кнопка на iOS ничего не открывает.
+- **Ссылка на магазин:** Android — `com.mentorix.mobile`; iOS — адрес App Store из
+  `APP_STORE_URL` в `config/*.json` (задан в `stage.json`); если не задан, кнопка на iOS ничего не открывает.
 - **Платформы:** iOS и Android.
 - **Эндпоинты:** `GET /app/config` (без токена).
 

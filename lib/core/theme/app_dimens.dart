@@ -107,6 +107,9 @@ abstract final class AppDimens {
   /// Подложка иконки в строке меню.
   static const double menuIconBox = 30;
 
+  /// Строка сгруппированного списка (`AppMenuItem` с подписью и второй строкой).
+  static const double menuRowHeight = 56;
+
   /// Превью темы в настройках.
   static const double themePreviewHeight = 72;
   static const double themePreviewWidth = 112;

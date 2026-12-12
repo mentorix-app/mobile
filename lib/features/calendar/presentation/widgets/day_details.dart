@@ -30,6 +30,7 @@ class DayDetails extends StatelessWidget {
     this.failure,
     this.onRetry,
     this.onOpenDay,
+    this.closeSheetAfterSticker = false,
   });
 
   final DateTime date;
@@ -44,6 +45,10 @@ class DayDetails extends StatelessWidget {
   /// передаёт свой: сначала закрыться.
   final ValueChanged<DayCompletion>? onOpenDay;
 
+  /// Лист дня: после сохранения или удаления стикера закрывается и он, чтобы
+  /// не оставалась вторая шторка с тем же стикером.
+  final bool closeSheetAfterSticker;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -57,8 +62,16 @@ class DayDetails extends StatelessWidget {
           DayStickerBlock(
             status: stickerStatus,
             sticker: sticker,
-            onEdit: () =>
-                showStickerEditor(context, date: date, existing: sticker),
+            onEdit: () async {
+              final changed = await showStickerEditor(
+                context,
+                date: date,
+                existing: sticker,
+              );
+              if (changed && closeSheetAfterSticker && context.mounted) {
+                Navigator.of(context).pop();
+              }
+            },
           ),
           const SizedBox(height: AppSpacing.xl),
         ],

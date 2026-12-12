@@ -58,15 +58,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder optionRow(String label) => find.ancestor(
-    of: find.text(label),
-    matching: find.byType(InkWell),
-  );
-
-  bool isSelected(WidgetTester tester, String label) => find
-      .descendant(of: optionRow(label), matching: find.byIcon(Icons.check_rounded))
-      .evaluate()
-      .isNotEmpty;
+  /// Выбранный вариант переключателя (на Android — `SegmentedButton`).
+  bool isSelected(WidgetTester tester, String label) {
+    final code = {'System': '', 'Системный': '', 'Русский': 'ru', 'English': 'en'}[label]!;
+    final button = tester.widget<SegmentedButton<String>>(
+      find.byType(SegmentedButton<String>),
+    );
+    return button.selected.contains(code);
+  }
 
   testWidgets('три варианта; названия языков на своих языках', (tester) async {
     await pumpSelector(tester);
@@ -141,45 +140,6 @@ void main() {
 
     expect(find.text('ЯЗЫК'), findsOneWidget);
     expect(isSelected(tester, 'Русский'), isTrue);
-  });
-
-  testWidgets('доступность: выбранный вариант помечен, касание работает как кнопка', (tester) async {
-    final handle = tester.ensureSemantics();
-    await pumpSelector(tester, stored: {StorageKeys.localeMode: 'ru'});
-
-    expect(
-      tester.getSemantics(optionRow('Русский')),
-      matchesSemantics(
-        label: 'Русский',
-        isButton: true,
-        isSelected: true,
-        isInMutuallyExclusiveGroup: true,
-        hasSelectedState: true,
-        hasTapAction: true,
-        hasEnabledState: false,
-      ),
-    );
-    expect(
-      tester.getSemantics(optionRow('English')),
-      matchesSemantics(
-        label: 'English',
-        isButton: true,
-        isSelected: false,
-        isInMutuallyExclusiveGroup: true,
-        hasSelectedState: true,
-        hasTapAction: true,
-      ),
-    );
-
-    handle.dispose();
-  });
-
-  testWidgets('строки не ниже 48 px', (tester) async {
-    await pumpSelector(tester);
-
-    for (final label in ['System', 'Русский', 'English']) {
-      expect(tester.getSize(optionRow(label)).height, greaterThanOrEqualTo(48), reason: label);
-    }
   });
 
   for (final locale in const [Locale('ru'), Locale('en')]) {

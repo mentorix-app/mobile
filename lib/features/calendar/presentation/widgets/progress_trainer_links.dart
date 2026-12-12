@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/skeleton_box.dart';
 import 'package:mentorix_app/core/widgets/app_menu_group.dart';
 import 'package:mentorix_app/core/widgets/app_menu_item.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
@@ -45,6 +48,22 @@ class ProgressTrainerLinks extends StatelessWidget {
               ),
             ),
           ),
+        // Пока тренеры грузятся — место под одну строку, иначе календарь
+        // «прыгает» вниз, когда список появляется над ним.
+        TrainersLoading() => const SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            AppSpacing.lg,
+          ),
+          sliver: SliverToBoxAdapter(
+            child: SkeletonBox(
+              height: AppDimens.menuRowHeight,
+              radius: AppRadii.xl,
+            ),
+          ),
+        ),
         _ => const SliverToBoxAdapter(child: SizedBox.shrink()),
       },
     );

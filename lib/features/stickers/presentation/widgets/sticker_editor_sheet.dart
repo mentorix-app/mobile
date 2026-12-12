@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -22,19 +23,23 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Редактор стикера S-22 (MOB-6.5): эмодзи, цвет и текст прямо на стикере.
 /// Лист на Liquid Glass поверх оболочки (корневой навигатор). Кубит создаётся
-/// здесь, как у маршрута: лист — отдельный экран.
-Future<void> showStickerEditor(
+/// здесь, как у маршрута: лист — отдельный экран. `true` — стикер сохранён или
+/// удалён (лист, из которого открыли редактор, может закрыться сразу).
+Future<bool> showStickerEditor(
   BuildContext context, {
   required DateTime date,
   DaySticker? existing,
-}) => GlassSheet.show<void>(
-  context: context,
-  useRootNavigator: true,
-  builder: (context) => BlocProvider(
-    create: (_) => GetIt.I<StickerEditorCubit>(param1: date, param2: existing),
-    child: StickerEditorSheet(initialText: existing?.text ?? ''),
-  ),
-);
+}) async =>
+    await GlassSheet.show<bool>(
+      context: context,
+      useRootNavigator: true,
+      builder: (context) => BlocProvider(
+        create: (_) =>
+            GetIt.I<StickerEditorCubit>(param1: date, param2: existing),
+        child: StickerEditorSheet(initialText: existing?.text ?? ''),
+      ),
+    ) ??
+    false;
 
 class StickerEditorSheet extends StatefulWidget {
   const StickerEditorSheet({super.key, required this.initialText});
@@ -89,7 +94,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
 
   void _close() {
     HapticFeedback.lightImpact();
-    Navigator.of(context).maybePop();
+    Navigator.of(context).maybePop(true);
   }
 
   @override
@@ -128,9 +133,17 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                   MaxCodePointsFormatter(StickerRules.maxLength),
                 ],
                 textCapitalization: TextCapitalization.sentences,
-                cursorColor: Theme.of(context).colorScheme.primary,
+                // Текст на цветной бумаге стикера — всегда тёмные чернила, не цвет темы:
+                // белый на жёлтом не читается.
+                style: textTheme.bodyLarge?.copyWith(color: tokens.brand.stickerInk),
+                cursorColor: tokens.brand.stickerInk,
                 decoration: InputDecoration(
                   hintText: l10n.stickerEditorHint,
+                  hintStyle: textTheme.bodyLarge?.copyWith(
+                    color: tokens.brand.stickerInk.withValues(
+                      alpha: AppOpacity.secondary,
+                    ),
+                  ),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
