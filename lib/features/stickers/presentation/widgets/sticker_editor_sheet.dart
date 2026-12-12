@@ -101,7 +101,10 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
 
     return BlocConsumer<StickerEditorCubit, StickerEditorState>(
       listener: _onState,
-      builder: (context, state) => Padding(
+      // Лист на стекле без `Material`: `TextField` без него падает.
+      builder: (context, state) => Material(
+        type: MaterialType.transparency,
+        child: Padding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.sm,
@@ -200,6 +203,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
               ],
             ),
           ],
+        ),
         ),
       ),
     );
