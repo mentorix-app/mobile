@@ -61,6 +61,9 @@ import 'package:mentorix_app/features/mode/presentation/cubit/dashboard_link_cub
 import 'package:mentorix_app/features/mode/presentation/screens/admin_web_only_screen.dart';
 import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
+import 'package:mentorix_app/features/profile/data/avatar_photo_picker_impl.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
@@ -191,6 +194,7 @@ void main() {
       ..registerFactory<DashboardLinkCubit>(
         () => DashboardLinkCubit(launcher, url: dashboardUrl),
       )
+      ..registerFactory<AvatarCubit>(() => AvatarCubit(AvatarPhotoPickerImpl(), session))
       ..registerFactory<AccountDeletionCubit>(
         () => AccountDeletionCubit(repository, session, flow),
       );
@@ -490,6 +494,17 @@ void main() {
       expect(find.byType(LoginScreen), findsOneWidget);
       expect(app.repository.logoutCalls, 1);
     });
+  });
+
+  testWidgets('F4: аватар без фото открывает галерею и камеру без удаления', (tester) async {
+    final app = await pumpApp(tester);
+    GoRouter.of(app.context).go(RouteNames.profile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(ProfileAvatar));
+    await tester.pumpAndSettle();
+    expect(find.text(app.l10n.profileAvatarGallery), findsOneWidget);
+    expect(find.text(app.l10n.profileAvatarCamera), findsOneWidget);
+    expect(find.text(app.l10n.profileAvatarRemove), findsNothing);
   });
 
   group('Telegram в профиле', () {

@@ -62,7 +62,7 @@ class TrainerOverviewCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  AppUserAvatar(name: name, avatarUrl: summary?.avatarUrl),
+                  AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl ?? summary?.avatarUrl),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(

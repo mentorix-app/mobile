@@ -11,6 +11,7 @@ class UserProfile extends Equatable {
     required this.email,
     required this.name,
     required this.telegramLinked,
+    this.avatarUrl = '',
     this.createdAt,
     this.roles = const [],
   });
@@ -19,6 +20,7 @@ class UserProfile extends Equatable {
   final String email;
   final String name;
   final bool telegramLinked;
+  final String avatarUrl;
   final DateTime? createdAt;
   final List<String> roles;
 
@@ -55,12 +57,23 @@ class UserProfile extends Equatable {
   /// Что показать в интерфейсе, когда имя пустое.
   String get displayName => name.isNotEmpty ? name : email;
 
+  UserProfile withAvatar(String url) => UserProfile(
+    userId: userId,
+    email: email,
+    name: name,
+    telegramLinked: telegramLinked,
+    avatarUrl: url,
+    createdAt: createdAt,
+    roles: roles,
+  );
+
   @override
   List<Object?> get props => [
     userId,
     email,
     name,
     telegramLinked,
+    avatarUrl,
     createdAt,
     roles,
   ];

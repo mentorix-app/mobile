@@ -13,6 +13,7 @@ import 'package:mentorix_app/features/calendar/presentation/screens/progress_cal
 import 'package:mentorix_app/features/today/presentation/today_route_builders.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
 import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
 import 'package:mentorix_app/features/trainers/presentation/screens/trainers_screen.dart';
@@ -87,8 +88,11 @@ List<RouteBase> shellTabRoutes(
   ShellTab.profile => [
     GoRoute(
       path: RouteNames.profile,
-      builder: (context, state) => BlocProvider(
-        create: (_) => GetIt.I<AccountDeletionCubit>(),
+      builder: (context, state) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => GetIt.I<AccountDeletionCubit>()),
+          BlocProvider(create: (_) => GetIt.I<AvatarCubit>()),
+        ],
         child: ProfileScreen(showHealth: flags.health),
       ),
       routes: [

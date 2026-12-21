@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:mentorix_app/features/auth/domain/entities/invite_acceptance.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
@@ -101,6 +102,21 @@ class FakeAuthRepository implements AuthRepository {
     final failure = profileFailure;
     if (failure != null) throw failure;
     return profile;
+  }
+
+  AuthFailure? avatarFailure;
+  String uploadedAvatarUrl = 'https://example.com/avatar?v=2';
+
+  @override
+  Future<UserProfile> uploadAvatar(Uint8List bytes) async {
+    if (avatarFailure case final failure?) throw failure;
+    return profile = profile.withAvatar(uploadedAvatarUrl);
+  }
+
+  @override
+  Future<UserProfile> deleteAvatar() async {
+    if (avatarFailure case final failure?) throw failure;
+    return profile = profile.withAvatar('');
   }
 
   @override

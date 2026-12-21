@@ -1,3 +1,4 @@
+import 'package:mentorix_app/core/config/avatar_url.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 
 class UserProfileModel extends UserProfile {
@@ -6,6 +7,7 @@ class UserProfileModel extends UserProfile {
     required super.email,
     required super.name,
     required super.telegramLinked,
+    super.avatarUrl,
     super.createdAt,
     super.roles,
   });
@@ -28,6 +30,7 @@ class UserProfileModel extends UserProfile {
       email: email is String ? email : '',
       name: name is String ? name : '',
       telegramLinked: json['telegram_linked'] == true,
+      avatarUrl: AvatarUrl.absolute(json['avatar_url']) ?? '',
       createdAt: createdAt is String ? DateTime.tryParse(createdAt) : null,
       roles: roles is List ? roles.whereType<String>().toList() : const [],
     );

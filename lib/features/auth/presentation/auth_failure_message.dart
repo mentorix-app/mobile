@@ -23,6 +23,10 @@ extension AuthFailureMessage on AuthFailure {
     SessionExpiredFailure() => l10n.errorSessionExpired,
     InvalidRequestFailure() => l10n.errorInvalidRequest,
     UnknownFailure() => l10n.errorUnknown,
+    AvatarTooLargeFailure() => l10n.errorAvatarTooLarge,
+    AvatarUnsupportedFailure() => l10n.errorAvatarUnsupported,
+    AvatarInvalidFailure() => l10n.errorAvatarInvalid,
+    AvatarSelectionFailure() => l10n.errorAvatarSelection,
     SocialTokenRejectedFailure() => l10n.errorSocialRejected,
     SocialSignInNotConfiguredFailure(:final provider) =>
       debug

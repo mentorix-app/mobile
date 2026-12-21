@@ -98,6 +98,13 @@ abstract final class AuthErrorMapper {
     _ => const UnknownFailure(),
   };
 
+  static AuthFailure? avatar(int status, String? code) => switch (code) {
+    ApiErrorCodes.payloadTooLarge => const AvatarTooLargeFailure(),
+    ApiErrorCodes.unsupportedMediaType => const AvatarUnsupportedFailure(),
+    ApiErrorCodes.badRequest => const AvatarInvalidFailure(),
+    _ => null,
+  };
+
   /// `/auth/google`, `/auth/apple`: 401 без известного `code` — токен
   /// провайдера не принят (сессии на входе ещё нет, истекать нечему).
   static AuthFailure? socialSignIn(int status, String? code) =>

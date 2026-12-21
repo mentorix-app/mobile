@@ -11,6 +11,7 @@ import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_c
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_state.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/account_deletion_notice.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/delete_account_dialog.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_actions.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_details.dart';
@@ -51,10 +52,11 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final avatarBusy = !account && context.watch<AvatarCubit?>()?.state is AvatarBusy;
 
     return BlocBuilder<AccountDeletionCubit, AccountDeletionState>(
       builder: (context, deletion) {
-        final busy = deletion is AccountDeletionInProgress;
+        final busy = deletion is AccountDeletionInProgress || avatarBusy;
 
         return PopScope(
           canPop: !busy,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 /// Скрывает секреты в том, что попадает в логи: значение заменяется на `***`.
 ///
@@ -27,6 +28,7 @@ abstract final class SecretMasker {
     'token',
     'nonce',
     'result_text',
+    'avatar_url',
   };
 
   /// Список ответов тренера в статистике; `text` внутри его элементов скрывается.
@@ -52,6 +54,7 @@ abstract final class SecretMasker {
   /// возвращаются как есть.
   static Object? maskBody(Object? data, {bool maskCode = false}) {
     return switch (data) {
+      Uint8List() => mask,
       Map() => {
         for (final entry in data.entries)
           entry.key: _isSecretKey(entry.key, maskCode)

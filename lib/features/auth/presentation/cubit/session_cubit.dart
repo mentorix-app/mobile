@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
@@ -72,6 +73,24 @@ class SessionCubit extends Cubit<SessionState> {
     final profile = await _repository.updateName(name);
     if (isClosed) return;
     emit(SessionAuthenticated(profile, trainers: current.trainers));
+  }
+
+  Future<void> updateAvatar(Uint8List? bytes) async {
+    final current = state;
+    if (current is! SessionAuthenticated) return;
+    final profile = bytes == null
+        ? await _repository.deleteAvatar()
+        : await _repository.uploadAvatar(bytes);
+    if (isClosed) return;
+    final latest = state;
+    if (latest is SessionAuthenticated &&
+        latest.profile.userId == current.profile.userId &&
+        profile.userId == current.profile.userId) {
+      emit(SessionAuthenticated(
+        latest.profile.withAvatar(profile.avatarUrl),
+        trainers: latest.trainers,
+      ));
+    }
   }
 
   Future<void> logout() async {

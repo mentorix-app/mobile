@@ -1,3 +1,4 @@
+import 'package:mentorix_app/core/config/avatar_url.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 
 class LinkedTrainerModel extends LinkedTrainer {
@@ -5,6 +6,7 @@ class LinkedTrainerModel extends LinkedTrainer {
     required super.trainerId,
     required super.trainerDisplayName,
     super.linkedAt,
+    super.avatarUrl,
   });
 
   /// `trainer_display_name` может быть пустой строкой или отсутствовать.
@@ -20,6 +22,9 @@ class LinkedTrainerModel extends LinkedTrainer {
     return LinkedTrainerModel(
       trainerId: trainerId,
       trainerDisplayName: displayName is String ? displayName : '',
+      avatarUrl: json.containsKey('avatar_url')
+          ? AvatarUrl.absolute(json['avatar_url']) ?? ''
+          : null,
       linkedAt: linkedAt is String ? DateTime.tryParse(linkedAt)?.toUtc() : null,
     );
   }

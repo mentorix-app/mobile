@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/core/network/auth_tokens.dart';
@@ -19,6 +21,8 @@ class _FakeRemote implements AuthRemoteDataSource {
   int getMeCalls = 0;
   AuthFailure? getMeFailure;
   String meUserId = 'user-1';
+  String meAvatarUrl = '';
+  String? deleteFallbackUrl;
   AuthFailure? appleFailure;
   String? lastAppleName;
   bool appleCalled = false;
@@ -31,6 +35,15 @@ class _FakeRemote implements AuthRemoteDataSource {
   );
 
   @override
+  Future<String> uploadAvatar(Uint8List bytes) async =>
+      meAvatarUrl = 'https://example.com/avatar?v=2';
+
+  @override
+  Future<void> deleteAvatar() async {
+    meAvatarUrl = deleteFallbackUrl ?? '';
+  }
+
+  @override
   Future<UserProfileModel> getMe() async {
     getMeCalls++;
     final failure = getMeFailure;
@@ -40,6 +53,7 @@ class _FakeRemote implements AuthRemoteDataSource {
       email: 'a@b.c',
       name: 'N',
       telegramLinked: false,
+      avatarUrl: meAvatarUrl,
     );
   }
 
@@ -150,6 +164,20 @@ void main() {
     sessionExpired = SessionExpiredNotifier();
     sessionExpiredEvents = 0;
     sessionExpired.stream.listen((_) => sessionExpiredEvents++);
+  });
+
+  test('фото: PUT обновляет кеш из ответа, DELETE возвращает Telegram fallback', () async {
+    final repository = createRepository();
+    await repository.getProfile();
+    final uploaded = await repository.uploadAvatar(Uint8List(1));
+    expect(uploaded.avatarUrl, 'https://example.com/avatar?v=2');
+    expect((await repository.getProfile()).avatarUrl, uploaded.avatarUrl);
+    expect(remote.getMeCalls, 1);
+    remote.deleteFallbackUrl = 'https://example.com/telegram-avatar';
+    final removed = await repository.deleteAvatar();
+    expect(removed.avatarUrl, remote.deleteFallbackUrl);
+    expect((await repository.getProfile()).avatarUrl, remote.deleteFallbackUrl);
+    expect(remote.getMeCalls, 2);
   });
 
   group('привязка Telegram', () {

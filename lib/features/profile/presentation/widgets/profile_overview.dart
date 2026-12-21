@@ -38,6 +38,8 @@ class ProfileOverview extends StatelessWidget {
             ProfileHeader(
               name: profile?.name ?? '',
               email: profile?.email ?? '',
+              avatarUrl: profile?.avatarUrl ?? '',
+              avatarEnabled: !busy && profile != null,
               onEditName: push(RouteNames.profileName),
             ),
             const SizedBox(height: AppSpacing.lg),

@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
+import 'package:mentorix_app/features/auth/data/models/avatar_response_model.dart';
 import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
 import 'package:mentorix_app/core/network/auth_interceptor.dart';
@@ -77,6 +80,22 @@ class AuthRemoteDataSource {
   /// Описания тела ответа у PATCH в контракте нет — ответ не разбирается.
   Future<void> updateName(String name) => _guard(() async {
     await _dio.patch<Object?>(ApiEndpoints.authMe, data: {'name': name});
+  });
+
+  Future<String> uploadAvatar(Uint8List bytes) => _guard(
+    endpoint: AuthErrorMapper.avatar,
+    () async {
+      final response = await _dio.put<Object?>(
+        ApiEndpoints.clientAvatar,
+        data: bytes,
+        options: Options(contentType: 'image/jpeg'),
+      );
+      return AvatarResponseModel.fromJson(_object(response));
+    },
+  );
+
+  Future<void> deleteAvatar() => _guard(() async {
+    await _dio.delete<Object?>(ApiEndpoints.clientAvatar);
   });
 
   /// `DELETE /auth/me`: 204 без тела. Без [apple] — тело не отправляется; для

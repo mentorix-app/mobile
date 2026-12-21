@@ -38,6 +38,8 @@ abstract final class ApiEndpoints {
 
   /// `GET` (Bearer) — тренеры клиента: `{"items": [...]}`, пустой массив —
   /// тренера нет. Вызывается после `GET /auth/me`.
+  static const clientAvatar = '/client/avatar';
+
   static const clientTrainers = '/client/trainers';
 
   /// `GET` (Bearer) — программа клиента у тренера: назначение, недели, дни,

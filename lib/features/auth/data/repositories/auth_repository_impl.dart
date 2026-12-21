@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:mentorix_app/core/logging/debug_log.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/storage/token_storage.dart';
@@ -158,6 +160,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: profile.email,
         name: limited,
         telegramLinked: profile.telegramLinked,
+        avatarUrl: profile.avatarUrl,
         createdAt: profile.createdAt,
         roles: profile.roles,
       );
@@ -169,6 +172,32 @@ class AuthRepositoryImpl implements AuthRepository {
     await _endSessionIfAccountGone(() => _remote.updateName(name));
     // Тело ответа PATCH в контракте не описано — берём актуальный профиль.
     return getProfile(forceRefresh: true);
+  }
+
+  @override
+  Future<UserProfile> uploadAvatar(Uint8List bytes) async {
+    final profile = await getProfile();
+    final url = await _endSessionIfAccountGone(() => _remote.uploadAvatar(bytes));
+    final updated = profile.withAvatar(url);
+    if (_cachedProfile?.userId == profile.userId) _cachedProfile = updated;
+    return updated;
+  }
+
+  @override
+  Future<UserProfile> deleteAvatar() async {
+    final profile = await getProfile();
+    await _endSessionIfAccountGone(_remote.deleteAvatar);
+    // Telegram photo may become visible again; only /auth/me knows its URL.
+    if (_cachedProfile?.userId != profile.userId) return profile.withAvatar('');
+    _cachedProfile = null;
+    try {
+      return await getProfile(forceRefresh: true);
+    } on AuthFailure catch (failure) {
+      if (failure is SessionExpiredFailure || failure is AccountNotFoundFailure) rethrow;
+      // DELETE has succeeded. Do not retain the deleted image if the follow-up
+      // request fails; the next profile fetch will restore any Telegram fallback.
+      return profile.withAvatar('');
+    }
   }
 
   @override

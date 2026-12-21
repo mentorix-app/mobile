@@ -1226,11 +1226,65 @@ abstract class AppLocalizations {
   /// **'Add a trainer by code'**
   String get trainersAddByCode;
 
-  /// No description provided for @profileArenaVisibility.
+  /// No description provided for @profileAvatarVisibility.
   ///
   /// In en, this message translates to:
-  /// **'Athletes in your programs see your name and photo in the Arena'**
-  String get profileArenaVisibility;
+  /// **'Your trainers can see your name and photo'**
+  String get profileAvatarVisibility;
+
+  /// No description provided for @profileAvatarEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile photo'**
+  String get profileAvatarEdit;
+
+  /// No description provided for @profileAvatarGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get profileAvatarGallery;
+
+  /// No description provided for @profileAvatarCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get profileAvatarCamera;
+
+  /// No description provided for @profileAvatarRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profileAvatarRemove;
+
+  /// No description provided for @profileAvatarCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop photo'**
+  String get profileAvatarCrop;
+
+  /// No description provided for @errorAvatarTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too large. Choose a smaller image.'**
+  String get errorAvatarTooLarge;
+
+  /// No description provided for @errorAvatarUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported photo format. Choose a JPEG or PNG image.'**
+  String get errorAvatarUnsupported;
+
+  /// No description provided for @errorAvatarInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process the photo. Choose another image.'**
+  String get errorAvatarInvalid;
+
+  /// No description provided for @errorAvatarSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the camera or gallery. Check app permissions.'**
+  String get errorAvatarSelection;
 
   /// No description provided for @profileHealthSharing.
   ///

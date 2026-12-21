@@ -2,26 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_user_avatar.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Верх профиля клиента (S-25): аватар с обводкой `arena-gradient`, имя
-/// (нажимается — изменение имени), почта и подпись о видимости в Арене
-/// (MOB-4.2). Фото пока только инициалы: `avatar_url` в `/auth/me` — BE-4.4.
+/// (нажимается — изменение имени), почта и подпись о видимости для тренеров.
+/// Фото берётся из `avatar_url` в `/auth/me`.
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     super.key,
     required this.name,
     required this.email,
+    this.avatarUrl = '',
+    this.avatarEnabled = true,
     this.onEditName,
-    this.showArenaHint = true,
+    this.showVisibilityHint = true,
   });
 
   /// Имя как есть; пустое — «Не указано».
   final String name;
   final String email;
+  final String avatarUrl;
+  final bool avatarEnabled;
   final VoidCallback? onEditName;
-  final bool showArenaHint;
+  final bool showVisibilityHint;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +37,7 @@ class ProfileHeader extends StatelessWidget {
 
     return Column(
       children: [
-        AppUserAvatar(name: name, size: AppDimens.avatarLg, ring: true),
+        ProfileAvatar(name: name, avatarUrl: avatarUrl, enabled: avatarEnabled),
         const SizedBox(height: AppSpacing.md),
         Semantics(
           button: onEditName != null,
@@ -69,7 +73,7 @@ class ProfileHeader extends StatelessWidget {
           ),
         ),
         if (email.isNotEmpty) Text(email, style: muted),
-        if (showArenaHint) ...[
+        if (showVisibilityHint) ...[
           const SizedBox(height: AppSpacing.sm),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -78,7 +82,7 @@ class ProfileHeader extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
-                  l10n.profileArenaVisibility,
+                  l10n.profileAvatarVisibility,
                   textAlign: TextAlign.center,
                   style: muted,
                 ),

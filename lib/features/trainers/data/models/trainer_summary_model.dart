@@ -1,4 +1,4 @@
-import 'package:mentorix_app/core/config/api_config.dart';
+import 'package:mentorix_app/core/config/avatar_url.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
 import 'package:mentorix_app/features/workout/data/models/json_reading.dart';
@@ -42,14 +42,8 @@ abstract final class TrainerSummaryModel {
   /// `avatar_url` приходит относительной подписанной ссылкой (`/…?exp=…&sig=…`,
   /// 24 часа, без токена): склеивается с `API_BASE_URL`. `""` (после обрезки —
   /// `null`) — фото нет, рисуются инициалы. Абсолютная ссылка остаётся как есть.
-  static String? absoluteAvatarUrl(String? value, {String? baseUrl}) {
-    if (value == null) return null;
-    if (value.startsWith('http://') || value.startsWith('https://')) {
-      return value;
-    }
-    final base = (baseUrl ?? ApiConfig.baseUrl).replaceAll(RegExp(r'/+$'), '');
-    return value.startsWith('/') ? '$base$value' : '$base/$value';
-  }
+  static String? absoluteAvatarUrl(String? value, {String? baseUrl}) =>
+      AvatarUrl.absolute(value, baseUrl: baseUrl);
 
   static ProgramSummary programFromJson(Map<String, dynamic> json) {
     final next = JsonReading.object(json, 'next_day');

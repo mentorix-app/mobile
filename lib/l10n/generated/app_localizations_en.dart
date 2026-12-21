@@ -682,8 +682,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainersAddByCode => 'Add a trainer by code';
 
   @override
-  String get profileArenaVisibility =>
-      'Athletes in your programs see your name and photo in the Arena';
+  String get profileAvatarVisibility =>
+      'Your trainers can see your name and photo';
+
+  @override
+  String get profileAvatarEdit => 'Edit profile photo';
+
+  @override
+  String get profileAvatarGallery => 'Choose from gallery';
+
+  @override
+  String get profileAvatarCamera => 'Take a photo';
+
+  @override
+  String get profileAvatarRemove => 'Remove photo';
+
+  @override
+  String get profileAvatarCrop => 'Crop photo';
+
+  @override
+  String get errorAvatarTooLarge =>
+      'The photo is too large. Choose a smaller image.';
+
+  @override
+  String get errorAvatarUnsupported =>
+      'Unsupported photo format. Choose a JPEG or PNG image.';
+
+  @override
+  String get errorAvatarInvalid =>
+      'Could not process the photo. Choose another image.';
+
+  @override
+  String get errorAvatarSelection =>
+      'Could not open the camera or gallery. Check app permissions.';
 
   @override
   String get profileHealthSharing => 'Trainer access to Health';

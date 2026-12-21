@@ -22,6 +22,9 @@ import 'package:mentorix_app/features/auth/data/social/google_auth_provider.dart
 import 'package:mentorix_app/features/auth/data/storage/pending_apple_name_storage.dart';
 import 'package:mentorix_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
+import 'package:mentorix_app/features/profile/data/avatar_photo_picker_impl.dart';
+import 'package:mentorix_app/features/profile/domain/repositories/avatar_photo_picker.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/name_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
@@ -140,6 +143,10 @@ Future<void> configureDependencies() async {
   );
   getIt.registerFactory<DashboardLinkCubit>(
     () => DashboardLinkCubit(getIt<ExternalLinkLauncher>()),
+  );
+  getIt.registerLazySingleton<AvatarPhotoPicker>(AvatarPhotoPickerImpl.new);
+  getIt.registerFactory<AvatarCubit>(
+    () => AvatarCubit(getIt<AvatarPhotoPicker>(), getIt<SessionCubit>()),
   );
   getIt.registerFactory<AccountDeletionCubit>(
     () => AccountDeletionCubit(

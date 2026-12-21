@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:mentorix_app/features/auth/domain/entities/invite_acceptance.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
@@ -20,6 +22,9 @@ abstract class AuthRepository {
   Future<UserProfile> getProfile({bool forceRefresh = false});
 
   Future<UserProfile> updateName(String name);
+
+  Future<UserProfile> uploadAvatar(Uint8List bytes);
+  Future<UserProfile> deleteAvatar();
 
   /// `GET /client/trainers` — вызывается после [getProfile]. Пустой список —
   /// тренера нет, нужно показать экран приглашения.

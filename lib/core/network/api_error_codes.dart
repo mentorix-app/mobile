@@ -37,6 +37,8 @@ abstract final class ApiErrorCodes {
   static const workoutAlreadyCompleted = 'workout_already_completed';
   static const programChanged = 'program_changed';
   static const payloadTooLarge = 'payload_too_large';
+  static const unsupportedMediaType = 'unsupported_media_type';
+  static const badRequest = 'bad_request';
 
   // --- Арена (F1); `program_changed` общий с отметкой дня -----------------------
   static const leaderboardNotFound = 'leaderboard_not_found';

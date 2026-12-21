@@ -64,7 +64,8 @@ class AppUserAvatar extends StatelessWidget {
             : Image.network(
                 url,
                 fit: BoxFit.cover,
-                gaplessPlayback: true,
+                key: ValueKey(url),
+                gaplessPlayback: false,
                 frameBuilder: (context, child, frame, _) =>
                     frame == null ? fallback : child,
                 errorBuilder: (context, _, _) => fallback,

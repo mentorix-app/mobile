@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/theme/app_radii.dart';
+import 'package:mentorix_app/core/widgets/app_user_avatar.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
@@ -34,19 +34,7 @@ class TrainerCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: tokens.muted,
-                    borderRadius: BorderRadius.circular(AppRadii.lg),
-                  ),
-                  child: SizedBox.square(
-                    dimension: 40,
-                    child: Icon(
-                      Icons.person_outline,
-                      color: tokens.mutedForeground,
-                    ),
-                  ),
-                ),
+                AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(

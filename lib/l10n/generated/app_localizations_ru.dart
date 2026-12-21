@@ -681,8 +681,38 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trainersAddByCode => 'Добавить тренера по коду';
 
   @override
-  String get profileArenaVisibility =>
-      'Имя и фото видят атлеты твоих программ в Арене';
+  String get profileAvatarVisibility => 'Имя и фото видят твои тренеры';
+
+  @override
+  String get profileAvatarEdit => 'Изменить фото профиля';
+
+  @override
+  String get profileAvatarGallery => 'Выбрать из галереи';
+
+  @override
+  String get profileAvatarCamera => 'Сделать фото';
+
+  @override
+  String get profileAvatarRemove => 'Удалить фото';
+
+  @override
+  String get profileAvatarCrop => 'Обрезать фото';
+
+  @override
+  String get errorAvatarTooLarge =>
+      'Фото слишком большое. Выберите изображение меньшего размера.';
+
+  @override
+  String get errorAvatarUnsupported =>
+      'Формат фото не поддерживается. Выберите JPEG или PNG.';
+
+  @override
+  String get errorAvatarInvalid =>
+      'Не удалось обработать фото. Выберите другое изображение.';
+
+  @override
+  String get errorAvatarSelection =>
+      'Не удалось открыть камеру или галерею. Проверьте разрешения приложения.';
 
   @override
   String get profileHealthSharing => 'Доступ тренеров к Health';

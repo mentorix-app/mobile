@@ -41,6 +41,22 @@ final class UnknownFailure extends AuthFailure {
   const UnknownFailure({super.details});
 }
 
+final class AvatarTooLargeFailure extends AuthFailure {
+  const AvatarTooLargeFailure({super.details});
+}
+
+final class AvatarUnsupportedFailure extends AuthFailure {
+  const AvatarUnsupportedFailure({super.details});
+}
+
+final class AvatarInvalidFailure extends AuthFailure {
+  const AvatarInvalidFailure({super.details});
+}
+
+final class AvatarSelectionFailure extends AuthFailure {
+  const AvatarSelectionFailure({super.details});
+}
+
 // --- вход через Google и Apple ---------------------------------------------
 
 /// `invalid_id_token`: сервер не принял `id_token` Google или Apple.
@@ -183,6 +199,10 @@ extension TelegramCodeSpending on AuthFailure {
     ServerUnavailableFailure() ||
     InvalidRequestFailure() ||
     UnknownFailure() => true,
+    AvatarTooLargeFailure() ||
+    AvatarUnsupportedFailure() ||
+    AvatarInvalidFailure() ||
+    AvatarSelectionFailure() ||
     NetworkFailure() ||
     TooManyRequestsFailure() ||
     SessionExpiredFailure() ||
@@ -218,6 +238,10 @@ extension AuthFailureDetails on AuthFailure {
       SessionExpiredFailure() => SessionExpiredFailure(details: details),
       InvalidRequestFailure() => InvalidRequestFailure(details: details),
       UnknownFailure() => UnknownFailure(details: details),
+      AvatarTooLargeFailure() => AvatarTooLargeFailure(details: details),
+      AvatarUnsupportedFailure() => AvatarUnsupportedFailure(details: details),
+      AvatarInvalidFailure() => AvatarInvalidFailure(details: details),
+      AvatarSelectionFailure() => AvatarSelectionFailure(details: details),
       SocialTokenRejectedFailure() => SocialTokenRejectedFailure(
         details: details,
       ),

@@ -32,6 +32,10 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <!-- Возврат из веб-потока Sign in with Apple: бэкенд (`/auth/apple/callback`)
              переадресует на intent://callback?…#Intent;scheme=signinwithapple;…
              Схема и путь — из документации пакета sign_in_with_apple. -->
