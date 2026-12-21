@@ -13,7 +13,11 @@ import 'package:mentorix_app/features/calendar/presentation/screens/progress_cal
 import 'package:mentorix_app/features/today/presentation/today_route_builders.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mentorix_app/features/app_config/presentation/cubit/app_config_cubit.dart';
+import 'package:mentorix_app/features/app_config/presentation/cubit/app_config_state.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/health_sharing_cubit.dart';
+import 'package:mentorix_app/features/profile/presentation/screens/health_sharing_screen.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
 import 'package:mentorix_app/features/trainers/presentation/cubit/trainer_summaries_cubit.dart';
 import 'package:mentorix_app/features/trainers/presentation/screens/trainers_screen.dart';
@@ -88,13 +92,16 @@ List<RouteBase> shellTabRoutes(
   ShellTab.profile => [
     GoRoute(
       path: RouteNames.profile,
-      builder: (context, state) => MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => GetIt.I<AccountDeletionCubit>()),
-          BlocProvider(create: (_) => GetIt.I<AvatarCubit>()),
-        ],
-        child: ProfileScreen(showHealth: flags.health),
-      ),
+      builder: (context, state) {
+        context.watch<AppConfigCubit?>();
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => GetIt.I<AccountDeletionCubit>()),
+            BlocProvider(create: (_) => GetIt.I<AvatarCubit>()),
+          ],
+          child: ProfileScreen(showHealth: currentFlags().health),
+        );
+      },
       routes: [
         GoRoute(
           path: 'settings',
@@ -105,17 +112,23 @@ List<RouteBase> shellTabRoutes(
           path: 'notifications',
           builder: (context, state) => TodayRouteBuilders.notifications(context),
         ),
-        // S-26 «Доступ тренеров к Health» (F4) — заглушка.
+        // S-26 «Доступ тренеров к Health» (F4).
         GoRoute(
           path: 'sharing',
-          builder: (context, state) => FeaturePlaceholderScreen(
-            title: AppLocalizations.of(context).profileHealthSharing,
-            icon: Icons.shield_rounded,
+          redirect: (context, state) => currentFlags().health ? null : RouteNames.profile,
+          builder: (context, state) => BlocProvider(
+            create: (_) => GetIt.I<HealthSharingCubit>()..load(),
+            child: BlocListener<AppConfigCubit, AppConfigState>(
+              listenWhen: (_, _) => !currentFlags().health,
+              listener: (context, _) => context.go(RouteNames.profile),
+              child: const HealthSharingScreen(),
+            ),
           ),
         ),
         // S-28 «Health» (F5) — заглушка.
         GoRoute(
           path: 'health',
+          redirect: (context, state) => currentFlags().health ? null : RouteNames.profile,
           builder: (context, state) => FeaturePlaceholderScreen(
             title: AppLocalizations.of(context).profileHealthApple,
             icon: Icons.favorite_rounded,

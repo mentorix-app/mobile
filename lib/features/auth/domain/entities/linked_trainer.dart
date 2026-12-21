@@ -7,6 +7,7 @@ class LinkedTrainer extends Equatable {
     required this.trainerDisplayName,
     this.linkedAt,
     this.avatarUrl,
+    this.sharesHealth = false,
   });
 
   /// UUID строкой.
@@ -17,7 +18,16 @@ class LinkedTrainer extends Equatable {
 
   final DateTime? linkedAt;
   final String? avatarUrl;
+  final bool sharesHealth;
+
+  LinkedTrainer withSharing(bool value) => LinkedTrainer(
+    trainerId: trainerId,
+    trainerDisplayName: trainerDisplayName,
+    linkedAt: linkedAt,
+    avatarUrl: avatarUrl,
+    sharesHealth: value,
+  );
 
   @override
-  List<Object?> get props => [trainerId, trainerDisplayName, linkedAt, avatarUrl];
+  List<Object?> get props => [trainerId, trainerDisplayName, linkedAt, avatarUrl, sharesHealth];
 }

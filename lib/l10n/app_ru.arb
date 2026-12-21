@@ -199,6 +199,8 @@
   "errorAvatarUnsupported": "Формат фото не поддерживается. Выберите JPEG или PNG.",
   "errorAvatarInvalid": "Не удалось обработать фото. Выберите другое изображение.",
   "errorAvatarSelection": "Не удалось открыть камеру или галерею. Проверьте разрешения приложения.",
+  "healthSharingTitle": "Доступ к Health",
+  "errorSharingBlocked": "Тренер ограничил доступ. Изменить доступ к Health нельзя.",
   "profileHealthSharing": "Доступ тренеров к Health",
   "profileNotifications": "Уведомления",
   "profileHealthApple": "Apple Health",

@@ -1286,6 +1286,18 @@ abstract class AppLocalizations {
   /// **'Could not open the camera or gallery. Check app permissions.'**
   String get errorAvatarSelection;
 
+  /// No description provided for @healthSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health access'**
+  String get healthSharingTitle;
+
+  /// No description provided for @errorSharingBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trainer has blocked access. Health sharing cannot be changed.'**
+  String get errorSharingBlocked;
+
   /// No description provided for @profileHealthSharing.
   ///
   /// In en, this message translates to:

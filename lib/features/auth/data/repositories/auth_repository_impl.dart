@@ -205,6 +205,10 @@ class AuthRepositoryImpl implements AuthRepository {
       _endSessionIfAccountGone(_remote.getTrainers);
 
   @override
+  Future<bool> updateTrainerSharing(String trainerId, bool sharesHealth) =>
+      _endSessionIfAccountGone(() => _remote.updateTrainerSharing(trainerId, sharesHealth));
+
+  @override
   Future<void> linkTelegram(String code) async {
     final tokens = await _remote.linkTelegram(code.trim());
 

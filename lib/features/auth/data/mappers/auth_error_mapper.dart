@@ -98,6 +98,12 @@ abstract final class AuthErrorMapper {
     _ => const UnknownFailure(),
   };
 
+  static AuthFailure? trainerSharing(int status, String? code) => switch (code) {
+    ApiErrorCodes.clientNotLinked => const SharingNotLinkedFailure(),
+    ApiErrorCodes.clientBlocked => const SharingBlockedFailure(),
+    _ => null,
+  };
+
   static AuthFailure? avatar(int status, String? code) => switch (code) {
     ApiErrorCodes.payloadTooLarge => const AvatarTooLargeFailure(),
     ApiErrorCodes.unsupportedMediaType => const AvatarUnsupportedFailure(),

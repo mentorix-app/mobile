@@ -29,6 +29,7 @@ abstract class AuthRepository {
   /// `GET /client/trainers` — вызывается после [getProfile]. Пустой список —
   /// тренера нет, нужно показать экран приглашения.
   Future<List<LinkedTrainer>> getTrainers();
+  Future<bool> updateTrainerSharing(String trainerId, bool sharesHealth);
 
   /// Заменяет **оба** токена (и `user_id`: он может поменяться) и сбрасывает
   /// кеш профиля. После вызова нужно заново запросить профиль.

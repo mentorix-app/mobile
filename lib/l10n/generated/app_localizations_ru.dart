@@ -715,6 +715,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось открыть камеру или галерею. Проверьте разрешения приложения.';
 
   @override
+  String get healthSharingTitle => 'Доступ к Health';
+
+  @override
+  String get errorSharingBlocked =>
+      'Тренер ограничил доступ. Изменить доступ к Health нельзя.';
+
+  @override
   String get profileHealthSharing => 'Доступ тренеров к Health';
 
   @override

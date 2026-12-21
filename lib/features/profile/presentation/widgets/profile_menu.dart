@@ -48,7 +48,6 @@ class ProfileMenu extends StatelessWidget {
             icon: Icons.shield_rounded,
             accent: brand.navy,
             label: l10n.profileHealthSharing,
-            value: l10n.profileValueSoon,
             onTap: onHealthSharing,
             showChevron: false,
           ),

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:mentorix_app/features/auth/data/models/avatar_response_model.dart';
+import 'package:mentorix_app/features/auth/data/models/trainer_sharing_model.dart';
 import 'package:mentorix_app/core/config/api_endpoints.dart';
 import 'package:mentorix_app/core/logging/app_logger.dart';
 import 'package:mentorix_app/core/network/auth_interceptor.dart';
@@ -119,6 +120,15 @@ class AuthRemoteDataSource {
     final response = await _dio.get<Object?>(ApiEndpoints.clientTrainers);
     return LinkedTrainerModel.listFromJson(_object(response));
   });
+
+  Future<bool> updateTrainerSharing(String trainerId, bool sharesHealth) =>
+      _guard(endpoint: AuthErrorMapper.trainerSharing, () async {
+        final response = await _dio.patch<Object?>(
+          ApiEndpoints.clientTrainerSharing(trainerId),
+          data: {'shares_health': sharesHealth},
+        );
+        return TrainerSharingModel.fromJson(_object(response), trainerId: trainerId);
+      });
 
   Future<AuthTokens> linkTelegram(String code) => _guard(() async {
     final response = await _dio.post<Object?>(

@@ -7,6 +7,7 @@ class LinkedTrainerModel extends LinkedTrainer {
     required super.trainerDisplayName,
     super.linkedAt,
     super.avatarUrl,
+    super.sharesHealth,
   });
 
   /// `trainer_display_name` может быть пустой строкой или отсутствовать.
@@ -25,6 +26,7 @@ class LinkedTrainerModel extends LinkedTrainer {
       avatarUrl: json.containsKey('avatar_url')
           ? AvatarUrl.absolute(json['avatar_url']) ?? ''
           : null,
+      sharesHealth: json['shares_health'] == true,
       linkedAt: linkedAt is String ? DateTime.tryParse(linkedAt)?.toUtc() : null,
     );
   }

@@ -23,6 +23,8 @@ extension AuthFailureMessage on AuthFailure {
     SessionExpiredFailure() => l10n.errorSessionExpired,
     InvalidRequestFailure() => l10n.errorInvalidRequest,
     UnknownFailure() => l10n.errorUnknown,
+    SharingNotLinkedFailure() => l10n.errorWorkoutNotLinked,
+    SharingBlockedFailure() => l10n.errorSharingBlocked,
     AvatarTooLargeFailure() => l10n.errorAvatarTooLarge,
     AvatarUnsupportedFailure() => l10n.errorAvatarUnsupported,
     AvatarInvalidFailure() => l10n.errorAvatarInvalid,

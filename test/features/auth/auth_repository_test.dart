@@ -35,6 +35,9 @@ class _FakeRemote implements AuthRemoteDataSource {
   );
 
   @override
+  Future<bool> updateTrainerSharing(String trainerId, bool sharesHealth) async => sharesHealth;
+
+  @override
   Future<String> uploadAvatar(Uint8List bytes) async =>
       meAvatarUrl = 'https://example.com/avatar?v=2';
 

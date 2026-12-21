@@ -41,6 +41,14 @@ final class UnknownFailure extends AuthFailure {
   const UnknownFailure({super.details});
 }
 
+final class SharingNotLinkedFailure extends AuthFailure {
+  const SharingNotLinkedFailure({super.details});
+}
+
+final class SharingBlockedFailure extends AuthFailure {
+  const SharingBlockedFailure({super.details});
+}
+
 final class AvatarTooLargeFailure extends AuthFailure {
   const AvatarTooLargeFailure({super.details});
 }
@@ -199,6 +207,8 @@ extension TelegramCodeSpending on AuthFailure {
     ServerUnavailableFailure() ||
     InvalidRequestFailure() ||
     UnknownFailure() => true,
+    SharingNotLinkedFailure() ||
+    SharingBlockedFailure() ||
     AvatarTooLargeFailure() ||
     AvatarUnsupportedFailure() ||
     AvatarInvalidFailure() ||
@@ -238,6 +248,8 @@ extension AuthFailureDetails on AuthFailure {
       SessionExpiredFailure() => SessionExpiredFailure(details: details),
       InvalidRequestFailure() => InvalidRequestFailure(details: details),
       UnknownFailure() => UnknownFailure(details: details),
+      SharingNotLinkedFailure() => SharingNotLinkedFailure(details: details),
+      SharingBlockedFailure() => SharingBlockedFailure(details: details),
       AvatarTooLargeFailure() => AvatarTooLargeFailure(details: details),
       AvatarUnsupportedFailure() => AvatarUnsupportedFailure(details: details),
       AvatarInvalidFailure() => AvatarInvalidFailure(details: details),

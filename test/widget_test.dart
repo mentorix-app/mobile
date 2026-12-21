@@ -63,6 +63,8 @@ import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/profile/data/avatar_photo_picker_impl.dart';
+import 'package:mentorix_app/features/profile/presentation/cubit/health_sharing_cubit.dart';
+import 'package:mentorix_app/features/profile/presentation/screens/health_sharing_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:mentorix_app/features/settings/presentation/screens/settings_screen.dart';
 import 'package:mentorix_app/features/theme/data/repositories/theme_repository_impl.dart';
@@ -195,6 +197,7 @@ void main() {
         () => DashboardLinkCubit(launcher, url: dashboardUrl),
       )
       ..registerFactory<AvatarCubit>(() => AvatarCubit(AvatarPhotoPickerImpl(), session))
+      ..registerFactory<HealthSharingCubit>(() => HealthSharingCubit(repository))
       ..registerFactory<AccountDeletionCubit>(
         () => AccountDeletionCubit(repository, session, flow),
       );
@@ -505,6 +508,30 @@ void main() {
     expect(find.text(app.l10n.profileAvatarGallery), findsOneWidget);
     expect(find.text(app.l10n.profileAvatarCamera), findsOneWidget);
     expect(find.text(app.l10n.profileAvatarRemove), findsNothing);
+  });
+
+  testWidgets('S-26: выключенный Health скрывает строку и перенаправляет прямую ссылку', (tester) async {
+    final app = await pumpApp(tester,
+      flags: const FeatureFlags(today: false, arena: false, health: false),
+    );
+    GoRouter.of(app.context).go(RouteNames.profileSharing);
+    await tester.pumpAndSettle();
+    expect(GoRouter.of(app.context).state.matchedLocation, RouteNames.profile);
+    expect(find.text(app.l10n.profileHealthSharing), findsNothing);
+    expect(find.byType(HealthSharingScreen), findsNothing);
+  });
+
+  testWidgets('S-26: Health включён, переключатели читают shares_health', (tester) async {
+    final app = await pumpApp(tester, trainers: [testTrainer]);
+    GoRouter.of(app.context).go(RouteNames.profileSharing);
+    await tester.pumpAndSettle();
+    expect(find.text(app.l10n.healthSharingTitle), findsOneWidget);
+    expect(find.byType(HealthSharingScreen), findsOneWidget);
+    final tile = find.byType(SwitchListTile);
+    expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
   });
 
   group('Telegram в профиле', () {

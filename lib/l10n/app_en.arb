@@ -370,6 +370,8 @@
   "errorAvatarUnsupported": "Unsupported photo format. Choose a JPEG or PNG image.",
   "errorAvatarInvalid": "Could not process the photo. Choose another image.",
   "errorAvatarSelection": "Could not open the camera or gallery. Check app permissions.",
+  "healthSharingTitle": "Health access",
+  "errorSharingBlocked": "Your trainer has blocked access. Health sharing cannot be changed.",
   "profileHealthSharing": "Trainer access to Health",
   "profileNotifications": "Notifications",
   "profileHealthApple": "Apple Health",

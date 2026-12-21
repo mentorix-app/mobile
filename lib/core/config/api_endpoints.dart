@@ -42,6 +42,10 @@ abstract final class ApiEndpoints {
 
   static const clientTrainers = '/client/trainers';
 
+  /// `PATCH` — доступ тренера к Health.
+  static String clientTrainerSharing(String trainerId) =>
+      '/client/trainers/$trainerId/sharing';
+
   /// `GET` (Bearer) — программа клиента у тренера: назначение, недели, дни,
   /// блоки, `completed_days`. Контракт: `docs/backend_client_api.md`.
   static String clientTrainerProgram(String trainerId) =>

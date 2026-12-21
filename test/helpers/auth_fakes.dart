@@ -104,6 +104,15 @@ class FakeAuthRepository implements AuthRepository {
     return profile;
   }
 
+  AuthFailure? sharingFailure;
+  Completer<bool>? sharingGate;
+
+  @override
+  Future<bool> updateTrainerSharing(String trainerId, bool sharesHealth) async {
+    if (sharingFailure case final failure?) throw failure;
+    return sharingGate == null ? sharesHealth : sharingGate!.future;
+  }
+
   AuthFailure? avatarFailure;
   String uploadedAvatarUrl = 'https://example.com/avatar?v=2';
 

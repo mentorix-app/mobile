@@ -717,6 +717,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not open the camera or gallery. Check app permissions.';
 
   @override
+  String get healthSharingTitle => 'Health access';
+
+  @override
+  String get errorSharingBlocked =>
+      'Your trainer has blocked access. Health sharing cannot be changed.';
+
+  @override
   String get profileHealthSharing => 'Trainer access to Health';
 
   @override
