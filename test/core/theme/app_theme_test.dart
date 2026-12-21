@@ -70,11 +70,11 @@ void main() {
       final t = entry.value;
 
       test('${entry.key}: текст ≥ 4.5:1', () {
-        expect(_contrast(t.foreground, t.background), greaterThanOrEqualTo(4.5));
         expect(
-          _contrast(t.cardForeground, t.card),
+          _contrast(t.foreground, t.background),
           greaterThanOrEqualTo(4.5),
         );
+        expect(_contrast(t.cardForeground, t.card), greaterThanOrEqualTo(4.5));
         expect(
           _contrast(t.primaryForeground, t.primary),
           greaterThanOrEqualTo(4.5),
@@ -120,6 +120,7 @@ void main() {
       ],
       [6, 8, 10, 14, 18, 22, 26],
     );
+    expect(AppRadii.component, AppRadii.lg);
     expect(AppSpacing.contentHorizontal, 9);
     expect(AppSpacing.contentVertical, 8);
     expect(AppSpacing.headerHeight, 56);

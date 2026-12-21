@@ -31,7 +31,7 @@ abstract final class AppSnackBar {
           backgroundColor: tokens.card,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadii.lg),
+            borderRadius: BorderRadius.circular(AppRadii.component),
             side: BorderSide(color: accent),
           ),
         ),

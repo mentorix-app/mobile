@@ -50,7 +50,7 @@ class HealthConnectCard extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: tokens.muted,
-                borderRadius: BorderRadius.circular(AppRadii.xl3),
+                borderRadius: BorderRadius.circular(AppRadii.component),
               ),
               child: Text(
                 l10n.todayHealthSoon,

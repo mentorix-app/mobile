@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 
 /// Кнопка «назад» для первой страницы `ShellRoute`.
 ///
@@ -17,11 +20,22 @@ class AppBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BackButton(
-      onPressed: () {
-        final router = GoRouter.of(context);
-        router.canPop() ? router.pop() : router.go(fallbackLocation);
-      },
+    final tokens = context.themeExt;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+      child: BackButton(
+        style: IconButton.styleFrom(
+          backgroundColor: tokens.card,
+          foregroundColor: tokens.cardForeground,
+          side: BorderSide(color: tokens.border),
+          shape: const CircleBorder(),
+          fixedSize: const Size.square(AppDimens.buttonHeightCompact),
+        ),
+        onPressed: () {
+          final router = GoRouter.of(context);
+          router.canPop() ? router.pop() : router.go(fallbackLocation);
+        },
+      ),
     );
   }
 }

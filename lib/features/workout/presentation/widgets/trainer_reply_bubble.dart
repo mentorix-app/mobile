@@ -32,7 +32,7 @@ class TrainerReplyBubble extends StatelessWidget {
             decoration: BoxDecoration(
               color: tokens.card,
               border: Border.all(color: tokens.border),
-              borderRadius: BorderRadius.circular(AppRadii.xl),
+              borderRadius: BorderRadius.circular(AppRadii.component),
             ),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),

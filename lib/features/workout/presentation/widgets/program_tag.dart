@@ -25,7 +25,7 @@ class ProgramTag extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: background ?? tokens.muted,
-        borderRadius: BorderRadius.circular(AppRadii.sm),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(

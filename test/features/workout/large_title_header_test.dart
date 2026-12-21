@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_text_theme.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
@@ -144,6 +145,7 @@ void main() {
       final back = tester.getRect(find.byType(BackButton));
       final title = tester.getRect(titleFinder('Mentorix-app', expanded: true));
 
+      expect(back.left, greaterThanOrEqualTo(AppSpacing.sm));
       expect(title.top - back.bottom, lessThan(8));
       expect(title.top, greaterThanOrEqualTo(back.bottom - 0.5));
     });

@@ -31,12 +31,14 @@ abstract final class AppComponentThemes {
   ) {
     OutlineInputBorder border(Color color, {double width = 1}) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadii.lg),
+          borderRadius: BorderRadius.circular(AppRadii.component),
           borderSide: BorderSide(color: color, width: width),
         );
 
     return InputDecorationTheme(
       isDense: false,
+      filled: true,
+      fillColor: t.muted,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.md,
@@ -54,7 +56,7 @@ abstract final class AppComponentThemes {
   }
 
   static final _buttonShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(AppRadii.md),
+    borderRadius: BorderRadius.circular(AppRadii.component),
   );
 
   static FilledButtonThemeData filledButton() => FilledButtonThemeData(
@@ -78,6 +80,10 @@ abstract final class AppComponentThemes {
     ),
   );
 
+  static SegmentedButtonThemeData segmentedButton() => SegmentedButtonThemeData(
+    style: ButtonStyle(shape: WidgetStatePropertyAll(_buttonShape)),
+  );
+
   /// Чип (выбор недели): выбранный — заливка `primary` и текст `primary-foreground`,
   /// невыбранный — прозрачный с границей `border`. Для `ChoiceChip` выбранный цвет
   /// и стиль подписи берутся из `secondary*`, поэтому заданы и они.
@@ -92,7 +98,7 @@ abstract final class AppComponentThemes {
       surfaceTintColor: Colors.transparent,
       side: BorderSide(color: t.border),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadii.lg),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       showCheckmark: false,
       checkmarkColor: t.primaryForeground,
@@ -107,23 +113,23 @@ abstract final class AppComponentThemes {
         backgroundColor: t.popover,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderRadius: BorderRadius.circular(AppRadii.component),
           side: BorderSide(color: t.border),
         ),
         titleTextStyle: text.headlineSmall,
-        contentTextStyle: text.bodyMedium?.copyWith(
-          color: t.popoverForeground,
-        ),
+        contentTextStyle: text.bodyMedium?.copyWith(color: t.popoverForeground),
       );
 
   static BottomSheetThemeData bottomSheet(AppThemeExtension t) =>
       BottomSheetThemeData(
         backgroundColor: t.popover,
         modalBackgroundColor: t.popover,
+        showDragHandle: true,
+        dragHandleColor: t.mutedForeground,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(AppRadii.xl),
+            top: Radius.circular(AppRadii.component),
           ),
           side: BorderSide(color: t.border),
         ),

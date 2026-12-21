@@ -81,7 +81,7 @@ class DayDetails extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (status == LoadStatus.loading && completions.isEmpty)
-          const SkeletonBox(height: AppDimens.skeletonCardLg, radius: AppRadii.xl)
+          const SkeletonBox(height: AppDimens.skeletonCardLg, radius: AppRadii.component)
         else if (status == LoadStatus.failure && failure != null)
           TodayBlockError(message: failure!.message(l10n), onRetry: onRetry)
         else if (completions.isEmpty)

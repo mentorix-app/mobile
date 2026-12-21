@@ -69,7 +69,7 @@ class CalendarDayCell extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadii.md),
+        borderRadius: BorderRadius.circular(AppRadii.component),
         child: SizedBox(
           height: height,
           child: Stack(
@@ -82,7 +82,7 @@ class CalendarDayCell extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: fill,
-                  borderRadius: BorderRadius.circular(AppRadii.md),
+                  borderRadius: BorderRadius.circular(AppRadii.component),
                   border: isSelected && !isToday
                       ? Border.all(
                           color: tokens.ring,

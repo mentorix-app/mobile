@@ -21,11 +21,11 @@ class ArenaListSkeleton extends StatelessWidget {
             itemBuilder: (_, i) => i == 0
                 ? const SkeletonBox(
                     height: AppDimens.skeletonChip,
-                    radius: AppRadii.xl4,
+                    radius: AppRadii.component,
                   )
                 : const SkeletonBox(
                     height: AppDimens.skeletonCardLg,
-                    radius: AppRadii.xl,
+                    radius: AppRadii.component,
                   ),
           ),
         ),

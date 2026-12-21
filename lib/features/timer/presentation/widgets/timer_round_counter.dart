@@ -38,7 +38,7 @@ class TimerRoundCounter extends StatelessWidget {
       child: Material(
         color: ext.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderRadius: BorderRadius.circular(AppRadii.component),
           side: BorderSide(color: ext.border),
         ),
         clipBehavior: Clip.antiAlias,
@@ -74,7 +74,7 @@ class TimerRoundCounter extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: ext.secondary,
-                          borderRadius: BorderRadius.circular(AppRadii.sm),
+                          borderRadius: BorderRadius.circular(AppRadii.component),
                         ),
                         child: Text(
                           isForTime ? l10n.timerRoundChip : l10n.timerRoundsChip,

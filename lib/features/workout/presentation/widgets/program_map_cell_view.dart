@@ -60,7 +60,7 @@ class ProgramMapCellView extends StatelessWidget {
       fontWeight: FontWeight.w700,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    final radius = BorderRadius.circular(AppRadii.md);
+    final radius = BorderRadius.circular(AppRadii.component);
     final at = cell.completedAt;
 
     final (Color? fill, BoxBorder? border, String text, Color textColor) =
@@ -108,7 +108,7 @@ class ProgramMapCellView extends StatelessWidget {
     );
     if (cell.kind == ProgramMapCellKind.rest) {
       box = CustomPaint(
-        painter: DashedBorderPainter(color: tokens.border, radius: AppRadii.md),
+        painter: DashedBorderPainter(color: tokens.border, radius: AppRadii.component),
         child: box,
       );
     }

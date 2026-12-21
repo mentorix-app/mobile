@@ -26,7 +26,7 @@ class VolumeChips extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: tokens.muted,
-                borderRadius: BorderRadius.circular(AppRadii.md),
+                borderRadius: BorderRadius.circular(AppRadii.component),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

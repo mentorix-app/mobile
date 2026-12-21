@@ -54,7 +54,7 @@ class LeaderboardLockedView extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(horizontal: AppDimens.gapMicro),
                           decoration: BoxDecoration(
                             color: ext.muted,
-                            borderRadius: BorderRadius.circular(AppRadii.md),
+                            borderRadius: BorderRadius.circular(AppRadii.component),
                           ),
                         ),
                       ),

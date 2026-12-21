@@ -27,7 +27,7 @@ class LeaderboardSkeleton extends StatelessWidget {
                 height: AppDimens.skeletonLine,
               ),
               SizedBox(height: AppSpacing.xl),
-              SkeletonBox(height: AppDimens.skeletonHero, radius: AppRadii.xl),
+              SkeletonBox(height: AppDimens.skeletonHero, radius: AppRadii.component),
               SizedBox(height: AppSpacing.lg),
               SkeletonBox(height: AppDimens.skeletonRow),
               SizedBox(height: AppSpacing.sm),

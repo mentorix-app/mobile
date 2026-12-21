@@ -1,28 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_loader.dart';
 
 /// Вид [AppButton].
 enum AppButtonVariant {
-  /// Стекло с подписью `foreground` — обычная кнопка.
+  /// Нейтральная матовая кнопка с обводкой. Имя сохранено для старых вызовов.
   glass,
 
-  /// Заливка `primary`, подпись `primary-foreground` — главное действие экрана.
+  /// Заливка primary — главное действие экрана.
   primary,
 
-  /// Заливка `arena-gradient`, подпись `on-medal` — главная кнопка Арены.
+  /// Фирменная заливка arena-gradient.
   arena,
 }
 
-/// Основная кнопка на стекле во всю ширину (`GlassButton.custom`), высота
-/// [defaultHeight] (компактная — [compactHeight]), [expand] `false` — по ширине
-/// подписи. [onPressed] `null` — кнопка
-/// приглушена; [isLoading] — индикатор вместо иконки, нажатия игнорируются.
-/// [foregroundColor] — цвет подписи (по умолчанию из [variant]; для удаления —
-/// `destructive`). Из Addicted Gym.
+/// Матовая кнопка действия по образцу AppFlatButton Addicted Gym.
+/// Цвета и размеры — только из темы Mentorix; API прежней кнопки сохранён.
+/// Высота — минимальная: при крупном шрифте подпись может занять две строки.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -30,6 +28,7 @@ class AppButton extends StatelessWidget {
     this.onPressed,
     this.isLoading = false,
     this.foregroundColor,
+    this.backgroundColor,
     this.icon,
     this.variant = AppButtonVariant.glass,
     this.height = defaultHeight,
@@ -40,16 +39,15 @@ class AppButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isLoading;
   final Color? foregroundColor;
+  final Color? backgroundColor;
   final Widget? icon;
   final AppButtonVariant variant;
   final double height;
 
-  /// `true` — во всю ширину; `false` — по ширине подписи (кнопка в строке).
+  /// true — во всю ширину; false — по ширине подписи.
   final bool expand;
 
   static const double defaultHeight = AppDimens.buttonHeight;
-
-  /// Кнопки внутри карточек (блок дня, лист упражнения).
   static const double compactHeight = AppDimens.buttonHeightCompact;
 
   @override
@@ -59,36 +57,40 @@ class AppButton extends StatelessWidget {
     final color =
         foregroundColor ??
         switch (variant) {
-          AppButtonVariant.glass => tokens.foreground,
+          AppButtonVariant.glass => tokens.cardForeground,
           AppButtonVariant.primary => tokens.primaryForeground,
           AppButtonVariant.arena => tokens.brand.onMedal,
         };
-    final icon = this.icon;
+    final fill =
+        backgroundColor ??
+        switch (variant) {
+          AppButtonVariant.glass => tokens.card,
+          AppButtonVariant.primary => tokens.primary,
+          AppButtonVariant.arena => null,
+        };
+    final radius = BorderRadius.circular(AppRadii.component);
     final text = Text(
       label,
-      maxLines: 1,
+      textAlign: TextAlign.center,
+      maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-        color: color,
-      ),
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: color),
     );
-
     final content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
-          SizedBox.square(
-            dimension: AppDimens.iconMd,
-            child: CircularProgressIndicator(strokeWidth: AppDimens.borderThick, color: color),
+          AppLoader(size: AppDimens.iconMd, color: color),
+          const SizedBox(width: AppSpacing.sm),
+        ] else if (icon case final icon?) ...[
+          IconTheme.merge(
+            data: IconThemeData(color: color),
+            child: icon,
           ),
           const SizedBox(width: AppSpacing.sm),
-        ] else if (icon != null) ...[
-          IconTheme.merge(data: IconThemeData(color: color), child: icon),
-          const SizedBox(width: AppSpacing.sm),
         ],
-        // По ширине подписи ширина не ограничена: `Flexible` здесь нельзя.
-        if (expand) Flexible(child: text) else text,
+        Flexible(child: text),
       ],
     );
 
@@ -97,41 +99,39 @@ class AppButton extends StatelessWidget {
       enabled: enabled,
       child: Opacity(
         opacity: onPressed == null && !isLoading ? AppOpacity.disabled : 1,
-        // Без LayoutBuilder: кнопка стоит и в `SliverFillRemaining`, который
-        // спрашивает внутреннюю высоту. Ширину задаёт содержимое во всю ширину.
-        child: GlassButton.custom(
-          onTap: () {
-            if (enabled) onPressed!();
-          },
-          label: label,
-          height: height,
-          shape: LiquidRoundedSuperellipse(borderRadius: height / 2),
-          useOwnLayer: true,
-          quality: GlassQuality.premium,
-          child: DecoratedBox(
+        child: Material(
+          type: MaterialType.transparency,
+          child: Ink(
             decoration: BoxDecoration(
-              color: switch (variant) {
-                AppButtonVariant.glass => tokens.card.withValues(alpha: AppOpacity.strong),
-                AppButtonVariant.primary => tokens.primary,
-                AppButtonVariant.arena => null,
-              },
+              color: fill,
               gradient: variant == AppButtonVariant.arena
                   ? tokens.brand.arenaGradient
                   : null,
-              borderRadius: BorderRadius.circular(height / 2),
+              borderRadius: radius,
               border: variant == AppButtonVariant.glass
-                  ? Border.all(color: tokens.border)
+                  ? Border.all(
+                      color: foregroundColor == tokens.destructive
+                          ? tokens.destructive
+                          : tokens.border,
+                    )
                   : null,
             ),
-            child: SizedBox(
-              width: expand ? double.infinity : null,
-              height: height,
-              child: expand
-                  ? content
-                  : Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                      child: content,
+            child: InkWell(
+              borderRadius: radius,
+              onTap: enabled ? onPressed : null,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: height),
+                child: SizedBox(
+                  width: expand ? double.infinity : null,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: expand ? AppSpacing.md : AppSpacing.lg,
+                      vertical: AppSpacing.xs,
                     ),
+                    child: content,
+                  ),
+                ),
+              ),
             ),
           ),
         ),

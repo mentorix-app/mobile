@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/features/auth/presentation/auth_failure_message.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
@@ -34,6 +35,8 @@ class _InviteScreenState extends State<InviteScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    // В онбординге это корневой экран, а из вкладок он открывается поверх них.
+    final showBack = ModalRoute.of(context)?.canPop ?? false;
 
     return BlocConsumer<InviteCubit, InviteState>(
       listener: (context, state) => switch (state) {
@@ -53,11 +56,14 @@ class _InviteScreenState extends State<InviteScreen> {
         final busy = state is InviteInProgress;
 
         return Scaffold(
+          appBar: showBack
+              ? AppBar(leading: const AppBackButton())
+              : null,
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 AppSpacing.lg,
-                AppSpacing.xl * 2,
+                showBack ? AppSpacing.sm : AppSpacing.xl * 2,
                 AppSpacing.lg,
                 AppSpacing.lg,
               ),

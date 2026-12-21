@@ -37,7 +37,7 @@ class NextWorkoutCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: context.themeExt.brand.navy,
-        borderRadius: BorderRadius.circular(AppRadii.xl2),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +97,7 @@ class NextWorkoutCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: ink.withValues(alpha: AppOpacity.subtle),
-                      borderRadius: BorderRadius.circular(AppRadii.xl3),
+                      borderRadius: BorderRadius.circular(AppRadii.component),
                     ),
                     child: Text(
                       type.label(l10n),
@@ -118,7 +118,6 @@ class NextWorkoutCard extends StatelessWidget {
                       dayKey: item.dayKey,
                     )
                   : CalendarNavigation.openProgram(context, item.trainerId),
-              foregroundColor: ink,
               height: AppDimens.buttonHeightMd,
             ),
         ],

@@ -17,7 +17,7 @@ class ArenaChip extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: brand.success.withValues(alpha: AppOpacity.soft),
-        borderRadius: BorderRadius.circular(AppRadii.xl4),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(

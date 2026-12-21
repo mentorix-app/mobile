@@ -43,7 +43,7 @@ class DayStickerBlock extends StatelessWidget {
         if (status == LoadStatus.loading && sticker == null)
           const SkeletonBox(
             height: AppDimens.skeletonCardSm,
-            radius: AppRadii.xl2,
+            radius: AppRadii.component,
           )
         else if (sticker != null)
           Semantics(

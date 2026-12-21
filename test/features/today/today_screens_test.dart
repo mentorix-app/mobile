@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
@@ -132,7 +134,15 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Сегодня'), findsWidgets);
-      expect(find.text('Открыть тренировку'), findsOneWidget);
+      final action = find.text('Открыть тренировку');
+      expect(action, findsOneWidget);
+      final tokens = theme.extension<AppThemeExtension>()!;
+      expect(tester.widget<Text>(action).style?.color, tokens.cardForeground);
+      final button = find.widgetWithText(AppButton, 'Открыть тренировку');
+      final ink = tester.widget<Ink>(
+        find.descendant(of: button, matching: find.byType(Ink)),
+      );
+      expect((ink.decoration! as BoxDecoration).color, tokens.card);
       expect(find.text('Мой стикер · сегодня'), findsOneWidget);
     });
 

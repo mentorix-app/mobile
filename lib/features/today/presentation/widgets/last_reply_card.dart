@@ -34,7 +34,7 @@ class LastReplyCard extends StatelessWidget {
           return switch (state.status) {
             LoadStatus.loading => const Padding(
               padding: EdgeInsets.only(top: AppSpacing.md),
-              child: SkeletonBox(height: AppDimens.skeletonCard, radius: AppRadii.xl),
+              child: SkeletonBox(height: AppDimens.skeletonCard, radius: AppRadii.component),
             ),
             LoadStatus.failure => Padding(
               padding: const EdgeInsets.only(top: AppSpacing.md),

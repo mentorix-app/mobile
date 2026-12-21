@@ -91,7 +91,7 @@ class ArenaBoardCard extends StatelessWidget {
         type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderRadius: BorderRadius.circular(AppRadii.component),
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(

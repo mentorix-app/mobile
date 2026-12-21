@@ -76,7 +76,7 @@ class ExerciseTile extends StatelessWidget {
           label: l10n.exerciseOpenDetails(title),
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(AppRadii.xl),
+            borderRadius: BorderRadius.circular(AppRadii.component),
             child: ExerciseThumb(exercise: exercise),
           ),
         ),

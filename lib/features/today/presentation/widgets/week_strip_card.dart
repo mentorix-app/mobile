@@ -93,7 +93,7 @@ class _WeekStripCardState extends State<WeekStripCard> {
                           ),
                           decoration: BoxDecoration(
                             color: context.themeExt.brand.success.withValues(alpha: AppOpacity.soft),
-                            borderRadius: BorderRadius.circular(AppRadii.xl3),
+                            borderRadius: BorderRadius.circular(AppRadii.component),
                           ),
                           child: Text(
                             l10n.todayWeekWorkouts(state.weekCompletions),

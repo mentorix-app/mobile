@@ -45,19 +45,23 @@ void main() {
         expect(bar.titleTextStyle?.fontSize, AppTextTheme.h4);
       });
 
-      test('крупный заголовок экрана: displaySmall — 34 sp, w700, из текстовой шкалы', () {
-        final style = theme.textTheme.displaySmall!;
+      test(
+        'крупный заголовок экрана: displaySmall — 34 sp, w700, из текстовой шкалы',
+        () {
+          final style = theme.textTheme.displaySmall!;
 
-        expect(style.fontSize, AppTextTheme.largeTitle);
-        expect(style.fontSize, 34);
-        expect(style.fontWeight, FontWeight.w700);
-        expect(style.fontFamily, 'Inter');
-        expect(style.height, 1.2);
-        expect(style.color, t.foreground);
-      });
+          expect(style.fontSize, AppTextTheme.largeTitle);
+          expect(style.fontSize, 34);
+          expect(style.fontWeight, FontWeight.w700);
+          expect(style.fontFamily, 'Inter');
+          expect(style.height, 1.2);
+          expect(style.color, t.foreground);
+        },
+      );
 
-      test('карточка без внешнего отступа: левый край задаёт список', () {
+      test('карточка без внешнего отступа и с единым радиусом', () {
         expect(theme.cardTheme.margin, EdgeInsets.zero);
+        expect(_radius(theme.cardTheme.shape), AppRadii.component);
       });
 
       test('поле ввода: радиус 10, контур input, фокус primary', () {
@@ -66,36 +70,44 @@ void main() {
         final focused = input.focusedBorder! as OutlineInputBorder;
         final error = input.errorBorder! as OutlineInputBorder;
 
-        expect(enabled.borderRadius, BorderRadius.circular(AppRadii.lg));
+        expect(enabled.borderRadius, BorderRadius.circular(AppRadii.component));
         expect(enabled.borderSide.color, t.input);
         expect(focused.borderSide.color, t.primary);
         expect(error.borderSide.color, t.destructive);
         expect(input.hintStyle?.color, t.mutedForeground);
       });
 
-      test('кнопки: радиус 8 и высота не меньше 48', () {
+      test('кнопки: единый радиус и высота не меньше 48', () {
         for (final style in [
           theme.filledButtonTheme.style,
           theme.outlinedButtonTheme.style,
           theme.textButtonTheme.style,
         ]) {
-          expect(_radius(style?.shape?.resolve({})), AppRadii.md);
+          expect(_radius(style?.shape?.resolve({})), AppRadii.component);
           expect(style?.minimumSize?.resolve({})?.height, 48);
         }
       });
 
-      test('диалог и шторка: popover, радиус 14, граница border', () {
+      test('диалог и шторка: popover, единый радиус, граница border', () {
         final dialog = theme.dialogTheme;
         expect(dialog.backgroundColor, t.popover);
-        expect(_radius(dialog.shape), AppRadii.xl);
+        expect(_radius(dialog.shape), AppRadii.component);
         expect(dialog.titleTextStyle?.fontSize, AppTextTheme.h3);
 
         final sheet = theme.bottomSheetTheme;
         expect(sheet.backgroundColor, t.popover);
         expect(sheet.modalBackgroundColor, t.popover);
         final top = (sheet.shape! as RoundedRectangleBorder).borderRadius;
-        expect((top as BorderRadius).topLeft.x, AppRadii.xl);
+        expect((top as BorderRadius).topLeft.x, AppRadii.component);
         expect(top.bottomLeft.x, 0);
+      });
+
+      test('чипы и Material-сегменты используют радиус карточек', () {
+        expect(_radius(theme.chipTheme.shape), AppRadii.component);
+        expect(
+          _radius(theme.segmentedButtonTheme.style?.shape?.resolve({})),
+          AppRadii.component,
+        );
       });
 
       test('прогресс: заливка primary, трек muted', () {
@@ -142,10 +154,13 @@ void main() {
         }
       });
 
-      test('«выполнено» — нейтральная галочка: primary контрастен к фону и карточке', () {
-        expect(_contrast(t.primary, t.background), greaterThanOrEqualTo(3));
-        expect(_contrast(t.primary, t.card), greaterThanOrEqualTo(3));
-      });
+      test(
+        '«выполнено» — нейтральная галочка: primary контрастен к фону и карточке',
+        () {
+          expect(_contrast(t.primary, t.background), greaterThanOrEqualTo(3));
+          expect(_contrast(t.primary, t.card), greaterThanOrEqualTo(3));
+        },
+      );
 
       test('граница поля при фокусе контрастна к фону (≥ 3:1)', () {
         final focused =
@@ -156,54 +171,56 @@ void main() {
         );
       });
 
-      testWidgets('ChoiceChip: выбранный залит primary, подпись primary-foreground',
-          (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: theme,
-            home: Scaffold(
-              body: Row(
-                children: [
-                  ChoiceChip(
-                    label: const Text('Выбран'),
-                    selected: true,
-                    onSelected: (_) {},
-                  ),
-                  ChoiceChip(
-                    label: const Text('Не выбран'),
-                    selected: false,
-                    onSelected: (_) {},
-                  ),
-                ],
+      testWidgets(
+        'ChoiceChip: выбранный залит primary, подпись primary-foreground',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: theme,
+              home: Scaffold(
+                body: Row(
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Выбран'),
+                      selected: true,
+                      onSelected: (_) {},
+                    ),
+                    ChoiceChip(
+                      label: const Text('Не выбран'),
+                      selected: false,
+                      onSelected: (_) {},
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        RawChip rawChip(String label) => tester.widget<RawChip>(
-          find.descendant(
-            of: find.ancestor(
-              of: find.text(label),
-              matching: find.byType(ChoiceChip),
+          RawChip rawChip(String label) => tester.widget<RawChip>(
+            find.descendant(
+              of: find.ancestor(
+                of: find.text(label),
+                matching: find.byType(ChoiceChip),
+              ),
+              matching: find.byType(RawChip),
             ),
-            matching: find.byType(RawChip),
-          ),
-        );
+          );
 
-        Color? labelColor(String label) =>
-            DefaultTextStyle.of(tester.element(find.text(label))).style.color;
+          Color? labelColor(String label) =>
+              DefaultTextStyle.of(tester.element(find.text(label))).style.color;
 
-        // Цвет заливки выбранного ChoiceChip берётся из secondarySelectedColor.
-        expect(rawChip('Выбран').selectedColor, t.primary);
-        expect(rawChip('Выбран').selected, isTrue);
-        expect(labelColor('Выбран'), t.primaryForeground);
-        expect(rawChip('Не выбран').selected, isFalse);
-        expect(labelColor('Не выбран'), t.foreground);
-        expect(
-          _contrast(t.primaryForeground, t.primary),
-          greaterThanOrEqualTo(4.5),
-        );
-      });
+          // Цвет заливки выбранного ChoiceChip берётся из secondarySelectedColor.
+          expect(rawChip('Выбран').selectedColor, t.primary);
+          expect(rawChip('Выбран').selected, isTrue);
+          expect(labelColor('Выбран'), t.primaryForeground);
+          expect(rawChip('Не выбран').selected, isFalse);
+          expect(labelColor('Не выбран'), t.foreground);
+          expect(
+            _contrast(t.primaryForeground, t.primary),
+            greaterThanOrEqualTo(4.5),
+          );
+        },
+      );
     });
   }
 }

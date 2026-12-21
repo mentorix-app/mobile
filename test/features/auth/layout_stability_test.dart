@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
+import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/features/auth/domain/failures/auth_failure.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/invite_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/login_cubit.dart';
@@ -199,12 +202,55 @@ void main() {
   });
 
   group('приглашение', () {
+    for (final location in [RouteNames.trainers, RouteNames.progress]) {
+      testWidgets('назад возвращает на $location', (tester) async {
+        final cubit = InviteCubit(repository, session, flow);
+        final router = GoRouter(
+          initialLocation: location,
+          routes: [
+            GoRoute(
+              path: location,
+              builder: (context, state) => Scaffold(body: Text(location)),
+            ),
+            GoRoute(
+              path: RouteNames.invite,
+              builder: (context, state) => BlocProvider.value(
+                value: cubit,
+                child: const InviteScreen(),
+              ),
+            ),
+          ],
+        );
+        addTearDown(cubit.close);
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          MaterialApp.router(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        unawaited(router.push<void>(RouteNames.invite));
+        await tester.pumpAndSettle();
+        expect(find.byType(AppBackButton), findsOneWidget);
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(InviteScreen), findsNothing);
+        expect(find.text(location), findsOneWidget);
+      });
+    }
+
     testWidgets('клавиатура не сдвигает поле и кнопки', (tester) async {
       await pumpScreen(
         tester,
         screenWidget: const InviteScreen(),
         cubit: InviteCubit(repository, session, flow),
       );
+      expect(find.byType(AppBackButton), findsNothing);
       final field = find.byType(TextField);
       final accept = find.byType(FilledButton);
       final fieldBefore = rectOf(tester, field);

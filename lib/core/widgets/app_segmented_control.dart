@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
-/// Сегменты на стекле (`GlassSegmentedControl`): «Тренировки / Здоровье» и т.п.
-/// [options] — пары (подпись, значение). [selected] не из списка — ни один
-/// сегмент не выделен. Из Addicted Gym.
+/// Матовые сегменты. Значение, отсутствующее в options, оставляет
+/// все сегменты невыбранными. Пары и обработчик сохранены.
 class AppSegmentedControl<T> extends StatelessWidget {
   const AppSegmentedControl({
     super.key,
@@ -21,36 +21,58 @@ class AppSegmentedControl<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (options.isEmpty) return const SizedBox.shrink();
     final tokens = context.themeExt;
     final index = options.indexWhere((option) => option.$2 == selected);
-    final chosen = index >= 0;
-    final textStyle = Theme.of(context).textTheme.bodySmall;
-    final unselectedStyle = textStyle?.copyWith(
-      color: tokens.mutedForeground,
-      fontWeight: FontWeight.w600,
-    );
 
-    return GlassSegmentedControl(
-      // Новый набор подписей (смена языка) — новый виджет: пакет кэширует
-      // ширины сегментов.
-      key: ValueKey([for (final (label, _) in options) label].join('\u0000')),
-      useOwnLayer: true,
-      quality: GlassQuality.premium,
-      height: AppDimens.buttonHeightCompact,
-      selectedIndex: chosen ? index : 0,
-      indicatorColor: chosen ? null : Colors.transparent,
-      onSegmentSelected: (i) {
-        HapticFeedback.selectionClick();
-        onSelected(options[i].$2);
-      },
-      selectedTextStyle: chosen
-          ? textStyle?.copyWith(
-              color: tokens.foreground,
-              fontWeight: FontWeight.w700,
-            )
-          : unselectedStyle,
-      unselectedTextStyle: unselectedStyle,
-      segments: [for (final (label, _) in options) GlassSegment(label: label)],
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<int>(
+        showSelectedIcon: false,
+        emptySelectionAllowed: index < 0,
+        selected: index >= 0 ? {index} : {},
+        onSelectionChanged: (selection) {
+          if (selection.isEmpty) return;
+          HapticFeedback.selectionClick();
+          onSelected(options[selection.first].$2);
+        },
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(
+            Size(0, AppDimens.buttonHeightCompact),
+          ),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+          ),
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(AppRadii.component)),
+            ),
+          ),
+          side: WidgetStatePropertyAll(BorderSide(color: tokens.border)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? tokens.primary
+                : tokens.card,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? tokens.primaryForeground
+                : tokens.foreground,
+          ),
+          textStyle: WidgetStatePropertyAll(
+            Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ),
+        segments: [
+          for (final (i, option) in options.indexed)
+            ButtonSegment(
+              value: i,
+              label: FittedBox(fit: BoxFit.scaleDown, child: Text(option.$1)),
+            ),
+        ],
+      ),
     );
   }
 }

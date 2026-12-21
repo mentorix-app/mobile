@@ -10,7 +10,7 @@ class ArenaGradientFrame extends StatelessWidget {
     super.key,
     required this.child,
     this.active = true,
-    this.radius = AppRadii.xl,
+    this.radius = AppRadii.component,
   });
 
   final Widget child;

@@ -39,7 +39,7 @@ class ReminderDayChip extends StatelessWidget {
           label: semanticLabel,
           width: constraints.maxWidth,
           height: AppDimens.buttonHeightCompact,
-          shape: const LiquidRoundedSuperellipse(borderRadius: AppRadii.xl),
+          shape: const LiquidRoundedSuperellipse(borderRadius: AppRadii.component),
           useOwnLayer: true,
           quality: GlassQuality.premium,
           child: AnimatedContainer(
@@ -50,7 +50,7 @@ class ReminderDayChip extends StatelessWidget {
               color: selected
                   ? tokens.primary.withValues(alpha: AppOpacity.soft)
                   : Colors.transparent,
-              borderRadius: BorderRadius.circular(AppRadii.xl),
+              borderRadius: BorderRadius.circular(AppRadii.component),
               border: Border.all(
                 color: selected ? tokens.primary : tokens.border,
               ),

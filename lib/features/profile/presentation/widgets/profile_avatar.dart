@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_loader.dart';
 import 'package:mentorix_app/core/widgets/app_user_avatar.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/features/auth/presentation/auth_failure_message.dart';
@@ -48,6 +51,7 @@ class ProfileAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final tokens = context.themeExt;
     return BlocConsumer<AvatarCubit, AvatarState>(
       listener: (context, state) => switch (state) {
         AvatarFailed(:final failure) => AppSnackBar.showError(
@@ -68,13 +72,38 @@ class ProfileAvatar extends StatelessWidget {
               AppUserAvatar(
                 name: name,
                 avatarUrl: avatarUrl,
-                size: AppDimens.avatarLg,
-                ring: true,
+                size: AppDimens.profileAvatar,
               ),
               if (state is AvatarBusy)
-                const Positioned.fill(
-                  child: CircularProgressIndicator(
-                    strokeWidth: AppDimens.borderThick,
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tokens.background.withValues(
+                        alpha: AppOpacity.half,
+                      ),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Center(child: AppLoader()),
+                  ),
+                )
+              else if (enabled)
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tokens.card,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: tokens.border),
+                    ),
+                    child: SizedBox.square(
+                      dimension: AppDimens.menuIconBox,
+                      child: Icon(
+                        Icons.camera_alt_outlined,
+                        size: AppDimens.iconMd,
+                        color: tokens.foreground,
+                      ),
+                    ),
                   ),
                 ),
             ],

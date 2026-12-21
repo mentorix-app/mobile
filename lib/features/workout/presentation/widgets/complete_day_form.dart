@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_loader.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -206,10 +207,7 @@ class _CompleteDayFormState extends State<CompleteDayForm> {
                         ? null
                         : () => _confirmAndSubmit(context),
                     child: busy
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
+                        ? const AppLoader()
                         : Text(l10n.completeNextAction),
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 
-/// Показ диалога на стекле (`GlassDialog`): затемнение, появление с лёгким
+/// Показ матового диалога: затемнение, появление с лёгким
 /// масштабом; при «Уменьшении движения» — без анимации. Из Addicted Gym.
 Future<T?> showAppDialog<T>(
   BuildContext context, {

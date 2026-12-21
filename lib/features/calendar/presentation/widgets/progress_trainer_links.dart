@@ -60,7 +60,7 @@ class ProgressTrainerLinks extends StatelessWidget {
           sliver: SliverToBoxAdapter(
             child: SkeletonBox(
               height: AppDimens.menuRowHeight,
-              radius: AppRadii.xl,
+              radius: AppRadii.component,
             ),
           ),
         ),

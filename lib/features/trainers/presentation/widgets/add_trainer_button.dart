@@ -25,7 +25,7 @@ class AddTrainerButton extends StatelessWidget {
         minimumSize: const Size.fromHeight(48),
         side: BorderSide(color: tokens.border, width: AppDimens.borderEmphasis),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderRadius: BorderRadius.circular(AppRadii.component),
         ),
       ),
     );

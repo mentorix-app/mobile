@@ -23,7 +23,7 @@ class GradientBorderCard extends StatelessWidget {
         ? (Theme.of(context).cardTheme.shape! as RoundedRectangleBorder)
               .borderRadius
               .resolve(Directionality.of(context))
-        : BorderRadius.circular(AppRadii.xl);
+        : BorderRadius.circular(AppRadii.component);
 
     return DecoratedBox(
       decoration: BoxDecoration(

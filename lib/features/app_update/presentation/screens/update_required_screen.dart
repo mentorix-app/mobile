@@ -43,7 +43,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                 const Spacer(),
                 Center(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadii.xl3),
+                    borderRadius: BorderRadius.circular(AppRadii.component),
                     child: SvgPicture.asset(
                       Assets.iconsMiniLogo,
                       width: AppDimens.illustration,

@@ -72,7 +72,7 @@ class LeaderboardPodium extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: context.themeExt.brand.medal(top[i].rank) ?? ext.muted,
                         borderRadius: const BorderRadius.vertical(
-                          top: Radius.circular(AppRadii.lg),
+                          top: Radius.circular(AppRadii.component),
                         ),
                       ),
                       child: Text(

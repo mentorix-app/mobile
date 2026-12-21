@@ -32,7 +32,7 @@ class CompletionDetailsLoader extends StatelessWidget {
         if (state.status == LoadStatus.loading) {
           return const SkeletonBox(
             height: AppDimens.skeletonCardSm,
-            radius: AppRadii.xl,
+            radius: AppRadii.component,
           );
         }
         return const SizedBox.shrink();

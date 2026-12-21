@@ -35,10 +35,10 @@ class ExerciseThumb extends StatelessWidget {
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
             border: Border.all(color: tokens.border),
-            borderRadius: BorderRadius.circular(AppRadii.xl),
+            borderRadius: BorderRadius.circular(AppRadii.component),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadii.xl),
+            borderRadius: BorderRadius.circular(AppRadii.component),
             child: Stack(
               fit: StackFit.expand,
               children: [

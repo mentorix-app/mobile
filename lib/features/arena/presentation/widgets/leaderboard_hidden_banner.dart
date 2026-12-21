@@ -32,7 +32,7 @@ class LeaderboardHiddenBanner extends StatelessWidget {
         border: Border.all(
           color: ext.destructive.withValues(alpha: AppOpacity.strong),
         ),
-        borderRadius: BorderRadius.circular(AppRadii.xl),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

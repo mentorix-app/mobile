@@ -38,7 +38,7 @@ class ConfirmCompletionDialog extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: tokens.secondary,
-          borderRadius: BorderRadius.circular(AppRadii.lg),
+          borderRadius: BorderRadius.circular(AppRadii.component),
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),

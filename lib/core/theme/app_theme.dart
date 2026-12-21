@@ -62,6 +62,7 @@ abstract final class AppTheme {
       filledButtonTheme: AppComponentThemes.filledButton(),
       outlinedButtonTheme: AppComponentThemes.outlinedButton(),
       textButtonTheme: AppComponentThemes.textButton(),
+      segmentedButtonTheme: AppComponentThemes.segmentedButton(),
       chipTheme: AppComponentThemes.chip(tokens, textTheme),
       dialogTheme: AppComponentThemes.dialog(tokens, textTheme),
       bottomSheetTheme: AppComponentThemes.bottomSheet(tokens),
@@ -74,7 +75,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderRadius: BorderRadius.circular(AppRadii.component),
           side: BorderSide(color: tokens.border),
         ),
       ),

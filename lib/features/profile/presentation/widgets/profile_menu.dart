@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/app_menu_group.dart';
 import 'package:mentorix_app/core/widgets/app_menu_item.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -41,49 +42,69 @@ class ProfileMenu extends StatelessWidget {
     final tokens = context.themeExt;
     final brand = tokens.brand;
 
-    return AppMenuGroup(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showHealth)
-          AppMenuItem(
-            icon: Icons.shield_rounded,
-            accent: brand.navy,
-            label: l10n.profileHealthSharing,
-            onTap: onHealthSharing,
-            showChevron: false,
-          ),
-        AppMenuItem(
-          icon: Icons.notifications_rounded,
-          accent: brand.medalBronze,
-          label: l10n.profileNotifications,
-          onTap: onNotifications,
-          showChevron: false,
+        AppMenuGroup(
+          children: [
+            if (showHealth)
+              AppMenuItem(
+                icon: Icons.shield_outlined,
+                accent: brand.navy,
+                label: l10n.profileHealthSharing,
+                onTap: onHealthSharing,
+                showChevron: false,
+              ),
+            AppMenuItem(
+              icon: Icons.notifications_outlined,
+              accent: brand.medalBronze,
+              label: l10n.profileNotifications,
+              onTap: onNotifications,
+              showChevron: false,
+            ),
+            if (showHealth)
+              AppMenuItem(
+                icon: Icons.favorite_border_rounded,
+                accent: tokens.destructive,
+                label: isIos
+                    ? l10n.profileHealthApple
+                    : l10n.profileHealthConnect,
+                subtitle: l10n.profileValueSoon,
+                onTap: onHealth,
+                showChevron: false,
+              ),
+          ],
         ),
-        if (showHealth)
-          AppMenuItem(
-            icon: Icons.favorite_rounded,
-            accent: tokens.destructive,
-            label: isIos ? l10n.profileHealthApple : l10n.profileHealthConnect,
-            value: l10n.profileValueSoon,
-            onTap: onHealth,
-            showChevron: false,
-          ),
-        AppMenuItem(
-          icon: Icons.send_rounded,
-          accent: brand.skyDeep,
-          label: l10n.profileTelegramLabel,
-          value: telegramLinked
-              ? l10n.profileTelegramLinked
-              : l10n.profileTelegramLinkAction,
-          valueColor: telegramLinked ? null : brand.skyText,
-          subtitle: telegramLinked ? null : l10n.profileTelegramNotLinked,
-          onTap: telegramLinked ? null : onLinkTelegram,
-        ),
-        AppMenuItem(
-          icon: Icons.settings_rounded,
-          accent: tokens.chart3,
-          label: l10n.settingsOpenAction,
-          onTap: onSettings,
-          showChevron: false,
+        const SizedBox(height: AppSpacing.md),
+        AppMenuGroup(
+          children: [
+            AppMenuItem(
+              icon: Icons.send_outlined,
+              accent: brand.skyDeep,
+              label: l10n.profileTelegramLabel,
+              subtitle: telegramLinked
+                  ? l10n.profileTelegramLinked
+                  : l10n.profileTelegramNotLinked,
+              action: telegramLinked
+                  ? null
+                  : Text(
+                      l10n.profileTelegramLinkAction,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: brand.skyText,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+              onTap: telegramLinked ? null : onLinkTelegram,
+              showChevron: false,
+            ),
+            AppMenuItem(
+              icon: Icons.settings_outlined,
+              accent: tokens.chart3,
+              label: l10n.settingsOpenAction,
+              onTap: onSettings,
+              showChevron: false,
+            ),
+          ],
         ),
       ],
     );

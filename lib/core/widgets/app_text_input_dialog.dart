@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/widgets/app_alert_dialog.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_dialog.dart';
 import 'package:mentorix_app/core/widgets/app_text_field.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Диалог с одним текстовым полем на стекле. [show] возвращает обрезанный
+/// Диалог с одним текстовым полем. [show] возвращает обрезанный
 /// текст или `null` (отмена или пусто). Контроллер создаёт и диспозит сам
 /// диалог (`CLAUDE.md`, раздел 1). Из Addicted Gym.
 class AppTextInputDialog extends StatefulWidget {
@@ -91,7 +91,7 @@ class _AppTextInputDialogState extends State<AppTextInputDialog> {
     final l10n = AppLocalizations.of(context);
     final prefix = widget.prefixText;
 
-    return GlassDialog(
+    return AppAlertDialog(
       title: widget.title,
       message: widget.message,
       content: AppTextField(
@@ -122,11 +122,11 @@ class _AppTextInputDialogState extends State<AppTextInputDialog> {
               ),
       ),
       actions: [
-        GlassDialogAction(
+        AppDialogAction(
           label: l10n.cancelAction,
           onPressed: () => Navigator.pop(context),
         ),
-        GlassDialogAction(
+        AppDialogAction(
           label: widget.confirmLabel ?? l10n.saveAction,
           isPrimary: true,
           onPressed: _submit,

@@ -36,7 +36,7 @@ class NextWorkoutSection extends StatelessWidget {
                   : l10n.todayNextWorkoutError,
               onRetry: context.read<NextWorkoutCubit>().load,
             ),
-            _ => const SkeletonBox(height: _height, radius: AppRadii.xl2),
+            _ => const SkeletonBox(height: _height, radius: AppRadii.component),
           };
         }
         if (items.isEmpty) {

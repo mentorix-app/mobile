@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/widgets/app_alert_dialog.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_dialog.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Диалог ввода числа на стекле: крупная цифра, [suffix] («кг», «мин»),
+/// Диалог ввода числа: крупная цифра, [suffix] («кг», «мин»),
 /// значение ограничено [min]…[max]. Запятая принимается как точка. [show]
 /// возвращает число или `null` (отмена или не число). Из Addicted Gym.
 class AppNumberInputDialog extends StatefulWidget {
@@ -86,7 +86,7 @@ class _AppNumberInputDialogState extends State<AppNumberInputDialog> {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
 
-    return GlassDialog(
+    return AppAlertDialog(
       title: widget.title,
       content: TextField(
         controller: _controller,
@@ -118,17 +118,17 @@ class _AppNumberInputDialogState extends State<AppNumberInputDialog> {
           filled: true,
           fillColor: tokens.muted,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(AppRadii.sm),
+            borderRadius: BorderRadius.circular(AppRadii.component),
             borderSide: BorderSide.none,
           ),
         ),
       ),
       actions: [
-        GlassDialogAction(
+        AppDialogAction(
           label: l10n.cancelAction,
           onPressed: () => Navigator.pop(context),
         ),
-        GlassDialogAction(
+        AppDialogAction(
           label: l10n.doneAction,
           isPrimary: true,
           onPressed: _submit,

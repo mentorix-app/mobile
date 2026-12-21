@@ -19,7 +19,7 @@ class TrainersSkeleton extends StatelessWidget {
             itemCount: 3,
             separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
             itemBuilder: (_, _) =>
-                const SkeletonBox(height: 66, radius: AppRadii.xl),
+                const SkeletonBox(height: 66, radius: AppRadii.component),
           ),
         ),
       ],

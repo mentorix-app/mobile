@@ -76,7 +76,7 @@ class ProgramHeader extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(
               border: Border.all(color: tokens.border),
-              borderRadius: BorderRadius.circular(AppRadii.lg),
+              borderRadius: BorderRadius.circular(AppRadii.component),
             ),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),

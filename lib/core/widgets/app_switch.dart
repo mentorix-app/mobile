@@ -1,11 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
-import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
-/// Переключатель на стекле (`GlassSwitch`) с настройками, как в Addicted Gym
-/// (50×28, свой слой): включённый — `primary` темы. [semanticLabel]
-/// обязателен: у переключателя нет своей подписи.
+/// Матовый переключатель, как в актуальном UI Addicted Gym.
 class AppSwitch extends StatelessWidget {
   const AppSwitch({
     super.key,
@@ -18,21 +14,20 @@ class AppSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
   final String semanticLabel;
-
-  /// По умолчанию `primary` (инверсия в тёмной теме).
   final Color? activeColor;
 
   @override
   Widget build(BuildContext context) {
-    return GlassSwitch(
-      value: value,
-      onChanged: onChanged,
-      activeColor: activeColor ?? context.themeExt.primary,
-      useOwnLayer: true,
-      quality: GlassQuality.premium,
-      width: AppDimens.switchWidth,
-      height: AppDimens.switchHeight,
-      semanticLabel: semanticLabel,
+    final tokens = context.themeExt;
+    return Semantics(
+      label: semanticLabel,
+      child: CupertinoSwitch(
+        value: value,
+        onChanged: onChanged,
+        activeTrackColor: activeColor ?? tokens.primary,
+        inactiveTrackColor: tokens.muted,
+        thumbColor: value ? tokens.primaryForeground : tokens.mutedForeground,
+      ),
     );
   }
 }

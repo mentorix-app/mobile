@@ -69,7 +69,7 @@ class AppMenuItem extends StatelessWidget {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: accent ?? tokens.muted,
-                    borderRadius: BorderRadius.circular(AppRadii.md),
+                    borderRadius: BorderRadius.circular(AppRadii.component),
                   ),
                   child: SizedBox.square(
                     dimension: AppDimens.menuIconBox,

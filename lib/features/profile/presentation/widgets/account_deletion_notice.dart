@@ -26,7 +26,7 @@ class AccountDeletionNotice extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         border: Border.all(color: context.themeExt.destructive),
-        borderRadius: BorderRadius.circular(AppRadii.lg),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

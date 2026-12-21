@@ -20,7 +20,7 @@ class DaySkeleton extends StatelessWidget {
               SizedBox(height: AppSpacing.sm),
               SkeletonBox(width: 90, height: 24),
               SizedBox(height: AppSpacing.xl),
-              SkeletonBox(height: 190, radius: AppRadii.xl),
+              SkeletonBox(height: 190, radius: AppRadii.component),
               SizedBox(height: AppSpacing.xl),
               SkeletonBox(width: 160, height: 18),
               SizedBox(height: AppSpacing.sm),

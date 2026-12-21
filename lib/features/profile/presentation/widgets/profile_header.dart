@@ -5,7 +5,7 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Верх профиля клиента (S-25): аватар с обводкой `arena-gradient`, имя
+/// Верх профиля клиента (S-25): крупный аватар с индикатором редактирования, имя
 /// (нажимается — изменение имени), почта и подпись о видимости для тренеров.
 /// Фото берётся из `avatar_url` в `/auth/me`.
 class ProfileHeader extends StatelessWidget {
@@ -56,7 +56,7 @@ class ProfileHeader extends StatelessWidget {
                     child: Text(
                       shownName,
                       textAlign: TextAlign.center,
-                      style: textTheme.titleLarge,
+                      style: textTheme.headlineMedium,
                     ),
                   ),
                   if (onEditName != null) ...[
@@ -72,13 +72,18 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
         ),
-        if (email.isNotEmpty) Text(email, style: muted),
+        if (email.isNotEmpty)
+          Text(email, style: muted, textAlign: TextAlign.center),
         if (showVisibilityHint) ...[
           const SizedBox(height: AppSpacing.sm),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.group_outlined, size: AppDimens.iconXs, color: tokens.mutedForeground),
+              Icon(
+                Icons.group_outlined,
+                size: AppDimens.iconXs,
+                color: tokens.mutedForeground,
+              ),
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(

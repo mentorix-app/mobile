@@ -25,7 +25,7 @@ class ResultBubble extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: tokens.secondary,
-              borderRadius: BorderRadius.circular(AppRadii.xl),
+              borderRadius: BorderRadius.circular(AppRadii.component),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(

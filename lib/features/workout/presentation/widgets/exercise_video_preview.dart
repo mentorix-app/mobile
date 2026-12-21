@@ -23,7 +23,7 @@ class ExerciseVideoPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.themeExt;
     final preview = exercise.previewImageUrl;
-    final radius = BorderRadius.circular(AppRadii.xl2);
+    final radius = BorderRadius.circular(AppRadii.component);
     final fallback = ColoredBox(color: tokens.muted);
 
     return Semantics(

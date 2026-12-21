@@ -36,10 +36,10 @@ class LeaderboardRow extends StatelessWidget {
     final me = entry.isMe;
     return Material(
       color: me ? context.themeExt.brand.sky.withValues(alpha: AppOpacity.subtle) : Colors.transparent,
-      borderRadius: BorderRadius.circular(AppRadii.lg),
+      borderRadius: BorderRadius.circular(AppRadii.component),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadii.lg),
+        borderRadius: BorderRadius.circular(AppRadii.component),
         child: SizedBox(
           height: height,
           child: Padding(

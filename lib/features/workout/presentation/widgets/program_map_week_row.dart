@@ -39,7 +39,7 @@ class ProgramMapWeekRow extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: isCurrent ? palette.sky.withValues(alpha: AppOpacity.faint) : null,
-        borderRadius: BorderRadius.circular(AppRadii.lg),
+        borderRadius: BorderRadius.circular(AppRadii.component),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -52,7 +52,7 @@ class ProgramMapWeekRow extends StatelessWidget {
               excludeSemantics: true,
               child: InkWell(
                 onTap: onSelect,
-                borderRadius: BorderRadius.circular(AppRadii.sm),
+                borderRadius: BorderRadius.circular(AppRadii.component),
                 child: SizedBox(
                   width: labelWidth,
                   height: ProgramMapCellView.height,

@@ -111,7 +111,7 @@ class CompletionCard extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
                   color: context.themeExt.brand.sky.withValues(alpha: AppOpacity.subtle),
-                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  borderRadius: BorderRadius.circular(AppRadii.component),
                   border: Border.all(
                     color: context.themeExt.brand.sky.withValues(alpha: AppOpacity.strong),
                   ),

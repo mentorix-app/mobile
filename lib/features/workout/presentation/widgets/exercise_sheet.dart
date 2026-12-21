@@ -148,7 +148,7 @@ class ExerciseSheet extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: tokens.muted,
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
+                  borderRadius: BorderRadius.circular(AppRadii.component),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),

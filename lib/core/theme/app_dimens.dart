@@ -115,6 +115,9 @@ abstract final class AppDimens {
 
   static const double avatarLg = 72;
 
+  /// Аватар в шапке профиля.
+  static const double profileAvatar = 96;
+
   /// Медаль у строки в табло.
   static const double medalSm = 18;
 
