@@ -56,7 +56,12 @@ class DaySheetBody extends StatelessWidget {
       child: BlocBuilder<DaySheetCubit, DaySheetState>(
         builder: (context, state) {
           final date = state.date;
-          return CustomScrollView(
+          // Скелетон → содержимое: высота листа меняется плавно, без скачка.
+          return AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: CustomScrollView(
             shrinkWrap: true,
             slivers: [
               SliverPadding(
@@ -106,6 +111,7 @@ class DaySheetBody extends StatelessWidget {
                 ),
               ),
             ],
+            ),
           );
         },
       ),

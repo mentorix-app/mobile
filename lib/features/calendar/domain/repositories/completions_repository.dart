@@ -13,6 +13,10 @@ abstract class CompletionsRepository {
     bool force = false,
   });
 
+  /// Отметки дня из уже загруженного диапазона; `null`, если день не покрыт
+  /// кэшем. Без сети: лист дня открывается сразу с данными.
+  List<DayCompletion>? cachedDay(DateTime day);
+
   /// Одна отметка (push «Тренер ответил», S-32).
   Future<DayCompletion> byId(String completionId);
 }

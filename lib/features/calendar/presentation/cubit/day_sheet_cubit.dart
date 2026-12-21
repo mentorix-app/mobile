@@ -40,6 +40,21 @@ class DaySheetCubit extends Cubit<DaySheetState> {
   /// Лист на дату [date].
   Future<void> openDay(DateTime date, {bool force = false}) async {
     final day = CalendarDate.dateOnly(date);
+    final cachedCompletions = force ? null : _completions.cachedDay(day);
+    final cachedSticker = force ? null : _stickers.cachedDay(day);
+    if (cachedCompletions != null && cachedSticker != null) {
+      // Данные дня уже есть в кэше месяца: лист сразу полный, без загрузки.
+      emit(
+        DaySheetState(
+          date: day,
+          status: LoadStatus.loaded,
+          completions: cachedCompletions,
+          stickerStatus: LoadStatus.loaded,
+          sticker: cachedSticker.sticker,
+        ),
+      );
+      return;
+    }
     emit(
       DaySheetState(
         date: day,

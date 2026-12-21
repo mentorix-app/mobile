@@ -68,4 +68,23 @@ void main() {
     expect(cubit.state.status, LoadStatus.failure);
     await cubit.close();
   });
+
+  test('лист дня: день из кэша месяца открывается сразу, без загрузки', () async {
+    final month = CalendarMonthCubit(completions: completions, stickers: stickers, now: () => now);
+    await month.load();
+    await month.close();
+
+    final cubit = DaySheetCubit(completions: completions, stickers: stickers);
+    final states = <LoadStatus>[];
+    final sub = cubit.stream.listen((s) => states.add(s.status));
+    final opening = cubit.openDay(DateTime(2026, 11, 25));
+    // Первое же состояние — уже загруженное, высота листа не прыгает.
+    expect(cubit.state.status, LoadStatus.loaded);
+    expect(cubit.state.stickerStatus, LoadStatus.loaded);
+    expect(cubit.state.completions, hasLength(1));
+    await opening;
+    expect(states, everyElement(LoadStatus.loaded));
+    await sub.cancel();
+    await cubit.close();
+  });
 }

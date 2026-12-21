@@ -12,6 +12,10 @@ abstract class StickersRepository {
     required DateTime to,
   });
 
+  /// Стикер дня из уже загруженного диапазона. `null` — день не покрыт кэшем;
+  /// запись с `sticker == null` — день известен, стикера нет.
+  ({DaySticker? sticker})? cachedDay(DateTime day);
+
   /// Создать или заменить. Изменение уходит в [changes] сразу, до ответа
   /// сервера; при ошибке — откат к [previous].
   Future<DaySticker> save(DaySticker sticker, {DaySticker? previous});
