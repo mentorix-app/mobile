@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/core/widgets/app_loader.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -553,7 +554,7 @@ void main() {
       expect(
         find.descendant(
           of: nextButton(l10n),
-          matching: find.byType(CircularProgressIndicator),
+          matching: find.byType(AppLoader),
         ),
         findsOneWidget,
       );
