@@ -66,13 +66,14 @@ class DaySheetCubit extends Cubit<DaySheetState> {
     await Future.wait([_loadCompletions(day, force), _loadSticker(day)]);
   }
 
-  /// Лист на отметку из push: сначала отметка, потом весь её день.
+  /// Лист на отметку из push: сначала отметка, потом весь её день. Мимо кэша
+  /// месяца: ответа тренера, о котором сообщил push, в нём ещё нет.
   Future<void> openCompletion(String completionId) async {
     emit(const DaySheetState());
     try {
       final completion = await _completions.byId(completionId);
       if (isClosed) return;
-      await openDay(completion.completedAt.toLocal());
+      await openDay(completion.completedAt.toLocal(), force: true);
     } on CompletionsFailure catch (failure) {
       if (isClosed) return;
       emit(

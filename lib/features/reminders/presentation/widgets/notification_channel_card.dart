@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
@@ -12,20 +10,19 @@ import 'package:mentorix_app/features/reminders/domain/entities/notification_cha
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Откуда приходят уведомления (MOB-3.3). iOS: «Push»; push запрещены —
-/// «В Telegram» или «Никуда» и «Включить push» в настройки iPhone. Android:
+/// «В Telegram» или «Никуда» и «Включить push». Android:
 /// «В Telegram» или «Привяжите Telegram».
 class NotificationChannelCard extends StatelessWidget {
   const NotificationChannelCard({
     super.key,
     required this.isIos,
     required this.channel,
+    required this.onEnablePush,
   });
-
-  /// Системные настройки приложения на iOS (`openSettingsURLString`).
-  static final appSettingsUri = Uri.parse('app-settings:');
 
   final bool isIos;
   final NotificationChannel? channel;
+  final VoidCallback onEnablePush;
 
   @override
   Widget build(BuildContext context) {
@@ -46,10 +43,7 @@ class NotificationChannelCard extends StatelessWidget {
     final pushOff = isIos && channel != NotificationChannel.push;
     final (String, VoidCallback)? action = switch (channel) {
       NotificationChannel.push => null,
-      _ when isIos => (
-        l10n.remindersChannelEnablePush,
-        () => GetIt.I<ExternalLinkLauncher>().open(appSettingsUri),
-      ),
+      _ when isIos => (l10n.remindersChannelEnablePush, onEnablePush),
       NotificationChannel.none => (
         l10n.remindersChannelLinkTelegram,
         () => context.push(RouteNames.profileTelegram),

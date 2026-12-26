@@ -33,6 +33,7 @@ class CompleteDayForm extends StatefulWidget {
     required this.trainerId,
     required this.dayKey,
     required this.dayTitle,
+    this.arenaCards = const [],
   });
 
   final String trainerId;
@@ -40,6 +41,9 @@ class CompleteDayForm extends StatefulWidget {
 
   /// «Неделя N, день M».
   final String dayTitle;
+
+  /// Комплексы Арены этого дня (`CompleteDayArenaCard`).
+  final List<Widget> arenaCards;
 
   @override
   State<CompleteDayForm> createState() => _CompleteDayFormState();
@@ -152,6 +156,10 @@ class _CompleteDayFormState extends State<CompleteDayForm> {
                         if (programChanged) ...[
                           const SizedBox(height: AppSpacing.lg),
                           NoticeBanner(message: l10n.errorWorkoutProgramChanged),
+                        ],
+                        for (final card in widget.arenaCards) ...[
+                          const SizedBox(height: AppSpacing.lg),
+                          card,
                         ],
                         const SizedBox(height: AppSpacing.lg),
                         TextField(

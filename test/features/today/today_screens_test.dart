@@ -6,6 +6,9 @@ import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
+import '../../helpers/empty_arena_changes_source.dart';
+import '../../helpers/fake_notification_settings_repository.dart';
+import '../../helpers/fake_external_link_launcher.dart';
 import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
 import 'package:mentorix_app/features/reminders/data/repositories/reminders_repository_impl.dart';
@@ -15,7 +18,6 @@ import '../../helpers/fake_stickers_data_source.dart';
 import 'package:mentorix_app/features/stickers/data/repositories/stickers_repository_impl.dart';
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_editor_sheet.dart';
-import 'package:mentorix_app/features/today/data/datasources/empty_arena_changes_source.dart';
 import 'package:mentorix_app/features/today/data/datasources/summaries_next_workout_source.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
@@ -152,10 +154,12 @@ void main() {
       final scheduler = FakeScheduler();
       final cubit = NotificationSettingsCubit(
         repository: RemindersRepositoryImpl(prefs: prefs, scheduler: scheduler),
+        settings: FakeNotificationSettingsRepository(),
         scheduler: scheduler,
         permission: scheduler,
         isIos: true,
         telegramLinked: false,
+        launcher: FakeExternalLinkLauncher(),
       );
       await pump(
         tester,

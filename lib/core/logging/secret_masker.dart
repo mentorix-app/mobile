@@ -18,7 +18,8 @@ abstract final class SecretMasker {
 
   /// `token` — одноразовый токен приглашения тренера (`/client/invites/accept`);
   /// `nonce` — исходная строка защиты входа (`/auth/apple`, `/auth/google`);
-  /// `result_text` — текст результата тренировки клиента.
+  /// `result_text` — текст результата тренировки клиента; показатели Health
+  /// (`steps` … `body_weight_kg`) — данные о здоровье.
   static const _bodyKeys = {
     'access_token',
     'refresh_token',
@@ -29,6 +30,13 @@ abstract final class SecretMasker {
     'nonce',
     'result_text',
     'avatar_url',
+    'push_token',
+    'steps',
+    'active_energy_kcal',
+    'resting_heart_rate',
+    'avg_heart_rate',
+    'sleep_minutes',
+    'body_weight_kg',
   };
 
   /// Список ответов тренера в статистике; `text` внутри его элементов скрывается.

@@ -35,6 +35,9 @@ abstract final class AppDimens {
 
   // --- иконки и эмодзи -------------------------------------------------------
 
+  /// Уже этой ширины экрана текст и кнопка не встают в один ряд.
+  static const double compactWidth = 360;
+
   static const double iconXs = 14;
   static const double iconSm = 16;
   static const double iconMd = 18;
@@ -141,6 +144,22 @@ abstract final class AppDimens {
 
   /// Радиус волны нажатия по образцу цвета.
   static const double stickerSwatchInkRadius = 26;
+
+  // --- Health ----------------------------------------------------------------
+
+  /// Кольцо показателя на «Сегодня».
+  static const double healthRing = 56;
+  static const double healthRingStroke = 6;
+
+  /// Столбцы шагов и сна в «Прогресс → Здоровье».
+  static const double healthChart = 120;
+  static const double healthBarMaxWidth = 24;
+
+  /// Самый низкий столбец: день с данными отличим от дня без них.
+  static const double healthBarMinHeight = 2;
+
+  /// Штрих линии цели и просвет между штрихами.
+  static const double healthGoalDash = 4;
 
   // --- скелетоны -------------------------------------------------------------
 

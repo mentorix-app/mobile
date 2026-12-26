@@ -13,6 +13,10 @@ import 'package:mentorix_app/core/router/app_router.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/storage/token_storage.dart';
 import 'package:mentorix_app/features/arena/arena_feature.dart';
+import 'package:mentorix_app/features/health/health_feature.dart';
+import 'package:mentorix_app/features/push/presentation/push_registration_service.dart';
+import 'package:mentorix_app/features/push/push_feature.dart';
+import 'package:mentorix_app/features/reminders/domain/repositories/push_permission_prompt.dart';
 import 'package:mentorix_app/features/timer/timer_feature.dart';
 import 'package:mentorix_app/features/today/today_feature.dart';
 import 'package:mentorix_app/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -120,12 +124,20 @@ Future<void> configureDependencies() async {
     ),
   );
   getIt.registerLazySingleton<OnboardingFlow>(
-    () => OnboardingFlow(getIt<SharedPreferences>()),
+    () => OnboardingFlow(
+      getIt<SharedPreferences>(),
+      healthEnabled: () => getIt<FeatureFlags>()
+          .withConfig(getIt<AppConfigCubit>().state.config)
+          .health,
+    ),
   );
   getIt.registerLazySingleton<SessionCubit>(
     () => SessionCubit(
       getIt<AuthRepository>(),
       getIt<SessionExpiredNotifier>(),
+      beforeLogout: Platform.isIOS
+          ? () => getIt<PushRegistrationService>().beforeLogout()
+          : null,
     ),
   );
   getIt.registerFactory<LoginCubit>(
@@ -197,6 +209,10 @@ Future<void> configureDependencies() async {
       program: program,
       dayKey: dayKey,
       completeDay: getIt<CompleteWorkoutDay>(),
+      // Дальше ждут ответа тренера: здесь уведомления и нужны.
+      onCompleted: Platform.isIOS
+          ? () => getIt<PushPermissionPrompt>().askIfPossible()
+          : null,
     ),
   );
 
@@ -222,13 +238,14 @@ Future<void> configureDependencies() async {
   );
 
   // --- v1.0: таймер (F2), Арена (F1), «Сегодня»/календарь/стикеры/напоминания
-  // (F6, F7, F10) — настоящий API. Фейк остался только у Арены: флаг ARENA_FAKE
-  // (по умолчанию включён, пока у Арены нет бэкенда).
+  // (F6, F7, F10) — настоящий API. Фейк Арены для разработки — флаг ARENA_FAKE.
   // Плагин локальных уведомлений один на таймер и напоминания.
   getIt.registerLazySingleton<LocalNotifications>(LocalNotifications.new);
   registerTimerFeature(getIt);
   registerArenaFeature(getIt);
   registerTodayFeature(getIt);
+  registerHealthFeature(getIt);
+  if (Platform.isIOS) registerPushFeature(getIt);
 
   // --- тренеры (S-09): сводки программ ---------------------------------------
   getIt.registerLazySingleton<TrainerSummariesDataSource>(

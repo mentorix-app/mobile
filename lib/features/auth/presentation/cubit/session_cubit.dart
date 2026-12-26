@@ -11,13 +11,21 @@ import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart
 
 /// Глобальная сессия приложения: один экземпляр на всё приложение.
 class SessionCubit extends Cubit<SessionState> {
-  SessionCubit(this._repository, SessionExpiredNotifier sessionExpired)
-    : super(const SessionUnknown()) {
+  SessionCubit(
+    this._repository,
+    SessionExpiredNotifier sessionExpired, {
+    Future<void> Function()? beforeLogout,
+  }) : _beforeLogout = beforeLogout,
+       super(const SessionUnknown()) {
     _expiredSubscription = sessionExpired.stream.listen((_) => _onExpired());
   }
 
   final AuthRepository _repository;
   late final StreamSubscription<void> _expiredSubscription;
+
+  /// Выполняется до `/auth/logout`, пока сессия жива (снять телефон с push).
+  /// Не бросает и долго не ждёт.
+  final Future<void> Function()? _beforeLogout;
 
   /// Старт приложения: читает токены, затем `/auth/me` и `/client/trainers`.
   Future<void> start() async {
@@ -94,6 +102,7 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   Future<void> logout() async {
+    await _beforeLogout?.call();
     await _repository.logout();
     if (isClosed) return;
     emit(const SessionUnauthenticated());

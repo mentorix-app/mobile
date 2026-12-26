@@ -4,12 +4,14 @@ import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/features/timer/presentation/screens/timer_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
+import 'package:mentorix_app/features/workout/presentation/program_refresh_request.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_scope.dart';
 
 DayScreenActions _noActions() => const DayScreenActions();
+DayScreenActions _noArena() => const DayScreenActions(showArena: false);
 
 /// Маршруты программы выбранного тренера: программа и день. Лежат в ветке
 /// «Тренировки» оболочки (и в тестовой обвязке) — один источник, чтобы тесты не
@@ -27,6 +29,10 @@ List<RouteBase> workoutRoutes({
   ShellRoute(
     builder: (context, state, child) => ProgramScope(
       trainerId: state.pathParameters['trainerId']!,
+      refreshRequest: switch (state.extra) {
+        final ProgramRefreshRequest request => request,
+        _ => null,
+      },
       child: child,
     ),
     routes: [
@@ -53,7 +59,11 @@ List<RouteBase> workoutRoutes({
 /// кубит приходит в `extra` (`DayScreenBody`). `extra` не переживает
 /// восстановление экрана системой: без него маршрут ведёт на экран дня. После
 /// отметки страница закрывается, и под ней снова день внутри вкладки.
-GoRoute completeDayRoute() => GoRoute(
+///
+/// [dayActions] — Арена в отметке дня (MOB-1.8).
+GoRoute completeDayRoute({
+  DayScreenActions Function() dayActions = _noArena,
+}) => GoRoute(
   path: RouteNames.completeDay,
   redirect: (context, state) => state.extra is ProgramCubit
       ? null
@@ -66,6 +76,7 @@ GoRoute completeDayRoute() => GoRoute(
     child: CompleteDayScreen(
       trainerId: state.pathParameters['trainerId']!,
       dayKey: state.pathParameters['dayKey']!,
+      actions: dayActions(),
     ),
   ),
 );

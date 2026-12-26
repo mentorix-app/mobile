@@ -7,11 +7,10 @@ import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
-import 'package:mentorix_app/features/reminders/domain/entities/notification_category.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_cubit.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_state.dart';
-import 'package:mentorix_app/features/reminders/presentation/notification_category_label.dart';
-import 'package:mentorix_app/core/widgets/app_switch_tile.dart';
+import 'package:mentorix_app/features/reminders/presentation/notification_settings_failure_message.dart';
+import 'package:mentorix_app/features/reminders/presentation/widgets/notification_categories_card.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/notification_channel_card.dart';
 import 'package:mentorix_app/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -61,6 +60,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             context,
             l10n.remindersPermissionDenied,
           ),
+          NotificationSettingsNotice.saveFailed => AppSnackBar.showError(
+            context,
+            state.failure?.message(l10n) ?? l10n.errorUnknown,
+          ),
           _ => null,
         },
         builder: (context, state) => SafeArea(
@@ -79,6 +82,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     NotificationChannelCard(
                       isIos: state.isIos,
                       channel: state.channel,
+                      onEnablePush: cubit.enablePush,
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     Text(
@@ -92,20 +96,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Card(
-                      clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        children: [
-                          for (final category in NotificationCategory.values)
-                            AppSwitchTile(
-                              key: ValueKey(category.key),
-                              title: category.label(l10n),
-                              value: state.isOn(category),
-                              onChanged: (value) =>
-                                  cubit.setCategory(category, value),
-                            ),
-                        ],
-                      ),
+                    NotificationCategoriesCard(
+                      state: state,
+                      onChanged: cubit.setCategory,
+                      onRetry: cubit.loadCategories,
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     Text(

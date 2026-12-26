@@ -5,6 +5,8 @@ import 'package:mentorix_app/core/widgets/empty_state.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
+import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/complete_day_arena_card.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_state.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/complete_day_form.dart';
@@ -29,10 +31,14 @@ class CompleteDayScreen extends StatefulWidget {
     super.key,
     required this.trainerId,
     required this.dayKey,
+    this.actions = const DayScreenActions(showArena: false),
   });
 
   final String trainerId;
   final String dayKey;
+
+  /// Отсюда берутся статус и ввод результата Арены.
+  final DayScreenActions actions;
 
   @override
   State<CompleteDayScreen> createState() => _CompleteDayScreenState();
@@ -91,6 +97,24 @@ class _CompleteDayScreenState extends State<CompleteDayScreen> {
                   data.locate(widget.dayKey)!.weekNumber,
                   data.locate(widget.dayKey)!.day.dayNumber,
                 ),
+                arenaCards: [
+                  if (widget.actions.showArena)
+                    for (final block
+                        in data.locate(widget.dayKey)!.day.leaderboardBlocks)
+                      CompleteDayArenaCard(
+                        key: ValueKey(block.id),
+                        actions: widget.actions,
+                        ref: DayBlockRef(
+                          trainerId: widget.trainerId,
+                          dayKey: widget.dayKey,
+                          weekNumber: data.locate(widget.dayKey)!.weekNumber,
+                          dayNumber: data.locate(widget.dayKey)!.day.dayNumber,
+                          block: block,
+                          dayCompleted: false,
+                          programVersionId: data.assignment?.programVersionId,
+                        ),
+                      ),
+                ],
               ),
             ),
           ProgramLoaded(:final data) => ProgramFrame(

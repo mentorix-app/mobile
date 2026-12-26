@@ -44,6 +44,13 @@ void main() {
                 'apple_id_token': 'SECRET',
                 'apple_authorization_code': 'SECRET',
                 'nonce': 'SECRET',
+                'push_token': 'SECRET',
+                'steps': 1,
+                'active_energy_kcal': 1,
+                'resting_heart_rate': 1,
+                'avg_heart_rate': 1,
+                'sleep_minutes': 1,
+                'body_weight_kg': 1,
                 'user_id': 'user-1',
                 'token_type': 'Bearer',
                 'email': 'user@example.com',
@@ -57,6 +64,14 @@ void main() {
         'apple_id_token',
         'apple_authorization_code',
         'nonce',
+        'push_token',
+        // Health
+        'steps',
+        'active_energy_kcal',
+        'resting_heart_rate',
+        'avg_heart_rate',
+        'sleep_minutes',
+        'body_weight_kg',
       ]) {
         expect(masked[key], mask, reason: key);
       }

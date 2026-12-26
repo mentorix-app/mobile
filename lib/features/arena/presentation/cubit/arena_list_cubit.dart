@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_seen.dart';
 import 'package:mentorix_app/features/arena/domain/failures/arena_failure.dart';
@@ -9,21 +11,26 @@ import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_state.
 /// по всем Аренам, и переключение не ходит в сеть.
 class ArenaListCubit extends Cubit<ArenaListState> {
   ArenaListCubit(this._repository, this._seen)
-    : super(const ArenaListLoading());
+    : super(const ArenaListLoading()) {
+    _changes = _seen.changes.listen((_) => refresh(silent: true));
+  }
 
   final ArenaRepository _repository;
   final ArenaSeenRepository _seen;
+  late final StreamSubscription<String> _changes;
 
   Future<void> load() async {
     emit(const ArenaListLoading());
     await _fetch();
   }
 
-  Future<void> refresh() async {
+  /// [silent] — само по себе (вернулись в приложение, внесли результат): об
+  /// ошибке не сообщаем, прежние данные остаются.
+  Future<void> refresh({bool silent = false}) async {
     final current = state;
-    if (current is! ArenaListLoaded) return load();
-    emit(_build(current.all, programId: current.programId));
-    await _fetch(previous: current);
+    if (current is! ArenaListLoaded) return silent ? _fetch() : load();
+    if (!silent) emit(_build(current.all, programId: current.programId));
+    await _fetch(silent: silent);
   }
 
   /// `null` — «Все».
@@ -33,7 +40,7 @@ class ArenaListCubit extends Cubit<ArenaListState> {
     emit(_build(current.all, programId: programId));
   }
 
-  Future<void> _fetch({ArenaListLoaded? previous}) async {
+  Future<void> _fetch({bool silent = false}) async {
     try {
       final summaries = await _repository.leaderboards();
       if (isClosed) return;
@@ -51,19 +58,28 @@ class ArenaListCubit extends Cubit<ArenaListState> {
                 : ArenaChange.none,
           ),
       ];
-      emit(_build(items, programId: previous?.programId));
+      emit(
+        _build(
+          items,
+          programId: switch (state) {
+            ArenaListLoaded(:final programId) => programId,
+            _ => null,
+          },
+        ),
+      );
     } on ArenaFailure catch (failure) {
       if (isClosed) return;
+      final previous = state;
+      if (previous is! ArenaListLoaded) return emit(ArenaListFailed(failure));
+      if (silent) return;
       emit(
-        previous == null
-            ? ArenaListFailed(failure)
-            : ArenaListLoaded(
-                all: previous.all,
-                items: previous.items,
-                programs: previous.programs,
-                programId: previous.programId,
-                refreshFailure: failure,
-              ),
+        ArenaListLoaded(
+          all: previous.all,
+          items: previous.items,
+          programs: previous.programs,
+          programId: previous.programId,
+          refreshFailure: failure,
+        ),
       );
     }
   }
@@ -97,6 +113,12 @@ class ArenaListCubit extends Cubit<ArenaListState> {
       programs: programs.values.toList(),
       programId: selected,
     );
+  }
+
+  @override
+  Future<void> close() async {
+    await _changes.cancel();
+    return super.close();
   }
 }
 

@@ -31,7 +31,7 @@ class LeaderboardLockedView extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final b = leaderboard;
     final empty = b.submittedCount == 0;
-    final shown = b.teaserAvatars.length.clamp(0, 5);
+    final shown = b.teaserAvatars.length.clamp(0, ArenaAvatarStack.maxShown);
 
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -83,7 +83,7 @@ class LeaderboardLockedView extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Center(
               child: ArenaAvatarStack(
-                count: shown,
+                avatars: b.teaserAvatars,
                 extra: b.submittedCount - shown,
               ),
             ),

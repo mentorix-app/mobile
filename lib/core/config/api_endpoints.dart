@@ -78,6 +78,16 @@ abstract final class ApiEndpoints {
   /// [dayKey] — дата `YYYY-MM-DD`.
   static String clientSticker(String dayKey) => '/client/stickers/$dayKey';
 
+  /// `GET` / `PUT` — категории уведомлений (BE-3.2); `PUT` заменяет все поля.
+  static const clientNotificationSettings = '/client/notification-settings';
+
+  /// Дни Health: `GET ?from=&to=`, `PUT` пакета до 31 дня, `DELETE` — всё.
+  static const clientHealthDaily = '/client/health/daily';
+
+  /// `PUT` → 204 — зарегистрировать iPhone для push, `DELETE` → 204 — убрать.
+  static String clientPushDevice(String installationId) =>
+      '/client/push-devices/$installationId';
+
   // --- Арена (F1, BE-1.10…1.15) ---------------------------------------------
 
   /// `GET` (Bearer) — все Арены, где я участник: `{"items": [...]}`.

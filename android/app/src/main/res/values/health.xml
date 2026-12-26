@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_rationale_title">Health data in Mentorix</string>
+    <string name="health_rationale_message">Mentorix reads steps, active calories, heart rate, sleep and weight to show them on the home screen and in Progress. It never writes to Health Connect. Daily totals are stored on the Mentorix server. A trainer sees them only if you turn on access in your profile. You can disconnect Health and delete the data from the server at any time: Profile → Health Connect.</string>
+</resources>

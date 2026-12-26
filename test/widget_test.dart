@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'helpers/auth_fakes.dart';
 import 'helpers/fake_external_link_launcher.dart';
+import 'helpers/fake_health_repository.dart';
 import 'helpers/stats_fakes.dart';
 import 'helpers/talker_capture.dart';
 import 'helpers/trainer_summaries_fakes.dart';
@@ -63,6 +64,16 @@ import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/profile/data/avatar_photo_picker_impl.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
+import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
+import 'package:mentorix_app/features/health/domain/entities/health_day.dart';
+import 'package:mentorix_app/features/health/domain/failures/health_failure.dart';
+import 'package:mentorix_app/features/health/presentation/cubit/health_cubit.dart';
+import 'package:mentorix_app/features/health/presentation/cubit/health_stats_cubit.dart';
+import 'package:mentorix_app/features/health/presentation/cubit/health_stats_state.dart';
+import 'package:mentorix_app/features/health/presentation/screens/health_onboarding_screen.dart';
+import 'package:mentorix_app/features/health/presentation/widgets/health_progress_view.dart';
+import 'package:mentorix_app/features/health/presentation/widgets/health_today_card.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/health_sharing_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/screens/health_sharing_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_avatar.dart';
@@ -134,8 +145,11 @@ void main() {
     // Прежние сценарии написаны для трёх вкладок; пять вкладок — в
     // test/features/shell/main_shell_test.dart.
     FeatureFlags flags = const FeatureFlags(today: false, arena: false),
+    FakeHealthRepository? healthRepository,
+    bool healthOnboarding = false,
   }) async {
     final v1Features = flags.today || flags.arena;
+    final health = healthRepository ?? FakeHealthRepository();
     // Экран телефона, если тест не задал свой: профиль S-25 выше прежнего и в
     // 800×600 «Выйти» и «Удалить аккаунт» уходят под панель.
     if (tester.view.physicalSize == const Size(2400, 1800)) {
@@ -165,7 +179,7 @@ void main() {
         await session.authenticate();
     }
 
-    final flow = OnboardingFlow(prefs);
+    final flow = OnboardingFlow(prefs, healthEnabled: () => healthOnboarding);
     GetIt.I
       ..registerFactory<LoginCubit>(() => LoginCubit(repository, session))
       ..registerFactory<TelegramLinkCubit>(
@@ -198,6 +212,10 @@ void main() {
       )
       ..registerFactory<AvatarCubit>(() => AvatarCubit(AvatarPhotoPickerImpl(), session))
       ..registerFactory<HealthSharingCubit>(() => HealthSharingCubit(repository))
+      ..registerFactory<HealthCubit>(() => HealthCubit(health))
+      ..registerFactoryParam<HealthStatsCubit, HealthPeriod, void>(
+        (period, _) => HealthStatsCubit(health, period: period),
+      )
       ..registerFactory<AccountDeletionCubit>(
         () => AccountDeletionCubit(repository, session, flow),
       );
@@ -519,6 +537,98 @@ void main() {
     expect(GoRouter.of(app.context).state.matchedLocation, RouteNames.profile);
     expect(find.text(app.l10n.profileHealthSharing), findsNothing);
     expect(find.byType(HealthSharingScreen), findsNothing);
+  });
+
+  group('Health (F5)', () {
+    final month = [
+      HealthDay(
+        date: CalendarDate.dateOnly(DateTime.now()),
+        steps: 6412,
+        activeEnergyKcal: 380,
+        sleepMinutes: 432,
+        restingHeartRate: 58,
+        weightKg: 78.4,
+      ),
+    ];
+
+    testWidgets('онбординг S-06: «Позже» ведёт на главный и больше не спрашивает', (tester) async {
+      final app = await pumpApp(tester, healthOnboarding: true);
+      expect(find.byType(HealthOnboardingScreen), findsOneWidget);
+      await tester.tap(find.text(app.l10n.healthLaterAction));
+      await tester.pumpAndSettle();
+      expect(find.byType(HealthOnboardingScreen), findsNothing);
+      expect(app.prefs.getBool(StorageKeys.onboardingHealthDone('user-1')), isTrue);
+    });
+
+    testWidgets('онбординг S-06: отказ — сообщение, экран на месте', (tester) async {
+      final app = await pumpApp(
+        tester,
+        healthOnboarding: true,
+        healthRepository: FakeHealthRepository()
+          ..connectFailure = const HealthAccessDeniedFailure(),
+      );
+      await tester.tap(find.text(app.l10n.healthConnectAction));
+      await tester.pumpAndSettle();
+      expect(find.text(app.l10n.healthErrorDenied), findsOneWidget);
+      expect(find.byType(HealthOnboardingScreen), findsOneWidget);
+    });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('«Сегодня» → «Здоровье» → S-28, 320 pt, ${brightness.name}', (tester) async {
+        tester.view
+          ..physicalSize = const Size(320, 900)
+          ..devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final repository = FakeHealthRepository()
+          ..connected = true
+          ..days = month;
+        final app = await pumpApp(
+          tester,
+          brightness: brightness,
+          locale: const Locale('ru'),
+          trainers: [testTrainer],
+          healthRepository: repository,
+          flags: const FeatureFlags(arena: false),
+        );
+        expect(repository.syncCalls, 1);
+        await tester.scrollUntilVisible(find.byType(HealthTodayCard), 200,
+          scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+        expect(find.text('7 ч 12 мин'), findsOneWidget);
+        await tester.tap(find.byType(HealthTodayCard));
+        await tester.pumpAndSettle();
+        expect(find.byType(HealthProgressView), findsOneWidget);
+        expect(find.text('58 уд/мин'), findsOneWidget);
+        expect(find.text(app.l10n.healthVisibleToNobody), findsOneWidget);
+        await tester.tap(find.text(app.l10n.healthPeriodMonth));
+        await tester.pumpAndSettle();
+        // «Тренировки» есть и в нижней панели.
+        await tester.tap(
+          find.descendant(
+            of: find.byType(AppSegmentedControl<bool>),
+            matching: find.text(app.l10n.healthSegmentWorkouts),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(HealthProgressView), findsNothing);
+
+        GoRouter.of(app.context).go(RouteNames.profileHealth);
+        await tester.pumpAndSettle();
+        expect(find.text(app.l10n.healthStatusConnected), findsWidgets);
+        final delete = find.text(app.l10n.healthDeleteAction);
+        await tester.scrollUntilVisible(delete, 200,
+          scrollable: find.byType(Scrollable).last);
+        await tester.pumpAndSettle();
+        await tester.tap(delete);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(app.l10n.healthDeleteConfirm));
+        await tester.pumpAndSettle();
+        expect(repository.deleteCalls, 1);
+        expect(find.text(app.l10n.healthDeleted), findsOneWidget);
+        expect(find.text(app.l10n.healthConnectAction), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   testWidgets('S-26: Health включён, переключатели читают shares_health', (tester) async {
@@ -2052,7 +2162,7 @@ void main() {
 
       await tapTab(tester, Icons.emoji_events_rounded);
       expect(routerOf(tester).state.matchedLocation, RouteNames.arena);
-      expect(find.byType(ArenaTab), findsOneWidget);
+      expect(find.byType(ArenaScreen), findsOneWidget);
     });
 
     testWidgets('тренер и администратор: панели нет', (tester) async {

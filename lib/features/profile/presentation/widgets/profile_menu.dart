@@ -16,6 +16,7 @@ class ProfileMenu extends StatelessWidget {
     required this.telegramLinked,
     required this.showHealth,
     required this.isIos,
+    this.healthConnected = false,
     this.onHealthSharing,
     this.onNotifications,
     this.onHealth,
@@ -25,6 +26,7 @@ class ProfileMenu extends StatelessWidget {
 
   final bool telegramLinked;
   final bool showHealth;
+  final bool healthConnected;
 
   /// Apple Health на iOS, Health Connect на Android.
   final bool isIos;
@@ -69,7 +71,9 @@ class ProfileMenu extends StatelessWidget {
                 label: isIos
                     ? l10n.profileHealthApple
                     : l10n.profileHealthConnect,
-                subtitle: l10n.profileValueSoon,
+                subtitle: healthConnected
+                    ? l10n.healthStatusConnected
+                    : l10n.healthStatusNotConnected,
                 onTap: onHealth,
                 showChevron: false,
               ),

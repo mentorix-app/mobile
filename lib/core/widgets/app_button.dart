@@ -90,7 +90,12 @@ class AppButton extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
         ],
-        Flexible(child: text),
+        Flexible(
+          // Одно слово («Таймер») в узкой кнопке не рвётся по буквам.
+          child: label.contains(' ')
+              ? text
+              : FittedBox(fit: BoxFit.scaleDown, child: text),
+        ),
       ],
     );
 

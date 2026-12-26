@@ -48,7 +48,11 @@ class LeaderboardRow extends StatelessWidget {
               children: [
                 ArenaMedal(rank: entry.rank),
                 const SizedBox(width: AppSpacing.sm),
-                ArenaAvatar(name: entry.displayName, highlighted: me),
+                ArenaAvatar(
+                  name: entry.displayName,
+                  avatarUrl: entry.avatarUrl,
+                  highlighted: me,
+                ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(

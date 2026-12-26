@@ -32,7 +32,9 @@ class ArenaResultSheet extends StatefulWidget {
 
 class _ArenaResultSheetState extends State<ArenaResultSheet> {
   late final ArenaResultDraft _draft = ArenaResultDraft.from(widget.request);
-  final _error = ValueNotifier<String?>(null);
+  late final _error = ValueNotifier<String?>(
+    widget.request.failure?.message(AppLocalizations.of(context)),
+  );
 
   @override
   void dispose() {
@@ -188,7 +190,7 @@ class _ArenaResultSheetState extends State<ArenaResultSheet> {
                     isLoading: sending,
                     onPressed: () => _submit(l10n),
                   ),
-                  if (request.currentScore != null) ...[
+                  if (request.hasResult) ...[
                     const SizedBox(height: AppSpacing.sm),
                     TextButton(
                       onPressed: sending ? null : () => _delete(l10n),

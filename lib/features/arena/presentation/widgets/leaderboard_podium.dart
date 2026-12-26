@@ -46,6 +46,7 @@ class LeaderboardPodium extends StatelessWidget {
                   children: [
                     ArenaAvatar(
                       name: top[i].displayName,
+                      avatarUrl: top[i].avatarUrl,
                       size: i == 0 ? 52 : 44,
                       highlighted: top[i].isMe,
                     ),

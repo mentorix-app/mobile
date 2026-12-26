@@ -4,6 +4,10 @@ import 'package:mentorix_app/features/arena/domain/entities/arena_seen.dart';
 /// на табло (S-15), бейджа вкладки (MOB-3.6) и блока «Арена · с прошлого раза»
 /// на «Сегодня».
 abstract interface class ArenaSeenRepository {
+  /// `leaderboard_id`, у которого посмотрели рейтинг, внесли или удалили
+  /// результат: табло, бейдж, «Сегодня» и день перечитывают данные.
+  Stream<String> get changes;
+
   Map<String, ArenaSeen> readAll();
 
   ArenaSeen? read(String leaderboardId);
@@ -13,4 +17,7 @@ abstract interface class ArenaSeenRepository {
     required int? rank,
     required int reactions,
   });
+
+  /// Свой результат удалён: сравнивать больше не с чем.
+  Future<void> forget(String leaderboardId);
 }

@@ -31,15 +31,22 @@ class HealthSharingCubit extends Cubit<HealthSharingState> {
   HealthSharingCubit(this._repository) : super(const HealthSharingLoading());
   final AuthRepository _repository;
 
+  /// Уже показанный список остаётся на экране, пока идёт запрос. Если за это
+  /// время нажали переключатель, ответ уже устарел и не применяется.
   Future<void> load() async {
-    emit(const HealthSharingLoading());
+    if (state is! HealthSharingLoaded) emit(const HealthSharingLoading());
+    final before = state;
     try {
       final trainers = await _repository.getTrainers();
-      if (isClosed) return;
+      if (isClosed || !identical(before, state)) return;
       emit(HealthSharingLoaded(trainers));
     } on AuthFailure catch (failure) {
-      if (isClosed) return;
-      emit(HealthSharingFailed(failure));
+      if (isClosed || !identical(before, state)) return;
+      emit(
+        before is HealthSharingLoaded
+            ? HealthSharingLoaded(before.trainers, failure: failure)
+            : HealthSharingFailed(failure),
+      );
     }
   }
 

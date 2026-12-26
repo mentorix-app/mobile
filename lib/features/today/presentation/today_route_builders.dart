@@ -22,15 +22,24 @@ import 'package:mentorix_app/features/today/presentation/screens/today_screen.da
 /// ```
 abstract final class TodayRouteBuilders {
   /// S-08, корень вкладки «Сегодня».
-  static Widget today({ValueChanged<ArenaChange>? onOpenArena}) =>
+  static Widget today({
+    ValueChanged<ArenaChange>? onOpenArena,
+    bool showHealth = false,
+  }) =>
       MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => GetIt.I<WeekStripCubit>()..load()),
           BlocProvider(create: (_) => GetIt.I<NextWorkoutCubit>()..load()),
-          BlocProvider(create: (_) => GetIt.I<ArenaChangesCubit>()..load()),
+          BlocProvider(
+            create: (_) {
+              final cubit = GetIt.I<ArenaChangesCubit>();
+              if (onOpenArena != null) cubit.load();
+              return cubit;
+            },
+          ),
           BlocProvider(create: (_) => GetIt.I<LastReplyCubit>()..load()),
         ],
-        child: TodayScreen(onOpenArena: onOpenArena),
+        child: TodayScreen(onOpenArena: onOpenArena, showHealth: showHealth),
       );
 
   /// Кубит календаря для сегмента «Тренировки» вкладки «Прогресс» (S-19):

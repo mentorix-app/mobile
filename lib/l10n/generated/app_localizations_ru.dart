@@ -681,7 +681,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trainersAddByCode => 'Добавить тренера по коду';
 
   @override
-  String get profileAvatarVisibility => 'Имя и фото видят твои тренеры';
+  String get profileAvatarVisibility =>
+      'Имя и фото видят тренеры и атлеты твоих программ';
 
   @override
   String get profileAvatarEdit => 'Изменить фото профиля';
@@ -718,6 +719,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get healthSharingTitle => 'Доступ к Health';
 
   @override
+  String get healthSharingHint =>
+      'По умолчанию выключено. Тренер увидит шаги, калории, пульс, сон и вес по дням, только если ты включишь доступ. Выключишь — сразу перестанет.';
+
+  @override
   String get errorSharingBlocked =>
       'Тренер ограничил доступ. Изменить доступ к Health нельзя.';
 
@@ -732,9 +737,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileHealthConnect => 'Health Connect';
-
-  @override
-  String get profileValueSoon => 'Скоро';
 
   @override
   String get timerTitle => 'Таймер';
@@ -1057,6 +1059,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dayArenaSubmitAction => 'Внести результат';
+
+  @override
+  String get dayArenaEditAction => 'Изменить';
+
+  @override
+  String dayArenaMyPlace(int rank, int total) {
+    return 'Твоё место #$rank из $total';
+  }
+
+  @override
+  String navTabHasNews(String tab) {
+    return '$tab, есть новое';
+  }
 
   @override
   String dayArenaSubmittedCount(int submitted, int total) {
@@ -1471,6 +1486,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaRevealDone => 'Готово';
 
   @override
+  String get arenaNotifyTitle => 'Сообщить, если тебя обгонят?';
+
+  @override
+  String get arenaNotifyPushHint => 'Настраивается в профиле';
+
+  @override
+  String get arenaNotifyTelegramHint => 'Уведомления приходят в Telegram';
+
+  @override
+  String get arenaNotifyPushAction => 'Включить';
+
+  @override
+  String get arenaNotifyTelegramAction => 'Привязать';
+
+  @override
   String arenaOfTotal(int total) {
     return 'из $total';
   }
@@ -1568,16 +1598,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось загрузить следующую тренировку';
 
   @override
-  String get todayHealthTitleIos => 'Подключить Apple Health';
-
-  @override
-  String get todayHealthTitleAndroid => 'Подключить Health Connect';
-
-  @override
   String get todayHealthBody => 'Шаги, активные калории и сон — прямо здесь';
-
-  @override
-  String get todayHealthSoon => 'Скоро';
 
   @override
   String get todayArenaTitle => 'Арена · с прошлого раза';
@@ -1815,7 +1836,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Привяжите Telegram, чтобы получать уведомления';
 
   @override
-  String get remindersChannelPushOff => 'Push выключены в настройках iPhone';
+  String get remindersChannelPushOff => 'Push на этом iPhone выключены';
 
   @override
   String get remindersChannelEnablePush => 'Включить push';
@@ -1892,4 +1913,209 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get remindersNotificationBody =>
       'Следующая тренировка ждёт в Mentorix';
+
+  @override
+  String healthOfferTitle(String source) {
+    return 'Подключить $source';
+  }
+
+  @override
+  String get healthOfferBody =>
+      'Шаги, калории и сон — на главном экране, графики — в «Прогрессе».';
+
+  @override
+  String get healthOfferPrivacy =>
+      'Только чтение. Итоги по дням хранятся на сервере Mentorix. Тренер увидит их, только если ты сам откроешь ему доступ в профиле.';
+
+  @override
+  String get healthMetricSteps => 'Шаги';
+
+  @override
+  String get healthMetricEnergy => 'Активные калории';
+
+  @override
+  String get healthMetricHeartRate => 'Пульс';
+
+  @override
+  String get healthMetricSleep => 'Сон';
+
+  @override
+  String get healthMetricWeight => 'Вес';
+
+  @override
+  String get healthConnectAction => 'Подключить';
+
+  @override
+  String get healthLaterAction => 'Позже';
+
+  @override
+  String get healthStatusConnected => 'Подключено';
+
+  @override
+  String get healthStatusNotConnected => 'Не подключено';
+
+  @override
+  String healthSyncedAt(String when) {
+    return 'Синхронизация: $when';
+  }
+
+  @override
+  String get healthSyncing => 'Синхронизация…';
+
+  @override
+  String get healthSyncNever => 'Синхронизации ещё не было';
+
+  @override
+  String get healthSyncFailed =>
+      'Не удалось синхронизировать. Потяни вниз, чтобы повторить.';
+
+  @override
+  String get healthReadLabel => 'Что читаем · 30 дней';
+
+  @override
+  String get healthHasData => 'есть данные';
+
+  @override
+  String get healthNoData => 'нет данных';
+
+  @override
+  String get healthPermissionsHintIos =>
+      'Разрешения меняются в приложении «Здоровье»: фото профиля → «Приложения» → Mentorix. Mentorix ничего не записывает в Health.';
+
+  @override
+  String get healthPermissionsHintAndroid =>
+      'Разрешения меняются в Health Connect: «Разрешения приложений» → Mentorix. Mentorix ничего туда не записывает.';
+
+  @override
+  String get healthSharingRow => 'Кто из тренеров видит данные';
+
+  @override
+  String healthSharingCount(int count, int total) {
+    return '$count из $total';
+  }
+
+  @override
+  String get healthGoalTitle => 'Цель по шагам';
+
+  @override
+  String get healthDisconnectAction => 'Отключить Health';
+
+  @override
+  String get healthDisconnectTitle => 'Отключить Health?';
+
+  @override
+  String get healthDisconnectBody =>
+      'Новые данные перестанут приходить. То, что уже на сервере, останется.';
+
+  @override
+  String get healthDisconnectConfirm => 'Отключить';
+
+  @override
+  String get healthDeleteAction => 'Удалить данные Health с сервера';
+
+  @override
+  String get healthDeleteTitle => 'Удалить данные Health?';
+
+  @override
+  String get healthDeleteBody =>
+      'Все дни исчезнут с сервера, тренеры их больше не увидят, а Health отключится. На телефоне данные останутся.';
+
+  @override
+  String get healthDeleteConfirm => 'Удалить';
+
+  @override
+  String get healthDeleted => 'Данные Health удалены с сервера';
+
+  @override
+  String get healthTodayEnergy => 'Активные';
+
+  @override
+  String healthKcal(String value) {
+    return '$value ккал';
+  }
+
+  @override
+  String healthSleepValue(int hours, int minutes) {
+    return '$hours ч $minutes мин';
+  }
+
+  @override
+  String healthBpm(int value) {
+    return '$value уд/мин';
+  }
+
+  @override
+  String healthKg(String value) {
+    return '$value кг';
+  }
+
+  @override
+  String healthWeightChange(String value) {
+    return '$value кг за период';
+  }
+
+  @override
+  String get healthSegmentWorkouts => 'Тренировки';
+
+  @override
+  String get healthSegmentHealth => 'Здоровье';
+
+  @override
+  String get healthPeriodWeek => 'Неделя';
+
+  @override
+  String get healthPeriodMonth => 'Месяц';
+
+  @override
+  String healthGoalShort(String value) {
+    return 'цель $value';
+  }
+
+  @override
+  String get healthAveragePerDay => 'в среднем за день';
+
+  @override
+  String get healthRestingHeartRate => 'Пульс покоя';
+
+  @override
+  String get healthLastWeight => 'последнее взвешивание';
+
+  @override
+  String get healthEmptyTitle => 'Данных пока нет';
+
+  @override
+  String get healthEmptyBody =>
+      'Проверь, что для Mentorix разрешено чтение, и потяни вниз, чтобы обновить.';
+
+  @override
+  String healthVisibleTo(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Тренеры $names видят эти данные',
+      one: 'Тренер $names видит эти данные',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthVisibleToNobody => 'Тренеры не видят эти данные';
+
+  @override
+  String get healthVisibleChange => 'Изменить';
+
+  @override
+  String get healthErrorNotInstalled =>
+      'Установи или обнови Health Connect и попробуй ещё раз.';
+
+  @override
+  String get healthErrorNotSupported =>
+      'На этом устройстве Health Connect не работает.';
+
+  @override
+  String get healthErrorDenied =>
+      'Доступ не выдан. Разреши чтение в Health Connect: «Разрешения приложений» → Mentorix.';
+
+  @override
+  String get healthErrorRead => 'Health не отвечает. Попробуй ещё раз.';
 }

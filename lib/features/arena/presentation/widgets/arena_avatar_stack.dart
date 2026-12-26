@@ -1,25 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/features/arena/domain/entities/teaser_avatar.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_avatar.dart';
 
-/// Стек нейтральных аватаров тизера и «+N» за ним (закрытый рейтинг).
+/// Стек аватаров тизера без имён (фото или нейтральный кружок) и «+N» за ним (закрытый рейтинг).
 class ArenaAvatarStack extends StatelessWidget {
+  static const maxShown = 5;
+
   const ArenaAvatarStack({
     super.key,
-    required this.count,
+    required this.avatars,
     this.extra = 0,
     this.size = 30,
   });
 
-  final int count;
+  /// Показываются первые [maxShown].
+  final List<TeaserAvatar> avatars;
+  /// Сколько ещё закрыли, кроме показанных.
   final int extra;
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final ext = context.themeExt;
-    final shown = count.clamp(0, 5);
+    final shown = avatars.length.clamp(0, maxShown);
     final step = size * 0.7;
     return SizedBox(
       height: size,
@@ -27,7 +32,10 @@ class ArenaAvatarStack extends StatelessWidget {
       child: Stack(
         children: [
           for (var i = 0; i < shown; i++)
-            Positioned(left: step * i, child: ArenaAvatar(size: size)),
+            Positioned(
+              left: step * i,
+              child: ArenaAvatar(avatarUrl: avatars[i].avatarUrl, size: size),
+            ),
           if (extra > 0)
             Positioned(
               left: step * shown,

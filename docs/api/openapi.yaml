@@ -360,6 +360,7 @@ paths:
     post:
       tags: [auth]
       summary: Revoke all refresh sessions for the user
+      description: Also removes the user's push device registrations.
       operationId: logoutAll
       security:
         - bearerAuth: []
@@ -716,6 +717,104 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           description: Admin role required
+
+  /admin/leaderboard-reports:
+    get:
+      tags: [admin]
+      summary: The open leaderboard reports, oldest first (admin only)
+      description: >
+        Reports in deleted programs are not listed. Those on former participants and on
+        switched off leaderboards are.
+      operationId: adminListLeaderboardReports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [open]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100000
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: A page of the queue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLeaderboardReportList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Admin role required
+
+  /admin/leaderboard-reports/{report_id}/resolve:
+    parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [admin]
+      summary: Act on a leaderboard report (admin only)
+      description: >
+        `dismiss` closes this report. `hide_result` takes the result off the ranking and
+        closes every open report on it; without a `reason` a hide that is already there
+        stays as it is. `remove_avatar` removes the photo the athlete uploaded (the
+        Telegram photo, if any, shows again) and closes this report. On a closed report
+        `dismiss` changes nothing, the other two answer `409` and change nothing.
+      operationId: adminResolveLeaderboardReport
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLeaderboardReportResolveRequest"
+      responses:
+        "204":
+          description: Done
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Admin role required
+        "404":
+          description: No such report, or its program is deleted (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: The report is closed already, for `hide_result` and `remove_avatar` (code `report_already_resolved`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over the limit (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /exercises:
     get:
@@ -1581,6 +1680,140 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /client/notification-settings:
+    get:
+      tags: [client]
+      summary: Get the signed-in user's notification settings
+      description: >
+        Which notification categories the caller wants, on every channel. Every category is
+        on until the caller saves a choice. Any signed-in user, no role required.
+      operationId: clientGetNotificationSettings
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The settings in force
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationSettings"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    put:
+      tags: [client]
+      summary: Replace the notification settings
+      description: >
+        Full replace: all five fields are required. The choice applies to notifications
+        that have not been sent yet. Any signed-in user, no role required. The body is
+        limited to 16000 bytes.
+      operationId: clientPutNotificationSettings
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NotificationSettingsPut"
+      responses:
+        "200":
+          description: The settings as stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationSettings"
+        "400":
+          description: Invalid JSON, or a missing, `null` or non-boolean field (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The signed-in account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over 16000 bytes (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /client/push-devices/{installation_id}:
+    parameters:
+      - name: installation_id
+        in: path
+        required: true
+        description: Generated once by the app installation.
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [client]
+      summary: Register or refresh an iOS device for push notifications
+      description: >
+        Stores the installation for the signed-in user and records it as seen now. An
+        installation registered by another user moves to the caller, and other
+        installations with the same token and environment are removed. Notifications go
+        by push to devices seen in the last 30 days, otherwise to Telegram. Any signed-in
+        user, no role required. The body is limited to 16000 bytes.
+      operationId: clientPutPushDevice
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PushDevicePut"
+      responses:
+        "204":
+          description: Registered
+        "400":
+          description: Invalid JSON, installation id or field (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The signed-in account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over 16000 bytes (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [client]
+      summary: Remove the caller's device registration
+      description: >
+        Removes the installation when it belongs to the signed-in user. The answer is the
+        same when there is nothing to remove.
+      operationId: clientDeletePushDevice
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: No registration of the caller is left for this installation
+        "400":
+          description: Invalid installation id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
   /client/stickers:
     get:
       tags: [client]
@@ -1700,6 +1933,127 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
+  /client/health/daily:
+    get:
+      tags: [client]
+      summary: List the signed-in user's health days
+      description: >
+        The caller's own daily totals with a date from `from` to `to`, both days
+        included, oldest first. Both query parameters are required, `from` may not be
+        after `to`, and the range may hold at most 366 days. A day without data has
+        no item. No role is required.
+      operationId: clientListHealthDays
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: First day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: true
+          description: Last day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: The days in the range
+          headers:
+            Cache-Control:
+              description: Always `private, no-store`, the body holds health values
+              schema:
+                type: string
+                example: private, no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientHealthList"
+        "400":
+          description: >
+            A missing or malformed `from` or `to`, `from` after `to`, or a range of more
+            than 366 days (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    put:
+      tags: [client]
+      summary: Sync health days
+      description: >
+        Stores 1 to 31 days of totals read from Apple Health or Health Connect. An item
+        replaces its whole day: a metric that is absent or `null` means no data and
+        clears what was stored. An item with no metric at all removes the day. The last
+        write wins. Each `date` may appear once and must be from 366 days before the
+        server's UTC date to 1 day after it. Integer metrics must be whole numbers;
+        `body_weight_kg` is rounded to two decimals, then checked against its range.
+        One bad value refuses the whole packet, nothing is written, and `message` names
+        the item's date (its position when the date is malformed) and the field. A sync
+        that arrives after the data was deleted writes the days again, so stop syncing
+        before deleting. No role is required. The body is limited to 16000 bytes.
+      operationId: clientSyncHealthDays
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientHealthPut"
+      responses:
+        "204":
+          description: The days are stored
+        "400":
+          description: >
+            Invalid JSON or a value of the wrong type, an unknown `source`, no items or
+            more than 31, a malformed, repeated or out-of-window `date`, or a metric that
+            is out of range or not a whole number (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The signed-in account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over 16000 bytes (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [client]
+      summary: Delete all of the caller's health data
+      description: >
+        Removes every health day of the caller. It answers `204` also when there is
+        nothing to remove, so repeating the call is safe. A token of an account
+        that no longer exists gets `404 user_not_found` and nothing is removed.
+      operationId: clientDeleteHealthDays
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: The caller has no health days now
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The signed-in account no longer exists (code `user_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /client/trainers:
     get:
@@ -2173,6 +2527,79 @@ paths:
           description: Trainer role required
         "404":
           description: Client is not linked to the trainer (code `client_not_found`)
+
+  /trainer/clients/{client_user_id}/health:
+    parameters:
+      - $ref: "#/components/parameters/ClientUserId"
+    get:
+      tags: [trainer]
+      summary: List a client's health days
+      description: >
+        A client's daily totals for the trainer, oldest first, with the same range
+        parameters and items as `GET /client/health/daily`. It answers only while the
+        link is active and the client shares health data with the caller
+        (`PATCH /client/trainers/{trainer_id}/sharing`). All stored days in the range
+        are returned, also those from before the client switched sharing on. A day
+        without data has no item. The caller needs the trainer role; an admin has no
+        access. The id and the range are checked before the link.
+      operationId: trainerListClientHealthDays
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: First day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: true
+          description: Last day of the range, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: The days in the range
+          headers:
+            Cache-Control:
+              description: Always `private, no-store`, the body holds health values
+              schema:
+                type: string
+                example: private, no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientHealthList"
+        "400":
+          description: >
+            A client id that is not a UUID, a missing or malformed `from` or `to`,
+            `from` after `to`, or a range of more than 366 days (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: >
+            The client's link with the caller is not active or the client does not
+            share health data (code `sharing_disabled`), or the caller is not a
+            trainer (code `forbidden`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: >
+            The client is not linked to the caller, or there is no such client (code
+            `client_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /trainer/clients/{client_user_id}/completions:
     parameters:
@@ -2782,6 +3209,12 @@ paths:
           description: Forbidden (not owner and not admin)
         "404":
           description: Program, week, or day not found
+        "409":
+          description: A block has a leaderboard that is on; switch it off first (code `block_has_leaderboard`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /programs/{id}/weeks/{week_id}/blocks/{block_id}:
     parameters:
@@ -2866,6 +3299,12 @@ paths:
           description: Forbidden (not owner and not admin)
         "404":
           description: Program, week, or block not found
+        "409":
+          description: A block has a leaderboard that is on; switch it off first (code `block_has_leaderboard`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /programs/{id}/weeks/{week_id}/blocks/{block_id}/exercises:
     parameters:
@@ -3018,6 +3457,68 @@ paths:
         "404":
           description: Program, week, or block not found
 
+  /programs/{id}/weeks/{week_id}/blocks/{block_id}/leaderboard:
+    parameters:
+      - $ref: "#/components/parameters/ProgramId"
+      - $ref: "#/components/parameters/ProgramWeekId"
+      - $ref: "#/components/parameters/ProgramDayBlockId"
+    put:
+      tags: [programs]
+      summary: Switch the leaderboard of a block on, or update it
+      description: >
+        Works at once, without publishing, on any block but a `note`. The
+        `score_type` cannot change once there is a result, also while the
+        leaderboard is off.
+      operationId: setProgramBlockLeaderboard
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProgramBlockLeaderboardSet"
+      responses:
+        "200":
+          description: Updated program
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgramDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Forbidden (not the program owner, or the program is archived and read-only; no admin override)
+        "404":
+          description: Program, week, or block not found
+        "409":
+          description: The score type cannot change, the leaderboard has results (code `leaderboard_has_results`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [programs]
+      summary: Switch the leaderboard of a block off
+      description: >
+        The results are kept. A block without a leaderboard is left as it is.
+        Unlike other edits it also works on an archived program and over the plan
+        limit.
+      operationId: disableProgramBlockLeaderboard
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Switched off
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Forbidden (not the program owner; no admin override)
+        "404":
+          description: Program, week, or block not found
+
   /programs/{id}/weeks/{week_id}/blocks/{block_id}/exercises/{item_id}/extract:
     parameters:
       - $ref: "#/components/parameters/ProgramId"
@@ -3120,6 +3621,530 @@ paths:
           description: Forbidden (not owner and not admin)
         "404":
           description: Program, week, or exercise item not found
+
+  /client/leaderboards:
+    get:
+      tags: [client]
+      summary: The leaderboards the caller takes part in
+      description: >
+        Of all trainers: those switched on whose block is in the caller's assigned version and
+        visible to the caller. Sorted by the latest result; those without one come last.
+      operationId: clientListLeaderboards
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: program_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Latest result first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientLeaderboardList"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /client/leaderboards/{leaderboard_id}:
+    parameters:
+      - name: leaderboard_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [client]
+      summary: One ranking, locked until the caller has a result
+      operationId: clientGetLeaderboard
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The ranking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientLeaderboard"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such leaderboard, it is switched off, or the caller takes no part in it (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /client/leaderboards/{leaderboard_id}/result:
+    parameters:
+      - name: leaderboard_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [client]
+      summary: Enter or change the caller's result
+      description: >
+        The same result sent again changes nothing.
+      operationId: clientPutLeaderboardResult
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientLeaderboardResultRequest"
+      responses:
+        "200":
+          description: The ranking after the write
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientLeaderboardResultResponse"
+        "400":
+          description: Invalid body or note (code `bad_request`), or a score that does not fit the leaderboard (code `invalid_score`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such leaderboard, it is switched off, or the caller takes no part in it (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: The caller is on another version of the program (code `program_changed`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: Body over 16 KB
+    delete:
+      tags: [client]
+      summary: Delete the caller's result
+      description: >
+        Always allowed, also after a switch-off, after leaving the program or when
+        the block is hidden from the caller. The answer is the same for any
+        leaderboard id.
+      operationId: clientDeleteLeaderboardResult
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: The caller has no result there now
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /client/leaderboard-results/{result_id}/reaction:
+    parameters:
+      - name: result_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    put:
+      tags: [client]
+      summary: Put a fire on another athlete's result
+      description: >
+        No body. A repeat changes nothing. The owner of the result is told, at most
+        once an hour for one result, and not again about a fire that was taken back
+        after its message was due. The checks run in the order 404, 422, 403.
+      operationId: clientPutLeaderboardReaction
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The reactions on the result now
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientLeaderboardReaction"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller has no result on this leaderboard (code `leaderboard_locked`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No such result, it is hidden, its leaderboard is off, or the caller or its owner takes no part (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: The result is the caller's own (code `cannot_react_own_result`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [client]
+      summary: Take the caller's fire back
+      description: >
+        A repeat, or a result with no fire of the caller's, changes nothing. The
+        checks are those of putting one.
+      operationId: clientDeleteLeaderboardReaction
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The reactions on the result now
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientLeaderboardReaction"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller has no result on this leaderboard (code `leaderboard_locked`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No such result, it is hidden, its leaderboard is off, or the caller or its owner takes no part (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: The result is the caller's own (code `cannot_react_own_result`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /trainer/programs/{program_id}/leaderboards:
+    parameters:
+      - name: program_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [trainer]
+      summary: The leaderboards of the caller's program
+      operationId: trainerListLeaderboards
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Switched off ones included, in program order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrainerLeaderboardList"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller is not a trainer
+        "404":
+          description: Not the caller's program, or deleted (code `not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /trainer/programs/{program_id}/leaderboards/{leaderboard_id}:
+    parameters:
+      - name: program_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: leaderboard_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [trainer]
+      summary: The full ranking of one leaderboard
+      operationId: trainerGetLeaderboard
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Every result, former participants included
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrainerLeaderboard"
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller is not a trainer
+        "404":
+          description: Not the caller's program (code `not_found`), or no such leaderboard in it (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /client/leaderboard-results/{result_id}/reports:
+    parameters:
+      - name: result_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [client]
+      summary: Report another athlete's result
+      description: >
+        The trainer of the program and the admins see the report and who made it; the
+        athlete of the result never does. One open report of an athlete on a result: a
+        repeat returns it unchanged. After it is closed a new one can be made. The checks
+        run in the order 404, 422, 403.
+      operationId: clientReportLeaderboardResult
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaderboardReportRequest"
+      responses:
+        "200":
+          description: The caller's open report that was already there
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaderboardReport"
+        "201":
+          description: The new report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaderboardReport"
+        "400":
+          description: Invalid id, JSON, reason or comment (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller has no result on this leaderboard (code `leaderboard_locked`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No such result, it is hidden, its leaderboard is off, or the caller or its owner takes no part (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over the limit (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: The result is the caller's own (code `cannot_report_own_result`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /trainer/leaderboard-reports/{report_id}/resolve:
+    parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [trainer]
+      summary: Close a report
+      description: >
+        No body. A closed report is left as it is. The report also leaves the admin queue.
+      operationId: trainerResolveLeaderboardReport
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: The report is closed
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller is not a trainer
+        "404":
+          description: No such report in a program of the caller's that is not deleted (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over the limit (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /trainer/leaderboard-results/{result_id}/hide:
+    parameters:
+      - name: result_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [trainer]
+      summary: Take a result off the ranking
+      description: >
+        The hide belongs to the athlete on that leaderboard: deleting the result and
+        entering it again does not lift it. Hiding again replaces the reason and time and
+        clears `edited_after_hidden`. Works on a switched off leaderboard, an archived
+        program and a former participant's result. The athlete is not told.
+      operationId: trainerHideLeaderboardResult
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaderboardHideRequest"
+      responses:
+        "204":
+          description: Done
+        "400":
+          description: Invalid id, JSON or reason (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller is not a trainer
+        "404":
+          description: No such result in a program of the caller's that is not deleted (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over the limit (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /trainer/leaderboard-results/{result_id}/unhide:
+    parameters:
+      - name: result_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [trainer]
+      summary: Put a hidden result back into the ranking
+      description: >
+        No body. A visible result is left as it is. Nothing is announced to anyone.
+      operationId: trainerUnhideLeaderboardResult
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Done
+        "400":
+          description: Invalid id (code `bad_request`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller is not a trainer
+        "404":
+          description: No such result in a program of the caller's that is not deleted (code `leaderboard_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: The body is over the limit (code `payload_too_large`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
 components:
   securitySchemes:
@@ -3527,7 +4552,7 @@ components:
           description: Apple ID token from the app
         name:
           type: string
-          description: Display name the app received from Apple; optional, cut to 100 characters, used when the account is created or fills an empty name of an existing account
+          description: Display name the app received from Apple; optional. The server cleans it, then cuts it to 100 characters. Used when the account is created or fills an empty name of an existing account
         nonce:
           type: string
           minLength: 1
@@ -3593,7 +4618,12 @@ components:
         name:
           type: string
           maxLength: 100
-          description: Display name; empty string clears the name
+          description: >
+            Display name, cleaned before it is saved: whitespace becomes single
+            spaces, the ends are trimmed, and invisible characters are removed.
+            The 100-character limit applies to the cleaned name, counted in
+            runes. An empty string, or a name with nothing visible left, clears
+            the name. See docs/features/auth.md, Display name.
 
     TokenResponse:
       type: object
@@ -4146,6 +5176,7 @@ components:
         - time_cap_sec
         - work_sec
         - rest_sec
+        - leaderboard
       properties:
         id:
           type: string
@@ -4205,6 +5236,13 @@ components:
           minimum: 0
           maximum: 86400
           description: Set only for `intervals`; null otherwise.
+        leaderboard:
+          nullable: true
+          description: >-
+            The leaderboard that is switched on for this block; null otherwise.
+            It is not part of the published version.
+          allOf:
+            - $ref: "#/components/schemas/ProgramBlockLeaderboard"
 
     ProgramBlockType:
       type: string
@@ -4282,6 +5320,44 @@ components:
         created_at:
           type: string
           format: date-time
+
+    LeaderboardScoreType:
+      type: string
+      description: What an athlete enters and how results are ordered.
+      enum:
+        - time
+        - rounds_reps
+        - reps
+        - load_kg
+        - distance_m
+        - calories
+
+    ProgramBlockLeaderboard:
+      type: object
+      required: [leaderboard_id, title, score_type, results_count]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+        results_count:
+          type: integer
+          description: All results, those of former participants included.
+
+    ProgramBlockLeaderboardSet:
+      type: object
+      required: [title, score_type]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 60
+          description: Trimmed; no control characters.
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
 
     ProgramDetail:
       allOf:
@@ -4850,6 +5926,71 @@ components:
           type: string
           description: Signed relative URL of the new photo, as in `GET /auth/me`.
 
+    NotificationSettings:
+      type: object
+      required: [trainer_replies, program_updates, leaderboard_new, leaderboard_overtaken, leaderboard_reactions]
+      properties:
+        trainer_replies:
+          type: boolean
+          description: The trainer replied to a result.
+        program_updates:
+          type: boolean
+          description: A program was assigned or updated.
+        leaderboard_new:
+          type: boolean
+          description: A new leaderboard.
+        leaderboard_overtaken:
+          type: boolean
+          description: Another athlete overtook the user.
+        leaderboard_reactions:
+          type: boolean
+          description: Reactions to the user's result.
+
+    PushDevicePut:
+      type: object
+      required: [platform, apns_environment, push_token]
+      properties:
+        platform:
+          type: string
+          enum: [ios]
+        apns_environment:
+          type: string
+          enum: [sandbox, production]
+          description: Set by the app build. It picks the APNs host.
+        push_token:
+          type: string
+          pattern: "^([0-9a-fA-F]{2}){16,256}$"
+          description: The APNs device token as hex.
+        app_version:
+          type: string
+          maxLength: 64
+        locale:
+          type: string
+          maxLength: 35
+          description: >
+            Language of the push texts: a value starting with `en` gives English, anything
+            else Russian. Defaults to `ru`.
+
+    NotificationSettingsPut:
+      type: object
+      required: [trainer_replies, program_updates, leaderboard_new, leaderboard_overtaken, leaderboard_reactions]
+      properties:
+        trainer_replies:
+          type: boolean
+          description: The trainer replied to a result.
+        program_updates:
+          type: boolean
+          description: A program was assigned or updated.
+        leaderboard_new:
+          type: boolean
+          description: A new leaderboard.
+        leaderboard_overtaken:
+          type: boolean
+          description: Another athlete overtook the user.
+        leaderboard_reactions:
+          type: boolean
+          description: Reactions to the user's result.
+
     ClientSharingRequest:
       type: object
       required: [shares_health]
@@ -4929,7 +6070,8 @@ components:
           description: Latest mark of the current cycle. Null when nothing is marked yet.
         has_leaderboard_next:
           type: boolean
-          description: Always `false` until the leaderboard exists.
+          description: >-
+            A block of `next_day` that the caller sees has a leaderboard that is on.
 
     ClientTrainerListResponse:
       type: object
@@ -4993,6 +6135,117 @@ components:
           description: Oldest day first. Empty when there is no sticker in the range.
           items:
             $ref: "#/components/schemas/ClientSticker"
+
+    HealthSource:
+      type: string
+      description: The health system of the phone that sent the day.
+      enum: [ios_healthkit, android_health_connect]
+
+    ClientHealthDayPut:
+      type: object
+      description: Totals of one calendar day. An absent metric and `null` both mean no data.
+      required: [date]
+      properties:
+        date:
+          type: string
+          format: date
+        steps:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 200000
+        active_energy_kcal:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 20000
+        resting_heart_rate:
+          type: integer
+          nullable: true
+          minimum: 20
+          maximum: 250
+        avg_heart_rate:
+          type: integer
+          nullable: true
+          minimum: 20
+          maximum: 250
+        sleep_minutes:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 1440
+        body_weight_kg:
+          type: number
+          nullable: true
+          minimum: 20
+          maximum: 400
+
+    ClientHealthPut:
+      type: object
+      required: [source, items]
+      properties:
+        source:
+          $ref: "#/components/schemas/HealthSource"
+        items:
+          type: array
+          minItems: 1
+          maxItems: 31
+          items:
+            $ref: "#/components/schemas/ClientHealthDayPut"
+
+    ClientHealthDay:
+      type: object
+      required: [date, steps, active_energy_kcal, resting_heart_rate, avg_heart_rate, sleep_minutes, body_weight_kg, source, synced_at]
+      properties:
+        date:
+          type: string
+          format: date
+        steps:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 200000
+        active_energy_kcal:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 20000
+        resting_heart_rate:
+          type: integer
+          nullable: true
+          minimum: 20
+          maximum: 250
+        avg_heart_rate:
+          type: integer
+          nullable: true
+          minimum: 20
+          maximum: 250
+        sleep_minutes:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 1440
+        body_weight_kg:
+          type: number
+          nullable: true
+          minimum: 20
+          maximum: 400
+        source:
+          $ref: "#/components/schemas/HealthSource"
+        synced_at:
+          type: string
+          format: date-time
+          description: When the day was last written.
+
+    ClientHealthList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Oldest day first. Empty when there is no data in the range.
+          items:
+            $ref: "#/components/schemas/ClientHealthDay"
 
     ClientProgramAssignment:
       type: object
@@ -5112,6 +6365,7 @@ components:
         - time_cap_sec
         - work_sec
         - rest_sec
+        - leaderboard
       description: '`ProgramDayBlock` with `ClientProgramExercise` exercises.'
       properties:
         id:
@@ -5150,6 +6404,11 @@ components:
         rest_sec:
           type: integer
           nullable: true
+        leaderboard:
+          nullable: true
+          description: The leaderboard of this block that is on; null otherwise.
+          allOf:
+            - $ref: "#/components/schemas/ClientBlockLeaderboard"
 
     ClientProgramExercise:
       type: object
@@ -5230,6 +6489,673 @@ components:
           type: string
           format: date-time
 
+    ClientBlockLeaderboard:
+      type: object
+      required: [leaderboard_id, title, score_type]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+
+    LeaderboardScore:
+      type: object
+      description: >-
+        Every field is present; those that do not belong to the score type are null.
+      required: [time_sec, is_capped, rounds, reps, load_kg, distance_m, calories]
+      properties:
+        time_sec:
+          type: integer
+          nullable: true
+        is_capped:
+          type: boolean
+        rounds:
+          type: integer
+          nullable: true
+        reps:
+          type: integer
+          nullable: true
+        load_kg:
+          type: number
+          nullable: true
+        distance_m:
+          type: integer
+          nullable: true
+        calories:
+          type: integer
+          nullable: true
+
+    LeaderboardMyStatus:
+      type: string
+      description: '`hidden` means the trainer took the caller''s result off the ranking.'
+      enum:
+        - not_submitted
+        - submitted
+        - hidden
+
+    LeaderboardResultHidden:
+      type: object
+      description: >-
+        When and why the trainer took a result off the ranking.
+      required: [hidden_at, reason]
+      properties:
+        hidden_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          description: Empty when an admin hid the result without one.
+
+    LeaderboardAvatar:
+      type: object
+      required: [avatar_url]
+      properties:
+        avatar_url:
+          type: string
+          nullable: true
+          description: Signed relative photo link; null without a photo.
+
+    LeaderboardTopEntry:
+      type: object
+      required: [rank, display_name, avatar_url, score]
+      properties:
+        rank:
+          type: integer
+        display_name:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+          description: Signed relative photo link; null without a photo.
+        score:
+          $ref: "#/components/schemas/LeaderboardScore"
+
+    ClientLeaderboardListItem:
+      type: object
+      required: [leaderboard_id, title, score_type, trainer_id, trainer_display_name, program_id, program_name, program_name_ru, day_key, week_number, day_number, participants_count, submitted_count, not_submitted_count, teaser_avatars, block_type, last_result_at, my_status, my_rank, my_score, my_reactions_count, top]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+        trainer_id:
+          type: string
+          format: uuid
+          description: trainers.id
+        trainer_display_name:
+          type: string
+        program_id:
+          type: string
+          format: uuid
+        program_name:
+          type: string
+          description: Name of the version the caller is on.
+        program_name_ru:
+          type: string
+        day_key:
+          type: string
+          format: uuid
+        week_number:
+          type: integer
+        day_number:
+          type: integer
+        participants_count:
+          type: integer
+        submitted_count:
+          type: integer
+          description: Participants with a result that is not hidden.
+        not_submitted_count:
+          type: integer
+        teaser_avatars:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaderboardAvatar"
+          description: Up to 5 photos of the latest results while locked; empty once open.
+        block_type:
+          $ref: "#/components/schemas/ProgramBlockType"
+        last_result_at:
+          type: string
+          format: date-time
+          nullable: true
+        my_status:
+          $ref: "#/components/schemas/LeaderboardMyStatus"
+        my_rank:
+          type: integer
+          nullable: true
+          description: Null without a result or while it is hidden.
+        my_score:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LeaderboardScore"
+        my_reactions_count:
+          type: integer
+          description: >-
+            Reactions on the caller's result; 0 while locked.
+        top:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaderboardTopEntry"
+          description: Up to 3 first places; empty while locked.
+
+    ClientLeaderboardList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientLeaderboardListItem"
+
+    LeaderboardBlock:
+      type: object
+      description: >-
+        The block of the caller's assigned version.
+      required: [block_type, instruction, rounds, duration_sec, time_cap_sec, work_sec, rest_sec, exercises]
+      properties:
+        block_type:
+          $ref: "#/components/schemas/ProgramBlockType"
+        instruction:
+          type: string
+        rounds:
+          type: integer
+          nullable: true
+        duration_sec:
+          type: integer
+          nullable: true
+        time_cap_sec:
+          type: integer
+          nullable: true
+        work_sec:
+          type: integer
+          nullable: true
+        rest_sec:
+          type: integer
+          nullable: true
+        exercises:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientProgramExercise"
+
+    ClientLeaderboardMyResult:
+      type: object
+      required: [result_id, rank, score, note, hidden, submitted_at, modified_at]
+      properties:
+        result_id:
+          type: string
+          format: uuid
+        rank:
+          type: integer
+          nullable: true
+          description: Null while the result is hidden.
+        score:
+          $ref: "#/components/schemas/LeaderboardScore"
+        note:
+          type: string
+        hidden:
+          nullable: true
+          description: >-
+            Set while the trainer keeps the result off the ranking. The caller still sees
+            the ranking, without an own entry.
+          allOf:
+            - $ref: "#/components/schemas/LeaderboardResultHidden"
+        submitted_at:
+          type: string
+          format: date-time
+        modified_at:
+          type: string
+          format: date-time
+
+    ClientLeaderboardEntry:
+      type: object
+      required: [rank, result_id, user_id, display_name, avatar_url, score, is_me, reactions_count, reacted_by_me]
+      properties:
+        rank:
+          type: integer
+          description: Equal results share a place (1, 2, 2, 4).
+        result_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+          description: Signed relative photo link; null without a photo.
+        score:
+          $ref: "#/components/schemas/LeaderboardScore"
+        is_me:
+          type: boolean
+        reactions_count:
+          type: integer
+          description: Reactions on this result, also of athletes who left the program since.
+        reacted_by_me:
+          type: boolean
+
+    ClientLeaderboardReaction:
+      type: object
+      required: [reactions_count, reacted_by_me]
+      properties:
+        reactions_count:
+          type: integer
+        reacted_by_me:
+          type: boolean
+
+    ClientLeaderboard:
+      type: object
+      required: [leaderboard_id, title, score_type, trainer_id, trainer_display_name, program_id, program_name, program_name_ru, day_key, week_number, day_number, participants_count, submitted_count, not_submitted_count, teaser_avatars, block, locked, my_result, entries]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+        trainer_id:
+          type: string
+          format: uuid
+          description: trainers.id
+        trainer_display_name:
+          type: string
+        program_id:
+          type: string
+          format: uuid
+        program_name:
+          type: string
+          description: Name of the version the caller is on.
+        program_name_ru:
+          type: string
+        day_key:
+          type: string
+          format: uuid
+        week_number:
+          type: integer
+        day_number:
+          type: integer
+        participants_count:
+          type: integer
+        submitted_count:
+          type: integer
+          description: Participants with a result that is not hidden.
+        not_submitted_count:
+          type: integer
+        teaser_avatars:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaderboardAvatar"
+          description: Up to 5 photos of the latest results while locked; empty once open.
+        block:
+          $ref: "#/components/schemas/LeaderboardBlock"
+        locked:
+          type: boolean
+          description: True while the caller has no result. Then `entries` is empty and no name, result, place or user id is given.
+        my_result:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ClientLeaderboardMyResult"
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientLeaderboardEntry"
+
+    ClientLeaderboardResultResponse:
+      allOf:
+        - $ref: "#/components/schemas/ClientLeaderboard"
+        - type: object
+          required: [previous_rank]
+          properties:
+            previous_rank:
+              type: integer
+              nullable: true
+              description: The caller's place before this write; null for a first or a hidden result.
+
+    ClientLeaderboardResultRequest:
+      type: object
+      description: >-
+        Only the fields of the leaderboard's score type: `time` takes `time_sec` (within the block's time cap, if any), or `is_capped` with `reps` when the block has a cap; `rounds_reps` takes `rounds` and `reps`; `load_kg` moves in steps of 0.25.
+      required: [program_version_id]
+      properties:
+        program_version_id:
+          type: string
+          format: uuid
+          description: "`assignment.program_version_id` of the program the screen showed."
+        time_sec:
+          type: integer
+          nullable: true
+        is_capped:
+          type: boolean
+        rounds:
+          type: integer
+          nullable: true
+        reps:
+          type: integer
+          nullable: true
+        load_kg:
+          type: number
+          nullable: true
+        distance_m:
+          type: integer
+          nullable: true
+        calories:
+          type: integer
+          nullable: true
+        note:
+          type: string
+          maxLength: 1000
+          description: Trimmed; line breaks and tabs are the only control characters allowed.
+
+    LeaderboardHideRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Trimmed, one line, no control or format characters. The athlete sees it.
+
+    LeaderboardReportReason:
+      type: string
+      enum: [inappropriate_name, inappropriate_avatar, fake_result, other]
+
+    AdminLeaderboardReportAction:
+      type: string
+      enum: [dismiss, hide_result, remove_avatar]
+
+    LeaderboardReportRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          $ref: "#/components/schemas/LeaderboardReportReason"
+        comment:
+          type: string
+          maxLength: 500
+          description: Trimmed; line breaks and tabs are the only control characters allowed, and no format characters such as direction controls.
+
+    LeaderboardReport:
+      type: object
+      description: A report as its author gets it.
+      required: [report_id, result_id, reason, comment, created_at]
+      properties:
+        report_id:
+          type: string
+          format: uuid
+        result_id:
+          type: string
+          format: uuid
+        reason:
+          $ref: "#/components/schemas/LeaderboardReportReason"
+        comment:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    LeaderboardPerson:
+      type: object
+      required: [user_id, display_name]
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+
+    TrainerLeaderboardReport:
+      type: object
+      required: [report_id, reason, comment, created_at, reporter]
+      properties:
+        report_id:
+          type: string
+          format: uuid
+        reason:
+          $ref: "#/components/schemas/LeaderboardReportReason"
+        comment:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        reporter:
+          $ref: "#/components/schemas/LeaderboardPerson"
+
+    AdminLeaderboardReportList:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminLeaderboardReport"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    AdminLeaderboardReport:
+      type: object
+      required: [report_id, reason, comment, created_at, reporter, result, athlete, leaderboard, program, trainer]
+      properties:
+        report_id:
+          type: string
+          format: uuid
+        reason:
+          $ref: "#/components/schemas/LeaderboardReportReason"
+        comment:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        reporter:
+          $ref: "#/components/schemas/LeaderboardPerson"
+        result:
+          $ref: "#/components/schemas/AdminLeaderboardReportResult"
+        athlete:
+          $ref: "#/components/schemas/TrainerLeaderboardAthlete"
+        leaderboard:
+          $ref: "#/components/schemas/AdminLeaderboardReportBoard"
+        program:
+          $ref: "#/components/schemas/AdminLeaderboardReportProgram"
+        trainer:
+          $ref: "#/components/schemas/LeaderboardPerson"
+
+    AdminLeaderboardReportResult:
+      type: object
+      required: [result_id, score, score_type, note, hidden]
+      properties:
+        result_id:
+          type: string
+          format: uuid
+        score:
+          $ref: "#/components/schemas/LeaderboardScore"
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+        note:
+          type: string
+        hidden:
+          nullable: true
+          description: Set while the result is off the ranking.
+          allOf:
+            - $ref: "#/components/schemas/LeaderboardResultHidden"
+
+    AdminLeaderboardReportBoard:
+      type: object
+      required: [leaderboard_id, title]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+
+    AdminLeaderboardReportProgram:
+      type: object
+      required: [program_id, name, name_ru]
+      properties:
+        program_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ru:
+          type: string
+
+    AdminLeaderboardReportResolveRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          $ref: "#/components/schemas/AdminLeaderboardReportAction"
+        reason:
+          type: string
+          maxLength: 200
+          description: Used by `hide_result` only; absent or empty for none. Trimmed, one line, no control or format characters.
+
+    TrainerLeaderboardItem:
+      type: object
+      required: [leaderboard_id, title, score_type, enabled, block_type, week_number, day_number, participants_count, submitted_count, hidden_count, open_reports_count, last_result_at]
+      properties:
+        leaderboard_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        score_type:
+          $ref: "#/components/schemas/LeaderboardScoreType"
+        enabled:
+          type: boolean
+        block_type:
+          nullable: true
+          description: Null, like the week and day, when no tree or version has the block.
+          allOf:
+            - $ref: "#/components/schemas/ProgramBlockType"
+        week_number:
+          type: integer
+          nullable: true
+        day_number:
+          type: integer
+          nullable: true
+        participants_count:
+          type: integer
+        submitted_count:
+          type: integer
+        hidden_count:
+          type: integer
+          description: Participants whose result is hidden; they are not in `submitted_count`.
+        open_reports_count:
+          type: integer
+          description: Open reports on the results of the leaderboard, those of former participants included.
+        last_result_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    TrainerLeaderboardList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrainerLeaderboardItem"
+
+    TrainerLeaderboardEntry:
+      type: object
+      required: [rank, result_id, user_id, display_name, avatar_url, score, note, submitted_at, modified_at, version_number, is_participant, reactions_count, hidden, open_reports_count, edited_after_hidden, reports]
+      properties:
+        rank:
+          type: integer
+          nullable: true
+          description: Null for a former participant and for a hidden result.
+        result_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+          description: Signed relative photo link; null without a photo.
+        score:
+          $ref: "#/components/schemas/LeaderboardScore"
+        note:
+          type: string
+        submitted_at:
+          type: string
+          format: date-time
+        modified_at:
+          type: string
+          format: date-time
+        version_number:
+          type: integer
+          nullable: true
+          description: Null once that version is purged.
+        is_participant:
+          type: boolean
+        reactions_count:
+          type: integer
+          description: Reactions on this result, also of athletes who left the program since.
+        hidden:
+          nullable: true
+          description: Set while the result is off the ranking.
+          allOf:
+            - $ref: "#/components/schemas/LeaderboardResultHidden"
+        open_reports_count:
+          type: integer
+        reports:
+          type: array
+          description: The open reports on this result, oldest first.
+          items:
+            $ref: "#/components/schemas/TrainerLeaderboardReport"
+        edited_after_hidden:
+          type: boolean
+          description: The athlete changed or re-entered the result since it was hidden.
+
+    TrainerLeaderboardAthlete:
+      type: object
+      required: [user_id, display_name, avatar_url]
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+          description: Signed relative photo link; null without a photo.
+
+    TrainerLeaderboard:
+      allOf:
+        - $ref: "#/components/schemas/TrainerLeaderboardItem"
+        - type: object
+          required: [outdated_count, entries, not_submitted]
+          properties:
+            outdated_count:
+              type: integer
+              description: >-
+                Active assignees whose version does not have the block. Clients the block is
+                hidden from are not counted.
+            entries:
+              type: array
+              items:
+                $ref: "#/components/schemas/TrainerLeaderboardEntry"
+            not_submitted:
+              type: array
+              description: Participants without a result.
+              items:
+                $ref: "#/components/schemas/TrainerLeaderboardAthlete"
+
     ClientLeaderboardResult:
       type: object
       required: [leaderboard_id, title, score_type, score, rank, participants_count, submitted_at]
@@ -5240,14 +7166,13 @@ components:
         title:
           type: string
         score_type:
-          type: string
+          $ref: "#/components/schemas/LeaderboardScoreType"
         score:
-          type: object
-          description: The score; its keys depend on `score_type`.
-          additionalProperties: true
+          $ref: "#/components/schemas/LeaderboardScore"
         rank:
           type: integer
           nullable: true
+          description: Null while the result is hidden.
         participants_count:
           type: integer
         submitted_at:
@@ -5305,7 +7230,9 @@ components:
             still in the assigned version.
         leaderboard_results:
           type: array
-          description: The caller's Arena results for the day. Always empty until the Arena exists.
+          description: >-
+            The caller's Arena results for the blocks of this `day_key` in the version assigned
+            now. Empty for a mark of an earlier program.
           items:
             $ref: "#/components/schemas/ClientLeaderboardResult"
 

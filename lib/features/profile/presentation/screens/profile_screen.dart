@@ -30,6 +30,7 @@ class ProfileScreen extends StatelessWidget {
     super.key,
     this.account = false,
     this.showHealth = true,
+    this.healthConnected = false,
   });
 
   /// Профиль тренера или администратора: пути `/account/...`, без панели.
@@ -37,6 +38,9 @@ class ProfileScreen extends StatelessWidget {
 
   /// Строки Health (флаг `health`, C-11). Только во вкладке клиента.
   final bool showHealth;
+
+  /// Health подключён на этом телефоне: подпись строки меню.
+  final bool healthConnected;
 
   Future<void> _confirmAndDelete(BuildContext context) async {
     final cubit = context.read<AccountDeletionCubit>();
@@ -90,6 +94,7 @@ class ProfileScreen extends StatelessWidget {
                               : ProfileOverview(
                                   busy: busy,
                                   showHealth: showHealth,
+                                  healthConnected: healthConnected,
                                 ),
                         ),
                       ),

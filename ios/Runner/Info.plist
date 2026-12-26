@@ -52,6 +52,10 @@
 	<string>Choose a profile photo from your library.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a profile photo.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Mentorix reads steps, active calories, heart rate, sleep and weight to show your progress. Daily totals are stored on the Mentorix server; a trainer sees them only if you allow it.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Mentorix does not write any data to Health.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

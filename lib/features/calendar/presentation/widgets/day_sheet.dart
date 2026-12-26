@@ -16,7 +16,7 @@ import 'package:mentorix_app/features/today/presentation/widgets/today_block_err
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Лист дня S-32 на дату [date] (полоса недели, календарь) или на отметку
-/// [completionId] (push «Тренер ответил», маршрут `/completions/:completionId`).
+/// [completionId] (push «Тренер ответил»: `PushNavigator`).
 /// Поверх оболочки (корневой навигатор), Liquid Glass.
 Future<void> showDaySheet(
   BuildContext context, {

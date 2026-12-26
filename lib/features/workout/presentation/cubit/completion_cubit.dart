@@ -22,7 +22,9 @@ class CompletionCubit extends Cubit<CompletionState> {
     required ProgramCubit program,
     required String dayKey,
     required CompleteWorkoutDay completeDay,
+    void Function()? onCompleted,
   }) : _program = program,
+       _onCompleted = onCompleted,
        _dayKey = dayKey,
        _completeDay = completeDay,
        super(const CompletionIdle()) {
@@ -48,6 +50,9 @@ class CompletionCubit extends Cubit<CompletionState> {
   final ProgramCubit _program;
   final String _dayKey;
   final CompleteWorkoutDay _completeDay;
+
+  /// День записан на сервере.
+  final void Function()? _onCompleted;
 
   CompletionTarget? _target;
 
@@ -79,6 +84,7 @@ class CompletionCubit extends Cubit<CompletionState> {
     final refreshed = await _refreshUntilCompleted();
     if (isClosed) return;
     emit(CompletionDone(refreshFailed: !refreshed));
+    _onCompleted?.call();
   }
 
   /// Обновляет программу после отметки. Если уже шло обновление, начатое **до**

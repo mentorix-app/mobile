@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -14,36 +13,10 @@ import 'package:mentorix_app/features/arena/presentation/widgets/arena_board_sli
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_list_skeleton.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Корень вкладки «Арена» (S-15) вместе с кубитом: его создаёт сам — это
-/// корень ветки оболочки, отдельного `builder` с кубитом у неё нет.
-class ArenaTab extends StatelessWidget {
-  const ArenaTab({
-    super.key,
-    required this.onOpenLeaderboard,
-    required this.onOpenDay,
-    this.hasTrainer = true,
-  });
-
-  final ValueChanged<String> onOpenLeaderboard;
-  final ValueChanged<ArenaProgramDay> onOpenDay;
-  final bool hasTrainer;
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => GetIt.I<ArenaListCubit>()..load(),
-      child: ArenaScreen(
-        onOpenLeaderboard: onOpenLeaderboard,
-        onOpenDay: onOpenDay,
-        hasTrainer: hasTrainer,
-      ),
-    );
-  }
-}
-
 /// Табло Арены (S-15, MOB-1.7): рейтинги комплексов из моих программ, сверху —
 /// где что-то изменилось. Результат здесь не вносится (R-1.21): закрытые
-/// карточки ведут в день. Кубит — [ArenaListCubit] из дерева.
+/// карточки ведут в день. Кубит — [ArenaListCubit]
+/// оболочки: по нему же рисуется бейдж вкладки.
 class ArenaScreen extends StatelessWidget {
   const ArenaScreen({
     super.key,

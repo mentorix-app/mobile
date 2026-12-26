@@ -51,11 +51,25 @@ abstract final class StorageKeys {
   /// JSON `ReminderSettings` — напоминание о тренировке.
   static const workoutReminder = 'reminders_workout_settings';
 
-  /// JSON `{ключ категории: bool}` — категории уведомлений, до BE-3.2.
-  static const notificationCategories = 'reminders_notification_categories';
-
   /// Есть ли тренер с программой (последнее, что видел «Сегодня»).
   static const remindersHasProgram = 'reminders_has_program';
+
+  /// Телефон, возможно, зарегистрирован на сервере для push: при запрете
+  /// уведомлений и при выходе регистрацию нужно удалить.
+  static const pushDeviceRegistered = 'push_device_registered';
+
+  /// Health подключён в аккаунте [userId] на этом телефоне.
+  static String healthConnected(String userId) => 'health_connected_$userId';
+
+  /// Когда дни Health последний раз дошли до сервера (мс), для [userId].
+  static String healthLastSync(String userId) => 'health_last_sync_$userId';
+
+  /// Цель по шагам — настройка устройства.
+  static const healthStepsGoal = 'health_steps_goal';
+
+  /// Шаг онбординга «Подключить Health» пройден или отложен.
+  static String onboardingHealthDone(String userId) =>
+      'onboarding_health_done_$userId';
 
   // --- flutter_secure_storage: секреты и персональные данные -----------------
 
@@ -66,6 +80,10 @@ abstract final class StorageKeys {
 
   /// Имя из Apple, которое ещё не принял бэкенд.
   static const pendingAppleName = 'pending_apple_name';
+
+  /// UUID установки для push (`/client/push-devices/{id}`). Не секрет: почему
+  /// здесь — в `InstallationIdStorage`. Переживает выход из аккаунта.
+  static const installationId = 'installation_id';
 
   /// Всё, что относится к сессии: очищается целиком при её окончании.
   static const sessionTokens = [accessToken, refreshToken, expiresAt, userId];

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:mentorix_app/core/logging/app_logger.dart';
@@ -13,6 +14,12 @@ class ArenaSeenStorage implements ArenaSeenRepository {
   ArenaSeenStorage(this._prefs);
 
   final SharedPreferences _prefs;
+
+  /// Живёт столько же, сколько приложение (singleton).
+  final _changes = StreamController<String>.broadcast();
+
+  @override
+  Stream<String> get changes => _changes.stream;
 
   @override
   Map<String, ArenaSeen> readAll() {
@@ -45,9 +52,16 @@ class ArenaSeenStorage implements ArenaSeenRepository {
     String leaderboardId, {
     required int? rank,
     required int reactions,
-  }) async {
-    final all = readAll()
-      ..[leaderboardId] = ArenaSeen(rank: rank, reactions: reactions);
+  }) => _update(
+    leaderboardId,
+    readAll()..[leaderboardId] = ArenaSeen(rank: rank, reactions: reactions),
+  );
+
+  @override
+  Future<void> forget(String leaderboardId) =>
+      _update(leaderboardId, readAll()..remove(leaderboardId));
+
+  Future<void> _update(String leaderboardId, Map<String, ArenaSeen> all) async {
     await _prefs.setString(
       StorageKeys.arenaLastSeen,
       jsonEncode({
@@ -55,5 +69,6 @@ class ArenaSeenStorage implements ArenaSeenRepository {
           key: {'rank': value.rank, 'reactions': value.reactions},
       }),
     );
+    _changes.add(leaderboardId);
   }
 }

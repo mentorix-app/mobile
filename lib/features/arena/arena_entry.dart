@@ -6,6 +6,7 @@ import 'package:mentorix_app/features/arena/domain/entities/arena_timer_result.d
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
 import 'package:mentorix_app/features/arena/domain/entities/score_type.dart';
 import 'package:mentorix_app/features/arena/domain/entities/submit_result_outcome.dart';
+import 'package:mentorix_app/features/arena/domain/failures/arena_failure.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_result_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/arena_result_sheet.dart';
 
@@ -27,6 +28,8 @@ class ArenaResultRequest {
     this.timerResult,
     this.currentScore,
     this.currentNote = '',
+    this.hasResult = false,
+    this.failure,
   });
 
   final String leaderboardId;
@@ -47,9 +50,15 @@ class ArenaResultRequest {
   /// Итог таймера — предзаполнение (время, CAP, раунды).
   final ArenaTimerResult? timerResult;
 
-  /// Свой результат, если уже внесён: режим «Изменить», доступно удаление.
+  /// Предзаполнение: свой внесённый результат или введённое до `program_changed`.
   final ArenaScore? currentScore;
   final String currentNote;
+
+  /// Результат уже есть на сервере: доступно удаление.
+  final bool hasResult;
+
+  /// Почему лист открыт снова (`program_changed`): текст показан сразу.
+  final ArenaFailure? failure;
 }
 
 /// Чем закончился лист ввода.
@@ -72,7 +81,7 @@ final class ArenaResultDeleted extends ArenaResultSheetOutcome {
 }
 
 /// 409 `program_changed`: день перечитывает программу и открывает лист снова
-/// с этим значением (`currentScore`/`currentNote` или `timerResult`).
+/// с этим значением (`currentScore`/`currentNote`).
 final class ArenaResultProgramChanged extends ArenaResultSheetOutcome {
   const ArenaResultProgramChanged({required this.score, required this.note});
 

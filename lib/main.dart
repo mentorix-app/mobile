@@ -13,6 +13,7 @@ import 'package:mentorix_app/core/theme/app_glass_theme.dart';
 import 'package:mentorix_app/features/app_config/presentation/cubit/app_config_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/locale/presentation/cubit/locale_cubit.dart';
+import 'package:mentorix_app/features/push/push_feature.dart';
 import 'package:mentorix_app/features/theme/presentation/cubit/theme_cubit.dart';
 
 Future<void> main() async {
@@ -25,6 +26,7 @@ Future<void> main() async {
   // Загружает и прогревает шейдеры стекла: у нижней панели нет пустого первого
   // кадра.
   await LiquidGlassWidgets.initialize();
+  await startPushFeature(GetIt.I);
   final session = GetIt.I<SessionCubit>();
   unawaited(session.start());
   final appConfig = GetIt.I<AppConfigCubit>();

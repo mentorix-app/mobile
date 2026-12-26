@@ -51,6 +51,7 @@ class LeaderboardResultCubit extends Cubit<LeaderboardResultState> {
     emit(const LeaderboardResultSending());
     try {
       await _repository.deleteResult(leaderboardId);
+      await _seen.forget(leaderboardId);
       if (isClosed) return;
       emit(const LeaderboardResultDeleted());
     } on ArenaFailure catch (failure) {

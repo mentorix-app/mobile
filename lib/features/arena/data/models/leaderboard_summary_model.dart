@@ -1,3 +1,4 @@
+import 'package:mentorix_app/core/config/avatar_url.dart';
 import 'package:mentorix_app/features/arena/data/models/arena_json.dart';
 import 'package:mentorix_app/features/arena/data/models/arena_program_day_model.dart';
 import 'package:mentorix_app/features/arena/data/models/arena_score_model.dart';
@@ -40,7 +41,7 @@ abstract final class LeaderboardSummaryModel {
       LeaderboardTopEntry(
         rank: ArenaJson.integer(json, 'rank'),
         displayName: ArenaJson.string(json, 'display_name'),
-        avatarUrl: ArenaJson.optionalString(json, 'avatar_url'),
+        avatarUrl: AvatarUrl.absolute(json['avatar_url']),
         score: ArenaScoreModel.fromJson(
           ArenaJson.object(json, 'score') ?? const {},
         ),

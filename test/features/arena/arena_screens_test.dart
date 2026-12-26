@@ -6,6 +6,7 @@ import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/data/datasources/fake_arena_data_source.dart';
 import 'package:mentorix_app/features/arena/data/repositories/arena_repository_impl.dart';
 import 'package:mentorix_app/features/arena/data/storage/arena_seen_storage.dart';
+import 'package:mentorix_app/features/arena/domain/entities/arena_notify_offer.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_score.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_cubit.dart';
@@ -107,4 +108,38 @@ void main() {
     expect(find.text('−0:41'), findsOneWidget);
     expect(find.text('Лидер (Дмитрий П.)'), findsOneWidget);
   });
+
+  for (final width in [320.0, 402.0]) {
+    testWidgets('S-31: предложение уведомлений уходит после согласия, $width', (
+      tester,
+    ) async {
+      final outcome = await repository.submitResult(
+        leaderboardId: 'lb-fran',
+        scoreType: ScoreType.time,
+        score: const ArenaScore.time(468),
+        note: '',
+      );
+      ArenaNotifyOffer? offer = ArenaNotifyOffer.push;
+      await pump(
+        tester,
+        RankRevealScreen(
+          args: ArenaRevealArgs(leaderboard: outcome.leaderboard),
+          onOpenLeaderboard: () {},
+          onDone: () {},
+          notifyOffer: () async => offer,
+          onEnableNotifications: (_) async => offer = null,
+        ),
+      );
+      tester.view.physicalSize = Size(width, 640);
+      await tester.pump(const Duration(seconds: 3));
+      final enable = find.text('Включить');
+      await tester.ensureVisible(enable);
+      await tester.pump();
+      await tester.tap(enable);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Сообщить, если тебя обгонят?'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:mentorix_app/core/storage/storage_keys.dart';
-import 'package:mentorix_app/features/reminders/domain/entities/notification_category.dart';
 import 'package:mentorix_app/features/reminders/domain/entities/reminder_settings.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminders_repository.dart';
@@ -42,33 +41,6 @@ class RemindersRepositoryImpl implements RemindersRepository {
     );
     await _apply(settings);
   }
-
-  @override
-  Map<NotificationCategory, bool> categories() {
-    final raw = _prefs.getString(StorageKeys.notificationCategories);
-    Map<String, dynamic> json = const {};
-    if (raw != null) {
-      try {
-        final decoded = jsonDecode(raw);
-        if (decoded is Map<String, dynamic>) json = decoded;
-      } on FormatException {
-        json = const {};
-      }
-    }
-    return {
-      for (final category in NotificationCategory.values)
-        category: json[category.key] is bool ? json[category.key] as bool : true,
-    };
-  }
-
-  @override
-  Future<void> saveCategories(Map<NotificationCategory, bool> categories) =>
-      _prefs.setString(
-        StorageKeys.notificationCategories,
-        jsonEncode({
-          for (final entry in categories.entries) entry.key.key: entry.value,
-        }),
-      );
 
   @override
   Future<void> syncWithPrograms({required bool hasProgram}) async {

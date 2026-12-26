@@ -34,14 +34,19 @@ class ArenaTopThreeRow extends StatelessWidget {
                     children: [
                       ArenaMedal(rank: top[i].rank, size: AppDimens.medalSm),
                       const SizedBox(width: AppSpacing.xs),
-                      Expanded(
+                      // Сокращается имя, результат виден всегда.
+                      Flexible(
                         child: Text(
-                          '${top[i].displayName.split(' ').first} '
-                          '${ArenaScoreFormat.format(top[i].score, scoreType, l10n)}',
+                          top[i].displayName.split(' ').first,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: style,
                         ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(
+                        ArenaScoreFormat.format(top[i].score, scoreType, l10n),
+                        style: style?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ],
                   )

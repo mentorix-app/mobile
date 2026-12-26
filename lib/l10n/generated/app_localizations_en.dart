@@ -683,7 +683,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileAvatarVisibility =>
-      'Your trainers can see your name and photo';
+      'Trainers and athletes in your programs see your name and photo';
 
   @override
   String get profileAvatarEdit => 'Edit profile photo';
@@ -720,6 +720,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthSharingTitle => 'Health access';
 
   @override
+  String get healthSharingHint =>
+      'Off by default. A trainer sees your daily steps, calories, heart rate, sleep and weight only if you turn access on. Turn it off and they stop seeing it right away.';
+
+  @override
   String get errorSharingBlocked =>
       'Your trainer has blocked access. Health sharing cannot be changed.';
 
@@ -734,9 +738,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHealthConnect => 'Health Connect';
-
-  @override
-  String get profileValueSoon => 'Soon';
 
   @override
   String get timerTitle => 'Timer';
@@ -1055,6 +1056,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dayArenaSubmitAction => 'Add result';
+
+  @override
+  String get dayArenaEditAction => 'Edit';
+
+  @override
+  String dayArenaMyPlace(int rank, int total) {
+    return 'Your place: #$rank of $total';
+  }
+
+  @override
+  String navTabHasNews(String tab) {
+    return '$tab, new';
+  }
 
   @override
   String dayArenaSubmittedCount(int submitted, int total) {
@@ -1468,6 +1482,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arenaRevealDone => 'Done';
 
   @override
+  String get arenaNotifyTitle => 'Tell you if someone overtakes you?';
+
+  @override
+  String get arenaNotifyPushHint => 'You can change this in your profile';
+
+  @override
+  String get arenaNotifyTelegramHint => 'Notifications arrive in Telegram';
+
+  @override
+  String get arenaNotifyPushAction => 'Turn on';
+
+  @override
+  String get arenaNotifyTelegramAction => 'Link';
+
+  @override
   String arenaOfTotal(int total) {
     return 'of $total';
   }
@@ -1563,16 +1592,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayNextWorkoutError => 'Couldn\'t load the next workout';
 
   @override
-  String get todayHealthTitleIos => 'Connect Apple Health';
-
-  @override
-  String get todayHealthTitleAndroid => 'Connect Health Connect';
-
-  @override
   String get todayHealthBody => 'Steps, active calories and sleep — right here';
-
-  @override
-  String get todayHealthSoon => 'Soon';
 
   @override
   String get todayArenaTitle => 'Arena · since last time';
@@ -1811,7 +1831,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Link Telegram to get notifications';
 
   @override
-  String get remindersChannelPushOff => 'Push is off in iPhone settings';
+  String get remindersChannelPushOff => 'Push is off on this iPhone';
 
   @override
   String get remindersChannelEnablePush => 'Enable push';
@@ -1887,4 +1907,208 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get remindersNotificationBody =>
       'Your next workout is waiting in Mentorix';
+
+  @override
+  String healthOfferTitle(String source) {
+    return 'Connect $source';
+  }
+
+  @override
+  String get healthOfferBody =>
+      'Steps, calories and sleep on the home screen, charts in Progress.';
+
+  @override
+  String get healthOfferPrivacy =>
+      'Read only. Daily totals are stored on the Mentorix server. A trainer sees them only if you turn on access in your profile.';
+
+  @override
+  String get healthMetricSteps => 'Steps';
+
+  @override
+  String get healthMetricEnergy => 'Active calories';
+
+  @override
+  String get healthMetricHeartRate => 'Heart rate';
+
+  @override
+  String get healthMetricSleep => 'Sleep';
+
+  @override
+  String get healthMetricWeight => 'Weight';
+
+  @override
+  String get healthConnectAction => 'Connect';
+
+  @override
+  String get healthLaterAction => 'Later';
+
+  @override
+  String get healthStatusConnected => 'Connected';
+
+  @override
+  String get healthStatusNotConnected => 'Not connected';
+
+  @override
+  String healthSyncedAt(String when) {
+    return 'Synced: $when';
+  }
+
+  @override
+  String get healthSyncing => 'Syncing…';
+
+  @override
+  String get healthSyncNever => 'Not synced yet';
+
+  @override
+  String get healthSyncFailed => 'Sync failed. Pull down to try again.';
+
+  @override
+  String get healthReadLabel => 'What we read · 30 days';
+
+  @override
+  String get healthHasData => 'has data';
+
+  @override
+  String get healthNoData => 'no data';
+
+  @override
+  String get healthPermissionsHintIos =>
+      'Change permissions in the Health app: profile photo → Apps → Mentorix. Mentorix never writes to Health.';
+
+  @override
+  String get healthPermissionsHintAndroid =>
+      'Change permissions in Health Connect: App permissions → Mentorix. Mentorix never writes to it.';
+
+  @override
+  String get healthSharingRow => 'Trainers who see this data';
+
+  @override
+  String healthSharingCount(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String get healthGoalTitle => 'Step goal';
+
+  @override
+  String get healthDisconnectAction => 'Disconnect Health';
+
+  @override
+  String get healthDisconnectTitle => 'Disconnect Health?';
+
+  @override
+  String get healthDisconnectBody =>
+      'New data will stop coming in. What is already on the server stays.';
+
+  @override
+  String get healthDisconnectConfirm => 'Disconnect';
+
+  @override
+  String get healthDeleteAction => 'Delete Health data from the server';
+
+  @override
+  String get healthDeleteTitle => 'Delete Health data?';
+
+  @override
+  String get healthDeleteBody =>
+      'All days are removed from the server, trainers no longer see them, and Health is disconnected. The data on your phone stays.';
+
+  @override
+  String get healthDeleteConfirm => 'Delete';
+
+  @override
+  String get healthDeleted => 'Health data deleted from the server';
+
+  @override
+  String get healthTodayEnergy => 'Active';
+
+  @override
+  String healthKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String healthSleepValue(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String healthBpm(int value) {
+    return '$value bpm';
+  }
+
+  @override
+  String healthKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String healthWeightChange(String value) {
+    return '$value kg over the period';
+  }
+
+  @override
+  String get healthSegmentWorkouts => 'Workouts';
+
+  @override
+  String get healthSegmentHealth => 'Health';
+
+  @override
+  String get healthPeriodWeek => 'Week';
+
+  @override
+  String get healthPeriodMonth => 'Month';
+
+  @override
+  String healthGoalShort(String value) {
+    return 'goal $value';
+  }
+
+  @override
+  String get healthAveragePerDay => 'daily average';
+
+  @override
+  String get healthRestingHeartRate => 'Resting heart rate';
+
+  @override
+  String get healthLastWeight => 'latest weigh-in';
+
+  @override
+  String get healthEmptyTitle => 'No data yet';
+
+  @override
+  String get healthEmptyBody =>
+      'Check that Mentorix is allowed to read, then pull down to refresh.';
+
+  @override
+  String healthVisibleTo(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trainers $names see this data',
+      one: 'Trainer $names sees this data',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthVisibleToNobody => 'Trainers do not see this data';
+
+  @override
+  String get healthVisibleChange => 'Change';
+
+  @override
+  String get healthErrorNotInstalled =>
+      'Install or update Health Connect and try again.';
+
+  @override
+  String get healthErrorNotSupported =>
+      'Health Connect does not work on this device.';
+
+  @override
+  String get healthErrorDenied =>
+      'Access was not granted. Allow reading in Health Connect: App permissions → Mentorix.';
+
+  @override
+  String get healthErrorRead => 'Health is not responding. Try again.';
 }

@@ -1,4 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/features/arena/domain/entities/leaderboard_summary.dart';
+import 'package:mentorix_app/features/arena/presentation/cubit/arena_day_cubit.dart';
+import 'package:mentorix_app/features/arena/presentation/cubit/arena_day_state.dart';
+import 'package:mentorix_app/features/today/data/datasources/arena_repository_changes_source.dart';
 import 'package:mentorix_app/features/arena/data/datasources/fake_arena_data_source.dart';
 import 'package:mentorix_app/features/arena/data/repositories/arena_repository_impl.dart';
 import 'package:mentorix_app/features/arena/data/storage/arena_seen_storage.dart';
@@ -102,4 +106,66 @@ void main() {
       isA<ArenaInvalidScoreFailure>(),
     );
   });
+
+  test('внесли и удалили результат: табло, день и «Сегодня» перечитываются', () async {
+    final board = ArenaListCubit(repository, seen);
+    final day = ArenaDayCubit(repository, seen, leaderboardId: 'lb-fran');
+    await Future.wait([board.load(), day.load()]);
+    MyLeaderboardStatus status() => (board.state as ArenaListLoaded).all
+        .firstWhere((i) => i.summary.leaderboardId == 'lb-fran')
+        .summary
+        .myStatus;
+    expect((day.state as ArenaDayLoaded).leaderboard.myResult, isNull);
+
+    await LeaderboardResultCubit(repository, seen).submit(
+      leaderboardId: 'lb-fran',
+      scoreType: ScoreType.time,
+      score: const ArenaScore.time(468),
+      note: '',
+    );
+    await pumpEventQueue();
+    expect(status(), MyLeaderboardStatus.submitted);
+    expect((day.state as ArenaDayLoaded).leaderboard.myResult!.rank, 3);
+
+    await LeaderboardResultCubit(repository, seen).delete('lb-fran');
+    await pumpEventQueue();
+    expect(status(), MyLeaderboardStatus.notSubmitted);
+    expect((day.state as ArenaDayLoaded).leaderboard.myResult, isNull);
+    expect(seen.read('lb-fran'), isNull);
+    await board.close();
+    await day.close();
+  });
+
+  test('«Сегодня»: обогнали — знак обратный; посмотрели рейтинг — пусто', () async {
+    await seen.markSeen('lb-row-2k', rank: 4, reactions: 0);
+    final source = ArenaRepositoryChangesSource(repository, seen);
+    final change = (await source.load()).single;
+    expect(change.leaderboardId, 'lb-row-2k');
+    expect(change.rank, 5);
+    expect(change.rankDelta, -1);
+
+    await LeaderboardCubit(repository, seen, leaderboardId: 'lb-row-2k').load();
+    expect(await source.load(), isEmpty);
+  });
+
+  test('табло и «Сегодня» вместе — один запрос', () async {
+    final source = _CountingSource();
+    final repository = ArenaRepositoryImpl(source);
+    await Future.wait([repository.leaderboards(), repository.leaderboards()]);
+    expect(source.calls, 1);
+    await repository.leaderboards();
+    expect(source.calls, 2);
+  });
+}
+
+class _CountingSource extends FakeArenaDataSource {
+  _CountingSource() : super(latency: Duration.zero);
+
+  int calls = 0;
+
+  @override
+  Future<List<LeaderboardSummary>> leaderboards() {
+    calls++;
+    return super.leaderboards();
+  }
 }

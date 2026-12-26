@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/empty_state.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -19,7 +22,10 @@ class HealthSharingScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<HealthSharingCubit>();
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.healthSharingTitle)),
+      appBar: AppBar(
+        leading: const AppBackButton(fallbackLocation: RouteNames.profile),
+        title: Text(l10n.healthSharingTitle),
+      ),
       body: SafeArea(
         child: BlocConsumer<HealthSharingCubit, HealthSharingState>(
           listener: (context, state) => switch (state) {
@@ -61,6 +67,19 @@ class HealthSharingScreen extends StatelessWidget {
                                     cubit.toggle(trainer.trainerId, value),
                         );
                       },
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Text(
+                        l10n.healthSharingHint,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: context.themeExt.mutedForeground,
+                        ),
+                      ),
                     ),
                   ),
                 ],

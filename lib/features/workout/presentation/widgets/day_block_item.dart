@@ -39,11 +39,12 @@ class DayBlockItem extends StatelessWidget {
     );
 
     if (block.hasLeaderboard && actions.showArena) {
-      return ArenaBlockCard(
+      final card = ArenaBlockCard(
         ref: ref,
         actions: actions,
         onOpenExercise: openExercise,
       );
+      return actions.arenaScopeBuilder?.call(context, ref, card) ?? card;
     }
 
     final onOpenTimer = actions.onOpenTimer;

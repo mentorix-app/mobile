@@ -16,15 +16,12 @@ class FeatureFlags {
   });
 
   /// Из `--dart-define`: `FEATURE_TODAY`, `FEATURE_ARENA`, `FEATURE_HEALTH`,
-  /// `FEATURE_TIMERS`, `FEATURE_STICKERS`. Не заданы — по
-  /// умолчанию всё включено, данные настоящие (как у BE-8.1: нет переменной —
-  /// флаг `true`).
+  /// `FEATURE_TIMERS`, `FEATURE_STICKERS`. Не заданы — включено всё,
+  /// данные настоящие.
   static const fromEnvironment = FeatureFlags(
     today: bool.fromEnvironment('FEATURE_TODAY', defaultValue: true),
-    // Арена и Health: на бэкенде их пока нет — по умолчанию скрыты, показать
-    // для разработки можно `--dart-define=FEATURE_ARENA=true` (с ARENA_FAKE).
-    arena: bool.fromEnvironment('FEATURE_ARENA'),
-    health: bool.fromEnvironment('FEATURE_HEALTH'),
+    arena: bool.fromEnvironment('FEATURE_ARENA', defaultValue: true),
+    health: bool.fromEnvironment('FEATURE_HEALTH', defaultValue: true),
     timers: bool.fromEnvironment('FEATURE_TIMERS', defaultValue: true),
     stickers: bool.fromEnvironment('FEATURE_STICKERS', defaultValue: true),
   );
@@ -45,7 +42,7 @@ class FeatureFlags {
   /// Арена: вкладка, карточки в дне (`arena_enabled`).
   final bool arena;
 
-  /// Health: строки профиля, сегмент «Здоровье» (`health_enabled`).
+  /// Health: шаг онбординга, «Сегодня», строки профиля, сегмент «Здоровье» (`health_enabled`).
   final bool health;
 
   /// Таймеры (`timers_enabled`).

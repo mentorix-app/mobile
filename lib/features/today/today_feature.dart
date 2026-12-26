@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mentorix_app/core/di/service_locator.dart';
 import 'package:mentorix_app/core/notifications/local_notifications.dart';
+import 'package:mentorix_app/core/platform/external_link_launcher.dart';
+import 'package:mentorix_app/features/arena/domain/repositories/arena_repository.dart';
+import 'package:mentorix_app/features/arena/domain/repositories/arena_seen_repository.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/datasources/completions_remote_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/repositories/completions_repository_impl.dart';
@@ -10,8 +13,12 @@ import 'package:mentorix_app/features/calendar/domain/repositories/completions_r
 import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_cubit.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/completion_details_cubit.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/day_sheet_cubit.dart';
+import 'package:mentorix_app/features/reminders/data/datasources/notification_settings_remote_data_source.dart';
 import 'package:mentorix_app/features/reminders/data/local_notifications_reminder_scheduler.dart';
+import 'package:mentorix_app/features/reminders/data/repositories/notification_settings_repository_impl.dart';
 import 'package:mentorix_app/features/reminders/data/repositories/reminders_repository_impl.dart';
+import 'package:mentorix_app/features/reminders/domain/repositories/notification_settings_repository.dart';
+import 'package:mentorix_app/features/reminders/domain/repositories/push_permission_prompt.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/push_permission_source.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:mentorix_app/features/reminders/domain/repositories/reminders_repository.dart';
@@ -23,7 +30,7 @@ import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart'
 import 'package:mentorix_app/features/stickers/domain/repositories/stickers_repository.dart';
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
 import 'package:mentorix_app/features/today/data/cache/offline_read_cache_interceptor.dart';
-import 'package:mentorix_app/features/today/data/datasources/empty_arena_changes_source.dart';
+import 'package:mentorix_app/features/today/data/datasources/arena_repository_changes_source.dart';
 import 'package:mentorix_app/features/today/data/datasources/summaries_next_workout_source.dart';
 import 'package:mentorix_app/features/trainers/domain/repositories/trainer_summaries_repository.dart';
 import 'package:mentorix_app/features/today/domain/repositories/arena_changes_source.dart';
@@ -61,7 +68,10 @@ void registerTodayFeature(GetIt getIt) {
     ),
   );
   getIt.registerLazySingleton<ArenaChangesSource>(
-    EmptyArenaChangesSource.new,
+    () => ArenaRepositoryChangesSource(
+      getIt<ArenaRepository>(),
+      getIt<ArenaSeenRepository>(),
+    ),
   );
   getIt.registerLazySingleton<OfflineReadCacheInterceptor>(
     () => OfflineReadCacheInterceptor(getIt<SharedPreferences>()),
@@ -76,6 +86,11 @@ void registerTodayFeature(GetIt getIt) {
   );
   getIt.registerLazySingleton<PushPermissionSource>(
     () => getIt<LocalNotificationsReminderScheduler>(),
+  );
+  getIt.registerLazySingleton<NotificationSettingsRepository>(
+    () => NotificationSettingsRepositoryImpl(
+      NotificationSettingsRemoteDataSource(apiDio: apiDio()),
+    ),
   );
   getIt.registerLazySingleton<RemindersRepository>(
     () => RemindersRepositoryImpl(
@@ -132,10 +147,15 @@ void registerTodayFeature(GetIt getIt) {
   getIt.registerFactoryParam<NotificationSettingsCubit, bool, void>(
     (telegramLinked, _) => NotificationSettingsCubit(
       repository: getIt<RemindersRepository>(),
+      settings: getIt<NotificationSettingsRepository>(),
       scheduler: getIt<ReminderScheduler>(),
       permission: getIt<PushPermissionSource>(),
       isIos: defaultTargetPlatform == TargetPlatform.iOS,
       telegramLinked: telegramLinked,
+      launcher: getIt<ExternalLinkLauncher>(),
+      prompt: getIt.isRegistered<PushPermissionPrompt>()
+          ? getIt<PushPermissionPrompt>()
+          : null,
     ),
   );
 }

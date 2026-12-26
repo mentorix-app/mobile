@@ -1229,7 +1229,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileAvatarVisibility.
   ///
   /// In en, this message translates to:
-  /// **'Your trainers can see your name and photo'**
+  /// **'Trainers and athletes in your programs see your name and photo'**
   String get profileAvatarVisibility;
 
   /// No description provided for @profileAvatarEdit.
@@ -1292,6 +1292,12 @@ abstract class AppLocalizations {
   /// **'Health access'**
   String get healthSharingTitle;
 
+  /// No description provided for @healthSharingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. A trainer sees your daily steps, calories, heart rate, sleep and weight only if you turn access on. Turn it off and they stop seeing it right away.'**
+  String get healthSharingHint;
+
   /// No description provided for @errorSharingBlocked.
   ///
   /// In en, this message translates to:
@@ -1321,12 +1327,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Health Connect'**
   String get profileHealthConnect;
-
-  /// No description provided for @profileValueSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon'**
-  String get profileValueSoon;
 
   /// No description provided for @timerTitle.
   ///
@@ -1855,6 +1855,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add result'**
   String get dayArenaSubmitAction;
+
+  /// No description provided for @dayArenaEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get dayArenaEditAction;
+
+  /// No description provided for @dayArenaMyPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place: #{rank} of {total}'**
+  String dayArenaMyPlace(int rank, int total);
+
+  /// No description provided for @navTabHasNews.
+  ///
+  /// In en, this message translates to:
+  /// **'{tab}, new'**
+  String navTabHasNews(String tab);
 
   /// No description provided for @dayArenaSubmittedCount.
   ///
@@ -2534,6 +2552,36 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get arenaRevealDone;
 
+  /// No description provided for @arenaNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell you if someone overtakes you?'**
+  String get arenaNotifyTitle;
+
+  /// No description provided for @arenaNotifyPushHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this in your profile'**
+  String get arenaNotifyPushHint;
+
+  /// No description provided for @arenaNotifyTelegramHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications arrive in Telegram'**
+  String get arenaNotifyTelegramHint;
+
+  /// No description provided for @arenaNotifyPushAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get arenaNotifyPushAction;
+
+  /// No description provided for @arenaNotifyTelegramAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get arenaNotifyTelegramAction;
+
   /// No description provided for @arenaOfTotal.
   ///
   /// In en, this message translates to:
@@ -2684,29 +2732,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load the next workout'**
   String get todayNextWorkoutError;
 
-  /// No description provided for @todayHealthTitleIos.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect Apple Health'**
-  String get todayHealthTitleIos;
-
-  /// No description provided for @todayHealthTitleAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect Health Connect'**
-  String get todayHealthTitleAndroid;
-
   /// No description provided for @todayHealthBody.
   ///
   /// In en, this message translates to:
   /// **'Steps, active calories and sleep — right here'**
   String get todayHealthBody;
-
-  /// No description provided for @todayHealthSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon'**
-  String get todayHealthSoon;
 
   /// No description provided for @todayArenaTitle.
   ///
@@ -3125,7 +3155,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersChannelPushOff.
   ///
   /// In en, this message translates to:
-  /// **'Push is off in iPhone settings'**
+  /// **'Push is off on this iPhone'**
   String get remindersChannelPushOff;
 
   /// No description provided for @remindersChannelEnablePush.
@@ -3271,6 +3301,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your next workout is waiting in Mentorix'**
   String get remindersNotificationBody;
+
+  /// No description provided for @healthOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {source}'**
+  String healthOfferTitle(String source);
+
+  /// No description provided for @healthOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps, calories and sleep on the home screen, charts in Progress.'**
+  String get healthOfferBody;
+
+  /// No description provided for @healthOfferPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only. Daily totals are stored on the Mentorix server. A trainer sees them only if you turn on access in your profile.'**
+  String get healthOfferPrivacy;
+
+  /// No description provided for @healthMetricSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get healthMetricSteps;
+
+  /// No description provided for @healthMetricEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Active calories'**
+  String get healthMetricEnergy;
+
+  /// No description provided for @healthMetricHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get healthMetricHeartRate;
+
+  /// No description provided for @healthMetricSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get healthMetricSleep;
+
+  /// No description provided for @healthMetricWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get healthMetricWeight;
+
+  /// No description provided for @healthConnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get healthConnectAction;
+
+  /// No description provided for @healthLaterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get healthLaterAction;
+
+  /// No description provided for @healthStatusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get healthStatusConnected;
+
+  /// No description provided for @healthStatusNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get healthStatusNotConnected;
+
+  /// No description provided for @healthSyncedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced: {when}'**
+  String healthSyncedAt(String when);
+
+  /// No description provided for @healthSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get healthSyncing;
+
+  /// No description provided for @healthSyncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get healthSyncNever;
+
+  /// No description provided for @healthSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. Pull down to try again.'**
+  String get healthSyncFailed;
+
+  /// No description provided for @healthReadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What we read · 30 days'**
+  String get healthReadLabel;
+
+  /// No description provided for @healthHasData.
+  ///
+  /// In en, this message translates to:
+  /// **'has data'**
+  String get healthHasData;
+
+  /// No description provided for @healthNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'no data'**
+  String get healthNoData;
+
+  /// No description provided for @healthPermissionsHintIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Change permissions in the Health app: profile photo → Apps → Mentorix. Mentorix never writes to Health.'**
+  String get healthPermissionsHintIos;
+
+  /// No description provided for @healthPermissionsHintAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Change permissions in Health Connect: App permissions → Mentorix. Mentorix never writes to it.'**
+  String get healthPermissionsHintAndroid;
+
+  /// No description provided for @healthSharingRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainers who see this data'**
+  String get healthSharingRow;
+
+  /// No description provided for @healthSharingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String healthSharingCount(int count, int total);
+
+  /// No description provided for @healthGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step goal'**
+  String get healthGoalTitle;
+
+  /// No description provided for @healthDisconnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect Health'**
+  String get healthDisconnectAction;
+
+  /// No description provided for @healthDisconnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect Health?'**
+  String get healthDisconnectTitle;
+
+  /// No description provided for @healthDisconnectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New data will stop coming in. What is already on the server stays.'**
+  String get healthDisconnectBody;
+
+  /// No description provided for @healthDisconnectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get healthDisconnectConfirm;
+
+  /// No description provided for @healthDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Health data from the server'**
+  String get healthDeleteAction;
+
+  /// No description provided for @healthDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Health data?'**
+  String get healthDeleteTitle;
+
+  /// No description provided for @healthDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All days are removed from the server, trainers no longer see them, and Health is disconnected. The data on your phone stays.'**
+  String get healthDeleteBody;
+
+  /// No description provided for @healthDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get healthDeleteConfirm;
+
+  /// No description provided for @healthDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data deleted from the server'**
+  String get healthDeleted;
+
+  /// No description provided for @healthTodayEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get healthTodayEnergy;
+
+  /// No description provided for @healthKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal'**
+  String healthKcal(String value);
+
+  /// No description provided for @healthSleepValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String healthSleepValue(int hours, int minutes);
+
+  /// No description provided for @healthBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} bpm'**
+  String healthBpm(int value);
+
+  /// No description provided for @healthKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String healthKg(String value);
+
+  /// No description provided for @healthWeightChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg over the period'**
+  String healthWeightChange(String value);
+
+  /// No description provided for @healthSegmentWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get healthSegmentWorkouts;
+
+  /// No description provided for @healthSegmentHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get healthSegmentHealth;
+
+  /// No description provided for @healthPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get healthPeriodWeek;
+
+  /// No description provided for @healthPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get healthPeriodMonth;
+
+  /// No description provided for @healthGoalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'goal {value}'**
+  String healthGoalShort(String value);
+
+  /// No description provided for @healthAveragePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'daily average'**
+  String get healthAveragePerDay;
+
+  /// No description provided for @healthRestingHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting heart rate'**
+  String get healthRestingHeartRate;
+
+  /// No description provided for @healthLastWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'latest weigh-in'**
+  String get healthLastWeight;
+
+  /// No description provided for @healthEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get healthEmptyTitle;
+
+  /// No description provided for @healthEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that Mentorix is allowed to read, then pull down to refresh.'**
+  String get healthEmptyBody;
+
+  /// No description provided for @healthVisibleTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Trainer {names} sees this data} other{Trainers {names} see this data}}'**
+  String healthVisibleTo(int count, String names);
+
+  /// No description provided for @healthVisibleToNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainers do not see this data'**
+  String get healthVisibleToNobody;
+
+  /// No description provided for @healthVisibleChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get healthVisibleChange;
+
+  /// No description provided for @healthErrorNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Install or update Health Connect and try again.'**
+  String get healthErrorNotInstalled;
+
+  /// No description provided for @healthErrorNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect does not work on this device.'**
+  String get healthErrorNotSupported;
+
+  /// No description provided for @healthErrorDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access was not granted. Allow reading in Health Connect: App permissions → Mentorix.'**
+  String get healthErrorDenied;
+
+  /// No description provided for @healthErrorRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Health is not responding. Try again.'**
+  String get healthErrorRead;
 }
 
 class _AppLocalizationsDelegate

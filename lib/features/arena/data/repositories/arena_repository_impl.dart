@@ -13,8 +13,18 @@ class ArenaRepositoryImpl implements ArenaRepository {
 
   final ArenaDataSource _source;
 
+  /// Табло и «Сегодня» просят список одновременно — запрос один на двоих.
+  Future<List<LeaderboardSummary>>? _list;
+
   @override
-  Future<List<LeaderboardSummary>> leaderboards() => _source.leaderboards();
+  Future<List<LeaderboardSummary>> leaderboards() async {
+    final running = _list ??= _source.leaderboards();
+    try {
+      return await running;
+    } finally {
+      if (identical(_list, running)) _list = null;
+    }
+  }
 
   @override
   Future<Leaderboard> leaderboard(String leaderboardId) =>
@@ -27,17 +37,26 @@ class ArenaRepositoryImpl implements ArenaRepository {
     required ArenaScore score,
     required String note,
     String? programVersionId,
-  }) => _source.submitResult(
-    leaderboardId: leaderboardId,
-    scoreType: scoreType,
-    score: score,
-    note: note.trim(),
-    programVersionId: programVersionId,
+  }) => _change(
+    () => _source.submitResult(
+      leaderboardId: leaderboardId,
+      scoreType: scoreType,
+      score: score,
+      note: note.trim(),
+      programVersionId: programVersionId,
+    ),
   );
 
   @override
   Future<void> deleteResult(String leaderboardId) =>
-      _source.deleteResult(leaderboardId);
+      _change(() => _source.deleteResult(leaderboardId));
+
+  /// Список, запрошенный до изменения, уже устарел: следующий — новым запросом.
+  Future<T> _change<T>(Future<T> Function() action) async {
+    final result = await action();
+    _list = null;
+    return result;
+  }
 
   @override
   Future<ReactionState> setReaction(String resultId, {required bool on}) =>

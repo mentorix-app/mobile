@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/empty_state.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_program_day.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_state.dart';
@@ -59,7 +60,9 @@ class ArenaBoardSlivers extends StatelessWidget {
               children: [
                 Text(
                   l10n.arenaSubtitle,
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: context.themeExt.mutedForeground,
+                  ),
                 ),
                 if (state.programs.length > 1) ...[
                   const SizedBox(height: AppSpacing.md),

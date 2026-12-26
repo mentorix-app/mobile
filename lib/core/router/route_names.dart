@@ -8,6 +8,9 @@ abstract final class RouteNames {
   /// «Как вас зовут?»: первый шаг после входа, если имя пустое (все роли).
   static const onboardingName = '/onboarding/name';
 
+  /// S-06 «Подключить Health»: последний шаг онбординга, можно пропустить.
+  static const onboardingHealth = '/onboarding/health';
+
   /// Вкладка «Сегодня» (S-08): корень первой ветки оболочки и экран, куда
   /// клиент попадает после онбординга. Флаг `today` выключен — маршрут ведёт
   /// на [trainers].
@@ -25,13 +28,13 @@ abstract final class RouteNames {
   /// Тема и язык внутри вкладки «Профиль».
   static const settings = '/profile/settings';
 
-  /// S-26 «Доступ тренеров к Health» (заглушка до F4/F5).
+  /// S-26 «Доступ тренеров к Health».
   static const profileSharing = '/profile/sharing';
 
   /// S-27 «Уведомления» (экран из ветки today).
   static const profileNotifications = '/profile/notifications';
 
-  /// S-28 «Health» (заглушка до F5).
+  /// S-28 «Health»: подключение, статус, удаление данных.
   static const profileHealth = '/profile/health';
 
   /// Привязка Telegram из профиля: тот же экран ввода кода, что в онбординге
@@ -53,6 +56,12 @@ abstract final class RouteNames {
   /// Вкладка «Прогресс»: при одном тренере сразу его статистика, при нескольких —
   /// выбор тренера.
   static const progress = '/progress';
+
+  /// Сегмент «Здоровье» (S-21) вкладки «Прогресс».
+  static const progressTabParam = 'tab';
+  static const progressHealthTab = 'health';
+  static const progressHealth =
+      '$progress?$progressTabParam=$progressHealthTab';
 
   /// Статистика и ответы тренера. Параметр — `trainer_id`.
   static const progressStats = '/progress/:trainerId';

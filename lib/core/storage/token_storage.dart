@@ -71,6 +71,8 @@ class TokenStorage {
   }
 
   Future<void> clear() async {
+    // Места в Арене — прошлого аккаунта: чужому они показали бы «обогнали».
+    await _prefs.remove(StorageKeys.arenaLastSeen);
     for (final key in StorageKeys.sessionTokens) {
       try {
         await _storage.delete(key: key);

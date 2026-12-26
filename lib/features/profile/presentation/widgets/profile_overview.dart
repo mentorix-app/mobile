@@ -15,10 +15,12 @@ class ProfileOverview extends StatelessWidget {
     super.key,
     required this.busy,
     required this.showHealth,
+    this.healthConnected = false,
   });
 
   final bool busy;
   final bool showHealth;
+  final bool healthConnected;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +48,7 @@ class ProfileOverview extends StatelessWidget {
             ProfileMenu(
               telegramLinked: profile?.telegramLinked ?? false,
               showHealth: showHealth,
+              healthConnected: healthConnected,
               isIos:
                   platform == TargetPlatform.iOS ||
                   platform == TargetPlatform.macOS,

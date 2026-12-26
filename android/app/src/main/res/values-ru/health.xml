@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_rationale_title">Данные Health в Mentorix</string>
+    <string name="health_rationale_message">Mentorix читает шаги, активные калории, пульс, сон и вес, чтобы показать их на главном экране и в «Прогрессе». В Health Connect ничего не записывается. Итоги по дням хранятся на сервере Mentorix. Тренер увидит их, только если ты сам откроешь ему доступ в профиле. Отключить Health и удалить данные с сервера можно в любой момент: «Профиль» → Health Connect.</string>
+</resources>

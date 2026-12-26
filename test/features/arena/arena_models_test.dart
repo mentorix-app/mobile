@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/core/config/api_config.dart';
 import 'package:mentorix_app/features/arena/data/models/arena_score_model.dart';
 import 'package:mentorix_app/features/arena/data/models/leaderboard_model.dart';
 import 'package:mentorix_app/features/arena/data/models/leaderboard_summary_model.dart';
@@ -101,7 +102,7 @@ void main() {
       expect(board.locked, isTrue);
       expect(board.myResult, isNull);
       expect(board.teaserAvatars, hasLength(2));
-      expect(board.teaserAvatars.last.avatarUrl, '/a');
+      expect(board.teaserAvatars.last.avatarUrl, '${ApiConfig.baseUrl}/a');
     });
 
     test('снят тренером: причина', () {

@@ -47,6 +47,8 @@ class DayScreenActions {
     this.onOpenTimer,
     this.onSubmitResult,
     this.arenaStatusBuilder,
+    this.arenaActionBuilder,
+    this.arenaScopeBuilder,
     this.showArena = true,
     this.completionDetailsBuilder,
   });
@@ -61,6 +63,13 @@ class DayScreenActions {
   /// закрыли» или «Твоё место #3 из 10 ›» и «Изменить ⋯» (MOB-1.2). Данные
   /// рейтинга — у фичи Арены; без строителя строки статуса нет.
   final DayBlockWidgetBuilder? arenaStatusBuilder;
+
+  /// Кнопка вместо «Внести результат»: фича Арены знает, внесён ли он уже.
+  final DayBlockWidgetBuilder? arenaActionBuilder;
+
+  /// Обёртка карточки комплекса с данными рейтинга: их читают статус и кнопка.
+  final Widget Function(BuildContext context, DayBlockRef ref, Widget child)?
+  arenaScopeBuilder;
 
   /// Флаг `arena_enabled` (C-11): выключен — комплекс рисуется обычным блоком.
   final bool showArena;

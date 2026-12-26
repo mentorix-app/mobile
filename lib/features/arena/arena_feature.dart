@@ -8,15 +8,16 @@ import 'package:mentorix_app/features/arena/data/repositories/arena_repository_i
 import 'package:mentorix_app/features/arena/data/storage/arena_seen_storage.dart';
 import 'package:mentorix_app/features/arena/domain/repositories/arena_repository.dart';
 import 'package:mentorix_app/features/arena/domain/repositories/arena_seen_repository.dart';
+import 'package:mentorix_app/features/arena/presentation/cubit/arena_day_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_result_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Флаг источника данных Арены. Пока бэкенд F1 не выкатен — фейк.
-/// Переключение без правки кода: `--dart-define=ARENA_FAKE=false`.
+/// Флаг источника данных Арены: по умолчанию настоящий API. Фейк для разработки
+/// без сервера — `--dart-define=ARENA_FAKE=true`.
 abstract final class ArenaConfig {
-  static const useFake = bool.fromEnvironment('ARENA_FAKE', defaultValue: true);
+  static const useFake = bool.fromEnvironment('ARENA_FAKE');
 }
 
 /// Регистрирует зависимости Арены. Вызывать из `configureDependencies()` после
@@ -42,6 +43,13 @@ void registerArenaFeature(GetIt getIt, {bool useFake = ArenaConfig.useFake}) {
   );
   getIt.registerFactoryParam<LeaderboardCubit, String, void>(
     (leaderboardId, _) => LeaderboardCubit(
+      getIt<ArenaRepository>(),
+      getIt<ArenaSeenRepository>(),
+      leaderboardId: leaderboardId,
+    ),
+  );
+  getIt.registerFactoryParam<ArenaDayCubit, String, void>(
+    (leaderboardId, _) => ArenaDayCubit(
       getIt<ArenaRepository>(),
       getIt<ArenaSeenRepository>(),
       leaderboardId: leaderboardId,

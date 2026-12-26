@@ -7,13 +7,14 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
+import 'package:mentorix_app/features/health/presentation/cubit/health_cubit.dart';
+import 'package:mentorix_app/features/health/presentation/widgets/health_today_card.dart';
 import 'package:mentorix_app/features/today/domain/entities/arena_change.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/arena_changes_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/last_reply_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/week_strip_cubit.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/arena_changes_card.dart';
-import 'package:mentorix_app/features/today/presentation/widgets/health_connect_card.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/last_reply_card.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/my_sticker_today_card.dart';
 import 'package:mentorix_app/features/today/presentation/widgets/next_workout_section.dart';
@@ -24,16 +25,21 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 /// скелетон и своя ошибка (MOB-7.2). Кубиты создаёт `TodayRouteBuilders.today`.
 /// Контент уходит под стеклянную панель, последняя строка — над ней.
 class TodayScreen extends StatelessWidget {
-  const TodayScreen({super.key, this.onOpenArena});
+  const TodayScreen({super.key, this.onOpenArena, this.showHealth = false});
 
-  /// Тап по строке «Арена · с прошлого раза» — маршрут ветки arena.
+  /// Health включён флагами; `HealthCubit` даёт оболочка.
+  final bool showHealth;
+
+  /// Тап по строке «Арена · с прошлого раза»; `null` — Арена выключена, её
+  /// данные не запрашиваются.
   final ValueChanged<ArenaChange>? onOpenArena;
 
   Future<void> _refresh(BuildContext context) => Future.wait([
     context.read<WeekStripCubit>().refresh(),
     context.read<NextWorkoutCubit>().load(),
-    context.read<ArenaChangesCubit>().load(),
+    if (onOpenArena != null) context.read<ArenaChangesCubit>().load(),
     context.read<LastReplyCubit>().load(force: true),
+    if (showHealth) context.read<HealthCubit>().refresh(),
   ]);
 
   @override
@@ -73,7 +79,7 @@ class TodayScreen extends StatelessWidget {
                   ],
                   const NextWorkoutSection(),
                   gap,
-                  const HealthConnectCard(),
+                  if (showHealth) const HealthTodayCard(),
                   ArenaChangesCard(onOpen: onOpenArena),
                   const LastReplyCard(),
                   gap,

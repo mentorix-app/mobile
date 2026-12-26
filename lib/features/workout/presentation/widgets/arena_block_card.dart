@@ -100,12 +100,14 @@ class ArenaBlockCard extends StatelessWidget {
                 if (onSubmit != null)
                   Expanded(
                     flex: 14,
-                    child: AppButton(
-                      label: l10n.dayArenaSubmitAction,
-                      variant: AppButtonVariant.arena,
-                      onPressed: () => onSubmit(context, ref),
-                      height: AppButton.compactHeight,
-                    ),
+                    child:
+                        actions.arenaActionBuilder?.call(context, ref) ??
+                        AppButton(
+                          label: l10n.dayArenaSubmitAction,
+                          variant: AppButtonVariant.arena,
+                          onPressed: () => onSubmit(context, ref),
+                          height: AppButton.compactHeight,
+                        ),
                   ),
               ],
             ),

@@ -19,11 +19,15 @@ class AppBottomNavBar extends StatelessWidget {
     required this.tabs,
     required this.currentIndex,
     required this.onTap,
+    this.badges = const {},
   });
 
   final List<ShellTab> tabs;
   final int currentIndex;
   final ValueChanged<int> onTap;
+
+  /// Вкладки с точкой «есть новое».
+  final Set<ShellTab> badges;
 
   /// Панель и поля вокруг неё: пакет добавляет `verticalPadding` сверху и снизу.
   static const double barHeight = 62;
@@ -93,9 +97,15 @@ class AppBottomNavBar extends StatelessWidget {
           tabs: [
             for (final (index, tab) in tabs.indexed)
               GlassTab(
-                icon: Icon(tab.icon),
+                icon: Badge(
+                  isLabelVisible: badges.contains(tab),
+                  backgroundColor: tokens.destructive,
+                  child: Icon(tab.icon),
+                ),
                 label: labels[index],
-                semanticLabel: labels[index],
+                semanticLabel: badges.contains(tab)
+                    ? l10n.navTabHasNews(labels[index])
+                    : labels[index],
               ),
           ],
         ),

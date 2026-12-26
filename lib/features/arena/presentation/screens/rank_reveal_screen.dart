@@ -5,26 +5,35 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/arena_ranking.dart';
+import 'package:mentorix_app/features/arena/domain/entities/arena_notify_offer.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_confetti.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_medal.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/arena_notify_card.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/arena_reveal_stats.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/rank_reveal_number.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Раскрытие места (S-18, MOB-1.4): после первой отправки или смены места.
 /// Анимация числа, медаль и конфетти для топ-3, хаптик, «до N-го места» и
-/// лидер — из `entries`. Запрос уведомлений (S-31) — задача F3, не здесь.
+/// лидер — из `entries`. Здесь же — предложение уведомлений (S-31, MOB-3.2).
 class RankRevealScreen extends StatelessWidget {
   const RankRevealScreen({
     super.key,
     required this.args,
     required this.onOpenLeaderboard,
     required this.onDone,
+    this.notifyOffer,
+    this.onEnableNotifications,
   });
 
   final ArenaRevealArgs args;
   final VoidCallback onOpenLeaderboard;
   final VoidCallback onDone;
+
+  /// Что предложить (S-31): `null` — уведомления уже настроены.
+  final Future<ArenaNotifyOffer?> Function()? notifyOffer;
+  final Future<void> Function(ArenaNotifyOffer offer)? onEnableNotifications;
 
   @override
   Widget build(BuildContext context) {
@@ -40,30 +49,16 @@ class RankRevealScreen extends StatelessWidget {
     final gap = my == null || above == null
         ? null
         : ArenaScoreFormat.gap(my.score, above, b.scoreType, l10n);
-    final muted = text.bodyMedium?.copyWith(color: ext.mutedForeground);
-    final strong = text.bodyMedium?.copyWith(
-      color: ext.foreground,
-      fontWeight: FontWeight.w600,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-
-    Widget line(String label, String value) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Row(
-        children: [
-          Expanded(child: Text(label, style: muted)),
-          Text(value, style: strong),
-        ],
-      ),
-    );
-
     return Scaffold(
       body: Stack(
         children: [
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
+          CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: SafeArea(
+                  minimum: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
                 children: [
                   const Spacer(),
                   if (podium) ArenaMedal(rank: rank, size: AppDimens.medalLg),
@@ -118,22 +113,31 @@ class RankRevealScreen extends StatelessWidget {
                     style: text.bodyLarge?.copyWith(color: ext.foreground),
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  if (my != null)
-                    line(
-                      l10n.arenaRevealYourResult,
-                      ArenaScoreFormat.format(my.score, b.scoreType, l10n),
-                    ),
-                  if (above != null)
-                    line(
-                      l10n.arenaRevealToNext(above.rank, above.displayName),
-                      gap ??
-                          ArenaScoreFormat.format(above.score, b.scoreType, l10n),
-                    ),
-                  if (leader != null && leader != above)
-                    line(
-                      l10n.arenaRevealLeader(leader.displayName),
-                      ArenaScoreFormat.format(leader.score, b.scoreType, l10n),
-                    ),
+                  ArenaRevealStats(
+                    rows: [
+                      if (my != null)
+                        (
+                          label: l10n.arenaRevealYourResult,
+                          value: ArenaScoreFormat.format(my.score, b.scoreType, l10n),
+                          accent: false,
+                        ),
+                      if (above != null)
+                        (
+                          label: l10n.arenaRevealToNext(above.rank, above.displayName),
+                          value:
+                              gap ??
+                              ArenaScoreFormat.format(above.score, b.scoreType, l10n),
+                          accent: gap != null,
+                        ),
+                      if (leader != null && leader != above)
+                        (
+                          label: l10n.arenaRevealLeader(leader.displayName),
+                          value: ArenaScoreFormat.format(leader.score, b.scoreType, l10n),
+                          accent: false,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
                   const Spacer(),
                   AppButton(
                     label: l10n.arenaRevealOpenLeaderboard,
@@ -142,9 +146,14 @@ class RankRevealScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   AppButton(label: l10n.arenaRevealDone, onPressed: onDone),
+                  if ((notifyOffer, onEnableNotifications)
+                      case (final load?, final enable?))
+                    ArenaNotifyCard(load: load, onEnable: enable),
                 ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
           if (podium) const Positioned.fill(child: ArenaConfetti()),
         ],
