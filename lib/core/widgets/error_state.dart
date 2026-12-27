@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -28,7 +30,7 @@ class ErrorState extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.error_outline,
-                    size: 40,
+                    size: AppDimens.iconState,
                     color: context.themeExt.mutedForeground,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -39,9 +41,12 @@ class ErrorState extends StatelessWidget {
                   ),
                   if (onRetry != null) ...[
                     const SizedBox(height: AppSpacing.lg),
-                    FilledButton(
+                    AppButton(
+                      label: l10n.retryAction,
+                      variant: AppButtonVariant.primary,
+                      height: AppDimens.buttonHeightMd,
+                      expand: false,
                       onPressed: onRetry,
-                      child: Text(l10n.retryAction),
                     ),
                   ],
                 ],

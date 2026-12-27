@@ -26,6 +26,20 @@ void main() {
     expect(cubit.state, const SessionUnknown());
   });
 
+  test('аккаунт закончился — данные прежнего забываются, один раз', () async {
+    var changed = 0;
+    final session = SessionCubit(repository, notifier, onAccountChanged: () => changed++);
+    repository.hasSession = true;
+
+    await session.start();
+    await session.authenticate();
+    expect(changed, 0, reason: 'вход и обновление профиля — тот же аккаунт');
+
+    await session.logout();
+    expect(changed, 1);
+    await session.close();
+  });
+
   test('нет токенов → unauthenticated, /auth/me не запрашивается', () async {
     repository.hasSession = false;
     repository.profileFailure = const UnknownFailure(); // не должен вызваться

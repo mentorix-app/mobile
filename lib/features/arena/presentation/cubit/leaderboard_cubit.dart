@@ -22,12 +22,13 @@ class LeaderboardCubit extends Cubit<LeaderboardState> {
     await _fetch();
   }
 
-  Future<void> refresh() async {
-    if (state is! LeaderboardLoaded) return load();
-    await _fetch(keepOnError: true);
+  /// [silent] — обновление само по себе: об ошибке не сообщаем.
+  Future<void> refresh({bool silent = false}) async {
+    if (state is! LeaderboardLoaded && !silent) return load();
+    await _fetch(keepOnError: true, silent: silent);
   }
 
-  Future<void> _fetch({bool keepOnError = false}) async {
+  Future<void> _fetch({bool keepOnError = false, bool silent = false}) async {
     final previous = state;
     try {
       final leaderboard = await _repository.leaderboard(leaderboardId);
@@ -35,7 +36,7 @@ class LeaderboardCubit extends Cubit<LeaderboardState> {
       emit(LeaderboardLoaded(leaderboard));
       await _markSeen(leaderboard);
     } on ArenaFailure catch (failure) {
-      if (isClosed) return;
+      if (isClosed || (silent && previous is LeaderboardLoaded)) return;
       emit(
         keepOnError && previous is LeaderboardLoaded
             ? LeaderboardLoaded(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/pinned_action_bar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -12,15 +13,10 @@ class DayCompleteBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PinnedActionBar(
-      child: SizedBox(
-        width: double.infinity,
-        child: FilledButton(
-          onPressed: onPressed,
-          child: Text(
-            AppLocalizations.of(context).dayCompleteAction,
-            textAlign: TextAlign.center,
-          ),
-        ),
+      child: AppButton(
+        label: AppLocalizations.of(context).dayCompleteAction,
+        variant: AppButtonVariant.primary,
+        onPressed: onPressed,
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -9,8 +10,12 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 /// радиусы — из [AppRadii], отступы — из [AppSpacing]. Брендовых цветов логотипа
 /// интерфейс не использует (`BRAND.md`).
 abstract final class AppComponentThemes {
-  /// Минимальная высота кнопок: целевая область нажатия ≥ 48.
-  static const double _buttonHeight = 48;
+  /// Минимальный размер системных кнопок: область нажатия ≥ 48. Экраны ими не
+  /// пользуются (для них `AppButton`), тема — для диалогов самой системы.
+  static const _buttonSize = Size(
+    AppDimens.buttonHeightMd,
+    AppDimens.buttonHeightMd,
+  );
 
   static AppBarTheme appBar(AppThemeExtension t, TextTheme text) => AppBarTheme(
     backgroundColor: t.background,
@@ -18,7 +23,8 @@ abstract final class AppComponentThemes {
     surfaceTintColor: Colors.transparent,
     elevation: 0,
     scrolledUnderElevation: 0,
-    centerTitle: false,
+    // Как у свёрнутой крупной шапки (`LargeTitleSliverAppBar`).
+    centerTitle: true,
     titleTextStyle: text.titleLarge,
   );
 
@@ -49,9 +55,9 @@ abstract final class AppComponentThemes {
       border: border(t.input),
       enabledBorder: border(t.input),
       disabledBorder: border(t.border),
-      focusedBorder: border(t.primary, width: 1.5),
+      focusedBorder: border(t.primary, width: AppDimens.borderEmphasis),
       errorBorder: border(t.destructive),
-      focusedErrorBorder: border(t.destructive, width: 1.5),
+      focusedErrorBorder: border(t.destructive, width: AppDimens.borderEmphasis),
     );
   }
 
@@ -62,21 +68,21 @@ abstract final class AppComponentThemes {
   static FilledButtonThemeData filledButton() => FilledButtonThemeData(
     style: FilledButton.styleFrom(
       shape: _buttonShape,
-      minimumSize: const Size(64, _buttonHeight),
+      minimumSize: _buttonSize,
     ),
   );
 
   static OutlinedButtonThemeData outlinedButton() => OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       shape: _buttonShape,
-      minimumSize: const Size(64, _buttonHeight),
+      minimumSize: _buttonSize,
     ),
   );
 
   static TextButtonThemeData textButton() => TextButtonThemeData(
     style: TextButton.styleFrom(
       shape: _buttonShape,
-      minimumSize: const Size(64, _buttonHeight),
+      minimumSize: _buttonSize,
     ),
   );
 

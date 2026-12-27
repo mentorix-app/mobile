@@ -22,4 +22,8 @@ abstract class WorkoutRepository {
     required CompletionTarget target,
     required String resultText,
   });
+
+  /// День отмечен (или оказалось, что он уже отмечен): всё, что показывает
+  /// прогресс и отметки, устарело.
+  Stream<void> get changes;
 }

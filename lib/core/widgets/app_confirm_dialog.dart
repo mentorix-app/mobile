@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/widgets/app_alert_dialog.dart';
 import 'package:mentorix_app/core/widgets/app_dialog.dart';
-import 'package:mentorix_app/core/widgets/app_dialog_scroll_body.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Матовое подтверждение: «Отмена» и [confirmLabel]. [destructive] —
@@ -26,8 +25,8 @@ abstract final class AppConfirmDialog {
       barrierDismissible: barrierDismissible,
       builder: (dialogContext) => AppAlertDialog(
         title: title,
-        // Сохраняем прокрутку текста и тела для узких экранов.
-        content: AppDialogScrollBody(message: content, body: body),
+        message: content,
+        content: body,
         actions: [
           AppDialogAction(
             label: cancelLabel ?? l10n.cancelAction,

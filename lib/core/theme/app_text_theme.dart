@@ -34,10 +34,9 @@ abstract final class AppTextTheme {
     required Brightness brightness,
     required Color color,
   }) {
-    final base = ThemeData(
-      brightness: brightness,
-      fontFamily: fontFamily,
-    ).textTheme;
+    final base = _withoutTracking(
+      ThemeData(brightness: brightness, fontFamily: fontFamily).textTheme,
+    );
 
     TextStyle? scale(TextStyle? style, double size, FontWeight weight) =>
         style?.copyWith(fontSize: size, fontWeight: weight);
@@ -60,5 +59,29 @@ abstract final class AppTextTheme {
           )?.copyWith(height: 1.2),
         )
         .apply(bodyColor: color, displayColor: color);
+  }
+
+  /// В `globals.css` межбуквенного интервала нет, а Material добавляет свой (до
+  /// 0.5): кириллица расползается, подписи реже помещаются в строку.
+  static TextTheme _withoutTracking(TextTheme theme) {
+    TextStyle? tight(TextStyle? style) => style?.copyWith(letterSpacing: 0);
+
+    return theme.copyWith(
+      displayLarge: tight(theme.displayLarge),
+      displayMedium: tight(theme.displayMedium),
+      displaySmall: tight(theme.displaySmall),
+      headlineLarge: tight(theme.headlineLarge),
+      headlineMedium: tight(theme.headlineMedium),
+      headlineSmall: tight(theme.headlineSmall),
+      titleLarge: tight(theme.titleLarge),
+      titleMedium: tight(theme.titleMedium),
+      titleSmall: tight(theme.titleSmall),
+      bodyLarge: tight(theme.bodyLarge),
+      bodyMedium: tight(theme.bodyMedium),
+      bodySmall: tight(theme.bodySmall),
+      labelLarge: tight(theme.labelLarge),
+      labelMedium: tight(theme.labelMedium),
+      labelSmall: tight(theme.labelSmall),
+    );
   }
 }

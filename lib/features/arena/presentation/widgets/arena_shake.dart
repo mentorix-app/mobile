@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/features/arena/presentation/arena_motion.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 
 /// Встряхивает поле, когда под ним появляется ошибка. Подход перенесён из
 /// `AppShake` Addicted Gym. При «Уменьшить движение» — неподвижно.
@@ -28,7 +28,7 @@ class _ArenaShakeState extends State<ArenaShake>
   void didUpdateWidget(ArenaShake oldWidget) {
     super.didUpdateWidget(oldWidget);
     final appeared = oldWidget.error == null && widget.error != null;
-    if (appeared && !ArenaMotion.reduced(context)) {
+    if (appeared && !AppMotion.reduced(context)) {
       _controller.forward(from: 0);
     }
   }

@@ -5,10 +5,9 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_cubit.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
 import 'package:mentorix_app/features/shell/presentation/widgets/app_bottom_nav_bar.dart';
-import 'package:mentorix_app/features/shell/presentation/widgets/arena_refresh_on_resume.dart';
 
 /// Оболочка клиента (S-07): вкладки [tabs] с нижней панелью. У каждой вкладки
-/// свой стек страниц и сохранённая прокрутка (`StatefulShellRoute.indexedStack`).
+/// свой стек страниц и сохранённая прокрутка (`ShellBranchContainer`).
 ///
 /// Панель плавает над контентом (`extendBody: true`): `Scaffold` отдаёт её высоту
 /// содержимому в `MediaQuery.padding.bottom`, и экран вкладки либо оставляет
@@ -40,7 +39,7 @@ class MainShell extends StatelessWidget {
     final hasArena = tabs.contains(ShellTab.arena);
     final arenaNews =
         hasArena && context.select((ArenaListCubit c) => c.state.hasNews);
-    final shell = Scaffold(
+    return Scaffold(
       backgroundColor: context.themeExt.background,
       extendBody: true,
       body: navigationShell,
@@ -51,6 +50,5 @@ class MainShell extends StatelessWidget {
         onTap: (index) => _onTap(context, index),
       ),
     );
-    return hasArena ? ArenaRefreshOnResume(child: shell) : shell;
   }
 }

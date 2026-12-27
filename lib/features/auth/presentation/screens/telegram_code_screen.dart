@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
@@ -61,6 +64,7 @@ class _TelegramCodeScreenState extends State<TelegramCodeScreen> {
         _ => null,
       },
       builder: (context, state) {
+        final showBack = ModalRoute.of(context)?.canPop ?? false;
         final cubit = context.read<TelegramLinkCubit>();
         final busy = state is TelegramLinkInProgress;
         final spentFailure = state is TelegramLinkFailed && state.codeSpent
@@ -68,14 +72,14 @@ class _TelegramCodeScreenState extends State<TelegramCodeScreen> {
             : null;
 
         return Scaffold(
-          appBar: AppBar(),
+          appBar: AppBar(leading: showBack ? const AppBackButton() : null),
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 400),
+                  constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -87,14 +91,17 @@ class _TelegramCodeScreenState extends State<TelegramCodeScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       const TelegramLinkSteps(),
                       const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton.icon(
+                      AppButton(
+                        label: l10n.telegramOpenBotAction,
                         // Имя бота — из config/stage.json; пока плейсхолдер,
                         // кнопка неактивна.
                         onPressed: cubit.isBotConfigured && !busy
                             ? () => _openBot(context, l10n)
                             : null,
-                        icon: const FaIcon(FontAwesomeIcons.telegram, size: 20),
-                        label: Text(l10n.telegramOpenBotAction),
+                        icon: const FaIcon(
+                          FontAwesomeIcons.telegram,
+                          size: AppDimens.iconLg,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       TextField(
@@ -113,11 +120,12 @@ class _TelegramCodeScreenState extends State<TelegramCodeScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       ValueListenableBuilder<TextEditingValue>(
                         valueListenable: _controller,
-                        builder: (context, value, _) => FilledButton(
+                        builder: (context, value, _) => AppButton(
+                          label: l10n.continueAction,
+                          variant: AppButtonVariant.primary,
                           onPressed: busy || value.text.trim().isEmpty
                               ? null
                               : () => _submit(context),
-                          child: Text(l10n.continueAction),
                         ),
                       ),
                       // Место под индикатор есть всегда, иначе загрузка

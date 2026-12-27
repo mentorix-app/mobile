@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/platform/app_info.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
@@ -44,7 +45,7 @@ class SettingsScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 400),
+                  constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: Column(

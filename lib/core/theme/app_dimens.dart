@@ -20,6 +20,26 @@ abstract final class AppDimens {
   /// Маленькая кнопка в строке («Повторить», «Открыть день»).
   static const double buttonHeightSm = 40;
 
+  /// Сегмент `AppSegmentedControl` и отступ плашки от края дорожки.
+  static const double segmentHeight = 38;
+  static const double segmentInset = 2;
+
+  /// Предел ширины колонки форм, профиля и настроек: на планшете строки не
+  /// растягиваются на весь экран.
+  static const double contentMaxWidth = 400;
+
+  /// Предел ширины диалога.
+  static const double dialogMaxWidth = 340;
+
+  /// Полоса прогресса программы (`AppProgressBar`).
+  static const double progressBar = 6;
+
+  /// Сколько поля показать вокруг курсора, когда открылась клавиатура.
+  static const double fieldScrollPadding = 96;
+
+  /// Круглая кнопка управления таймером.
+  static const double timerButton = 76;
+
   /// Переключатель `AppSwitch`.
   static const double switchWidth = 50;
   static const double switchHeight = 28;
@@ -48,6 +68,9 @@ abstract final class AppDimens {
 
   /// Иконка-заглушка в пустом состоянии.
   static const double iconXxl = 32;
+
+  /// Значок над текстом «пусто» и «ошибка» на всю страницу.
+  static const double iconState = 40;
 
   /// Стрелки в колонке выбора времени.
   static const double iconSpinner = 40;
@@ -110,6 +133,12 @@ abstract final class AppDimens {
   /// Подложка иконки в строке меню.
   static const double menuIconBox = 30;
 
+  /// Строка настроек и профиля: одна высота у пункта меню, переключателя и выбора.
+  static const double rowHeight = 52;
+
+  /// Карточка-строка списка: тренер, день программы.
+  static const double listCardHeight = 64;
+
   /// Строка сгруппированного списка (`AppMenuItem` с подписью и второй строкой).
   static const double menuRowHeight = 56;
 
@@ -145,6 +174,9 @@ abstract final class AppDimens {
   /// Радиус волны нажатия по образцу цвета.
   static const double stickerSwatchInkRadius = 26;
 
+  /// Кольцо вокруг выбранного цвета стикера.
+  static const double stickerSwatchRing = 3;
+
   // --- Health ----------------------------------------------------------------
 
   /// Кольцо показателя на «Сегодня».
@@ -166,6 +198,8 @@ abstract final class AppDimens {
   static const double skeletonLine = 14;
   static const double skeletonTitle = 28;
   static const double skeletonChip = 36;
+  static const double skeletonText = 16;
+  static const double skeletonHeading = 20;
   static const double skeletonRow = 48;
   static const double skeletonCardSm = 72;
   static const double skeletonCard = 96;

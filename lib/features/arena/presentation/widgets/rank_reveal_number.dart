@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mentorix_app/features/arena/presentation/arena_motion.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_rolling_number.dart';
 
 /// Крупное место «#3», которое прокатывается от прежнего места (или от
@@ -35,7 +35,7 @@ class _RankRevealNumberState extends State<RankRevealNumber> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_timer != null) return;
-    final delay = ArenaMotion.reduced(context)
+    final delay = AppMotion.reduced(context)
         ? Duration.zero
         : const Duration(milliseconds: 450);
     _timer = Timer(delay, () {

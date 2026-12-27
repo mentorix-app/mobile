@@ -15,7 +15,9 @@ class SessionCubit extends Cubit<SessionState> {
     this._repository,
     SessionExpiredNotifier sessionExpired, {
     Future<void> Function()? beforeLogout,
+    void Function()? onAccountChanged,
   }) : _beforeLogout = beforeLogout,
+       _onAccountChanged = onAccountChanged,
        super(const SessionUnknown()) {
     _expiredSubscription = sessionExpired.stream.listen((_) => _onExpired());
   }
@@ -26,6 +28,24 @@ class SessionCubit extends Cubit<SessionState> {
   /// Выполняется до `/auth/logout`, пока сессия жива (снять телефон с push).
   /// Не бросает и долго не ждёт.
   final Future<void> Function()? _beforeLogout;
+
+  /// Аккаунт закончился или сменился (выход, конец сессии, удаление, слияние
+  /// после привязки Telegram): забыть данные прежнего.
+  final void Function()? _onAccountChanged;
+
+  static String? _userIdOf(SessionState state) => switch (state) {
+    SessionAuthenticated(:final profile) => profile.userId,
+    _ => null,
+  };
+
+  @override
+  void onChange(Change<SessionState> change) {
+    super.onChange(change);
+    final previous = _userIdOf(change.currentState);
+    if (previous != null && previous != _userIdOf(change.nextState)) {
+      _onAccountChanged?.call();
+    }
+  }
 
   /// Старт приложения: читает токены, затем `/auth/me` и `/client/trainers`.
   Future<void> start() async {

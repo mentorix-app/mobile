@@ -81,9 +81,9 @@ class RankRevealScreen extends StatelessWidget {
                         to: rank,
                         podium: podium,
                         style: text.displayLarge!.copyWith(
-                          color: podium
-                              ? context.themeExt.brand.medal(rank)
-                              : ext.foreground,
+                          // Не цветом медали: золото и серебро на белом
+                          // не дают и 2:1. Цвет места несёт медаль выше.
+                          color: ext.foreground,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

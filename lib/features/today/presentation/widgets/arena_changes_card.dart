@@ -42,55 +42,58 @@ class ArenaChangesCard extends StatelessWidget {
                     child: Text(l10n.todayArenaTitle, style: textTheme.titleSmall),
                   ),
                   for (final item in items)
-                    InkWell(
+                    Semantics(
                       key: ValueKey(item.leaderboardId),
-                      onTap: onOpen == null ? null : () => onOpen!(item),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: AppSpacing.sm,
-                        ),
-                        child: Row(
-                          children: [
-                            const Text('🏆', style: TextStyle(fontSize: AppDimens.emojiMd)),
-                            const SizedBox(width: AppSpacing.md),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(item.title, style: textTheme.bodyMedium),
-                                  if (item.rank != null &&
-                                      item.participantsCount != null)
-                                    Text(
-                                      l10n.todayArenaRank(
-                                        item.rank!,
-                                        item.participantsCount!,
+                      button: onOpen != null,
+                      child: InkWell(
+                        onTap: onOpen == null ? null : () => onOpen!(item),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.sm,
+                          ),
+                          child: Row(
+                            children: [
+                              const Text('🏆', style: TextStyle(fontSize: AppDimens.emojiMd)),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(item.title, style: textTheme.bodyMedium),
+                                    if (item.rank != null &&
+                                        item.participantsCount != null)
+                                      Text(
+                                        l10n.todayArenaRank(
+                                          item.rank!,
+                                          item.participantsCount!,
+                                        ),
+                                        style: textTheme.bodySmall?.copyWith(
+                                          color: tokens.mutedForeground,
+                                        ),
                                       ),
-                                      style: textTheme.bodySmall?.copyWith(
-                                        color: tokens.mutedForeground,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            if (item.newReactions > 0)
-                              Text(
-                                l10n.todayArenaReactions(item.newReactions),
-                                style: textTheme.labelMedium,
-                              ),
-                            if (item.rankDelta != 0) ...[
-                              const SizedBox(width: AppSpacing.sm),
-                              Text(
-                                item.rankDelta > 0
-                                    ? '↑${item.rankDelta}'
-                                    : '↓${-item.rankDelta}',
-                                style: textTheme.labelMedium?.copyWith(
-                                  color: item.rankDelta > 0
-                                      ? context.themeExt.brand.successText
-                                      : tokens.destructive,
+                                  ],
                                 ),
                               ),
+                              if (item.newReactions > 0)
+                                Text(
+                                  l10n.todayArenaReactions(item.newReactions),
+                                  style: textTheme.labelMedium,
+                                ),
+                              if (item.rankDelta != 0) ...[
+                                const SizedBox(width: AppSpacing.sm),
+                                Text(
+                                  item.rankDelta > 0
+                                      ? '↑${item.rankDelta}'
+                                      : '↓${-item.rankDelta}',
+                                  style: textTheme.labelMedium?.copyWith(
+                                    color: item.rankDelta > 0
+                                        ? context.themeExt.brand.successText
+                                        : tokens.destructive,
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                     ),

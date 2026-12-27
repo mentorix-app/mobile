@@ -25,4 +25,7 @@ abstract class StickersRepository {
 
   /// Изменения стикеров для экранов, которые их показывают.
   Stream<StickerChange> get changes;
+
+  /// Забыть загруженное: сменился аккаунт.
+  void clearCache();
 }

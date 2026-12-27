@@ -386,6 +386,18 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get logoutAction;
 
+  /// No description provided for @logoutDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get logoutDialogTitle;
+
+  /// No description provided for @logoutDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your programs and results are kept. Sign in the same way to come back.'**
+  String get logoutDialogBody;
+
   /// No description provided for @cancelAction.
   ///
   /// In en, this message translates to:

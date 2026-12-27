@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -25,7 +26,7 @@ class ProfileNameRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
+          constraints: const BoxConstraints(minHeight: AppDimens.rowHeight),
           child: Row(
             children: [
               Expanded(
@@ -44,7 +45,7 @@ class ProfileNameRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Icon(Icons.edit_outlined, size: 20, color: tokens.mutedForeground),
+              Icon(Icons.edit_outlined, size: AppDimens.iconLg, color: tokens.mutedForeground),
             ],
           ),
         ),

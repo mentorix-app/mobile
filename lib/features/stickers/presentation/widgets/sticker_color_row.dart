@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -44,17 +45,20 @@ class StickerColorRow extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
                   child: Center(
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 160),
+                      duration: AppMotion.of(context, AppMotion.quick),
                       width: AppDimens.stickerSwatch,
                       height: AppDimens.stickerSwatch,
                       decoration: BoxDecoration(
                         color: context.themeExt.brand.sticker(color),
                         shape: BoxShape.circle,
+                        // Кольцо есть только у выбранного: белая обводка у всех
+                        // в тёмной теме не отличалась от кольца выбора.
                         border: Border.all(
                           color: color == selected
                               ? tokens.foreground
-                              : context.themeExt.brand.stickerOutline,
-                          width: color == selected ? 3 : 2,
+                              : Colors.transparent,
+                          width: AppDimens.stickerSwatchRing,
+                          strokeAlign: BorderSide.strokeAlignOutside,
                         ),
                       ),
                     ),

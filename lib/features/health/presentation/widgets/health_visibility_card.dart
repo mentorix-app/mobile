@@ -33,39 +33,42 @@ class HealthVisibilityCard extends StatelessWidget {
 
         return Card(
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onChange,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Row(
-                children: [
-                  Icon(
-                    names.isEmpty
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: tokens.mutedForeground,
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
+          child: Semantics(
+            button: true,
+            child: InkWell(
+              onTap: onChange,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Row(
+                  children: [
+                    Icon(
                       names.isEmpty
-                          ? l10n.healthVisibleToNobody
-                          : l10n.healthVisibleTo(
-                              names.length,
-                              names.join(', '),
-                            ),
-                      style: textTheme.bodyMedium,
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: tokens.mutedForeground,
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    l10n.healthVisibleChange,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: tokens.brand.skyText,
-                      fontWeight: FontWeight.w600,
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Text(
+                        names.isEmpty
+                            ? l10n.healthVisibleToNobody
+                            : l10n.healthVisibleTo(
+                                names.length,
+                                names.join(', '),
+                              ),
+                        style: textTheme.bodyMedium,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(
+                      l10n.healthVisibleChange,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: tokens.brand.skyText,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

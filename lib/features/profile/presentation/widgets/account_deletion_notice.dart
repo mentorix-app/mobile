@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_text_action.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -37,7 +38,7 @@ class AccountDeletionNotice extends StatelessWidget {
           ),
           if (state.canRetryWithApple) ...[
             const SizedBox(height: AppSpacing.sm),
-            TextButton(onPressed: onRetry, child: Text(l10n.retryAction)),
+            AppTextAction(label: l10n.retryAction, onPressed: onRetry),
           ],
         ],
       ),

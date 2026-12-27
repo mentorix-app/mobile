@@ -1,7 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:mentorix_app/core/theme/app_opacity.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/arena_time_wheel_column.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -20,8 +18,6 @@ class ArenaTimeWheel extends StatelessWidget {
   final FixedExtentScrollController seconds;
   final int maxMinutes;
 
-  static const _extent = 44.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -31,34 +27,24 @@ class ArenaTimeWheel extends StatelessWidget {
       fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    Widget wheel(FixedExtentScrollController c, int count, String label) =>
-        Expanded(
-          child: Semantics(
-            label: label,
-            child: CupertinoPicker.builder(
-              scrollController: c,
-              itemExtent: _extent,
-              onSelectedItemChanged: (_) => HapticFeedback.selectionClick(),
-              selectionOverlay: CupertinoPickerDefaultSelectionOverlay(
-                background: ext.muted.withValues(alpha: AppOpacity.half),
-              ),
-              childCount: count,
-              itemBuilder: (_, i) =>
-                  Center(child: Text(i.toString().padLeft(2, '0'), style: style)),
-            ),
-          ),
-        );
-
     return SizedBox(
-      height: _extent * 3.5,
+      height: ArenaTimeWheelColumn.itemExtent * 3.5,
       child: Row(
         children: [
-          wheel(minutes, maxMinutes + 1, l10n.arenaMinutesLabel),
+          ArenaTimeWheelColumn(
+            controller: minutes,
+            count: maxMinutes + 1,
+            label: l10n.arenaMinutesLabel,
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: Text(':', style: style),
           ),
-          wheel(seconds, 60, l10n.arenaSecondsLabel),
+          ArenaTimeWheelColumn(
+            controller: seconds,
+            count: 60,
+            label: l10n.arenaSecondsLabel,
+          ),
         ],
       ),
     );

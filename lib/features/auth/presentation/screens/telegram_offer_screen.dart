@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/telegram_link_cubit.dart';
@@ -27,7 +29,7 @@ class TelegramOfferScreen extends StatelessWidget {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
+              constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
@@ -46,16 +48,21 @@ class TelegramOfferScreen extends StatelessWidget {
                       style: textTheme.bodyMedium,
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    FilledButton.icon(
+                    AppButton(
+                      label: l10n.telegramLinkAction,
+                      variant: AppButtonVariant.primary,
+                      icon: const FaIcon(
+                        FontAwesomeIcons.telegram,
+                        size: AppDimens.iconLg,
+                      ),
                       onPressed: () => context.push(RouteNames.telegramCode),
-                      icon: const FaIcon(FontAwesomeIcons.telegram, size: 20),
-                      label: Text(l10n.telegramLinkAction),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    TextButton(
+                    AppButton(
+                      label: l10n.telegramSkipAction,
+                      variant: AppButtonVariant.text,
                       onPressed: () =>
                           context.read<TelegramLinkCubit>().skip(),
-                      child: Text(l10n.telegramSkipAction),
                     ),
                   ],
                 ),

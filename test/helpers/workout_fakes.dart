@@ -45,6 +45,12 @@ class FakeWorkoutRepository implements WorkoutRepository {
   final List<({String trainerId, CompletionTarget target, String text})>
   completeCalls = [];
 
+  /// Тест сам сообщает об изменении: `changesController.add(null)`.
+  final changesController = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => changesController.stream;
+
   @override
   Future<List<LinkedTrainer>> trainers() async {
     trainersCalls++;

@@ -37,54 +37,57 @@ class LeaderboardPodium extends StatelessWidget {
       children: [
         for (final i in order)
           Expanded(
-            child: GestureDetector(
-              onTap: () => onTap(top[i]),
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                child: Column(
-                  children: [
-                    ArenaAvatar(
-                      name: top[i].displayName,
-                      avatarUrl: top[i].avatarUrl,
-                      size: i == 0 ? 52 : 44,
-                      highlighted: top[i].isMe,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      top[i].isMe ? l10n.arenaYou : top[i].displayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(color: ext.foreground),
-                    ),
-                    Text(
-                      ArenaScoreFormat.format(top[i].score, scoreType, l10n),
-                      style: text.bodyMedium?.copyWith(
-                        color: ext.foreground,
-                        fontWeight: FontWeight.w600,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+            child: Semantics(
+              button: true,
+              child: GestureDetector(
+                onTap: () => onTap(top[i]),
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  child: Column(
+                    children: [
+                      ArenaAvatar(
+                        name: top[i].displayName,
+                        avatarUrl: top[i].avatarUrl,
+                        size: i == 0 ? 52 : 44,
+                        highlighted: top[i].isMe,
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Container(
-                      height: _heights[i],
-                      alignment: Alignment.topCenter,
-                      padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      decoration: BoxDecoration(
-                        color: context.themeExt.brand.medal(top[i].rank) ?? ext.muted,
-                        borderRadius: const BorderRadius.vertical(
-                          top: Radius.circular(AppRadii.component),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        top[i].isMe ? l10n.arenaYou : top[i].displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodySmall?.copyWith(color: ext.foreground),
+                      ),
+                      Text(
+                        ArenaScoreFormat.format(top[i].score, scoreType, l10n),
+                        style: text.bodyMedium?.copyWith(
+                          color: ext.foreground,
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                      child: Text(
-                        '${top[i].rank}',
-                        style: text.titleLarge?.copyWith(
-                          color: context.themeExt.brand.onMedal,
-                          fontWeight: FontWeight.w700,
+                      const SizedBox(height: AppSpacing.xs),
+                      Container(
+                        height: _heights[i],
+                        alignment: Alignment.topCenter,
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        decoration: BoxDecoration(
+                          color: context.themeExt.brand.medal(top[i].rank) ?? ext.muted,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(AppRadii.component),
+                          ),
+                        ),
+                        child: Text(
+                          '${top[i].rank}',
+                          style: text.titleLarge?.copyWith(
+                            color: context.themeExt.brand.onMedal,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

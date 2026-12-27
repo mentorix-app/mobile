@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/router/detail_navigation.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/features/arena/arena_entry.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_notify_offer.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_program_day.dart';
-import 'package:mentorix_app/features/arena/presentation/leaderboard_refresh_request.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/arena_screen.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/leaderboard_screen.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/rank_reveal_screen.dart';
@@ -16,8 +16,7 @@ import 'package:mentorix_app/features/reminders/domain/repositories/push_permiss
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/trainers_state.dart';
 
-/// Вкладка «Арена» (S-15) с рейтингом комплекса (S-16) внутри вкладки.
-/// Переход в день программы — в другую вкладку, поэтому `context.go`.
+/// Вкладка «Арена» (S-15). Рейтинг и день открываются поверх вкладок.
 GoRoute arenaTabRoute() => GoRoute(
   path: RouteNames.arena,
   builder: (context, state) =>
@@ -31,31 +30,22 @@ GoRoute arenaTabRoute() => GoRoute(
         builder: (context, hasTrainer) => ArenaScreen(
           hasTrainer: hasTrainer,
           onOpenLeaderboard: (id) =>
-              context.push(RouteNames.arenaLeaderboardPath(id)),
+              context.openDetail(RouteNames.arenaLeaderboardPath(id)),
           onOpenDay: (day) => _openDay(context, day),
         ),
       ),
-  routes: [
-    GoRoute(
-      path: ':leaderboardId',
-      builder: (context, state) {
-        final leaderboardId = state.pathParameters['leaderboardId']!;
-
-        return LeaderboardPage(
-          // Другой комплекс или новый запрос из push — рейтинг с начала.
-          key: ValueKey<Object>(switch (state.extra) {
-            final LeaderboardRefreshRequest request => request,
-            _ => leaderboardId,
-          }),
-          leaderboardId: leaderboardId,
-          onOpenDay: (day) => _openDay(context, day),
-        );
-      },
-    ),
-  ],
 );
 
-/// Раскрытие места (S-18) поверх оболочки. `extra` не переживает
+/// Рейтинг комплекса (S-16) поверх вкладок.
+GoRoute leaderboardRoute() => GoRoute(
+  path: RouteNames.arenaLeaderboard,
+  builder: (context, state) => LeaderboardPage(
+    leaderboardId: state.pathParameters['leaderboardId']!,
+    onOpenDay: (day) => _openDay(context, day),
+  ),
+);
+
+/// Раскрытие места (S-18). `extra` не переживает
 /// восстановление экрана системой: без [ArenaRevealArgs] — рейтинг.
 GoRoute arenaRevealRoute() => GoRoute(
   path: RouteNames.arenaReveal,
@@ -67,8 +57,10 @@ GoRoute arenaRevealRoute() => GoRoute(
 
     return RankRevealScreen(
       args: state.extra! as ArenaRevealArgs,
-      onOpenLeaderboard: () =>
-          context.go(RouteNames.arenaLeaderboardPath(leaderboardId)),
+      // Рейтинг встаёт на место этого экрана: «Назад» из него — снова день.
+      onOpenLeaderboard: () => context.pushReplacement(
+        RouteNames.arenaLeaderboardPath(leaderboardId),
+      ),
       onDone: () => context.canPop()
           ? context.pop()
           : context.go(RouteNames.arenaLeaderboardPath(leaderboardId)),
@@ -100,4 +92,4 @@ Future<ArenaNotifyOffer?> _notifyOffer(BuildContext context) async {
 }
 
 void _openDay(BuildContext context, ArenaProgramDay day) =>
-    context.go(RouteNames.workoutDayPath(day.trainerId, day.dayKey));
+    context.openDetail(RouteNames.workoutDayPath(day.trainerId, day.dayKey));

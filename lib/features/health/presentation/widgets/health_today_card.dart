@@ -33,7 +33,7 @@ class HealthTodayCard extends StatelessWidget {
       builder: (context, state) {
         if (!state.connected) {
           return HealthConnectCard(
-            onTap: () => context.go(RouteNames.profileHealth),
+            onTap: () => context.push(RouteNames.profileHealth),
           );
         }
         final day = state.today;
@@ -45,49 +45,52 @@ class HealthTodayCard extends StatelessWidget {
 
         return Card(
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => context.go(RouteNames.progressHealth),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: HealthRing(
-                      icon: Icons.directions_walk_rounded,
-                      color: brand.success,
-                      value: HealthFormat.number(l10n, day?.steps),
-                      label: l10n.healthMetricSteps,
-                      progress: progress(day?.steps, state.stepsGoal),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: HealthRing(
-                      icon: Icons.local_fire_department_outlined,
-                      color: brand.sky,
-                      value: HealthFormat.energy(l10n, day?.activeEnergyKcal),
-                      label: l10n.healthTodayEnergy,
-                      progress: progress(
-                        day?.activeEnergyKcal,
-                        HealthGoals.activeEnergyKcal,
+          child: Semantics(
+            button: true,
+            child: InkWell(
+              onTap: () => context.go(RouteNames.progressHealth),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: HealthRing(
+                        icon: Icons.directions_walk_rounded,
+                        color: brand.success,
+                        value: HealthFormat.number(l10n, day?.steps),
+                        label: l10n.healthMetricSteps,
+                        progress: progress(day?.steps, state.stepsGoal),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: HealthRing(
-                      icon: Icons.bedtime_outlined,
-                      color: brand.skyDeep,
-                      value: HealthFormat.sleep(l10n, day?.sleepMinutes),
-                      label: l10n.healthMetricSleep,
-                      progress: progress(
-                        day?.sleepMinutes,
-                        HealthGoals.sleepMinutes,
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: HealthRing(
+                        icon: Icons.local_fire_department_outlined,
+                        color: brand.sky,
+                        value: HealthFormat.energy(l10n, day?.activeEnergyKcal),
+                        label: l10n.healthTodayEnergy,
+                        progress: progress(
+                          day?.activeEnergyKcal,
+                          HealthGoals.activeEnergyKcal,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: HealthRing(
+                        icon: Icons.bedtime_outlined,
+                        color: brand.skyDeep,
+                        value: HealthFormat.sleep(l10n, day?.sleepMinutes),
+                        label: l10n.healthMetricSleep,
+                        progress: progress(
+                          day?.sleepMinutes,
+                          HealthGoals.sleepMinutes,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

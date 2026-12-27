@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -32,11 +33,13 @@ class ProfileActions extends StatelessWidget {
       children: [
         AppButton(
           label: l10n.logoutAction,
+          height: AppDimens.buttonHeightMd,
           onPressed: busy ? null : onLogout,
         ),
         const SizedBox(height: AppSpacing.sm),
         AppButton(
           label: l10n.deleteAccountAction,
+          height: AppDimens.buttonHeightMd,
           foregroundColor: tokens.destructive,
           onPressed: busy ? null : onDelete,
         ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:convert';
 import 'dart:io';
 import 'helpers/auth_fakes.dart';
@@ -16,6 +18,14 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubit.dart';
+import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
+import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
+import 'package:mentorix_app/core/activity/client_activity_cubit.dart';
+import 'package:mentorix_app/core/router/detail_navigation.dart';
+import 'package:mentorix_app/features/calendar/presentation/calendar_navigation.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'helpers/app_config_fakes.dart';
@@ -64,7 +74,6 @@ import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/profile/data/avatar_photo_picker_impl.dart';
-import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/health/domain/entities/health_day.dart';
 import 'package:mentorix_app/features/health/domain/failures/health_failure.dart';
@@ -109,6 +118,7 @@ class _Harness {
     required this.repository,
     required this.session,
     required this.launcher,
+    required this.summaries,
   });
 
   final BuildContext context;
@@ -117,8 +127,22 @@ class _Harness {
   final SessionCubit session;
   final FakeExternalLinkLauncher launcher;
 
-  AppLocalizations get l10n => AppLocalizations.of(context);
+  /// Сводки программ: одни и те же на «Сегодня» и «Тренировках».
+  final FakeTrainerSummariesRepository summaries;
+
+  /// Строки на текущем языке: берутся сверху дерева, поэтому доступны на любом
+  /// экране, даже если [context] первого экрана уже снят.
+  AppLocalizations get l10n => AppLocalizations.of(
+    find.byType(Scaffold, skipOffstage: false).evaluate().first,
+  );
+
+  GoRouter get router => GoRouter.of(
+    find.byType(Scaffold, skipOffstage: false).evaluate().first,
+  );
 }
+
+/// Тест сам сообщает «данные изменились», как репозиторий после отметки дня.
+final workoutChanges = StreamController<void>.broadcast();
 
 enum _Session { unknown, unauthenticated, authenticated }
 
@@ -169,6 +193,7 @@ void main() {
       ..appleAvailable = appleAvailable
       ..trainers = trainers;
     final launcher = FakeExternalLinkLauncher();
+    final summaries = FakeTrainerSummariesRepository();
     final session = SessionCubit(repository, SessionExpiredNotifier());
     switch (sessionState) {
       case _Session.unknown:
@@ -195,11 +220,17 @@ void main() {
         () => InviteCubit(repository, session, flow),
       )
       ..registerFactory<NameCubit>(() => NameCubit(session))
+      ..registerFactory<ClientActivityCubit>(
+        () => ClientActivityCubit(
+          sources: [workoutChanges.stream],
+          dropCaches: () {},
+        ),
+      )
       ..registerFactory<TrainersCubit>(
         () => TrainersCubit(FakeWorkoutRepository()..trainersResult = trainers),
       )
       ..registerFactory<TrainerSummariesCubit>(
-        () => TrainerSummariesCubit(FakeTrainerSummariesRepository()),
+        () => TrainerSummariesCubit(summaries),
       )
       ..registerFactoryParam<ProgramCubit, String, void>(
         (trainerId, _) => ProgramCubit(trainerId, FakeWorkoutRepository()),
@@ -238,7 +269,7 @@ void main() {
         ..unregister<StickersDataSource>()
         ..registerLazySingleton<StickersDataSource>(FakeStickersDataSource.new)
         ..registerLazySingleton<TrainerSummariesRepository>(
-          FakeTrainerSummariesRepository.new,
+          () => summaries,
         );
       registerArenaFeature(GetIt.I, useFake: true);
     }
@@ -274,6 +305,7 @@ void main() {
       repository: repository,
       session: session,
       launcher: launcher,
+      summaries: summaries,
     );
   }
 
@@ -327,7 +359,7 @@ void main() {
 
     Future<void> openSettings(WidgetTester tester, _Harness app) async {
       // Настройки клиента — строка во вкладке «Профиль».
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
       // На узком экране с крупным шрифтом строка может быть ниже экрана.
       await tester.ensureVisible(find.text(app.l10n.settingsOpenAction));
@@ -375,9 +407,11 @@ void main() {
       await openSettings(tester, app);
 
       final selected = tester
-          .widget<SegmentedButton<ThemeMode>>(find.byType(SegmentedButton<ThemeMode>))
+          .widget<AppSegmentedControl<ThemeMode>>(
+            find.byType(AppSegmentedControl<ThemeMode>),
+          )
           .selected;
-      expect(selected, {ThemeMode.light});
+      expect(selected, ThemeMode.light);
     });
 
     testWidgets('смена языка в настройках перерисовывает экран без перезапуска', (tester) async {
@@ -505,16 +539,34 @@ void main() {
       expect(find.byType(TrainersScreen), findsOneWidget);
 
       // Выход — в профиле, с главного экрана туда ведёт отдельная кнопка.
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(ProfileScreen), findsOneWidget);
 
       await tester.tap(find.text(app.l10n.logoutAction));
       await tester.pumpAndSettle();
+      await tester.tap(find.text(app.l10n.logoutAction).last);
+      await tester.pumpAndSettle();
 
       expect(find.byType(LoginScreen), findsOneWidget);
       expect(app.repository.logoutCalls, 1);
     });
+  });
+
+  testWidgets('«Выйти» спрашивает; «Отмена» оставляет сессию', (tester) async {
+    final app = await pumpApp(tester);
+    GoRouter.of(app.context).go(RouteNames.profile);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(app.l10n.logoutAction));
+    await tester.pumpAndSettle();
+    expect(find.text(app.l10n.logoutDialogTitle), findsOneWidget);
+
+    await tester.tap(find.text(app.l10n.cancelAction));
+    await tester.pumpAndSettle();
+
+    expect(app.repository.logoutCalls, 0);
+    expect(find.byType(ProfileScreen), findsOneWidget);
   });
 
   testWidgets('F4: аватар без фото открывает галерею и камеру без удаления', (tester) async {
@@ -532,7 +584,7 @@ void main() {
     final app = await pumpApp(tester,
       flags: const FeatureFlags(today: false, arena: false, health: false),
     );
-    GoRouter.of(app.context).go(RouteNames.profileSharing);
+    app.router.go(RouteNames.profileSharing);
     await tester.pumpAndSettle();
     expect(GoRouter.of(app.context).state.matchedLocation, RouteNames.profile);
     expect(find.text(app.l10n.profileHealthSharing), findsNothing);
@@ -612,7 +664,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(HealthProgressView), findsNothing);
 
-        GoRouter.of(app.context).go(RouteNames.profileHealth);
+        app.router.go(RouteNames.profileHealth);
         await tester.pumpAndSettle();
         expect(find.text(app.l10n.healthStatusConnected), findsWidgets);
         final delete = find.text(app.l10n.healthDeleteAction);
@@ -633,9 +685,10 @@ void main() {
 
   testWidgets('S-26: Health включён, переключатели читают shares_health', (tester) async {
     final app = await pumpApp(tester, trainers: [testTrainer]);
-    GoRouter.of(app.context).go(RouteNames.profileSharing);
+    app.router.go(RouteNames.profileSharing);
     await tester.pumpAndSettle();
-    expect(find.text(app.l10n.healthSharingTitle), findsOneWidget);
+    // Крупный заголовок и он же в свёрнутой шапке.
+    expect(find.text(app.l10n.healthSharingTitle), findsWidgets);
     expect(find.byType(HealthSharingScreen), findsOneWidget);
     final tile = find.byType(SwitchListTile);
     expect(tester.widget<SwitchListTile>(tile).value, isFalse);
@@ -661,7 +714,7 @@ void main() {
         locale: locale,
         stored: {StorageKeys.onboardingTelegramOfferDone(profile.userId): true},
       );
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(ProfileScreen), findsOneWidget);
       return app;
@@ -889,7 +942,7 @@ void main() {
   group('профиль и удаление аккаунта', () {
     Future<_Harness> openProfile(WidgetTester tester) async {
       final app = await pumpApp(tester);
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
       return app;
     }
@@ -1067,7 +1120,7 @@ void main() {
       final app = await openProfile(tester);
       expect(find.byType(TalkerScreen), findsNothing);
 
-      await tester.longPress(find.descendant(of: find.byType(AppBar), matching: find.text(app.l10n.profileTitle)));
+      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
       await tester.pumpAndSettle();
 
       expect(find.byType(TalkerScreen), findsOneWidget);
@@ -1079,7 +1132,7 @@ void main() {
       resetTalker();
       final app = await openProfile(tester);
 
-      await tester.tap(find.descendant(of: find.byType(AppBar), matching: find.text(app.l10n.profileTitle)));
+      await tester.tap(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
       await tester.pumpAndSettle();
 
       expect(find.byType(TalkerScreen), findsNothing);
@@ -1093,7 +1146,7 @@ void main() {
       addTearDown(() => DebugLog.debugModeOverride = null);
 
       final app = await openProfile(tester);
-      await tester.longPress(find.descendant(of: find.byType(AppBar), matching: find.text(app.l10n.profileTitle)));
+      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
       await tester.pumpAndSettle();
 
       expect(find.byType(TalkerScreen), findsNothing);
@@ -1290,7 +1343,7 @@ void main() {
     /// У клиента профиль — вкладка нижней панели, на экранах тренера и
     /// администратора — кнопка с текстом.
     Future<void> openProfileFrom(WidgetTester tester, _Harness app) async {
-      final tab = find.byIcon(Icons.person_rounded);
+      final tab = find.byIcon(Icons.person_outline_rounded);
       await tester.tap(
         tab.evaluate().isNotEmpty ? tab : find.text(app.l10n.profileOpenAction),
       );
@@ -1642,8 +1695,8 @@ void main() {
           dashboardUrl: url,
         );
 
-        final button = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, app.l10n.trainerOpenDashboardAction),
+        final button = tester.widget<AppButton>(
+          find.widgetWithText(AppButton, app.l10n.trainerOpenDashboardAction),
         );
         expect(button.onPressed, isNotNull);
 
@@ -1674,8 +1727,8 @@ void main() {
           dashboardUrl: 'YOUR_DASHBOARD_URL',
         );
 
-        final button = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, app.l10n.trainerOpenDashboardAction),
+        final button = tester.widget<AppButton>(
+          find.widgetWithText(AppButton, app.l10n.trainerOpenDashboardAction),
         );
         expect(button.onPressed, isNull);
         expect(app.launcher.opened, isEmpty);
@@ -1690,6 +1743,8 @@ void main() {
 
         expect(find.byType(ProfileScreen), findsOneWidget);
         await tester.tap(find.text(app.l10n.logoutAction));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(app.l10n.logoutAction).last);
         await tester.pumpAndSettle();
 
         expect(app.repository.logoutCalls, 1);
@@ -1964,9 +2019,9 @@ void main() {
         expect(find.text(app.l10n.telegramOpenBotAction), findsOneWidget);
         expect(
           tester
-              .widget<OutlinedButton>(
+              .widget<AppButton>(
                 find.widgetWithText(
-                  OutlinedButton,
+                  AppButton,
                   app.l10n.telegramOpenBotAction,
                 ),
               )
@@ -2076,8 +2131,8 @@ void main() {
         botName: TelegramConfig.botNamePlaceholder,
       );
 
-      final button = tester.widget<OutlinedButton>(
-        find.widgetWithText(OutlinedButton, app.l10n.telegramOpenBotAction),
+      final button = tester.widget<AppButton>(
+        find.widgetWithText(AppButton, app.l10n.telegramOpenBotAction),
       );
 
       expect(button.onPressed, isNull);
@@ -2110,7 +2165,7 @@ void main() {
 
     final workouts = Icons.fitness_center_rounded;
     final progress = Icons.insights_rounded;
-    final profileTab = Icons.person_rounded;
+    final profileTab = Icons.person_outline_rounded;
 
     testWidgets('клиент: три вкладки, подписи для VoiceOver', (tester) async {
       final handle = tester.ensureSemantics();
@@ -2160,7 +2215,7 @@ void main() {
       expect(find.byType(TrainersScreen), findsOneWidget);
       expect(find.text(app.l10n.trainersAddByCode), findsOneWidget);
 
-      await tapTab(tester, Icons.emoji_events_rounded);
+      await tapTab(tester, Icons.emoji_events_outlined);
       expect(routerOf(tester).state.matchedLocation, RouteNames.arena);
       expect(find.byType(ArenaScreen), findsOneWidget);
     });
@@ -2232,7 +2287,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(StatsScreen), findsOneWidget);
       expect(find.byType(BackButton), findsOneWidget);
-      expect(find.byType(GlassTabBar), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
@@ -2249,7 +2304,7 @@ void main() {
       expect(find.byType(StatsScreen), findsNothing);
     });
 
-    testWidgets('у каждой вкладки свой стек: программа тренера сохраняется при смене вкладки', (
+    testWidgets('программа — поверх вкладок: одно «Назад» возвращает на свою вкладку', (
       tester,
     ) async {
       await pumpApp(tester, trainers: const [testTrainer]);
@@ -2257,24 +2312,75 @@ void main() {
       await tester.tap(find.text(testTrainer.trainerDisplayName));
       await tester.pumpAndSettle();
       expect(find.byType(ProgramScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
 
-      await tapTab(tester, profileTab);
-      expect(find.byType(ProfileScreen), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(TrainersScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+    });
 
-      await tapTab(tester, workouts);
-      expect(find.byType(ProgramScreen), findsOneWidget);
+    testWidgets('«Сегодня» → тренировка → «Назад» → снова «Сегодня»', (tester) async {
+      await pumpApp(
+        tester,
+        trainers: const [testTrainer],
+        flags: const FeatureFlags(),
+      );
+      final today = tester.element(find.byType(TodayScreen));
+
+      CalendarNavigation.openWorkoutDay(
+        today,
+        trainerId: testTrainer.trainerId,
+        dayKey: 'day-1',
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(DayScreen), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(DayScreen), findsNothing);
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byType(TrainersScreen), findsNothing);
+    });
+
+    testWidgets('кольцо «день ↔ рейтинг» стек не копит', (tester) async {
+      final app = await pumpApp(
+        tester,
+        trainers: const [testTrainer],
+        flags: const FeatureFlags(),
+      );
+      final router = app.router;
+      final day = RouteNames.workoutDayPath(testTrainer.trainerId, 'day-1');
+      final board = RouteNames.arenaLeaderboardPath('board-1');
+
+      for (final path in [day, board, day, board]) {
+        router.openDetail(path);
+        await tester.pumpAndSettle();
+        expect(router.state.uri.path, path);
+      }
+
+      // Под рейтингом — день, под днём — «Сегодня», и больше ничего.
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, day);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(router.canPop(), isFalse);
     });
 
     testWidgets('повторное нажатие на текущую вкладку возвращает на её корень', (tester) async {
-      await pumpApp(tester, trainers: const [testTrainer]);
-      await tester.tap(find.text(testTrainer.trainerDisplayName));
+      final app = await pumpApp(tester, trainers: const [testTrainer]);
+      await tapTab(tester, profileTab);
+      await tester.tap(find.text(app.l10n.settingsOpenAction));
       await tester.pumpAndSettle();
-      expect(find.byType(ProgramScreen), findsOneWidget);
+      expect(find.byType(SettingsScreen), findsOneWidget);
 
-      await tapTab(tester, workouts);
+      await tapTab(tester, profileTab);
 
-      expect(find.byType(ProgramScreen), findsNothing);
-      expect(find.byType(TrainersScreen), findsOneWidget);
+      expect(find.byType(SettingsScreen), findsNothing);
+      expect(find.byType(ProfileScreen), findsOneWidget);
     });
 
     testWidgets('«Настройки» внутри вкладки «Профиль»: панель видна', (tester) async {
@@ -2307,7 +2413,7 @@ void main() {
     });
 
     testWidgets(
-      'день внутри вкладки: панель видна, кнопка отметки над ней; форма — поверх, без панели; «назад» — снова день с панелью',
+      'день поверх вкладок: без панели, кнопка отметки внизу; «назад» из отметки — снова день',
       (tester) async {
         final workoutRepository = FakeWorkoutRepository()
           ..programResult = stageProgram();
@@ -2329,13 +2435,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(DayScreen), findsOneWidget);
-        expect(find.byType(GlassTabBar), findsOneWidget);
-        final button = find.widgetWithText(FilledButton, app.l10n.dayCompleteAction);
-        expect(
-          tester.getRect(button).bottom,
-          lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy),
-          reason: 'кнопка отметки стоит над стеклом, а не под ним',
-        );
+        expect(find.byType(GlassTabBar), findsNothing);
+        final button = find.widgetWithText(AppButton, app.l10n.dayCompleteAction);
 
         await tester.tap(button);
         await tester.pumpAndSettle();
@@ -2346,7 +2447,6 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(CompleteDayScreen), findsNothing);
         expect(find.byType(DayScreen), findsOneWidget);
-        expect(find.byType(GlassTabBar), findsOneWidget);
       },
     );
 
@@ -2379,7 +2479,7 @@ void main() {
 
       testWidgets('с закреплённой кнопкой: уведомление над «Отметить выполненной»', (tester) async {
         final (app, repo) = await openDay(tester);
-        final button = find.widgetWithText(FilledButton, app.l10n.dayCompleteAction);
+        final button = find.widgetWithText(AppButton, app.l10n.dayCompleteAction);
         expect(button, findsOneWidget);
 
         await failRefresh(tester, repo);
@@ -2395,7 +2495,7 @@ void main() {
         );
       });
 
-      testWidgets('без кнопки (день выполнен): уведомление над панелью, не под стеклом', (
+      testWidgets('без кнопки (день выполнен): уведомление внизу экрана, видно целиком', (
         tester,
       ) async {
         final (app, repo) = await openDay(tester, completed: {'day-1'});
@@ -2407,7 +2507,7 @@ void main() {
         expect(message, findsOneWidget);
         expect(
           tester.getRect(message).bottom,
-          lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy),
+          lessThanOrEqualTo(tester.view.physicalSize.height),
         );
       });
     });
@@ -2437,6 +2537,122 @@ void main() {
     });
   });
 
+  group('данные обновляются сами', () {
+    Map<String, TrainerSummary> summary({required int completed, required int day}) => {
+      testTrainer.trainerId: TrainerSummary(
+        trainerId: testTrainer.trainerId,
+        status: ProgramSummaryStatus.available,
+        program: ProgramSummary(
+          programId: 'p1',
+          name: 'Strength',
+          nameRu: 'Сила',
+          totalTrainingDays: 12,
+          completedDays: completed,
+          nextDay: NextProgramDay(weekNumber: 1, dayNumber: day, dayKey: 'day-$day'),
+        ),
+      ),
+    };
+
+    /// Тихое обновление ничего не анимирует: ждём ответа двойников сервера.
+    Future<void> settleData(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+    }
+
+    Future<_Harness> pumpToday(WidgetTester tester) async {
+      final app = await pumpApp(
+        tester,
+        trainers: const [testTrainer],
+        flags: const FeatureFlags(),
+      );
+      app.summaries.result = summary(completed: 0, day: 1);
+      workoutChanges.add(null);
+      await settleData(tester);
+      return app;
+    }
+
+    NextWorkout nextOf(WidgetTester tester) => tester
+        .element(find.byType(TodayScreen, skipOffstage: false))
+        .read<NextWorkoutCubit>()
+        .state
+        .data!
+        .single;
+
+    testWidgets('день отметили поверх «Сегодня» — на ней сразу следующий', (tester) async {
+      final app = await pumpToday(tester);
+      expect(nextOf(tester).dayNumber, 1);
+
+      app.router.openDetail(
+        RouteNames.workoutDayPath(testTrainer.trainerId, 'day-1'),
+      );
+      await tester.pumpAndSettle();
+      app.summaries.result = summary(completed: 1, day: 2);
+      workoutChanges.add(null);
+      await settleData(tester);
+      app.router.pop();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(nextOf(tester).dayNumber, 2);
+      expect(nextOf(tester).completedDays, 1);
+    });
+
+    testWidgets('вернулись в приложение (отметили в боте) — «Сегодня» перечитана', (tester) async {
+      final app = await pumpToday(tester);
+      app.summaries.result = summary(completed: 1, day: 2);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settleData(tester);
+
+      expect(nextOf(tester).dayNumber, 2);
+    });
+
+    testWidgets('без сети само обновление молчит, а «потянуть» — сообщает', (tester) async {
+      final app = await pumpToday(tester);
+      app.summaries.failure = const WorkoutNetworkFailure();
+
+      workoutChanges.add(null);
+      await settleData(tester);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(nextOf(tester).dayNumber, 1);
+
+      await tester.fling(find.byType(CustomScrollView).first, const Offset(0, 400), 1000);
+      await settleData(tester);
+      expect(find.text(app.l10n.todayErrorNetwork), findsOneWidget);
+      expect(nextOf(tester).dayNumber, 1, reason: 'прежние данные на месте');
+    });
+
+    testWidgets('«Тренировки»: прогресс перечитывается, хотя список тренеров тот же', (tester) async {
+      final app = await pumpToday(tester);
+      await tester.tap(find.byIcon(Icons.fitness_center_rounded).first);
+      await tester.pumpAndSettle();
+      TrainerSummary? shown() => tester
+          .element(find.byType(TrainersScreen))
+          .read<TrainerSummariesCubit>()
+          .state
+          .of(testTrainer.trainerId);
+      expect(shown()?.program?.completedDays, 0);
+
+      app.summaries.result = summary(completed: 5, day: 6);
+      await tester.fling(
+        find.descendant(
+          of: find.byType(TrainersScreen),
+          matching: find.byType(CustomScrollView),
+        ),
+        const Offset(0, 400),
+        1000,
+      );
+      await settleData(tester);
+      expect(shown()?.program?.completedDays, 5);
+
+      app.summaries.result = summary(completed: 6, day: 7);
+      workoutChanges.add(null);
+      await settleData(tester);
+      expect(shown()?.program?.completedDays, 6);
+    });
+  });
+
   group('имя: «Как вас зовут?»', () {
     UserProfile nameless({
       bool telegramLinked = true,
@@ -2451,7 +2667,7 @@ void main() {
 
     Finder field() => find.byType(TextField);
     Finder continueButton(_Harness app) =>
-        find.widgetWithText(FilledButton, app.l10n.continueAction);
+        find.widgetWithText(AppButton, app.l10n.continueAction);
 
     GoRouter routerOf(WidgetTester tester) =>
         GoRouter.of(tester.element(find.byType(Scaffold).first));
@@ -2479,15 +2695,15 @@ void main() {
     testWidgets('поле обязательное: пусто и пробелы — кнопка неактивна', (tester) async {
       final app = await pumpApp(tester, profile: nameless(), trainers: const [testTrainer]);
 
-      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNull);
+      expect(tester.widget<AppButton>(continueButton(app)).onPressed, isNull);
 
       await tester.enterText(field(), '   ');
       await tester.pump();
-      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNull);
+      expect(tester.widget<AppButton>(continueButton(app)).onPressed, isNull);
 
       await tester.enterText(field(), 'Анна');
       await tester.pump();
-      expect(tester.widget<FilledButton>(continueButton(app)).onPressed, isNotNull);
+      expect(tester.widget<AppButton>(continueButton(app)).onPressed, isNotNull);
     });
 
     testWidgets('сохранение: PATCH с обрезанным именем и переход на главный', (tester) async {
@@ -2580,7 +2796,7 @@ void main() {
       tester,
     ) async {
       final app = await pumpApp(tester, trainers: const [testTrainer]);
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text(testProfile.name));
@@ -2590,21 +2806,21 @@ void main() {
       expect(find.byType(BackButton), findsOneWidget);
       expect(find.byType(GlassTabBar), findsNothing, reason: 'клавиатура: поверх оболочки');
       expect(tester.widget<TextField>(field()).controller!.text, testProfile.name);
-      expect(find.widgetWithText(FilledButton, app.l10n.nameSaveAction), findsOneWidget);
+      expect(find.widgetWithText(AppButton, app.l10n.nameSaveAction), findsOneWidget);
     });
 
     testWidgets('профиль: изменённое имя сохраняется, экран закрывается, строка обновилась', (
       tester,
     ) async {
       final app = await pumpApp(tester, trainers: const [testTrainer]);
-      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
       await tester.tap(find.text(testProfile.name));
       await tester.pumpAndSettle();
 
       await tester.enterText(field(), 'Новое Имя');
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, app.l10n.nameSaveAction));
+      await tester.tap(find.widgetWithText(AppButton, app.l10n.nameSaveAction));
       await tester.pumpAndSettle();
 
       expect(app.repository.updatedNames, ['Новое Имя']);
@@ -2625,7 +2841,7 @@ void main() {
 
       await tester.enterText(field(), 'Тренер Иван');
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, app.l10n.nameSaveAction));
+      await tester.tap(find.widgetWithText(AppButton, app.l10n.nameSaveAction));
       await tester.pumpAndSettle();
 
       expect(find.byType(ProfileScreen), findsOneWidget);

@@ -29,8 +29,8 @@ class HealthStatsCubit extends Cubit<HealthStatsState> {
   }
 
   /// Уже показанные данные остаются на экране, пока идёт запрос; ошибка их не
-  /// стирает.
-  Future<void> load() async {
+  /// стирает, а возвращается вызвавшему (pull-to-refresh скажет о ней).
+  Future<HealthFailure?> load() async {
     final request = ++_request;
     final period = state.period;
     if (state is HealthStatsFailed) emit(HealthStatsLoading(period));
@@ -38,7 +38,7 @@ class HealthStatsCubit extends Cubit<HealthStatsState> {
     final from = CalendarDate.addDays(to, 1 - period.days);
     try {
       final items = await _repository.history(from: from, to: to);
-      if (isClosed || request != _request) return;
+      if (isClosed || request != _request) return null;
       final byDate = {for (final day in items) day.date: day};
       emit(
         HealthStatsLoaded(
@@ -51,9 +51,10 @@ class HealthStatsCubit extends Cubit<HealthStatsState> {
         ),
       );
     } on HealthFailure catch (failure) {
-      if (isClosed || request != _request) return;
-      if (state is HealthStatsLoaded) return;
+      if (isClosed || request != _request) return null;
+      if (state is HealthStatsLoaded) return failure;
       emit(HealthStatsFailed(period, failure));
     }
+    return null;
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
@@ -73,8 +74,8 @@ void main() {
         screenWidget: const LoginScreen(),
         cubit: LoginCubit(repository, session),
       );
-      final google = find.byType(FilledButton);
-      final apple = find.byType(OutlinedButton);
+      final google = find.byType(AppButton).first;
+      final apple = find.byType(AppButton).last;
       final title = find.text('Sign in');
 
       final googleBefore = rectOf(tester, google);
@@ -104,7 +105,7 @@ void main() {
         screenWidget: const LoginScreen(),
         cubit: LoginCubit(repository, session),
       );
-      final google = find.byType(FilledButton);
+      final google = find.byType(AppButton).first;
       final before = rectOf(tester, google);
 
       repository.signInFailure = const SocialTokenRejectedFailure();
@@ -131,7 +132,7 @@ void main() {
         cubit: linkCubit(),
       );
       final field = find.byType(TextField);
-      final submit = find.byType(FilledButton);
+      final submit = find.byType(AppButton).last;
       final fieldBefore = rectOf(tester, field);
       final submitBefore = rectOf(tester, submit);
 
@@ -158,7 +159,7 @@ void main() {
       repository
         ..linkFailure = const NetworkFailure()
         ..gate = Completer<void>();
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(AppButton).last);
       await tester.pump();
 
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
@@ -183,7 +184,7 @@ void main() {
       repository.linkFailure = const TelegramCodeInvalidFailure();
       await tester.enterText(field, 'ABCD1234');
       await tester.pump();
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(AppButton).last);
       await tester.pumpAndSettle();
       expect(
         find.text(
@@ -252,7 +253,7 @@ void main() {
       );
       expect(find.byType(AppBackButton), findsNothing);
       final field = find.byType(TextField);
-      final accept = find.byType(FilledButton);
+      final accept = find.byType(AppButton).first;
       final fieldBefore = rectOf(tester, field);
       final acceptBefore = rectOf(tester, accept);
 
@@ -276,7 +277,7 @@ void main() {
       repository
         ..inviteFailure = const InviteNotFoundFailure()
         ..gate = Completer<void>();
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.byType(AppButton).first);
       await tester.pump();
 
       expect(find.byType(LinearProgressIndicator), findsOneWidget);

@@ -5,14 +5,9 @@ import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 
-/// Кнопка «назад» для первой страницы `ShellRoute`.
-///
-/// У такой страницы свой вложенный `Navigator` с единственным маршрутом, поэтому
-/// `AppBar` сам кнопку не рисует (ему «некуда» возвращаться), хотя на уровень выше
-/// есть предыдущий экран. Кнопка закрывает страницу оболочки целиком; если
-/// возвращаться некуда (экран открыт по прямой ссылке), ведёт на [fallbackLocation]
-/// — по умолчанию на вкладку «Тренировки» (экраны с этой кнопкой — программа и
-/// день, они живут в ней; «Сегодня» на `/` для них не «назад»).
+/// Кнопка «Назад» экранов поверх вкладок: закрывает экран и возвращает туда,
+/// откуда он открыт. Открыт по прямой ссылке, под ним ничего нет — ведёт на
+/// [fallbackLocation], по умолчанию на вкладку «Тренировки».
 class AppBackButton extends StatelessWidget {
   const AppBackButton({super.key, this.fallbackLocation = RouteNames.trainers});
 
@@ -32,6 +27,12 @@ class AppBackButton extends StatelessWidget {
           fixedSize: const Size.square(AppDimens.buttonHeightCompact),
         ),
         onPressed: () {
+          // `maybePop` спрашивает `PopScope`: пока идёт отправка или удаление,
+          // экран закрывать нельзя, а `router.pop()` закрыл бы его.
+          if (ModalRoute.of(context)?.canPop ?? false) {
+            Navigator.of(context).maybePop();
+            return;
+          }
           final router = GoRouter.of(context);
           router.canPop() ? router.pop() : router.go(fallbackLocation);
         },

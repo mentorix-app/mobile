@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
+import 'package:mentorix_app/core/widgets/app_round_icon_button.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_state.dart';
 import 'package:mentorix_app/features/calendar/presentation/widgets/calendar_day_cell.dart';
@@ -55,10 +56,9 @@ class MonthCalendarCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AppGlassIconButton(
+                AppRoundIconButton(
                   icon: Icons.chevron_left,
                   color: tokens.foreground,
-                  
                   onPressed: onPrevious,
                   semanticLabel: l10n.calendarPrevMonth,
                 ),
@@ -73,10 +73,9 @@ class MonthCalendarCard extends StatelessWidget {
                   opacity: state.canGoNext ? 1 : AppOpacity.disabled,
                   child: IgnorePointer(
                     ignoring: !state.canGoNext,
-                    child: AppGlassIconButton(
+                    child: AppRoundIconButton(
                       icon: Icons.chevron_right,
                       color: tokens.foreground,
-                      
                       onPressed: onNext,
                       semanticLabel: l10n.calendarNextMonth,
                     ),
@@ -113,7 +112,7 @@ class MonthCalendarCard extends StatelessWidget {
                 if (velocity > 300) onPrevious();
               },
               child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
+                duration: AppMotion.of(context, AppMotion.short),
                 child: Column(
                   key: ValueKey(month),
                   children: [

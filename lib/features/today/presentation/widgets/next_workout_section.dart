@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/widgets/empty_state.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
@@ -53,7 +54,7 @@ class NextWorkoutSection extends StatelessWidget {
         if (items.length == 1) return NextWorkoutCard(item: items.first);
         // Карусели нужна высота: базовая, растущая с размером шрифта.
         return SizedBox(
-          height: MediaQuery.textScalerOf(context).scale(_height) + 40,
+          height: MediaQuery.textScalerOf(context).scale(_height) + AppSpacing.xl + AppSpacing.lg,
           child: NextWorkoutCarousel(items: items),
         );
       },

@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
+import 'package:mentorix_app/core/widgets/app_sheet.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_frame.dart';
 import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart';
 import 'package:mentorix_app/features/stickers/domain/sticker_rules.dart';
 import 'package:mentorix_app/features/stickers/presentation/cubit/sticker_editor_cubit.dart';
@@ -22,7 +23,7 @@ import 'package:mentorix_app/features/workout/presentation/max_code_points_forma
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Редактор стикера S-22 (MOB-6.5): эмодзи, цвет и текст прямо на стикере.
-/// Лист на Liquid Glass поверх оболочки (корневой навигатор). Кубит создаётся
+/// Матовый лист `AppSheet` поверх оболочки. Кубит создаётся
 /// здесь, как у маршрута: лист — отдельный экран. `true` — стикер сохранён или
 /// удалён (лист, из которого открыли редактор, может закрыться сразу).
 Future<bool> showStickerEditor(
@@ -30,9 +31,8 @@ Future<bool> showStickerEditor(
   required DateTime date,
   DaySticker? existing,
 }) async =>
-    await GlassSheet.show<bool>(
-      context: context,
-      useRootNavigator: true,
+    await AppSheet.show<bool>(
+      context,
       builder: (context) => BlocProvider(
         create: (_) =>
             GetIt.I<StickerEditorCubit>(param1: date, param2: existing),
@@ -106,16 +106,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
 
     return BlocConsumer<StickerEditorCubit, StickerEditorState>(
       listener: _onState,
-      // Лист на стекле без `Material`: `TextField` без него падает.
-      builder: (context, state) => Material(
-        type: MaterialType.transparency,
-        child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.lg,
-          AppSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
-        ),
+      builder: (context, state) => AppSheetFrame(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -205,6 +196,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                       final enabled = length > 0 && !state.isBusy;
                       return AppButton(
                         label: l10n.stickerEditorDone,
+                        variant: AppButtonVariant.primary,
                         onPressed: enabled
                             ? () => cubit.save(_controller.text)
                             : null,
@@ -216,7 +208,6 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
               ],
             ),
           ],
-        ),
         ),
       ),
     );

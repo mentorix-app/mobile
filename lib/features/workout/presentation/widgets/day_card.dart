@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -62,57 +63,60 @@ class DayCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       color: isNext ? palette.sky.withValues(alpha: AppOpacity.faint) : null,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Row(
-              children: [
-                ProgramDayBadge(
-                  kind: completed
-                      ? ProgramDayBadgeKind.done
-                      : isNext
-                      ? ProgramDayBadgeKind.next
-                      : ProgramDayBadgeKind.todo,
-                  dayNumber: day.dayNumber,
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.xs,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(l10n.dayLabel(day.dayNumber), style: textTheme.titleMedium),
-                          for (final title in arenaTitles)
-                            ProgramTag(label: '🏆 $title'),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        details,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: tokens.mutedForeground,
-                        ),
-                      ),
-                      if (completed && at == null) ...[
-                        const SizedBox(height: AppSpacing.sm),
-                        const CompletedStatus(),
-                      ],
-                    ],
+      child: Semantics(
+        button: onTap != null,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppDimens.listCardHeight),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.md,
+              ),
+              child: Row(
+                children: [
+                  ProgramDayBadge(
+                    kind: completed
+                        ? ProgramDayBadgeKind.done
+                        : isNext
+                        ? ProgramDayBadgeKind.next
+                        : ProgramDayBadgeKind.todo,
+                    dayNumber: day.dayNumber,
                   ),
-                ),
-                if (onTap != null)
-                  Icon(Icons.chevron_right, color: tokens.mutedForeground),
-              ],
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.xs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(l10n.dayLabel(day.dayNumber), style: textTheme.titleMedium),
+                            for (final title in arenaTitles)
+                              ProgramTag(label: '🏆 $title'),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          details,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: tokens.mutedForeground,
+                          ),
+                        ),
+                        if (completed && at == null) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          const CompletedStatus(),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (onTap != null)
+                    Icon(Icons.chevron_right, color: tokens.mutedForeground),
+                ],
+              ),
             ),
           ),
         ),

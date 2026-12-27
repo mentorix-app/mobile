@@ -7,7 +7,7 @@ import 'package:mentorix_app/features/arena/presentation/widgets/arena_day_link.
 import 'package:mentorix_app/features/arena/domain/entities/arena_program_day.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Баннер «Твой результат снят тренером» с причиной (R-1.16) и ссылкой в день.
+/// Баннер «Ваш результат снят тренером» с причиной (R-1.16) и ссылкой в день.
 class LeaderboardHiddenBanner extends StatelessWidget {
   const LeaderboardHiddenBanner({
     super.key,

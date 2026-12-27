@@ -22,6 +22,12 @@ class StickersRepositoryImpl implements StickersRepository {
   Stream<StickerChange> get changes => _changes.stream;
 
   @override
+  void clearCache() {
+    _covered.clear();
+    _byDay.clear();
+  }
+
+  @override
   Future<List<DaySticker>> range({
     required DateTime from,
     required DateTime to,

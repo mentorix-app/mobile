@@ -45,10 +45,11 @@ class WeekStripCubit extends Cubit<WeekStripState> {
   Future<void> load({bool force = false}) => _loadWeek(state.weekStart, force);
 
   /// Pull-to-refresh: «сегодня» могло смениться, пока экран был открыт.
-  Future<void> refresh() {
+  /// [silent] — обновление само по себе: без скелетона и без ошибки в чипе.
+  Future<void> refresh({bool silent = false}) {
     final today = CalendarDate.dateOnly(_now());
     if (today != state.today) emit(state.copyWith(today: today));
-    return _loadWeek(state.weekStart, true);
+    return _loadWeek(state.weekStart, true, silent: silent);
   }
 
   /// Неделя [weeksBack] назад от текущей (страница полосы).
@@ -61,22 +62,33 @@ class WeekStripCubit extends Cubit<WeekStripState> {
     return _loadWeek(start, false);
   }
 
-  Future<void> _loadWeek(DateTime start, bool force) async {
-    emit(
-      state.copyWith(
-        weekStart: start,
-        status: LoadStatus.loading,
-        stickersStatus: LoadStatus.loading,
-      ),
-    );
+  Future<void> _loadWeek(
+    DateTime start,
+    bool force, {
+    bool silent = false,
+  }) async {
+    if (!silent) {
+      emit(
+        state.copyWith(
+          weekStart: start,
+          status: LoadStatus.loading,
+          stickersStatus: LoadStatus.loading,
+        ),
+      );
+    }
     final end = CalendarDate.addDays(start, 7);
     await Future.wait([
-      _loadCompletions(start, end, force),
-      _loadStickers(start, CalendarDate.addDays(start, 6)),
+      _loadCompletions(start, end, force, silent),
+      _loadStickers(start, CalendarDate.addDays(start, 6), silent),
     ]);
   }
 
-  Future<void> _loadCompletions(DateTime from, DateTime to, bool force) async {
+  Future<void> _loadCompletions(
+    DateTime from,
+    DateTime to,
+    bool force,
+    bool silent,
+  ) async {
     try {
       final items = await _completions.range(from: from, to: to, force: force);
       if (isClosed) return;
@@ -92,12 +104,12 @@ class WeekStripCubit extends Cubit<WeekStripState> {
         ),
       );
     } on CompletionsFailure {
-      if (isClosed || state.weekStart != from) return;
+      if (isClosed || silent || state.weekStart != from) return;
       emit(state.copyWith(status: LoadStatus.failure));
     }
   }
 
-  Future<void> _loadStickers(DateTime from, DateTime to) async {
+  Future<void> _loadStickers(DateTime from, DateTime to, bool silent) async {
     try {
       final items = await _stickers.range(from: from, to: to);
       if (isClosed) return;
@@ -108,7 +120,7 @@ class WeekStripCubit extends Cubit<WeekStripState> {
         ),
       );
     } on StickerFailure {
-      if (isClosed || state.weekStart != from) return;
+      if (isClosed || silent || state.weekStart != from) return;
       emit(state.copyWith(stickersStatus: LoadStatus.failure));
     }
   }

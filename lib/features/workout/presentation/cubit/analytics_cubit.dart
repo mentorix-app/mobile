@@ -21,28 +21,31 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
   /// Pull-to-refresh: показанные данные остаются; при ошибке они же и
   /// [AnalyticsLoaded.refreshFailure]. Future завершается, когда обновление
   /// закончилось (успехом или ошибкой).
-  Future<void> refresh() async {
+  ///
+  /// [silent] — обновление само по себе (`ClientActivityCubit`): об ошибке не
+  /// сообщаем, прежние данные остаются.
+  Future<void> refresh({bool silent = false}) async {
     final current = state;
-    if (current is! AnalyticsLoaded) return load();
+    if (current is! AnalyticsLoaded) return silent ? _fetch() : load();
 
     // Прошлую ошибку снимаем заранее: одинаковая ошибка подряд — тот же объект, и
     // без этого `emit` отбросил бы её как «не изменилось».
     emit(AnalyticsLoaded(current.data));
-    await _fetch(previous: current);
+    await _fetch(previous: current, silent: silent);
   }
 
-  Future<void> _fetch({AnalyticsLoaded? previous}) async {
+  Future<void> _fetch({AnalyticsLoaded? previous, bool silent = false}) async {
     try {
       final data = await _repository.analytics(trainerId);
       if (isClosed) return;
       emit(AnalyticsLoaded(data));
     } on WorkoutFailure catch (failure) {
       if (isClosed) return;
-      emit(
-        previous == null
-            ? AnalyticsFailed(failure)
-            : AnalyticsLoaded(previous.data, refreshFailure: failure),
-      );
+      if (previous == null) {
+        emit(AnalyticsFailed(failure));
+      } else if (!silent) {
+        emit(AnalyticsLoaded(previous.data, refreshFailure: failure));
+      }
     }
   }
 }

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
-import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
-/// Круглая кнопка таймера на Liquid Glass с подписью под ней («Пауза»,
-/// «Финиш»). Главная — с заливкой `primary` под стеклом.
+/// Круглая матовая кнопка таймера с подписью под ней («Пауза»,
+/// «Финиш»). Главная — с заливкой `primary`.
 class TimerCircleButton extends StatelessWidget {
   const TimerCircleButton({
     super.key,
@@ -16,8 +14,6 @@ class TimerCircleButton extends StatelessWidget {
     this.emphasized = false,
     this.semanticLabel,
   });
-
-  static const size = 76.0;
 
   final Widget child;
   final String caption;
@@ -33,29 +29,33 @@ class TimerCircleButton extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        GlassButton.custom(
-          onTap: onPressed,
+        Semantics(
+          button: true,
           label: semanticLabel ?? caption,
-          width: size,
-          height: size,
-          useOwnLayer: true,
-          quality: GlassQuality.premium,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: emphasized ? ext.primary : ext.secondary.withValues(alpha: AppOpacity.half),
-              shape: BoxShape.circle,
-              border: Border.all(color: ext.border),
-            ),
-            child: Center(
-              child: IconTheme(
-                data: IconThemeData(color: foreground, size: AppDimens.iconXl),
-                child: DefaultTextStyle(
-                  style: (textTheme.titleMedium ?? const TextStyle()).copyWith(
-                    color: foreground,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
-                    child: FittedBox(child: child),
+          excludeSemantics: true,
+          onTap: onPressed,
+          child: Material(
+            color: emphasized ? ext.primary : ext.secondary,
+            shape: CircleBorder(side: BorderSide(color: ext.border)),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onPressed,
+              child: SizedBox.square(
+                dimension: AppDimens.timerButton,
+                child: Center(
+                  child: IconTheme(
+                    data: IconThemeData(
+                      color: foreground,
+                      size: AppDimens.iconXl,
+                    ),
+                    child: DefaultTextStyle(
+                      style: (textTheme.titleMedium ?? const TextStyle())
+                          .copyWith(color: foreground),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.sm),
+                        child: FittedBox(child: child),
+                      ),
+                    ),
                   ),
                 ),
               ),

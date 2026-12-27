@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
@@ -16,15 +17,15 @@ class DaySkeleton extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           sliver: SliverList.list(
             children: const [
-              SkeletonBox(width: 200, height: 18),
+              SkeletonBox(width: AppDimens.skeletonWidthLg, height: AppDimens.skeletonHeading),
               SizedBox(height: AppSpacing.sm),
-              SkeletonBox(width: 90, height: 24),
+              SkeletonBox(width: AppDimens.skeletonWidthSm, height: AppDimens.skeletonChip),
               SizedBox(height: AppSpacing.xl),
-              SkeletonBox(height: 190, radius: AppRadii.component),
+              SkeletonBox(height: AppDimens.skeletonHero, radius: AppRadii.component),
               SizedBox(height: AppSpacing.xl),
-              SkeletonBox(width: 160, height: 18),
+              SkeletonBox(width: AppDimens.skeletonWidthMd, height: AppDimens.skeletonHeading),
               SizedBox(height: AppSpacing.sm),
-              SkeletonBox(width: 110, height: 24),
+              SkeletonBox(width: AppDimens.skeletonWidthSm, height: AppDimens.skeletonChip),
             ],
           ),
         ),

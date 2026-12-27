@@ -5,13 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/logging/debug_log.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
-import 'package:mentorix_app/features/arena/presentation/leaderboard_refresh_request.dart';
 import 'package:mentorix_app/features/auth/domain/entities/app_mode.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart';
 import 'package:mentorix_app/features/push/domain/entities/push_target.dart';
 import 'package:mentorix_app/features/push/domain/repositories/push_messaging.dart';
-import 'package:mentorix_app/features/workout/presentation/program_refresh_request.dart';
 
 /// Открывает экран по нажатию на push.
 ///
@@ -73,25 +71,42 @@ class PushNavigator {
     _pending = null;
     if (!_canOpen(state)) return;
 
+    unawaited(_open(target));
+  }
+
+  /// Экран по push ложится **поверх** текущего: открытый таймер или форма не
+  /// теряются, «Назад» возвращает к ним.
+  Future<void> _open(PushTarget target) async {
+    await _pastSplash();
+    if (!_canOpen(_session.state)) return;
+
     switch (target) {
       case PushProgramTarget(:final trainerId):
-        _router().go(
-          RouteNames.trainerProgramPath(trainerId),
-          extra: ProgramRefreshRequest(),
-        );
+        _openDetail(RouteNames.trainerProgramPath(trainerId));
       case PushArenaTarget(:final leaderboardId):
-        _openLeaderboard(leaderboardId);
+        _openDetail(RouteNames.arenaLeaderboardPath(leaderboardId));
       case PushCompletionTarget(:final completionId):
-        unawaited(_showCompletion(completionId));
+        final context = _router().routerDelegate.navigatorKey.currentContext;
+        if (context == null || !context.mounted) return;
+        _openCompletion(context, completionId);
     }
   }
 
-  /// Арену могли выключить: тогда её маршрутов нет, остаёмся где были.
-  void _openLeaderboard(String leaderboardId) {
+  void _openDetail(String path) {
     final router = _router();
-    final path = RouteNames.arenaLeaderboardPath(leaderboardId);
+    // Арену могли выключить: тогда её маршрутов нет, остаёмся где были.
     if (router.configuration.findMatch(Uri.parse(path)).isError) return;
-    router.go(path, extra: LeaderboardRefreshRequest());
+
+    // Открытый лист или диалог закрыл бы собой новый экран.
+    router.routerDelegate.navigatorKey.currentState?.popUntil(
+      (route) => route.settings is Page,
+    );
+    // Этот экран уже открыт сверху — заменяем его, чтобы данные перечитались.
+    if (router.state.uri.path == path) {
+      router.pushReplacement(path);
+    } else {
+      router.push(path);
+    }
   }
 
   bool _canOpen(SessionState state) =>
@@ -100,25 +115,21 @@ class PushNavigator {
       _flow.nextRoute(state.profile, hasTrainer: state.hasTrainer) ==
           RouteNames.home;
 
-  /// Лист привязан к странице под ним: открытый поверх заставки, он закрылся бы
-  /// вместе с ней. Поэтому сначала ждём, пока роутер уйдёт с заставки.
-  Future<void> _showCompletion(String completionId) async {
+  /// Страница или лист поверх заставки исчезли бы вместе с ней: ждём, пока
+  /// роутер с неё уйдёт.
+  Future<void> _pastSplash() async {
     final delegate = _router().routerDelegate;
-    if (!_isPastSplash(delegate)) {
-      final ready = Completer<void>();
-      void check() {
-        if (_isPastSplash(delegate) && !ready.isCompleted) ready.complete();
-      }
+    if (_isPastSplash(delegate)) return;
 
-      delegate.addListener(check);
-      await ready.future;
-      delegate.removeListener(check);
-      await WidgetsBinding.instance.endOfFrame;
+    final ready = Completer<void>();
+    void check() {
+      if (_isPastSplash(delegate) && !ready.isCompleted) ready.complete();
     }
 
-    final context = delegate.navigatorKey.currentContext;
-    if (context == null || !context.mounted || !_canOpen(_session.state)) return;
-    _openCompletion(context, completionId);
+    delegate.addListener(check);
+    await ready.future;
+    delegate.removeListener(check);
+    await WidgetsBinding.instance.endOfFrame;
   }
 
   static bool _isPastSplash(GoRouterDelegate delegate) {

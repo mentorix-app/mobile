@@ -52,41 +52,44 @@ class LastReplyCard extends StatelessWidget {
           padding: const EdgeInsets.only(top: AppSpacing.md),
           child: Card(
             clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => showDaySheet(
-                context,
-                date: completion.completedAt.toLocal(),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.todayLastReplyTitle, style: textTheme.titleSmall),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      completion.trainerDisplayName,
-                      style: textTheme.labelMedium?.copyWith(
-                        color: context.themeExt.brand.skyText,
+            child: Semantics(
+              button: true,
+              child: InkWell(
+                onTap: () => showDaySheet(
+                  context,
+                  date: completion.completedAt.toLocal(),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.todayLastReplyTitle, style: textTheme.titleSmall),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        completion.trainerDisplayName,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: context.themeExt.brand.skyText,
+                        ),
                       ),
-                    ),
-                    Text(
-                      reply.text,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      l10n.calendarCompletionWeekDay(
-                        completion.weekNumber,
-                        completion.dayNumber,
+                      Text(
+                        reply.text,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium,
                       ),
-                      style: textTheme.bodySmall?.copyWith(
-                        color: tokens.mutedForeground,
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l10n.calendarCompletionWeekDay(
+                          completion.weekNumber,
+                          completion.dayNumber,
+                        ),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: tokens.mutedForeground,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

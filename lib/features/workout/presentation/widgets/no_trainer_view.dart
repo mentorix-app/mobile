@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/empty_state.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -8,11 +9,15 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 class NoTrainerView extends StatelessWidget {
   const NoTrainerView({
     super.key,
+    required this.title,
     required this.onRefresh,
     required this.onEnterInvite,
   });
 
   final Future<void> Function() onRefresh;
+
+  /// Крупный заголовок вкладки.
+  final String title;
   final VoidCallback onEnterInvite;
 
   @override
@@ -21,6 +26,8 @@ class NoTrainerView extends StatelessWidget {
 
     return AdaptiveRefreshScrollView(
       onRefresh: onRefresh,
+      edgeOffset: LargeTitleSliverAppBar.collapsedExtent(context),
+      headerSlivers: [LargeTitleSliverAppBar(title: title)],
       slivers: [
         SliverFillRemaining(
           hasScrollBody: false,

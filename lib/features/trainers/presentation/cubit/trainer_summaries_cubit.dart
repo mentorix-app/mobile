@@ -13,9 +13,10 @@ class TrainerSummariesCubit extends Cubit<TrainerSummariesState> {
 
   /// Первая загрузка, если список тренеров уже пришёл до открытия экрана
   /// (его кубит создаёт оболочка). Иначе сводки загрузит слушатель списка.
-  void loadFrom(TrainersState trainers) {
+  Future<void> loadFrom(TrainersState trainers) async {
+    if (isClosed) return;
     if (trainers is TrainersLoaded && trainers.trainers.isNotEmpty) {
-      load([for (final trainer in trainers.trainers) trainer.trainerId]);
+      await load([for (final trainer in trainers.trainers) trainer.trainerId]);
     }
   }
 

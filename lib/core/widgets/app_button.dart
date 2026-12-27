@@ -8,18 +8,21 @@ import 'package:mentorix_app/core/widgets/app_loader.dart';
 
 /// Вид [AppButton].
 enum AppButtonVariant {
-  /// Нейтральная матовая кнопка с обводкой. Имя сохранено для старых вызовов.
-  glass,
+  /// Нейтральная матовая кнопка с обводкой — второстепенное действие.
+  neutral,
 
   /// Заливка primary — главное действие экрана.
   primary,
 
   /// Фирменная заливка arena-gradient.
   arena,
+
+  /// Без фона и границы — отказ или шаг в сторону («Позже», «Пропустить»).
+  text,
 }
 
 /// Матовая кнопка действия по образцу AppFlatButton Addicted Gym.
-/// Цвета и размеры — только из темы Mentorix; API прежней кнопки сохранён.
+/// Цвета и размеры — только из темы Mentorix;
 /// Высота — минимальная: при крупном шрифте подпись может занять две строки.
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -30,7 +33,7 @@ class AppButton extends StatelessWidget {
     this.foregroundColor,
     this.backgroundColor,
     this.icon,
-    this.variant = AppButtonVariant.glass,
+    this.variant = AppButtonVariant.neutral,
     this.height = defaultHeight,
     this.expand = true,
   });
@@ -57,16 +60,17 @@ class AppButton extends StatelessWidget {
     final color =
         foregroundColor ??
         switch (variant) {
-          AppButtonVariant.glass => tokens.cardForeground,
+          AppButtonVariant.neutral => tokens.cardForeground,
           AppButtonVariant.primary => tokens.primaryForeground,
           AppButtonVariant.arena => tokens.brand.onMedal,
+          AppButtonVariant.text => tokens.mutedForeground,
         };
     final fill =
         backgroundColor ??
         switch (variant) {
-          AppButtonVariant.glass => tokens.card,
+          AppButtonVariant.neutral => tokens.card,
           AppButtonVariant.primary => tokens.primary,
-          AppButtonVariant.arena => null,
+          AppButtonVariant.arena || AppButtonVariant.text => null,
         };
     final radius = BorderRadius.circular(AppRadii.component);
     final text = Text(
@@ -113,7 +117,7 @@ class AppButton extends StatelessWidget {
                   ? tokens.brand.arenaGradient
                   : null,
               borderRadius: radius,
-              border: variant == AppButtonVariant.glass
+              border: variant == AppButtonVariant.neutral
                   ? Border.all(
                       color: foregroundColor == tokens.destructive
                           ? tokens.destructive

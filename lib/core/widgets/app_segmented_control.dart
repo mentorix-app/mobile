@@ -4,9 +4,18 @@ import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
+import 'package:mentorix_app/core/widgets/app_segments_row.dart';
+import 'package:mentorix_app/core/widgets/app_segments_scroll_row.dart';
 
-/// Матовые сегменты. Значение, отсутствующее в options, оставляет
-/// все сегменты невыбранными. Пары и обработчик сохранены.
+/// Выбор «одно из» — единственный в приложении: тема, язык, период, фильтр Арены,
+/// кап, отдых таймера. Матовая дорожка, под выбранным вариантом — плашка
+/// `primary`, которая переезжает к новому. Подход — `AppFlatSegmentedControl`
+/// Addicted Gym.
+///
+/// Ширина делится поровну, пока подписи помещаются. Не помещается хотя бы одна
+/// (длинное название программы, крупный шрифт) — варианты идут по ширине подписи
+/// и прокручиваются вбок, выбранный подъезжает в видимую область. Текст не
+/// обрезается. Значения [selected], которого нет в [options], не отмечает ничего.
 class AppSegmentedControl<T> extends StatelessWidget {
   const AppSegmentedControl({
     super.key,
@@ -19,59 +28,62 @@ class AppSegmentedControl<T> extends StatelessWidget {
   final T? selected;
   final ValueChanged<T> onSelected;
 
+  /// Насколько подпись может сжаться ради равных долей, прежде чем ряд станет
+  /// прокручиваемым.
+  static const _minLabelScale = 0.85;
+
+  static TextStyle? labelStyle(BuildContext context, {required bool chosen}) {
+    final tokens = context.themeExt;
+
+    return Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: chosen ? tokens.primaryForeground : tokens.foreground,
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  bool _fitsEqualShares(BuildContext context, double width) {
+    final share = width / options.length;
+    final style = labelStyle(context, chosen: true);
+    final scaler = MediaQuery.textScalerOf(context);
+    for (final (label, _) in options) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        maxLines: 1,
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout();
+      final needed = painter.width * _minLabelScale + 2 * AppSpacing.sm;
+      painter.dispose();
+      if (needed > share) return false;
+    }
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (options.isEmpty) return const SizedBox.shrink();
     final tokens = context.themeExt;
     final index = options.indexWhere((option) => option.$2 == selected);
+    final labels = [for (final (label, _) in options) label];
 
-    return SizedBox(
-      width: double.infinity,
-      child: SegmentedButton<int>(
-        showSelectedIcon: false,
-        emptySelectionAllowed: index < 0,
-        selected: index >= 0 ? {index} : {},
-        onSelectionChanged: (selection) {
-          if (selection.isEmpty) return;
-          HapticFeedback.selectionClick();
-          onSelected(options[selection.first].$2);
-        },
-        style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(
-            Size(0, AppDimens.buttonHeightCompact),
-          ),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-          ),
-          shape: const WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(AppRadii.component)),
-            ),
-          ),
-          side: WidgetStatePropertyAll(BorderSide(color: tokens.border)),
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? tokens.primary
-                : tokens.card,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? tokens.primaryForeground
-                : tokens.foreground,
-          ),
-          textStyle: WidgetStatePropertyAll(
-            Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ),
-        segments: [
-          for (final (i, option) in options.indexed)
-            ButtonSegment(
-              value: i,
-              label: FittedBox(fit: BoxFit.scaleDown, child: Text(option.$1)),
-            ),
-        ],
+    void select(int i) {
+      if (i == index) return;
+      HapticFeedback.selectionClick();
+      onSelected(options[i].$2);
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(AppDimens.segmentInset),
+      decoration: BoxDecoration(
+        color: tokens.muted,
+        borderRadius: BorderRadius.circular(AppRadii.component),
+        border: Border.all(color: tokens.border),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) =>
+            _fitsEqualShares(context, constraints.maxWidth)
+            ? AppSegmentsRow(labels: labels, index: index, onTap: select)
+            : AppSegmentsScrollRow(labels: labels, index: index, onTap: select),
       ),
     );
   }

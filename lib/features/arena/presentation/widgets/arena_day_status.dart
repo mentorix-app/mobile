@@ -13,7 +13,7 @@ import 'package:mentorix_app/features/workout/presentation/widgets/arena_submitt
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Статус комплекса в дне (MOB-1.2): «9 из 12 закрыли», а после своего
-/// результата — он сам и «Твоё место #3 из 10 ›». Кубит — из `ArenaDayScope`.
+/// результата — он сам и «Ваше место #3 из 10 ›». Кубит — из `ArenaDayScope`.
 class ArenaDayStatus extends StatelessWidget {
   const ArenaDayStatus({super.key, this.onOpenLeaderboard});
 
@@ -48,33 +48,38 @@ class ArenaDayStatus extends StatelessWidget {
               ),
             ],
           ),
-        ArenaDayLoaded(leaderboard: final b) => InkWell(
-          onTap: onOpenLeaderboard,
-          child: Row(
-            children: [
-              Text(
-                ArenaScoreFormat.format(b.myResult!.score, b.scoreType, l10n),
-                style: textTheme.titleMedium,
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  switch (b.myResult!.rank) {
-                    final rank? => l10n.dayArenaMyPlace(
-                      rank,
-                      b.participantsCount,
+        ArenaDayLoaded(leaderboard: final b) => Semantics(
+          button: onOpenLeaderboard != null,
+          child: InkWell(
+            onTap: onOpenLeaderboard,
+            child: Row(
+              children: [
+                Text(
+                  ArenaScoreFormat.format(b.myResult!.score, b.scoreType, l10n),
+                  style: textTheme.titleMedium,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    switch (b.myResult!.rank) {
+                      final rank? => l10n.dayArenaMyPlace(
+                        rank,
+                        // Место — среди закрывших, как в раскрытии места и на
+                        // вкладке Арены.
+                        b.submittedCount,
+                      ),
+                      null => l10n.arenaHiddenStatus,
+                    },
+                    textAlign: TextAlign.end,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: tokens.mutedForeground,
                     ),
-                    null => l10n.arenaHiddenStatus,
-                  },
-                  textAlign: TextAlign.end,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: tokens.mutedForeground,
                   ),
                 ),
-              ),
-              if (onOpenLeaderboard != null)
-                Icon(Icons.chevron_right, color: tokens.mutedForeground),
-            ],
+                if (onOpenLeaderboard != null)
+                  Icon(Icons.chevron_right, color: tokens.mutedForeground),
+              ],
+            ),
           ),
         ),
       },

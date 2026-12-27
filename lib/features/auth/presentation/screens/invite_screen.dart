@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
@@ -70,7 +72,7 @@ class _InviteScreenState extends State<InviteScreen> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 400),
+                  constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -99,19 +101,21 @@ class _InviteScreenState extends State<InviteScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       ValueListenableBuilder<TextEditingValue>(
                         valueListenable: _controller,
-                        builder: (context, value, _) => FilledButton(
+                        builder: (context, value, _) => AppButton(
+                          label: l10n.inviteAcceptAction,
+                          variant: AppButtonVariant.primary,
                           onPressed: busy || value.text.trim().isEmpty
                               ? null
                               : () => _submit(context),
-                          child: Text(l10n.inviteAcceptAction),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      TextButton(
+                      AppButton(
+                        label: l10n.inviteSkipAction,
+                        variant: AppButtonVariant.text,
                         onPressed: busy
                             ? null
                             : () => context.read<InviteCubit>().skip(),
-                        child: Text(l10n.inviteSkipAction),
                       ),
                       // Место под индикатор есть всегда: загрузка ничего не
                       // двигает.

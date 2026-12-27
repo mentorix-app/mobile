@@ -64,7 +64,17 @@ class CalendarMonthCubit extends Cubit<CalendarMonthState> {
     ]);
   }
 
-  Future<void> refresh() => load(force: true);
+  /// [silent] — обновление само по себе: показанное не меняется ни на время
+  /// запроса, ни при ошибке.
+  Future<void> refresh({bool silent = false}) async {
+    if (!silent) return load(force: true);
+    final month = state.month;
+    final next = CalendarDate.addMonths(month, 1);
+    await Future.wait([
+      _loadCompletions(month, next, true, silent: true),
+      _loadStickers(month, next),
+    ]);
+  }
 
   Future<void> previous() => load(month: CalendarDate.addMonths(state.month, -1));
 
@@ -76,7 +86,12 @@ class CalendarMonthCubit extends Cubit<CalendarMonthState> {
   void select(DateTime day) =>
       emit(state.copyWith(status: state.status, failure: state.failure, selectedDay: CalendarDate.dateOnly(day)));
 
-  Future<void> _loadCompletions(DateTime from, DateTime to, bool force) async {
+  Future<void> _loadCompletions(
+    DateTime from,
+    DateTime to,
+    bool force, {
+    bool silent = false,
+  }) async {
     try {
       final items = await _completions.range(from: from, to: to, force: force);
       if (isClosed || state.month != from) return;
@@ -92,7 +107,7 @@ class CalendarMonthCubit extends Cubit<CalendarMonthState> {
         ),
       );
     } on CompletionsFailure catch (failure) {
-      if (isClosed || state.month != from) return;
+      if (isClosed || silent || state.month != from) return;
       emit(state.copyWith(status: LoadStatus.failure, failure: failure));
     }
   }

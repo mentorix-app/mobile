@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.dart';
 import 'package:mentorix_app/features/calendar/domain/calendar_date.dart';
 import 'package:mentorix_app/features/calendar/domain/entities/day_completion.dart';
 import 'package:mentorix_app/features/calendar/domain/failures/completions_failure.dart';
@@ -20,7 +21,8 @@ class LastReplyCubit extends Cubit<TodayBlockState<DayCompletion?>> {
   final CompletionsRepository _completions;
   final DateTime Function() _now;
 
-  Future<void> load({bool force = false}) async {
+  /// [silent] — обновление само по себе: ошибка не меняет показанное.
+  Future<void> load({bool force = false, bool silent = false}) async {
     emit(state.loading());
     final today = CalendarDate.dateOnly(_now());
     try {
@@ -32,7 +34,7 @@ class LastReplyCubit extends Cubit<TodayBlockState<DayCompletion?>> {
       if (isClosed) return;
       emit(state.loaded(latestReply(items)));
     } on CompletionsFailure catch (failure) {
-      if (isClosed) return;
+      if (isClosed || (silent && state.status == LoadStatus.loaded)) return;
       emit(state.failed(failure));
     }
   }

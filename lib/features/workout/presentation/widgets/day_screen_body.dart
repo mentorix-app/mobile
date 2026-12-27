@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
-import 'package:mentorix_app/core/widgets/snack_bar_bottom_inset.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
 import 'package:mentorix_app/features/workout/domain/usecases/find_next_workout_day.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
@@ -48,17 +47,11 @@ class DayScreenBody extends StatelessWidget {
     final completed = data.isCompleted(day);
     final canComplete = !completed && data.completionTargetFor(dayKey) != null;
 
-    return SnackBarBottomInset(
-      // Без закреплённой кнопки уведомление встало бы под плавающую панель
-      // (`Scaffold` дня тянется под неё): поднимаем его на высоту панели. С
-      // кнопкой оно встаёт над ней само.
-      inset: canComplete ? 0 : MediaQuery.paddingOf(context).bottom,
-      child: Scaffold(
+    return Scaffold(
       body: SafeArea(
         top: false,
         // Нижний отступ даёт `DayView` (`SliverBottomBarInset`): прокрутка уходит
-        // под панель. Закреплённая кнопка (`bottomNavigationBar`) сама снимает
-        // отступ панели с тела и встаёт над стеклом.
+        // под индикатор «домой». Закреплённая кнопка снимает его с тела сама.
         bottom: false,
         child: day.isRest
             ? RestDayView(
@@ -81,15 +74,14 @@ class DayScreenBody extends StatelessWidget {
       // Закреплена внизу: тело кончается над ней, уведомления встают над ней.
       bottomNavigationBar: canComplete
           ? DayCompleteBar(
-              // Экран отметки открывается поверх оболочки и берёт `ProgramCubit`
-              // дня отсюда: ProgramScope остаётся под ним, на вкладке.
+              // Экран отметки берёт `ProgramCubit` дня отсюда: день остаётся
+              // под ним.
               onPressed: () => context.push(
                 RouteNames.completeDayPath(trainerId, dayKey),
                 extra: context.read<ProgramCubit>(),
               ),
             )
           : null,
-      ),
     );
   }
 }

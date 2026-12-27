@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/theme/app_radii.dart';
+import 'package:mentorix_app/core/widgets/app_progress_bar.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/client_analytics.dart';
@@ -53,13 +53,7 @@ class StatsProgressCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.sm),
-                child: LinearProgressIndicator(
-                  value: (progress.completionPercent / 100).clamp(0, 1).toDouble(),
-                  minHeight: 6,
-                ),
-              ),
+              AppProgressBar(value: progress.completionPercent / 100),
             ],
             if (progress.weeks.length > 1) ...[
               const SizedBox(height: AppSpacing.md),

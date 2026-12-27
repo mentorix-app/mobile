@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/router/detail_navigation.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/features/arena/domain/failures/arena_failure.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_day_cubit.dart';
@@ -41,7 +42,7 @@ DayScreenActions buildDayScreenActions(
   arenaStatusBuilder: (context, ref) => ArenaDayStatus(
     onOpenLeaderboard: completing
         ? null
-        : () => context.go(
+        : () => context.openDetail(
             RouteNames.arenaLeaderboardPath(ref.block.leaderboard!.leaderboardId),
           ),
   ),
@@ -51,7 +52,7 @@ DayScreenActions buildDayScreenActions(
   ),
 );
 
-/// Таймер — поверх оболочки. У комплекса Арены «Записать результат» на итоге
+/// Таймер. У комплекса Арены «Записать результат» на итоге
 /// таймера закрывает таймер и открывает S-17 с подставленным итогом.
 Future<void> _openTimer(
   BuildContext context,
@@ -75,7 +76,7 @@ Future<void> _openTimer(
   );
 }
 
-/// S-17 листом. Записанный результат с новым местом — S-18 поверх оболочки
+/// S-17 листом. Записанный результат с новым местом — S-18
 /// ([reveal]).
 ///
 /// Новая версия программы может пересоздать карточку дня, поэтому после первого

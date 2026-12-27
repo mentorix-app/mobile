@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
+import 'package:mentorix_app/core/widgets/app_round_icon_button.dart';
 import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/features/timer/domain/timer_config.dart';
 import 'package:mentorix_app/features/timer/presentation/cubit/timer_cubit.dart';
@@ -10,7 +10,7 @@ import 'package:mentorix_app/features/timer/presentation/timer_format.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Длина таймера отдыха: 60, 90, 120, 180 с или своя — «−/+» по 15 с
-/// на Liquid Glass (подход `StepperControl` и сегментов Addicted Gym: без
+/// (подход `StepperControl` и сегментов Addicted Gym: без
 /// ввода с клавиатуры).
 class TimerRestSelector extends StatelessWidget {
   const TimerRestSelector({super.key, required this.restSec});
@@ -46,7 +46,7 @@ class TimerRestSelector extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Row(
           children: [
-            AppGlassIconButton(
+            AppRoundIconButton(
               icon: Icons.remove,
               color: ext.foreground,
               semanticLabel: l10n.timerRestLess,
@@ -63,7 +63,7 @@ class TimerRestSelector extends StatelessWidget {
                 ),
               ),
             ),
-            AppGlassIconButton(
+            AppRoundIconButton(
               icon: Icons.add,
               color: ext.foreground,
               semanticLabel: l10n.timerRestMore,

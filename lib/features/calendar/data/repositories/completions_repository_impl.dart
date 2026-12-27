@@ -15,6 +15,17 @@ class CompletionsRepositoryImpl implements CompletionsRepository {
   final _cache = <String, List<DayCompletion>>{};
   final _ranges = <String, (DateTime, DateTime)>{};
 
+  /// Меняется с каждым [clearCache]: ответ на запрос, ушедший раньше, в кэш уже
+  /// не попадёт — в нём нет новой отметки или он чужого аккаунта.
+  int _generation = 0;
+
+  @override
+  void clearCache() {
+    _generation++;
+    _cache.clear();
+    _ranges.clear();
+  }
+
   @override
   Future<List<DayCompletion>> range({
     required DateTime from,
@@ -26,7 +37,9 @@ class CompletionsRepositoryImpl implements CompletionsRepository {
       final cached = _cache[key];
       if (cached != null) return cached;
     }
+    final generation = _generation;
     final items = await _dataSource.range(from: from, to: to);
+    if (generation != _generation) return items;
     _cache[key] = items;
     _ranges[key] = (from, to);
     return items;

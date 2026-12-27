@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/activity/client_activity_cubit.dart';
+import 'package:mentorix_app/features/arena/domain/repositories/arena_repository.dart';
 import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/router/arena_routes.dart';
 import 'package:mentorix_app/core/router/day_integration.dart';
@@ -114,7 +117,13 @@ void main() {
       initialLocation: RouteNames.workoutDayPath('aziz', 'day'),
       routes: [
         ShellRoute(
-          builder: (_, _, child) => Scaffold(body: child),
+          builder: (_, _, child) => BlocProvider(
+            create: (_) => ClientActivityCubit(
+              sources: [workout.changes, GetIt.I<ArenaRepository>().changes],
+              dropCaches: () {},
+            ),
+            child: Scaffold(body: child),
+          ),
           routes: [
             ...workoutRoutes(dayActions: () => buildDayScreenActions(flags)),
             GoRoute(

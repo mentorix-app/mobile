@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:mentorix_app/features/workout/domain/failures/workout_failure.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
 import 'package:mentorix_app/features/workout/data/datasources/workout_remote_datasource.dart';
 import 'package:mentorix_app/features/workout/domain/entities/completion_target.dart';
@@ -18,14 +21,29 @@ class WorkoutRepositoryImpl implements WorkoutRepository {
   Future<TrainerProgram> program(String trainerId) =>
       _remote.program(trainerId);
 
+  /// Живёт столько же, сколько приложение (singleton).
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
+
   @override
   Future<WorkoutCompletion> completeDay({
     required String trainerId,
     required CompletionTarget target,
     required String resultText,
-  }) => _remote.completeDay(
-    trainerId: trainerId,
-    target: target,
-    resultText: resultText,
-  );
+  }) async {
+    try {
+      final completion = await _remote.completeDay(
+        trainerId: trainerId,
+        target: target,
+        resultText: resultText,
+      );
+      _changes.add(null);
+      return completion;
+    } on WorkoutAlreadyCompletedFailure {
+      _changes.add(null);
+      rethrow;
+    }
+  }
 }

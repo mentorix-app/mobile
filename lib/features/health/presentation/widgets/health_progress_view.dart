@@ -41,7 +41,7 @@ class HealthProgressView extends StatelessWidget {
               children: [
                 if (!health.connected) ...[
                   HealthConnectCard(
-                    onTap: () => context.go(RouteNames.profileHealth),
+                    onTap: () => context.push(RouteNames.profileHealth),
                   ),
                   gap,
                 ],
@@ -81,7 +81,7 @@ class HealthProgressView extends StatelessWidget {
                 },
                 gap,
                 HealthVisibilityCard(
-                  onChange: () => context.go(RouteNames.profileSharing),
+                  onChange: () => context.push(RouteNames.profileSharing),
                 ),
               ],
             ),

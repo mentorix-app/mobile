@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
@@ -71,7 +74,9 @@ class _LeaderboardOpenViewState extends State<LeaderboardOpenView> {
     final top = row.localToGlobal(Offset.zero, ancestor: view).dy;
     final bottom = top + row.size.height;
     final viewBottom = view.size.height - MediaQuery.paddingOf(context).bottom;
-    _myRowVisible.value = top >= 0 && bottom <= viewBottom;
+    // Сверху строку закрывает свёрнутая шапка.
+    final viewTop = LargeTitleSliverAppBar.collapsedExtent(context);
+    _myRowVisible.value = top >= viewTop && bottom <= viewBottom;
   }
 
   @override
@@ -89,6 +94,15 @@ class _LeaderboardOpenViewState extends State<LeaderboardOpenView> {
           child: AdaptiveRefreshScrollView(
             controller: _controller,
             onRefresh: widget.onRefresh,
+            edgeOffset: LargeTitleSliverAppBar.collapsedExtent(context),
+            headerSlivers: [
+              LargeTitleSliverAppBar(
+                title: b.title,
+                leading: const AppBackButton(
+                  fallbackLocation: RouteNames.arena,
+                ),
+              ),
+            ],
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.all(AppSpacing.lg),

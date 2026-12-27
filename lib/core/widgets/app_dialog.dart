@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 
 /// Показ матового диалога: затемнение, появление с лёгким
@@ -8,8 +9,6 @@ Future<T?> showAppDialog<T>(
   required WidgetBuilder builder,
   bool barrierDismissible = true,
 }) {
-  final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
@@ -17,9 +16,7 @@ Future<T?> showAppDialog<T>(
     barrierColor: Theme.of(
       context,
     ).colorScheme.scrim.withValues(alpha: AppOpacity.scrim),
-    transitionDuration: reduced
-        ? Duration.zero
-        : const Duration(milliseconds: 260),
+    transitionDuration: AppMotion.of(context, AppMotion.short),
     pageBuilder: (dialogContext, _, _) => Material(
       type: MaterialType.transparency,
       child: builder(dialogContext),
@@ -30,7 +27,7 @@ Future<T?> showAppDialog<T>(
         scale: Tween(begin: 0.9, end: 1.0).animate(
           CurvedAnimation(
             parent: animation,
-            curve: Curves.easeOutBack,
+            curve: AppMotion.pop,
             reverseCurve: Curves.easeIn,
           ),
         ),

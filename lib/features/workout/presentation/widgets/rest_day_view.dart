@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
@@ -69,6 +71,7 @@ class RestDayView extends StatelessWidget {
                       ? null
                       : () => context.push(
                           RouteNames.workoutDayPath(trainerId, next.day.dayKey),
+                          extra: context.read<ProgramCubit>(),
                         ),
                 ),
               ],

@@ -21,7 +21,44 @@ class LargeTitleHeaderDelegate extends SliverPersistentHeaderDelegate {
     required this.toolbarHeight,
     this.leading,
     this.trailing,
+    this.titleWrapper,
   });
+
+  /// Делегат с посчитанной высотой заголовка: одна или две строки на ширине
+  /// [maxWidth]. Общий для прокручиваемой шапки и для `LargeTitleFrame`.
+  factory LargeTitleHeaderDelegate.measured(
+    BuildContext context, {
+    required double maxWidth,
+    required String title,
+    Widget? leading,
+    Widget? trailing,
+    Widget Function(Widget title)? titleWrapper,
+  }) {
+    final theme = Theme.of(context);
+    final largeStyle = theme.textTheme.displaySmall!;
+    final painter = TextPainter(
+      text: TextSpan(text: title, style: largeStyle),
+      maxLines: 2,
+      ellipsis: '…',
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: maxWidth - 2 * AppSpacing.lg);
+    final titleHeight = painter.height;
+    painter.dispose();
+
+    return LargeTitleHeaderDelegate(
+      title: title,
+      largeStyle: largeStyle,
+      collapsedStyle:
+          theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge,
+      titleHeight: titleHeight,
+      topInset: MediaQuery.paddingOf(context).top,
+      toolbarHeight: kToolbarHeight,
+      leading: leading,
+      trailing: trailing,
+      titleWrapper: titleWrapper,
+    );
+  }
 
   final String title;
 
@@ -42,6 +79,9 @@ class LargeTitleHeaderDelegate extends SliverPersistentHeaderDelegate {
   /// Действие справа в тулбаре (например, значок статистики).
   final Widget? trailing;
 
+  /// Обёртка крупного заголовка.
+  final Widget Function(Widget title)? titleWrapper;
+
   /// Отступ под развёрнутым заголовком.
   static const double bottomGap = AppSpacing.xs;
 
@@ -56,6 +96,12 @@ class LargeTitleHeaderDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     final tokens = context.themeExt;
+    final largeTitle = Text(
+      title,
+      style: largeStyle,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    );
     final range = maxExtent - minExtent;
     final progress = range <= 0 ? 1.0 : (shrinkOffset / range).clamp(0.0, 1.0);
 
@@ -102,12 +148,7 @@ class LargeTitleHeaderDelegate extends SliverPersistentHeaderDelegate {
                       opacity: largeOpacity,
                       child: Semantics(
                         header: true,
-                        child: Text(
-                          title,
-                          style: largeStyle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        child: titleWrapper?.call(largeTitle) ?? largeTitle,
                       ),
                     ),
                   ),
@@ -153,5 +194,6 @@ class LargeTitleHeaderDelegate extends SliverPersistentHeaderDelegate {
       topInset != old.topInset ||
       toolbarHeight != old.toolbarHeight ||
       leading != old.leading ||
-      trailing != old.trailing;
+      trailing != old.trailing ||
+      titleWrapper != old.titleWrapper;
 }

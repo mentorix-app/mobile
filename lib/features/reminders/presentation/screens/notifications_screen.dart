@@ -76,7 +76,12 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                 leading: context.canPop() ? const AppBackButton() : null,
               ),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  0,
+                ),
                 sliver: SliverList.list(
                   children: [
                     NotificationChannelCard(

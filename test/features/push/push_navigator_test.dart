@@ -9,7 +9,6 @@ import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart
 import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart';
 import 'package:mentorix_app/features/auth/presentation/session_refresh_listenable.dart';
 import 'package:mentorix_app/features/push/presentation/push_navigator.dart';
-import 'package:mentorix_app/features/workout/presentation/program_refresh_request.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/auth_fakes.dart';
@@ -24,7 +23,6 @@ void main() {
   late GoRouter router;
   late PushNavigator navigator;
   late List<String> opened;
-  Object? programExtra;
 
   /// Роутер с теми же правилами заставки и входа, что в приложении.
   Future<void> pump(WidgetTester tester, {bool arena = true}) async {
@@ -36,7 +34,6 @@ void main() {
     session = SessionCubit(repository, SessionExpiredNotifier());
     messaging = FakePushMessaging();
     opened = [];
-    programExtra = null;
     Widget page(String name) => Scaffold(body: Text(name));
     router = GoRouter(
       refreshListenable: SessionRefreshListenable(session),
@@ -61,10 +58,8 @@ void main() {
           ),
         GoRoute(
           path: RouteNames.trainerProgram,
-          builder: (_, state) {
-            programExtra = state.extra;
-            return page('program ${state.pathParameters['trainerId']}');
-          },
+          builder: (_, state) =>
+              page('program ${state.pathParameters['trainerId']}'),
         ),
       ],
     );
@@ -92,7 +87,7 @@ void main() {
     await session.start();
     await tester.pumpAndSettle();
     expect(find.text('program $id'), findsOneWidget);
-    expect(programExtra, isA<ProgramRefreshRequest>());
+    expect(router.canPop(), isTrue, reason: '«Назад» ведёт на «Сегодня»');
   });
 
   testWidgets('закрытое приложение: лист отметки — уже не над заставкой', (tester) async {

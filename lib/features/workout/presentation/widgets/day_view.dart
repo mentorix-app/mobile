@@ -9,7 +9,7 @@ import 'package:mentorix_app/features/workout/presentation/widgets/completed_day
 import 'package:mentorix_app/features/workout/presentation/widgets/completed_day_footer.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_app_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_block_item.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_staggered_entrance.dart';
+import 'package:mentorix_app/core/widgets/app_staggered_entrance.dart';
 
 /// Содержимое тренировочного дня (S-11): если день выполнен (по
 /// `completed_days` сервера) — сверху карточка «Выполнено» с временем отметки,
@@ -83,7 +83,7 @@ class DayView extends StatelessWidget {
             itemBuilder: (context, index) {
               final block = blocks[index];
 
-              return ProgramStaggeredEntrance(
+              return AppStaggeredEntrance(
                 key: ValueKey('${block.id}/$index'),
                 index: index,
                 child: DayBlockItem(

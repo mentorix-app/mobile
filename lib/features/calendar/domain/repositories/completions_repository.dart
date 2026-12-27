@@ -19,4 +19,7 @@ abstract class CompletionsRepository {
 
   /// Одна отметка (push «Тренер ответил», S-32).
   Future<DayCompletion> byId(String completionId);
+
+  /// Забыть загруженное: появилась новая отметка или сменился аккаунт.
+  void clearCache();
 }

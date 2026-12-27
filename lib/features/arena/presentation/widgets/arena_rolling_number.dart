@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/features/arena/presentation/arena_motion.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 
 /// Число, у которого меняющиеся цифры прокатываются (как счёт в iOS): вверх,
 /// если число выросло, вниз — если упало. Подход перенесён из
@@ -38,7 +38,7 @@ class _ArenaRollingNumberState extends State<ArenaRollingNumber> {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final chars = widget.text.characters.toList();
-    final duration = ArenaMotion.of(context, ArenaMotion.medium);
+    final duration = AppMotion.of(context, AppMotion.medium);
     return Semantics(
       label: widget.text,
       excludeSemantics: true,
@@ -52,8 +52,8 @@ class _ArenaRollingNumberState extends State<ArenaRollingNumber> {
               child: AnimatedSwitcher(
                 key: ValueKey('digit-${chars.length - i}'),
                 duration: duration,
-                switchInCurve: ArenaMotion.settle,
-                switchOutCurve: ArenaMotion.settle,
+                switchInCurve: AppMotion.settle,
+                switchOutCurve: AppMotion.settle,
                 layoutBuilder: (current, previous) => Stack(
                   alignment: Alignment.center,
                   children: [...previous, ?current],

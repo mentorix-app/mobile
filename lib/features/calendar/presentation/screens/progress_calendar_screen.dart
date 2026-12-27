@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
+import 'package:mentorix_app/features/calendar/presentation/completions_failure_message.dart';
+import 'package:mentorix_app/features/calendar/presentation/cubit/calendar_month_state.dart';
+import 'package:mentorix_app/features/health/presentation/health_failure_message.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
@@ -35,18 +39,27 @@ class ProgressCalendarScreen extends StatelessWidget {
   /// Открыт сегмент «Здоровье».
   final bool health;
 
-  Future<void> _refresh(BuildContext context) => Future.wait(
-    health
-        ? [
-            context.read<HealthCubit>().refresh(),
-            context.read<HealthStatsCubit>().load(),
-            context.read<HealthSharingCubit>().load(),
-          ]
-        : [
-            context.read<CalendarMonthCubit>().refresh(),
-            context.read<TrainersCubit>().refresh(),
-          ],
-  );
+  Future<void> _refresh(BuildContext context) async {
+    if (!health) {
+      await Future.wait([
+        context.read<CalendarMonthCubit>().refresh(),
+        context.read<TrainersCubit>().refresh(),
+      ]);
+      return;
+    }
+
+    final (failure, _, _) = await (
+      context.read<HealthStatsCubit>().load(),
+      context.read<HealthCubit>().refresh(),
+      context.read<HealthSharingCubit>().load(),
+    ).wait;
+    if (failure != null && context.mounted) {
+      AppSnackBar.showError(
+        context,
+        failure.message(AppLocalizations.of(context)),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,47 +69,56 @@ class ProgressCalendarScreen extends StatelessWidget {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: AdaptiveRefreshScrollView(
-          onRefresh: () => _refresh(context),
-          headerSlivers: [LargeTitleSliverAppBar(title: l10n.navProgress)],
-          slivers: [
-            if (showHealth)
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.sm,
-                  AppSpacing.lg,
-                  AppSpacing.md,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: AppSegmentedControl<bool>(
-                    options: [
-                      (l10n.healthSegmentWorkouts, false),
-                      (l10n.healthSegmentHealth, true),
-                    ],
-                    selected: health,
-                    onSelected: (value) => context.go(
-                      value ? RouteNames.progressHealth : RouteNames.progress,
+        // Под календарём выбранного дня нет — сказать об ошибке больше негде.
+        child: BlocListener<CalendarMonthCubit, CalendarMonthState>(
+          listenWhen: (previous, current) =>
+              previous.failure != current.failure && current.selectedDay == null,
+          listener: (context, state) => switch (state.failure) {
+            final failure? => AppSnackBar.showError(context, failure.message(l10n)),
+            _ => null,
+          },
+          child: AdaptiveRefreshScrollView(
+            onRefresh: () => _refresh(context),
+            headerSlivers: [LargeTitleSliverAppBar(title: l10n.navProgress)],
+            slivers: [
+              if (showHealth)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.sm,
+                    AppSpacing.lg,
+                    AppSpacing.md,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: AppSegmentedControl<bool>(
+                      options: [
+                        (l10n.healthSegmentWorkouts, false),
+                        (l10n.healthSegmentHealth, true),
+                      ],
+                      selected: health,
+                      onSelected: (value) => context.go(
+                        value ? RouteNames.progressHealth : RouteNames.progress,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            if (health)
-              const SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                sliver: SliverToBoxAdapter(
-                  child: HealthSharingLoader(child: HealthProgressView()),
+              if (health)
+                const SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                  sliver: SliverToBoxAdapter(
+                    child: HealthSharingLoader(child: HealthProgressView()),
+                  ),
+                )
+              else ...[
+                const ProgressTrainerLinks(),
+                const SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                  sliver: CalendarMonthView(),
                 ),
-              )
-            else ...[
-              const ProgressTrainerLinks(),
-              const SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                sliver: CalendarMonthView(),
-              ),
+              ],
+              const SliverBottomBarInset(),
             ],
-            const SliverBottomBarInset(),
-          ],
+          ),
         ),
       ),
     );

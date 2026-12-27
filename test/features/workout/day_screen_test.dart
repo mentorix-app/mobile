@@ -18,7 +18,7 @@ import 'package:mentorix_app/features/workout/presentation/screens/day_screen.da
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/completed_day_card.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/completed_status.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/completed_day_footer.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_thumb.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_app_bar.dart';
@@ -438,31 +438,31 @@ void main() {
   });
 
   group('выполненность — по completed_days сервера', () {
-    testWidgets('выполненный день: «Completed» в конце', (tester) async {
+    testWidgets('выполненный день: карточка сверху, ссылка в конце', (tester) async {
       repository.programResult = stageProgram(completed: {'day-1'});
 
       await pumpDay(tester, 'day-1');
 
-      expect(find.byType(CompletedStatus), findsOneWidget);
       expect(find.byType(CompletedDayCard), findsOneWidget);
-      // Сверху — карточка «Выполнено» (S-11), в конце — статус и ссылка.
-      expect(find.text('Completed'), findsNWidgets(2));
+      // Статус один — в карточке сверху (S-11); в конце только ссылка.
+      expect(find.text('Completed'), findsOneWidget);
+      expect(find.byType(CompletedDayFooter), findsOneWidget);
     });
 
     testWidgets('невыполненный день: статуса нет', (tester) async {
       await pumpDay(tester, 'day-1');
 
-      expect(find.byType(CompletedStatus), findsNothing);
+      expect(find.byType(CompletedDayCard), findsNothing);
     });
 
     testWidgets('отметили в боте: после обновления появляется «Completed»', (tester) async {
       await pumpDay(tester, 'day-2');
-      expect(find.byType(CompletedStatus), findsNothing);
+      expect(find.byType(CompletedDayCard), findsNothing);
 
       repository.programResult = stageProgram(completed: {'day-2'});
       await pullToRefresh(tester);
 
-      expect(find.byType(CompletedStatus), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
     });
   });
 

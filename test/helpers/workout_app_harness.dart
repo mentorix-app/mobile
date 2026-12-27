@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/activity/client_activity_cubit.dart';
+import 'package:mentorix_app/core/activity/client_activity_on_resume.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
@@ -76,7 +79,13 @@ class WorkoutAppHarness {
         // у которых нет своего `ScaffoldMessenger`. Отметка дня — рядом, на
         // корневом навигаторе, вне этого `Scaffold`, как в приложении.
         ShellRoute(
-          builder: (_, _, child) => Scaffold(body: child),
+          builder: (_, _, child) => BlocProvider(
+            create: (_) => ClientActivityCubit(
+              sources: [repository.changes],
+              dropCaches: () {},
+            ),
+            child: ClientActivityOnResume(child: Scaffold(body: child)),
+          ),
           routes: [
             GoRoute(
               path: RouteNames.home,

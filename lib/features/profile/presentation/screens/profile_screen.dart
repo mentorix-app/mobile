@@ -3,6 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_bottom_bar_inset.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/debug_logs_entry.dart';
@@ -13,6 +17,7 @@ import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart
 import 'package:mentorix_app/features/profile/presentation/widgets/account_deletion_notice.dart';
 import 'package:mentorix_app/features/profile/presentation/cubit/avatar_cubit.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/delete_account_dialog.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/logout_dialog.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_actions.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_details.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_overview.dart';
@@ -24,7 +29,7 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 ///
 /// Два места: корень вкладки «Профиль» клиента (со строкой «Настройки», без
 /// «назад») и профиль тренера или администратора вне оболочки ([account]: свои
-/// пути, «назад» от `AppBar`, настройки открываются значком на экране-заглушке).
+/// пути, своя кнопка «назад», настройки открываются значком на экране-заглушке).
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
@@ -53,6 +58,11 @@ class ProfileScreen extends StatelessWidget {
     await cubit.delete();
   }
 
+  Future<void> _confirmAndLogout(BuildContext context) async {
+    final session = context.read<SessionCubit>();
+    if (await LogoutDialog.show(context)) await session.logout();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -65,13 +75,8 @@ class ProfileScreen extends StatelessWidget {
         return PopScope(
           canPop: !busy,
           child: Scaffold(
-            // Долгое нажатие на заголовок открывает логи, иконка справа —
-            // образцы ответов API для docs/samples (оба только в debug).
-            appBar: AppBar(
-              title: DebugLogsEntry(child: Text(l10n.profileTitle)),
-              actions: const [DebugSamplesEntry()],
-            ),
             body: SafeArea(
+              top: false,
               // Нижний отступ — внутри `SliverFillRemaining` (`AppBottomBarInset`):
               // кнопки стоят над панелью вкладки (вне оболочки — над индикатором
               // «домой»), а не под ней.
@@ -80,13 +85,29 @@ class ProfileScreen extends StatelessWidget {
               // Telegram и сообщение об ошибке удаления не помещаются.
               child: CustomScrollView(
                 slivers: [
+                  // Долгое нажатие на заголовок открывает логи, иконка справа —
+                  // образцы ответов API для docs/samples (оба только в debug).
+                  LargeTitleSliverAppBar(
+                    title: l10n.profileTitle,
+                    leading: account
+                        ? const AppBackButton(fallbackLocation: RouteNames.home)
+                        : null,
+                    trailing: const DebugSamplesEntry(),
+                    titleWrapper: (title) => DebugLogsEntry(child: title),
+                  ),
                   SliverToBoxAdapter(
                     child: Align(
                       alignment: Alignment.topCenter,
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 400),
+                        constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                         child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.lg),
+                          // Сверху воздух даёт сама крупная шапка.
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            AppSpacing.xs,
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                          ),
                           // Клиент — S-25 (аватар и сгруппированный список);
                           // тренер и администратор — прежний короткий профиль.
                           child: account
@@ -107,7 +128,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.topCenter,
                         child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 400),
+                          constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: AppSpacing.lg,
@@ -129,18 +150,17 @@ class ProfileScreen extends StatelessWidget {
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 400),
+                        constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                         child: Padding(
                           padding: EdgeInsets.fromLTRB(
                             AppSpacing.lg,
-                            AppSpacing.lg,
+                            AppSpacing.sm,
                             AppSpacing.lg,
                             AppBottomBarInset.of(context),
                           ),
                           child: ProfileActions(
                             busy: busy,
-                            onLogout: () =>
-                                context.read<SessionCubit>().logout(),
+                            onLogout: () => _confirmAndLogout(context),
                             onDelete: () => _confirmAndDelete(context),
                           ),
                         ),

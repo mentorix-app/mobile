@@ -55,17 +55,12 @@ class _WeekStripCardState extends State<WeekStripCard> {
 
         return Card(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.sm,
-              AppSpacing.md,
-              AppSpacing.sm,
-              AppSpacing.md,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   // Wrap: на узком экране и крупном шрифте чип уходит под
                   // диапазон дат, а не за край.
                   child: Wrap(
@@ -118,30 +113,37 @@ class _WeekStripCardState extends State<WeekStripCard> {
                         state.currentWeekStart,
                         -7 * page,
                       );
-                      return Row(
-                        children: [
-                          for (var i = 0; i < 7; i++)
-                            Expanded(
-                              child: WeekDayCell(
-                                key: ValueKey(CalendarDate.addDays(start, i)),
-                                date: CalendarDate.addDays(start, i),
-                                completions:
-                                    state.completionsByDay[CalendarDate.addDays(
-                                      start,
-                                      i,
-                                    )] ??
-                                    const [],
-                                sticker: state
-                                    .stickers[CalendarDate.addDays(start, i)],
-                                isToday:
-                                    CalendarDate.addDays(start, i) == state.today,
-                                onTap: () => showDaySheet(
-                                  context,
+                      // Отступ внутри страницы, а не вокруг: `PageView` режет
+                      // содержимое по краю, и стикер воскресенья обрезался.
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                        ),
+                        child: Row(
+                          children: [
+                            for (var i = 0; i < 7; i++)
+                              Expanded(
+                                child: WeekDayCell(
+                                  key: ValueKey(CalendarDate.addDays(start, i)),
                                   date: CalendarDate.addDays(start, i),
+                                  completions:
+                                      state.completionsByDay[CalendarDate.addDays(
+                                        start,
+                                        i,
+                                      )] ??
+                                      const [],
+                                  sticker: state
+                                      .stickers[CalendarDate.addDays(start, i)],
+                                  isToday:
+                                      CalendarDate.addDays(start, i) == state.today,
+                                  onTap: () => showDaySheet(
+                                    context,
+                                    date: CalendarDate.addDays(start, i),
+                                  ),
                                 ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       );
                     },
                   ),

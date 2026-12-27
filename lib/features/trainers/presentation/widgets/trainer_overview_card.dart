@@ -53,54 +53,57 @@ class TrainerOverviewCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl ?? summary?.avatarUrl),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleMedium,
-                        ),
-                        if (subtitle != null && subtitle.isNotEmpty)
+      child: Semantics(
+        button: onTap != null,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl ?? summary?.avatarUrl),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            subtitle,
+                            name,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: tokens.mutedForeground,
-                            ),
-                          )
-                        else if (loading)
-                          const Padding(
-                            padding: EdgeInsets.only(top: AppSpacing.xs),
-                            child: SkeletonBox(
-                              height: AppDimens.skeletonLine,
-                              width: AppDimens.skeletonWidthSm,
-                              radius: AppRadii.sm,
-                            ),
+                            style: textTheme.titleMedium,
                           ),
-                      ],
+                          if (subtitle != null && subtitle.isNotEmpty)
+                            Text(
+                              subtitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: tokens.mutedForeground,
+                              ),
+                            )
+                          else if (loading)
+                            const Padding(
+                              padding: EdgeInsets.only(top: AppSpacing.xs),
+                              child: SkeletonBox(
+                                height: AppDimens.skeletonLine,
+                                width: AppDimens.skeletonWidthSm,
+                                radius: AppRadii.sm,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  if (onTap != null)
-                    Icon(Icons.chevron_right, color: tokens.mutedForeground),
-                ],
-              ),
-              if (program != null) TrainerProgramProgress(summary: program),
-            ],
+                    if (onTap != null)
+                      Icon(Icons.chevron_right, color: tokens.mutedForeground),
+                  ],
+                ),
+                if (program != null) TrainerProgramProgress(summary: program),
+              ],
+            ),
           ),
         ),
       ),

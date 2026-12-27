@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:mentorix_app/features/arena/data/datasources/arena_data_source.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_score.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
@@ -12,6 +14,12 @@ class ArenaRepositoryImpl implements ArenaRepository {
   ArenaRepositoryImpl(this._source);
 
   final ArenaDataSource _source;
+
+  /// Живёт столько же, сколько приложение (singleton).
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
 
   /// Табло и «Сегодня» просят список одновременно — запрос один на двоих.
   Future<List<LeaderboardSummary>>? _list;
@@ -55,6 +63,7 @@ class ArenaRepositoryImpl implements ArenaRepository {
   Future<T> _change<T>(Future<T> Function() action) async {
     final result = await action();
     _list = null;
+    _changes.add(null);
     return result;
   }
 

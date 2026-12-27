@@ -58,6 +58,8 @@
   "trainersEmptyBody": "Enter your trainer's invitation link or code to see your program.",
   "trainersEmptyAction": "Enter invitation",
   "logoutAction": "Sign out",
+  "logoutDialogTitle": "Sign out?",
+  "logoutDialogBody": "Your programs and results are kept. Sign in the same way to come back.",
   "cancelAction": "Cancel",
   "profileTitle": "Profile",
   "profileOpenAction": "Profile",

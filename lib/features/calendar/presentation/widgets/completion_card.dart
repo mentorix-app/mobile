@@ -11,7 +11,7 @@ import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Отметка дня в листе S-32 и под календарём: неделя и день, программа и
-/// тренер, время, «Твой отзыв», ответ тренера или «ждёт ответа», результаты
+/// тренер, время, «Ваш отзыв», ответ тренера или «ждёт ответа», результаты
 /// Арены; «Открыть день» — только для текущего назначения (MOB-10.4).
 class CompletionCard extends StatelessWidget {
   const CompletionCard({

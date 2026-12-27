@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -45,9 +47,11 @@ class ProfileTelegramRow extends StatelessWidget {
             ],
           ),
           if (!linked)
-            OutlinedButton(
+            AppButton(
+              label: l10n.profileTelegramLinkAction,
+              height: AppDimens.buttonHeightCompact,
+              expand: false,
               onPressed: onLink,
-              child: Text(l10n.profileTelegramLinkAction),
             ),
         ],
       ),

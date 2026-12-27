@@ -32,33 +32,36 @@ class RestDayCard extends StatelessWidget {
     return Card(
       color: Colors.transparent,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('${l10n.dayLabel(dayNumber)} · ${l10n.dayRest}', style: style),
-                    if (hasNote)
-                      Text(
-                        l10n.programDayRestNote,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: tokens.mutedForeground,
+      child: Semantics(
+        button: onTap != null,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${l10n.dayLabel(dayNumber)} · ${l10n.dayRest}', style: style),
+                      if (hasNote)
+                        Text(
+                          l10n.programDayRestNote,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: tokens.mutedForeground,
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              if (onTap != null)
-                Icon(Icons.chevron_right, color: tokens.mutedForeground),
-            ],
+                if (onTap != null)
+                  Icon(Icons.chevron_right, color: tokens.mutedForeground),
+              ],
+            ),
           ),
         ),
       ),

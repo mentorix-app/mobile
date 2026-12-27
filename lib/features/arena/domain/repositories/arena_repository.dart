@@ -33,4 +33,7 @@ abstract interface class ArenaRepository {
     required ArenaReportReason reason,
     String comment = '',
   });
+
+  /// Мой результат внесён, исправлен или удалён.
+  Stream<void> get changes;
 }

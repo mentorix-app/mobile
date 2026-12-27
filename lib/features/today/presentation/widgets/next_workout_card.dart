@@ -119,6 +119,11 @@ class NextWorkoutCard extends StatelessWidget {
                     )
                   : CalendarNavigation.openProgram(context, item.trainerId),
               height: AppDimens.buttonHeightMd,
+              // Карточка тёмно-синяя в обеих темах, поэтому и кнопка в обеих
+              // светлая с тёмным текстом, как в макете S-08: нейтральная в
+              // тёмной теме терялась на фоне.
+              backgroundColor: ink,
+              foregroundColor: context.themeExt.brand.onMedal,
             ),
         ],
       ),

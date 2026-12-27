@@ -21,7 +21,7 @@ class ArenaDayAction extends StatelessWidget {
           state is ArenaDayLoaded && state.leaderboard.myResult != null,
       builder: (context, submitted) => AppButton(
         label: submitted ? l10n.dayArenaEditAction : l10n.dayArenaSubmitAction,
-        variant: submitted ? AppButtonVariant.glass : AppButtonVariant.arena,
+        variant: submitted ? AppButtonVariant.neutral : AppButtonVariant.arena,
         onPressed: () => onPressed(context),
         height: AppButton.compactHeight,
       ),

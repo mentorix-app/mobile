@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/sliver_bottom_bar_inset.dart';
@@ -12,6 +13,7 @@ import 'package:mentorix_app/features/trainers/presentation/widgets/trainer_over
 class TrainersOverviewList extends StatelessWidget {
   const TrainersOverviewList({
     super.key,
+    required this.title,
     required this.trainers,
     required this.summaries,
     required this.onRefresh,
@@ -22,6 +24,9 @@ class TrainersOverviewList extends StatelessWidget {
   final List<LinkedTrainer> trainers;
   final TrainerSummariesState summaries;
   final Future<void> Function() onRefresh;
+
+  /// Крупный заголовок вкладки.
+  final String title;
   final ValueChanged<LinkedTrainer> onTrainerTap;
   final VoidCallback onAddTrainer;
 
@@ -29,6 +34,8 @@ class TrainersOverviewList extends StatelessWidget {
   Widget build(BuildContext context) {
     return AdaptiveRefreshScrollView(
       onRefresh: onRefresh,
+      edgeOffset: LargeTitleSliverAppBar.collapsedExtent(context),
+      headerSlivers: [LargeTitleSliverAppBar(title: title)],
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(

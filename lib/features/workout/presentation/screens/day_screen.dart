@@ -15,7 +15,7 @@ import 'package:mentorix_app/features/workout/presentation/workout_failure_messa
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// День программы: блоки и упражнения. День ищется в уже загруженной программе по
-/// `day_key` из адреса; кубит общий с экраном программы (`ProgramScope`). Если
+/// `day_key` из адреса; кубит общий с экраном программы, если день открыт из неё. Если
 /// программу ещё не загрузили (экран восстановлен системой), она грузится здесь
 /// же, пока показан скелетон.
 ///
@@ -44,14 +44,8 @@ class DayScreen extends StatelessWidget {
     final cubit = context.read<ProgramCubit>();
     final back = RouteNames.trainerProgramPath(trainerId);
 
-    // Свой `ScaffoldMessenger`: в оболочке уведомления рисует внешний `Scaffold`
-    // (вложенные его пропускают) и встаёт над нижней панелью, но не над
-    // закреплённой кнопкой «Отметить выполненной», а она внутри. С собственным
-    // мессенджером корневой `Scaffold` — экран дня, и уведомление встаёт над его
-    // `bottomNavigationBar`.
-    return ScaffoldMessenger(
-      child: BlocConsumer<ProgramCubit, ProgramState>(
-        listener: (context, state) => switch (state) {
+    return BlocConsumer<ProgramCubit, ProgramState>(
+      listener: (context, state) => switch (state) {
         ProgramLoaded(refreshFailure: final failure?) =>
           AppSnackBar.showError(context, failure.message(l10n)),
         _ => null,
@@ -87,7 +81,6 @@ class DayScreen extends StatelessWidget {
           ),
         },
       },
-      ),
     );
   }
 }

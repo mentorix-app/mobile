@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/features/arena/presentation/arena_motion.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 
 /// Конфетти для топ-3 (S-18): один залп цветами бренда и медалей. При
 /// «Уменьшить движение» не рисуется.
@@ -23,7 +23,7 @@ class _ArenaConfettiState extends State<ArenaConfetti>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!ArenaMotion.reduced(context) && !_controller.isAnimating) {
+    if (!AppMotion.reduced(context) && !_controller.isAnimating) {
       _controller.forward(from: 0);
     }
   }
@@ -36,7 +36,7 @@ class _ArenaConfettiState extends State<ArenaConfetti>
 
   @override
   Widget build(BuildContext context) {
-    if (ArenaMotion.reduced(context)) return const SizedBox.shrink();
+    if (AppMotion.reduced(context)) return const SizedBox.shrink();
     final brand = context.themeExt.brand;
     return IgnorePointer(
       child: CustomPaint(

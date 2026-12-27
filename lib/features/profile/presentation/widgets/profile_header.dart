@@ -76,23 +76,27 @@ class ProfileHeader extends StatelessWidget {
           Text(email, style: muted, textAlign: TextAlign.center),
         if (showVisibilityHint) ...[
           const SizedBox(height: AppSpacing.sm),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.group_outlined,
-                size: AppDimens.iconXs,
-                color: tokens.mutedForeground,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Flexible(
-                child: Text(
-                  l10n.profileAvatarVisibility,
-                  textAlign: TextAlign.center,
-                  style: muted,
+          // Иконка — в самом тексте: при переносе она остаётся у первой
+          // строки, а не уезжает к краю экрана.
+          Text.rich(
+            TextSpan(
+              children: [
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+                    child: Icon(
+                      Icons.group_outlined,
+                      size: AppDimens.iconXs,
+                      color: tokens.mutedForeground,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                TextSpan(text: l10n.profileAvatarVisibility),
+              ],
+            ),
+            textAlign: TextAlign.center,
+            style: muted,
           ),
         ],
       ],

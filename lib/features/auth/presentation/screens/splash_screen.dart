@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/features/auth/presentation/auth_failure_message.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
@@ -52,9 +54,12 @@ class SplashScreen extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    FilledButton(
+                    AppButton(
+                      label: l10n.retryAction,
+                      variant: AppButtonVariant.primary,
+                      height: AppDimens.buttonHeightMd,
+                      expand: false,
                       onPressed: () => context.read<SessionCubit>().start(),
-                      child: Text(l10n.retryAction),
                     ),
                   ],
                 ],

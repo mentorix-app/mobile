@@ -60,7 +60,7 @@ class DayScreenActions {
   final DayBlockCallback? onSubmitResult;
 
   /// Статус комплекса Арены под упражнениями: стек аватаров и «9 из 12
-  /// закрыли» или «Твоё место #3 из 10 ›» и «Изменить ⋯» (MOB-1.2). Данные
+  /// закрыли» или «Ваше место #3 из 10 ›» и «Изменить ⋯» (MOB-1.2). Данные
   /// рейтинга — у фичи Арены; без строителя строки статуса нет.
   final DayBlockWidgetBuilder? arenaStatusBuilder;
 

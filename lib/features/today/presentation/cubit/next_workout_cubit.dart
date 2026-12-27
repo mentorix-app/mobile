@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/features/calendar/presentation/cubit/load_status.dart';
 import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
 import 'package:mentorix_app/features/today/domain/failures/today_failure.dart';
 import 'package:mentorix_app/features/today/domain/repositories/next_workout_source.dart';
@@ -19,7 +20,8 @@ class NextWorkoutCubit extends Cubit<TodayBlockState<List<NextWorkout>>> {
   /// Напоминания без тренеров с программой не показываются (F3).
   final Future<void> Function({required bool hasProgram})? _onProgramsResolved;
 
-  Future<void> load() async {
+  /// [silent] — обновление само по себе: ошибка не меняет показанное.
+  Future<void> load({bool silent = false}) async {
     emit(state.loading());
     try {
       final items = await _source.load();
@@ -29,7 +31,7 @@ class NextWorkoutCubit extends Cubit<TodayBlockState<List<NextWorkout>>> {
         hasProgram: items.any((item) => item.hasProgram),
       );
     } on TodayFailure catch (failure) {
-      if (isClosed) return;
+      if (isClosed || (silent && state.status == LoadStatus.loaded)) return;
       emit(state.failed(failure));
     }
   }

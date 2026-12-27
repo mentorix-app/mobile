@@ -8,7 +8,7 @@ import 'package:mentorix_app/features/arena/domain/entities/arena_notify_offer.d
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_notify_action.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// S-31: «Сообщить, если тебя обгонят?» под раскрытием места. Появляется, когда
+/// S-31: «Сообщить, если вас обгонят?» под раскрытием места. Появляется, когда
 /// есть что предложить, и уходит, когда предложение выполнено.
 class ArenaNotifyCard extends StatefulWidget {
   const ArenaNotifyCard({

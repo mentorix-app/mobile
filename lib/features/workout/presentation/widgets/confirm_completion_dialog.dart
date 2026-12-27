@@ -6,7 +6,7 @@ import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Подтверждение перед отправкой: отметку отменить и исправить результат нельзя.
-/// Общий [AppConfirmDialog] на стекле; под текстом — результат, который увидит
+/// Общий [AppConfirmDialog]; под текстом — результат, который увидит
 /// тренер (этот виджет). `true` только по «Отметить»; «Назад» — `false`.
 class ConfirmCompletionDialog extends StatelessWidget {
   const ConfirmCompletionDialog({super.key, required this.text});

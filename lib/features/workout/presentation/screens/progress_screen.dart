@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/large_title_frame.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -39,21 +40,29 @@ class ProgressScreen extends StatelessWidget {
             child: StatsScreen(trainerId: trainers.single.trainerId),
           ),
         _ => Scaffold(
-          appBar: AppBar(title: Text(l10n.navProgress)),
           body: SafeArea(
+            top: false,
             bottom: false,
             child: switch (state) {
-              TrainersLoading() => const TrainersSkeleton(),
-              TrainersFailed(:final failure) => ErrorState(
-                message: failure.message(l10n),
-                onRetry: cubit.load,
+              TrainersLoading() => LargeTitleFrame(
+                title: l10n.navProgress,
+                child: const TrainersSkeleton(),
+              ),
+              TrainersFailed(:final failure) => LargeTitleFrame(
+                title: l10n.navProgress,
+                child: ErrorState(
+                  message: failure.message(l10n),
+                  onRetry: cubit.load,
+                ),
               ),
               TrainersLoaded(trainers: final trainers) when trainers.isEmpty =>
                 NoTrainerView(
+                  title: l10n.navProgress,
                   onRefresh: cubit.refresh,
                   onEnterInvite: () => context.push(RouteNames.invite),
                 ),
               TrainersLoaded(trainers: final trainers) => TrainersList(
+                title: l10n.navProgress,
                 trainers: trainers,
                 onRefresh: cubit.refresh,
                 onTrainerTap: (trainer) => context.push(

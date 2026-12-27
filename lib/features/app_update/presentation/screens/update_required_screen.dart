@@ -4,7 +4,7 @@ import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_accent_glass_button.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/generated/assets.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
@@ -67,7 +67,8 @@ class UpdateRequiredScreen extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                AppAccentGlassButton(
+                AppButton(
+                  variant: AppButtonVariant.primary,
                   label: isIos
                       ? l10n.shellUpdateOpenAppStore
                       : l10n.shellUpdateOpenGooglePlay,

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_frame.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_header.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
@@ -119,90 +122,69 @@ class _ArenaResultSheetState extends State<ArenaResultSheet> {
       },
       builder: (context, state) {
         final sending = state is LeaderboardResultSending;
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
+        return AppSheetFrame(
+          header: AppSheetHeader(
+            title: l10n.arenaResultTitle,
+            subtitle: subtitle,
           ),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                0,
-                AppSpacing.lg,
-                AppSpacing.lg,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ValueListenableBuilder<String?>(
+                valueListenable: _error,
+                builder: (context, error, child) =>
+                    ArenaShake(error: error, child: child!),
+                child: ArenaResultForm(request: request, draft: _draft),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.arenaResultTitle,
-                    style: text.headlineSmall?.copyWith(
-                      color: ext.foreground,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    subtitle,
-                    style: text.bodySmall?.copyWith(color: ext.mutedForeground),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  ValueListenableBuilder<String?>(
-                    valueListenable: _error,
-                    builder: (context, error, child) =>
-                        ArenaShake(error: error, child: child!),
-                    child: ArenaResultForm(request: request, draft: _draft),
-                  ),
-                  ValueListenableBuilder<String?>(
-                    valueListenable: _error,
-                    builder: (context, error, _) => error == null
-                        ? const SizedBox.shrink()
-                        : Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.sm),
-                            child: Text(
-                              error,
-                              style: text.bodySmall?.copyWith(
-                                color: ext.destructive,
-                              ),
-                            ),
+              ValueListenableBuilder<String?>(
+                valueListenable: _error,
+                builder: (context, error, _) => error == null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        child: Text(
+                          error,
+                          style: text.bodySmall?.copyWith(
+                            color: ext.destructive,
                           ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  TextField(
-                    controller: _draft.note,
-                    maxLength: ArenaScoreValidator.maxNoteLength,
-                    minLines: 1,
-                    maxLines: 3,
-                    decoration: InputDecoration(
-                      hintText: l10n.arenaNoteHint,
-                      counterText: '',
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.arenaVisibilityHint,
-                    textAlign: TextAlign.center,
-                    style: text.bodySmall?.copyWith(color: ext.mutedForeground),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppButton(
-                    label: l10n.arenaSubmitAction,
-                    variant: AppButtonVariant.arena,
-                    isLoading: sending,
-                    onPressed: () => _submit(l10n),
-                  ),
-                  if (request.hasResult) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    TextButton(
-                      onPressed: sending ? null : () => _delete(l10n),
-                      style: TextButton.styleFrom(
-                        foregroundColor: ext.destructive,
+                        ),
                       ),
-                      child: Text(l10n.arenaDeleteAction),
-                    ),
-                  ],
-                ],
               ),
-            ),
+              const SizedBox(height: AppSpacing.lg),
+              TextField(
+                controller: _draft.note,
+                maxLength: ArenaScoreValidator.maxNoteLength,
+                minLines: 1,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  hintText: l10n.arenaNoteHint,
+                  counterText: '',
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                l10n.arenaVisibilityHint,
+                textAlign: TextAlign.center,
+                style: text.bodySmall?.copyWith(color: ext.mutedForeground),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
+                label: l10n.arenaSubmitAction,
+                variant: AppButtonVariant.arena,
+                isLoading: sending,
+                onPressed: () => _submit(l10n),
+              ),
+              if (request.hasResult) ...[
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  label: l10n.arenaDeleteAction,
+                  variant: AppButtonVariant.text,
+                  height: AppDimens.buttonHeightMd,
+                  foregroundColor: ext.destructive,
+                  onPressed: sending ? null : () => _delete(l10n),
+                ),
+              ],
+            ],
           ),
         );
       },

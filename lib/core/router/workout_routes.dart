@@ -4,7 +4,6 @@ import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/features/timer/presentation/screens/timer_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/features/workout/presentation/day_screen_actions.dart';
-import 'package:mentorix_app/features/workout/presentation/program_refresh_request.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/program_screen.dart';
@@ -13,52 +12,49 @@ import 'package:mentorix_app/features/workout/presentation/widgets/program_scope
 DayScreenActions _noActions() => const DayScreenActions();
 DayScreenActions _noArena() => const DayScreenActions(showArena: false);
 
-/// Маршруты программы выбранного тренера: программа и день. Лежат в ветке
-/// «Тренировки» оболочки (и в тестовой обвязке) — один источник, чтобы тесты не
-/// расходились с приложением.
+/// Маршруты программы выбранного тренера: программа и день (`clientDetailRoutes` и
+/// тестовая обвязка — один источник, чтобы тесты не расходились с приложением).
 ///
-/// Один `ProgramCubit` на программу, день и отметку: его создаёт [ProgramScope] у
-/// `ShellRoute`. Программа и день — внутри вкладки, панель видна. Отметка —
-/// [completeDayRoute], поверх оболочки.
+/// День, открытый **из программы**, получает её `ProgramCubit` в `extra`: после
+/// отметки оба экрана показывают одно и то же. День, открытый из «Сегодня»,
+/// календаря, Арены или по ссылке, загружает программу сам ([ProgramScope]).
 ///
 /// [dayActions] вызывается при каждом открытии дня: флаги из `GET /app/config`
 /// действуют без перезапуска.
 List<RouteBase> workoutRoutes({
   DayScreenActions Function() dayActions = _noActions,
 }) => [
-  ShellRoute(
-    builder: (context, state, child) => ProgramScope(
+  GoRoute(
+    path: RouteNames.trainerProgram,
+    builder: (context, state) => ProgramScope(
       trainerId: state.pathParameters['trainerId']!,
-      refreshRequest: switch (state.extra) {
-        final ProgramRefreshRequest request => request,
-        _ => null,
-      },
-      child: child,
+      child: const ProgramScreen(),
     ),
-    routes: [
-      GoRoute(
-        path: RouteNames.trainerProgram,
-        builder: (context, state) => const ProgramScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.workoutDay,
-        builder: (context, state) => DayScreen(
-          trainerId: state.pathParameters['trainerId']!,
-          dayKey: state.pathParameters['dayKey']!,
-          actions: dayActions(),
+  ),
+  GoRoute(
+    path: RouteNames.workoutDay,
+    builder: (context, state) {
+      final trainerId = state.pathParameters['trainerId']!;
+      final screen = DayScreen(
+        trainerId: trainerId,
+        dayKey: state.pathParameters['dayKey']!,
+        actions: dayActions(),
+      );
+
+      return switch (state.extra) {
+        final ProgramCubit program => BlocProvider.value(
+          value: program,
+          child: screen,
         ),
-      ),
-    ],
+        _ => ProgramScope(trainerId: trainerId, child: screen),
+      };
+    },
   ),
 ];
 
-/// Отметка дня: открывается **поверх оболочки** (без нижней панели: там
-/// клавиатура). Для этого маршрут стоит на верхнем уровне роутера, рядом с
-/// `StatefulShellRoute`, а не в ветке вкладки: страница ложится на корневой
-/// навигатор. Вне `ProgramScope` её дерево не видит `ProgramCubit` дня, поэтому
-/// кубит приходит в `extra` (`DayScreenBody`). `extra` не переживает
-/// восстановление экрана системой: без него маршрут ведёт на экран дня. После
-/// отметки страница закрывается, и под ней снова день внутри вкладки.
+/// Отметка дня. `ProgramCubit` дня приходит в `extra` (`DayScreenBody`): после
+/// отметки день под этим экраном сразу показывает «Выполнено». `extra` не
+/// переживает восстановление экрана системой: без него маршрут ведёт на день.
 ///
 /// [dayActions] — Арена в отметке дня (MOB-1.8).
 GoRoute completeDayRoute({
@@ -81,7 +77,7 @@ GoRoute completeDayRoute({
   ),
 );
 
-/// Таймер блока (S-13): поверх оболочки, без панели. Блок приходит в `extra`
+/// Таймер блока (S-13). Блок приходит в `extra`
 /// ([DayBlockRef]); без него (восстановление экрана системой) — экран дня.
 /// «Записать результат» закрывает таймер и отдаёт итог тому, кто его открыл.
 GoRoute workoutTimerRoute() => GoRoute(

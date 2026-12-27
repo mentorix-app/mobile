@@ -161,6 +161,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutAction => 'Sign out';
 
   @override
+  String get logoutDialogTitle => 'Sign out?';
+
+  @override
+  String get logoutDialogBody =>
+      'Your programs and results are kept. Sign in the same way to come back.';
+
+  @override
   String get cancelAction => 'Cancel';
 
   @override

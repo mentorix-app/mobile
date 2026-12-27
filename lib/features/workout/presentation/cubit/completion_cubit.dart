@@ -82,9 +82,10 @@ class CompletionCubit extends Cubit<CompletionState> {
     }
 
     final refreshed = await _refreshUntilCompleted();
+    // День записан, даже если экран закрыли, не дождавшись ответа.
+    _onCompleted?.call();
     if (isClosed) return;
     emit(CompletionDone(refreshFailed: !refreshed));
-    _onCompleted?.call();
   }
 
   /// Обновляет программу после отметки. Если уже шло обновление, начатое **до**

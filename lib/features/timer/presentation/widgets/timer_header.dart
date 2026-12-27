@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_glass_icon_button.dart';
+import 'package:mentorix_app/core/widgets/app_round_icon_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Шапка S-13: ✕, название блока с режимом и параметры, звук вкл/выкл.
@@ -28,7 +28,7 @@ class TimerHeader extends StatelessWidget {
     final ext = context.themeExt;
     return Row(
       children: [
-        AppGlassIconButton(
+        AppRoundIconButton(
           icon: Icons.close,
           color: ext.foreground,
           iconSize: 20,
@@ -58,7 +58,7 @@ class TimerHeader extends StatelessWidget {
             ],
           ),
         ),
-        AppGlassIconButton(
+        AppRoundIconButton(
           icon: muted ? Icons.volume_off_outlined : Icons.volume_up_outlined,
           color: ext.foreground,
           iconSize: 20,

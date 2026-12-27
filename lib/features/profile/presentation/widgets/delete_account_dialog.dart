@@ -3,7 +3,7 @@ import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Подтверждение удаления аккаунта: что удалится и что восстановить нельзя.
-/// Диалог на стекле (`AppConfirmDialog`), действие красное.
+/// Матовый диалог (`AppConfirmDialog`), действие красное.
 abstract final class DeleteAccountDialog {
   /// `true` — пользователь подтвердил удаление.
   static Future<bool> show(BuildContext context) async {

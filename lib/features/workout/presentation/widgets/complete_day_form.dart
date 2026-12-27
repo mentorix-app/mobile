@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/widgets/app_loader.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
@@ -166,6 +167,10 @@ class _CompleteDayFormState extends State<CompleteDayForm> {
                           controller: _controller,
                           enabled: !busy,
                           minLines: 5,
+                          // Над клавиатурой видна не одна строка, а начало поля.
+                          scrollPadding: const EdgeInsets.all(
+                            AppDimens.fieldScrollPadding,
+                          ),
                           maxLines: 10,
                           keyboardType: TextInputType.multiline,
                           textInputAction: TextInputAction.newline,
@@ -202,22 +207,19 @@ class _CompleteDayFormState extends State<CompleteDayForm> {
             // Закреплена внизу: тело кончается над ней, уведомления об ошибках
             // встают над ней, а не перекрывают кнопку; клавиатура её поднимает.
             bottomNavigationBar: PinnedActionBar(
-              child: SizedBox(
-                width: double.infinity,
-                child: ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _controller,
-                  builder: (context, value, _) => FilledButton(
-                    onPressed:
-                        busy ||
-                            !WorkoutText.isValidResult(
-                              WorkoutText.prepareResult(value.text),
-                            )
-                        ? null
-                        : () => _confirmAndSubmit(context),
-                    child: busy
-                        ? const AppLoader()
-                        : Text(l10n.completeNextAction),
-                  ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _controller,
+                builder: (context, value, _) => AppButton(
+                  label: l10n.completeNextAction,
+                  variant: AppButtonVariant.primary,
+                  isLoading: busy,
+                  onPressed:
+                      busy ||
+                          !WorkoutText.isValidResult(
+                            WorkoutText.prepareResult(value.text),
+                          )
+                      ? null
+                      : () => _confirmAndSubmit(context),
                 ),
               ),
             ),

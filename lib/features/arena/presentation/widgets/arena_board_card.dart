@@ -13,7 +13,7 @@ import 'package:mentorix_app/features/arena/presentation/widgets/arena_top_three
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Карточка табло (S-15). Открытая — моё место, результат, топ-3 и дельта;
-/// закрытая — замок, «N из M», «Откроется после твоего результата» и ссылка
+/// закрытая — замок, «N из M», «Откроется после вашего результата» и ссылка
 /// на день; снятая — «Снят тренером».
 class ArenaBoardCard extends StatelessWidget {
   const ArenaBoardCard({
@@ -89,59 +89,62 @@ class ArenaBoardCard extends StatelessWidget {
       active: open && !hidden,
       child: Material(
         type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadii.component),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.title,
-                            style: text.titleMedium?.copyWith(
-                              color: ext.cardForeground,
-                              fontWeight: FontWeight.w600,
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(AppRadii.component),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.title,
+                              style: text.titleMedium?.copyWith(
+                                color: ext.cardForeground,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: AppDimens.gapMicro),
-                          Text(
-                            subtitle,
-                            style: text.bodySmall?.copyWith(
-                              color: ext.mutedForeground,
+                            const SizedBox(height: AppDimens.gapMicro),
+                            Text(
+                              subtitle,
+                              style: text.bodySmall?.copyWith(
+                                color: ext.mutedForeground,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    trailing,
-                  ],
-                ),
-                if (open && !hidden && s.top.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Divider(height: AppDimens.hairline, color: ext.border),
-                  const SizedBox(height: AppSpacing.sm),
-                  ArenaTopThreeRow(top: s.top, scoreType: s.scoreType),
-                ],
-                if (!open) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    s.submittedCount == 0
-                        ? l10n.arenaEmptyTitle
-                        : l10n.arenaLockedHint,
-                    style: text.bodySmall?.copyWith(color: ext.mutedForeground),
+                      const SizedBox(width: AppSpacing.md),
+                      trailing,
+                    ],
                   ),
-                  ArenaDayLink(day: s.day, onTap: onOpenDay),
+                  if (open && !hidden && s.top.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    Divider(height: AppDimens.hairline, color: ext.border),
+                    const SizedBox(height: AppSpacing.sm),
+                    ArenaTopThreeRow(top: s.top, scoreType: s.scoreType),
+                  ],
+                  if (!open) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      s.submittedCount == 0
+                          ? l10n.arenaEmptyTitle
+                          : l10n.arenaLockedHint,
+                      style: text.bodySmall?.copyWith(color: ext.mutedForeground),
+                    ),
+                    ArenaDayLink(day: s.day, onTap: onOpenDay),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

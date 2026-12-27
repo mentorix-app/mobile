@@ -1,3 +1,9 @@
+import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
+import 'package:mentorix_app/features/today/domain/failures/today_failure.dart';
+import 'package:mentorix_app/features/today/presentation/today_failure_message.dart';
+import 'package:mentorix_app/features/calendar/domain/failures/completions_failure.dart';
+import 'package:mentorix_app/features/calendar/presentation/completions_failure_message.dart';
+import 'package:mentorix_app/features/today/presentation/cubit/today_block_state.dart';
 import 'package:mentorix_app/features/app_config/presentation/stickers_enabled.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,13 +40,30 @@ class TodayScreen extends StatelessWidget {
   /// данные не запрашиваются.
   final ValueChanged<ArenaChange>? onOpenArena;
 
-  Future<void> _refresh(BuildContext context) => Future.wait([
-    context.read<WeekStripCubit>().refresh(),
-    context.read<NextWorkoutCubit>().load(),
-    if (onOpenArena != null) context.read<ArenaChangesCubit>().load(),
-    context.read<LastReplyCubit>().load(force: true),
-    if (showHealth) context.read<HealthCubit>().refresh(),
-  ]);
+  Future<void> _refresh(BuildContext context) async {
+    final next = context.read<NextWorkoutCubit>();
+    final reply = context.read<LastReplyCubit>();
+    await Future.wait([
+      context.read<WeekStripCubit>().refresh(),
+      next.load(),
+      if (onOpenArena != null) context.read<ArenaChangesCubit>().load(),
+      reply.load(force: true),
+      if (showHealth) context.read<HealthCubit>().refresh(),
+    ]);
+    if (!context.mounted) return;
+
+    // Блок без данных показывает ошибку сам. Здесь — случай, когда на экране
+    // остались прежние данные: без уведомления они выглядели бы свежими.
+    final l10n = AppLocalizations.of(context);
+    final message = switch ((next.state, reply.state)) {
+      (TodayBlockState(:final TodayFailure failure, data: != null), _) =>
+        failure.message(l10n),
+      (_, TodayBlockState(:final CompletionsFailure failure, data: != null)) =>
+        failure.message(l10n),
+      _ => null,
+    };
+    if (message != null) AppSnackBar.showError(context, message);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +81,7 @@ class TodayScreen extends StatelessWidget {
         bottom: false,
         child: AdaptiveRefreshScrollView(
           onRefresh: () => _refresh(context),
+          edgeOffset: LargeTitleSliverAppBar.collapsedExtent(context),
           headerSlivers: [LargeTitleSliverAppBar(title: l10n.todayTitle)],
           slivers: [
             SliverPadding(

@@ -4,6 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/activity/client_activity_cubit.dart';
+import 'package:mentorix_app/features/calendar/domain/repositories/completions_repository.dart';
+import 'package:mentorix_app/features/stickers/domain/repositories/stickers_repository.dart';
+import 'package:mentorix_app/features/arena/domain/repositories/arena_repository.dart';
+import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/core/network/dio_factory.dart';
 import 'package:mentorix_app/core/network/session_expired_notifier.dart';
 import 'package:mentorix_app/core/notifications/local_notifications.dart';
@@ -138,6 +143,12 @@ Future<void> configureDependencies() async {
       beforeLogout: Platform.isIOS
           ? () => getIt<PushRegistrationService>().beforeLogout()
           : null,
+      // Данные прежнего аккаунта не должны показаться следующему.
+      onAccountChanged: () {
+        getIt<CompletionsRepository>().clearCache();
+        getIt<StickersRepository>().clearCache();
+        getIt<SharedPreferences>().remove(StorageKeys.arenaLastSeen);
+      },
     ),
   );
   getIt.registerFactory<LoginCubit>(
@@ -188,6 +199,15 @@ Future<void> configureDependencies() async {
   );
   getIt.registerLazySingleton<WorkoutRepository>(
     () => WorkoutRepositoryImpl(remote: getIt<WorkoutRemoteDataSource>()),
+  );
+  getIt.registerFactory<ClientActivityCubit>(
+    () => ClientActivityCubit(
+      sources: [
+        getIt<WorkoutRepository>().changes,
+        getIt<ArenaRepository>().changes,
+      ],
+      dropCaches: getIt<CompletionsRepository>().clearCache,
+    ),
   );
   getIt.registerFactory<TrainersCubit>(
     () => TrainersCubit(getIt<WorkoutRepository>()),

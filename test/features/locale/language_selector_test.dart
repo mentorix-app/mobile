@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/app.dart';
 import 'package:mentorix_app/core/storage/storage_keys.dart';
 import 'package:mentorix_app/features/locale/data/repositories/locale_repository_impl.dart';
@@ -58,13 +59,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Выбранный вариант переключателя (на Android — `SegmentedButton`).
+  /// Выбранный вариант переключателя (`AppSegmentedControl`).
   bool isSelected(WidgetTester tester, String label) {
     final code = {'System': '', 'Системный': '', 'Русский': 'ru', 'English': 'en'}[label]!;
-    final button = tester.widget<SegmentedButton<String>>(
-      find.byType(SegmentedButton<String>),
+    final button = tester.widget<AppSegmentedControl<String>>(
+      find.byType(AppSegmentedControl<String>),
     );
-    return button.selected.contains(code);
+    return button.selected == code;
   }
 
   testWidgets('три варианта; названия языков на своих языках', (tester) async {

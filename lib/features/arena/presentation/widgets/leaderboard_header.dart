@@ -5,7 +5,8 @@ import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Шапка рейтинга: название, «10 из 12», кэп и где комплекс в программе.
+/// Строки под названием рейтинга: кэп, где комплекс в программе и «10 из 12».
+/// Само название — в крупной шапке экрана.
 class LeaderboardHeader extends StatelessWidget {
   const LeaderboardHeader({super.key, required this.leaderboard});
 
@@ -37,22 +38,19 @@ class LeaderboardHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                b.title,
-                style: text.headlineSmall?.copyWith(
-                  color: ext.foreground,
-                  fontWeight: FontWeight.w600,
-                ),
+                details,
+                style: text.bodySmall?.copyWith(color: ext.mutedForeground),
               ),
             ),
-            if (!b.locked && !b.isEmpty)
+            if (!b.locked && !b.isEmpty) ...[
+              const SizedBox(width: AppSpacing.sm),
               Text(
                 l10n.arenaSubmittedOf(b.submittedCount, b.participantsCount),
-                style: text.bodyMedium?.copyWith(color: ext.mutedForeground),
+                style: text.bodyMedium?.copyWith(color: ext.foreground),
               ),
+            ],
           ],
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(details, style: text.bodySmall?.copyWith(color: ext.mutedForeground)),
         Text(where, style: text.bodySmall?.copyWith(color: ext.mutedForeground)),
       ],
     );

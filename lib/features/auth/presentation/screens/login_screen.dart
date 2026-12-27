@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
@@ -31,7 +33,7 @@ class LoginScreen extends StatelessWidget {
           body: SafeArea(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 400),
+                constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Column(
@@ -43,17 +45,25 @@ class LoginScreen extends StatelessWidget {
                       Text(l10n.loginSubtitle, textAlign: TextAlign.center, style: textTheme.bodyMedium),
                       const SizedBox(height: AppSpacing.xl),
                       if (cubit.isGoogleAvailable)
-                        FilledButton.icon(
+                        AppButton(
+                          label: l10n.signInWithGoogle,
+                          variant: AppButtonVariant.primary,
+                          icon: const BrandSvgIcon(
+                            asset: Assets.iconsGoogle,
+                            size: AppDimens.iconMd,
+                          ),
                           onPressed: busy ? null : cubit.signInWithGoogle,
-                          icon: const BrandSvgIcon(asset: Assets.iconsGoogle, size: 18),
-                          label: Text(l10n.signInWithGoogle),
                         ),
                       if (cubit.isAppleAvailable) ...[
                         const SizedBox(height: AppSpacing.md),
-                        OutlinedButton.icon(
+                        AppButton(
+                          label: l10n.signInWithApple,
+                          icon: const BrandSvgIcon(
+                            asset: Assets.iconsApple,
+                            size: AppDimens.iconLg,
+                            tinted: true,
+                          ),
                           onPressed: busy ? null : cubit.signInWithApple,
-                          icon: const BrandSvgIcon(asset: Assets.iconsApple, size: 20, tinted: true),
-                          label: Text(l10n.signInWithApple),
                         ),
                       ],
                       const SizedBox(height: AppSpacing.xl),

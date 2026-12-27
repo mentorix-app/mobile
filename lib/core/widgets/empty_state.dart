@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 
@@ -32,7 +34,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 40, color: tokens.mutedForeground),
+            Icon(icon, size: AppDimens.iconState, color: tokens.mutedForeground),
             const SizedBox(height: AppSpacing.md),
             Text(title, textAlign: TextAlign.center, style: textTheme.titleLarge),
             if (body != null) ...[
@@ -47,7 +49,13 @@ class EmptyState extends StatelessWidget {
             ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+              AppButton(
+                label: actionLabel!,
+                variant: AppButtonVariant.primary,
+                height: AppDimens.buttonHeightMd,
+                expand: false,
+                onPressed: onAction,
+              ),
             ],
           ],
         ),

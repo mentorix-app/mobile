@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/theme/app_radii.dart';
+import 'package:mentorix_app/core/widgets/app_progress_bar.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/program_summary.dart';
@@ -45,20 +45,7 @@ class TrainerProgramProgress extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadii.sm),
-          child: LinearProgressIndicator(
-            value: summary.progress,
-            minHeight: 6,
-            backgroundColor: tokens.muted,
-            color: tokens.brand.sky,
-            semanticsLabel: l10n.trainersProgressLabel,
-            semanticsValue: l10n.trainersProgressValue(
-              summary.completedDays,
-              summary.totalTrainingDays,
-            ),
-          ),
-        ),
+        AppProgressBar(value: summary.progress),
         if (next != null) ...[
           const SizedBox(height: AppSpacing.md),
           Row(

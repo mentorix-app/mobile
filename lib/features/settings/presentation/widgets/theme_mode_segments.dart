@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/features/settings/presentation/widgets/settings_segments.dart';
+import 'package:mentorix_app/core/widgets/app_segmented_control.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Системная / Светлая / Тёмная.
@@ -17,14 +17,14 @@ class ThemeModeSegments extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return SettingsSegments<ThemeMode>(
+    return AppSegmentedControl<ThemeMode>(
       options: [
         (l10n.themeOptionSystem, ThemeMode.system),
         (l10n.themeOptionLight, ThemeMode.light),
         (l10n.themeOptionDark, ThemeMode.dark),
       ],
       selected: selected,
-      onChanged: onChanged,
+      onSelected: onChanged,
     );
   }
 }

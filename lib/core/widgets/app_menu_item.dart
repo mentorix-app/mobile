@@ -54,82 +54,90 @@ class AppMenuItem extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final icon = this.icon;
 
-    return InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 52),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              if (icon != null) ...[
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: accent ?? tokens.muted,
-                    borderRadius: BorderRadius.circular(AppRadii.component),
-                  ),
-                  child: SizedBox.square(
-                    dimension: AppDimens.menuIconBox,
-                    child: Icon(
-                      icon,
-                      size: AppDimens.iconMd,
-                      color: accent == null
-                          ? tokens.foreground
-                          : tokens.brand.onBrand,
+    // `container` — ненажимаемая строка не сливается с соседней; без `button`
+    // читалка произносит строку как обычный текст.
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppDimens.rowHeight),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                if (icon != null) ...[
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: accent ?? tokens.muted,
+                      borderRadius: BorderRadius.circular(AppRadii.component),
                     ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: destructive ? tokens.destructive : null,
+                    child: SizedBox.square(
+                      dimension: AppDimens.menuIconBox,
+                      child: Icon(
+                        icon,
+                        size: AppDimens.iconMd,
+                        color: accent == null
+                            ? tokens.foreground
+                            : tokens.brand.onBrand,
                       ),
                     ),
-                    if (subtitle case final subtitle?)
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        subtitle,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: tokens.mutedForeground,
+                        label,
+                        style: textTheme.bodyLarge?.copyWith(
+                          color: destructive ? tokens.destructive : null,
                         ),
                       ),
-                    if (action case final action?) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      action,
+                      if (subtitle case final subtitle?)
+                        Text(
+                          subtitle,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: tokens.mutedForeground,
+                          ),
+                        ),
+                      if (action case final action?) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        action,
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              if (trailing case final trailing?)
-                trailing
-              else ...[
-                if (value case final value?)
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppDimens.menuValueMaxWidth,
-                    ),
-                    child: Text(
-                      value,
-                      textAlign: TextAlign.end,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: valueColor ?? tokens.mutedForeground,
+                if (trailing case final trailing?)
+                  trailing
+                else ...[
+                  if (value case final value?) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppDimens.menuValueMaxWidth,
+                      ),
+                      child: Text(
+                        value,
+                        textAlign: TextAlign.end,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: valueColor ?? tokens.mutedForeground,
+                        ),
                       ),
                     ),
-                  ),
-                if (showChevron && !destructive && onTap != null)
-                  Icon(Icons.chevron_right, color: tokens.mutedForeground),
+                  ],
+                  if (showChevron && !destructive && onTap != null)
+                    Icon(Icons.chevron_right, color: tokens.mutedForeground),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

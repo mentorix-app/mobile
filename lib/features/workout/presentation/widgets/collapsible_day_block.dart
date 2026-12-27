@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_text_action.dart';
+import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
@@ -50,10 +52,8 @@ class _CollapsibleDayBlockState extends State<CollapsibleDayBlock> {
     return ValueListenableBuilder<bool>(
       valueListenable: _open,
       builder: (context, open, _) => AnimatedSize(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
+        duration: AppMotion.of(context, AppMotion.short),
+        curve: AppMotion.settle,
         alignment: Alignment.topCenter,
         child: open
             ? Column(
@@ -62,42 +62,45 @@ class _CollapsibleDayBlockState extends State<CollapsibleDayBlock> {
                   widget.expanded,
                   Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(
+                    child: AppTextAction(
+                      label: l10n.showLessAction,
                       onPressed: () => _open.value = false,
-                      child: Text(l10n.showLessAction),
                     ),
                   ),
                 ],
               )
             : Card(
                 clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => _open.value = true,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.md,
-                    ),
-                    child: Row(
-                      children: [
-                        ProgramTag(
-                          label: block.hasLeaderboard
-                              ? '🏆 ${block.type.label(l10n)}'
-                              : block.type.label(l10n),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            summary,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: tokens.mutedForeground,
+                child: Semantics(
+                  button: true,
+                  child: InkWell(
+                    onTap: () => _open.value = true,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: AppSpacing.md,
+                      ),
+                      child: Row(
+                        children: [
+                          ProgramTag(
+                            label: block.hasLeaderboard
+                                ? '🏆 ${block.type.label(l10n)}'
+                                : block.type.label(l10n),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Text(
+                              summary,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: tokens.mutedForeground,
+                              ),
                             ),
                           ),
-                        ),
-                        Icon(Icons.expand_more, color: tokens.mutedForeground),
-                      ],
+                          Icon(Icons.expand_more, color: tokens.mutedForeground),
+                        ],
+                      ),
                     ),
                   ),
                 ),

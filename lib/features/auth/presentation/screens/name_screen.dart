@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_back_button.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
@@ -69,7 +72,13 @@ class _NameScreenState extends State<NameScreen> {
         return PopScope(
           canPop: !saving,
           child: Scaffold(
-            appBar: widget.editing ? AppBar() : null,
+            appBar: widget.editing
+                ? AppBar(
+                    leading: const AppBackButton(
+                      fallbackLocation: RouteNames.profile,
+                    ),
+                  )
+                : null,
             body: SafeArea(
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(
@@ -81,7 +90,7 @@ class _NameScreenState extends State<NameScreen> {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 400),
+                    constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -107,15 +116,14 @@ class _NameScreenState extends State<NameScreen> {
                         const SizedBox(height: AppSpacing.lg),
                         ValueListenableBuilder<TextEditingValue>(
                           valueListenable: _controller,
-                          builder: (context, value, _) => FilledButton(
+                          builder: (context, value, _) => AppButton(
+                            label: widget.editing
+                                ? l10n.nameSaveAction
+                                : l10n.continueAction,
+                            variant: AppButtonVariant.primary,
                             onPressed: saving || value.text.trim().isEmpty
                                 ? null
                                 : () => _submit(context),
-                            child: Text(
-                              widget.editing
-                                  ? l10n.nameSaveAction
-                                  : l10n.continueAction,
-                            ),
                           ),
                         ),
                         // Место под индикатор есть всегда: загрузка ничего не

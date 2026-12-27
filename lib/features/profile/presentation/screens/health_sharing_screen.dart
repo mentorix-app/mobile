@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
+import 'package:mentorix_app/core/widgets/large_title_frame.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
@@ -21,12 +23,11 @@ class HealthSharingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<HealthSharingCubit>();
+    const back = AppBackButton(fallbackLocation: RouteNames.profile);
+
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBackButton(fallbackLocation: RouteNames.profile),
-        title: Text(l10n.healthSharingTitle),
-      ),
       body: SafeArea(
+        top: false,
         child: BlocConsumer<HealthSharingCubit, HealthSharingState>(
           listener: (context, state) => switch (state) {
             HealthSharingLoaded(failure: final failure?) =>
@@ -34,22 +35,41 @@ class HealthSharingScreen extends StatelessWidget {
             _ => null,
           },
           builder: (context, state) => switch (state) {
-            HealthSharingLoading() => const Padding(
-              padding: EdgeInsets.all(AppSpacing.lg),
-              child: SkeletonBox(height: AppDimens.avatarLg),
+            HealthSharingLoading() => LargeTitleFrame(
+              title: l10n.healthSharingTitle,
+              leading: back,
+              child: const Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: EdgeInsets.all(AppSpacing.lg),
+                  child: SkeletonBox(height: AppDimens.skeletonCardSm),
+                ),
+              ),
             ),
-            HealthSharingFailed(:final failure) => ErrorState(
-              message: failure.message(l10n),
-              onRetry: cubit.load,
+            HealthSharingFailed(:final failure) => LargeTitleFrame(
+              title: l10n.healthSharingTitle,
+              leading: back,
+              child: ErrorState(
+                message: failure.message(l10n),
+                onRetry: cubit.load,
+              ),
             ),
             HealthSharingLoaded(:final trainers) when trainers.isEmpty =>
-              EmptyState(
-                icon: Icons.shield_outlined,
-                title: l10n.trainersEmptyTitle,
+              LargeTitleFrame(
+                title: l10n.healthSharingTitle,
+                leading: back,
+                child: EmptyState(
+                  icon: Icons.shield_outlined,
+                  title: l10n.trainersEmptyTitle,
+                ),
               ),
             HealthSharingLoaded(:final trainers, :final pending) =>
               CustomScrollView(
                 slivers: [
+                  LargeTitleSliverAppBar(
+                    title: l10n.healthSharingTitle,
+                    leading: back,
+                  ),
                   SliverPadding(
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     sliver: SliverList.separated(

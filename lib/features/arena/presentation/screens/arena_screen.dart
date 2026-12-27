@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/widgets/large_title_frame.dart';
 import 'package:mentorix_app/core/widgets/adaptive_refresh_scroll_view.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -53,10 +54,16 @@ class ArenaScreen extends StatelessWidget {
             _ => null,
           },
           builder: (context, state) => switch (state) {
-            ArenaListLoading() => const ArenaListSkeleton(),
-            ArenaListFailed(:final failure) => ErrorState(
-              message: failure.message(l10n),
-              onRetry: cubit.load,
+            ArenaListLoading() => LargeTitleFrame(
+              title: l10n.arenaTitle,
+              child: const ArenaListSkeleton(),
+            ),
+            ArenaListFailed(:final failure) => LargeTitleFrame(
+              title: l10n.arenaTitle,
+              child: ErrorState(
+                message: failure.message(l10n),
+                onRetry: cubit.load,
+              ),
             ),
             ArenaListLoaded() => AdaptiveRefreshScrollView(
               onRefresh: cubit.refresh,

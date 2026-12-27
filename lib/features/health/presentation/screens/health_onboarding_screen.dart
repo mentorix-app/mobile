@@ -68,9 +68,10 @@ class HealthOnboardingScreen extends StatelessWidget {
                   onPressed: busy ? null : () => _connect(context),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                TextButton(
+                AppButton(
+                  label: l10n.healthLaterAction,
+                  variant: AppButtonVariant.text,
                   onPressed: busy ? null : onDone,
-                  child: Text(l10n.healthLaterAction),
                 ),
               ],
             ),

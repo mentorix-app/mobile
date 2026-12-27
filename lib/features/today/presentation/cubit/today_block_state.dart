@@ -15,8 +15,11 @@ class TodayBlockState<T> extends Equatable {
   final T? data;
   final Exception? failure;
 
-  TodayBlockState<T> loading() =>
-      TodayBlockState<T>(status: LoadStatus.loading, data: data);
+  /// Скелетон — только при первой загрузке и «Повторить»: обновление уже
+  /// загруженного блока идёт молча, даже если показывать в нём нечего.
+  TodayBlockState<T> loading() => status == LoadStatus.loaded
+      ? this
+      : TodayBlockState<T>(status: LoadStatus.loading, data: data);
 
   TodayBlockState<T> loaded(T value) =>
       TodayBlockState<T>(status: LoadStatus.loaded, data: value);

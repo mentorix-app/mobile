@@ -37,57 +37,60 @@ class LeaderboardRow extends StatelessWidget {
     return Material(
       color: me ? context.themeExt.brand.sky.withValues(alpha: AppOpacity.subtle) : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadii.component),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadii.component),
-        child: SizedBox(
-          height: height,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-            child: Row(
-              children: [
-                ArenaMedal(rank: entry.rank),
-                const SizedBox(width: AppSpacing.sm),
-                ArenaAvatar(
-                  name: entry.displayName,
-                  avatarUrl: entry.avatarUrl,
-                  highlighted: me,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    me ? l10n.arenaYou : entry.displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(
-                      color: me ? sky : ext.foreground,
-                      fontWeight: me ? FontWeight.w600 : FontWeight.w400,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadii.component),
+          child: SizedBox(
+            height: height,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              child: Row(
+                children: [
+                  ArenaMedal(rank: entry.rank),
+                  const SizedBox(width: AppSpacing.sm),
+                  ArenaAvatar(
+                    name: entry.displayName,
+                    avatarUrl: entry.avatarUrl,
+                    highlighted: me,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      me ? l10n.arenaYou : entry.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(
+                        color: me ? sky : ext.foreground,
+                        fontWeight: me ? FontWeight.w600 : FontWeight.w400,
+                      ),
                     ),
                   ),
-                ),
-                Text(
-                  ArenaScoreFormat.format(entry.score, scoreType, l10n),
-                  style: text.bodyMedium?.copyWith(
-                    color: ext.foreground,
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+                  Text(
+                    ArenaScoreFormat.format(entry.score, scoreType, l10n),
+                    style: text.bodyMedium?.copyWith(
+                      color: ext.foreground,
+                      fontWeight: FontWeight.w600,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: AppDimens.rankColumnWidth,
-                  child: entry.reactionsCount > 0
-                      ? Text(
-                          '🔥 ${entry.reactionsCount}',
-                          textAlign: TextAlign.end,
-                          style: text.bodySmall?.copyWith(
-                            color: entry.reactedByMe
-                                ? ext.foreground
-                                : ext.mutedForeground,
-                          ),
-                        )
-                      : null,
-                ),
-              ],
+                  SizedBox(
+                    width: AppDimens.rankColumnWidth,
+                    child: entry.reactionsCount > 0
+                        ? Text(
+                            '🔥 ${entry.reactionsCount}',
+                            textAlign: TextAlign.end,
+                            style: text.bodySmall?.copyWith(
+                              color: entry.reactedByMe
+                                  ? ext.foreground
+                                  : ext.mutedForeground,
+                            ),
+                          )
+                        : null,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

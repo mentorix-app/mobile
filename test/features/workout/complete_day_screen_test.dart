@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/app_loader.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
@@ -17,7 +18,7 @@ import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.d
 import 'package:mentorix_app/features/workout/presentation/screens/complete_day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/screens/day_screen.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/complete_day_form.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/completed_status.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/completed_day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/confirm_completion_dialog.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_complete_bar.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -111,11 +112,11 @@ void main() {
   /// панели формы.
   Finder nextButton(AppLocalizations l10n) => find.descendant(
     of: find.byType(CompleteDayForm),
-    matching: find.byType(FilledButton),
+    matching: find.byType(AppButton),
   );
 
   bool enabled(WidgetTester tester, Finder button) =>
-      tester.widget<FilledButton>(button).onPressed != null;
+      tester.widget<AppButton>(button).onPressed != null;
 
   Future<void> typeResult(WidgetTester tester, String text) async {
     // Список ленивый: при крупном шрифте поле может быть ниже экрана.
@@ -150,7 +151,7 @@ void main() {
 
       expect(find.byType(DayCompleteBar), findsOneWidget);
       expect(find.text(l10n.dayCompleteAction), findsOneWidget);
-      expect(find.byType(CompletedStatus), findsNothing);
+      expect(find.byType(CompletedDayCard), findsNothing);
     });
 
     testWidgets('по-русски', (tester) async {
@@ -165,7 +166,7 @@ void main() {
       await pumpDay(tester);
 
       expect(find.byType(DayCompleteBar), findsNothing);
-      expect(find.byType(CompletedStatus), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
     });
 
     testWidgets('нет у дня отдыха', (tester) async {
@@ -212,7 +213,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DayCompleteBar), findsNothing);
-      expect(find.byType(CompletedStatus), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
     });
 
     testWidgets('нажатие открывает форму результата', (tester) async {
@@ -248,7 +249,7 @@ void main() {
       await pumpDay(tester, key: 'k', size: const Size(402, 600));
 
       final bar = tester.getRect(find.byType(PinnedActionBar));
-      final button = tester.getRect(find.byType(FilledButton));
+      final button = tester.getRect(find.byType(AppButton));
 
       expect(bar.bottom, 600);
       expect(button.bottom, lessThanOrEqualTo(600));
@@ -286,7 +287,7 @@ void main() {
     testWidgets('кнопка на сетке 16 px, на всю ширину, не ниже 48', (tester) async {
       await pumpDay(tester);
 
-      final button = tester.getRect(find.byType(FilledButton));
+      final button = tester.getRect(find.byType(AppButton));
 
       expect(button.left, 16);
       expect(button.right, 402 - 16);
@@ -308,7 +309,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final bar = tester.getRect(find.byType(PinnedActionBar));
-      final button = tester.getRect(find.byType(FilledButton));
+      final button = tester.getRect(find.byType(AppButton));
       expect(bar.bottom, 800, reason: 'панель доходит до края экрана');
       expect(button.bottom, 800 - 34 - 16, reason: 'один отступ 34 и один 16');
     });
@@ -500,7 +501,7 @@ void main() {
       expect(find.byType(DayScreen), findsOneWidget);
       expect(app.router.state.matchedLocation, dayPath('day-1'));
       expect(find.text(l10n.completeSavedMessage), findsOneWidget);
-      expect(find.byType(CompletedStatus), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
       expect(find.byType(DayCompleteBar), findsNothing, reason: 'отметить второй раз нельзя');
     });
 
@@ -603,7 +604,7 @@ void main() {
       expect(find.byType(DayScreen), findsOneWidget);
       expect(repository.completeCalls, hasLength(1));
       // Выполненность по-прежнему только с сервера: пока не обновили, её нет.
-      expect(find.byType(CompletedStatus), findsNothing);
+      expect(find.byType(CompletedDayCard), findsNothing);
     });
   });
 
@@ -756,7 +757,7 @@ void main() {
       expect(find.byType(CompleteDayForm), findsNothing);
       expect(find.text(l10n.errorWorkoutAlreadyCompleted), findsOneWidget);
       expect(find.byType(DayScreen), findsOneWidget);
-      expect(find.byType(CompletedStatus), findsOneWidget);
+      expect(find.byType(CompletedDayCard), findsOneWidget);
     });
 
     testWidgets('день удалён: пояснение и закрытие', (tester) async {

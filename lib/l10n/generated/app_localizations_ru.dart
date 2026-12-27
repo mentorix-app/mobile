@@ -160,6 +160,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logoutAction => 'Выйти';
 
   @override
+  String get logoutDialogTitle => 'Выйти из аккаунта?';
+
+  @override
+  String get logoutDialogBody =>
+      'Программы и результаты сохранятся. Чтобы вернуться, войдите тем же способом.';
+
+  @override
   String get cancelAction => 'Отмена';
 
   @override
@@ -682,7 +689,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileAvatarVisibility =>
-      'Имя и фото видят тренеры и атлеты твоих программ';
+      'Имя и фото видят тренеры и атлеты ваших программ';
 
   @override
   String get profileAvatarEdit => 'Изменить фото профиля';
@@ -720,7 +727,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthSharingHint =>
-      'По умолчанию выключено. Тренер увидит шаги, калории, пульс, сон и вес по дням, только если ты включишь доступ. Выключишь — сразу перестанет.';
+      'По умолчанию выключено. Тренер увидит шаги, калории, пульс, сон и вес по дням, только если вы включите доступ. Выключите — сразу перестанет.';
 
   @override
   String get errorSharingBlocked =>
@@ -1065,7 +1072,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String dayArenaMyPlace(int rank, int total) {
-    return 'Твоё место #$rank из $total';
+    return 'Ваше место #$rank из $total';
   }
 
   @override
@@ -1115,7 +1122,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaTitle => 'Арена';
 
   @override
-  String get arenaSubtitle => 'Результаты комплексов из твоих программ';
+  String get arenaSubtitle => 'Результаты комплексов из ваших программ';
 
   @override
   String get arenaFilterAll => 'Все';
@@ -1125,11 +1132,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get arenaNoTrainerBody =>
-      'Арена появится, когда тренер назначит тебе программу.';
+      'Арена появится, когда тренер назначит вам программу.';
 
   @override
   String get arenaNoBoardsTitle =>
-      'В твоих программах пока нет комплексов Арены';
+      'В ваших программах пока нет комплексов Арены';
 
   @override
   String get arenaNoBoardsBody =>
@@ -1184,7 +1191,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get arenaLockedHint => 'Откроется после твоего результата';
+  String get arenaLockedHint => 'Откроется после вашего результата';
 
   @override
   String arenaOpenDay(int week, int day) {
@@ -1201,7 +1208,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get arenaLockedBody =>
-      'Рейтинг откроется, когда ты внесёшь свой результат в тренировке';
+      'Рейтинг откроется, когда вы внесёте свой результат в тренировке';
 
   @override
   String get arenaEmptyTitle => 'Пока никто не закрыл';
@@ -1225,7 +1232,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get arenaHiddenTitle => 'Твой результат снят тренером';
+  String get arenaHiddenTitle => 'Ваш результат снят тренером';
 
   @override
   String arenaHiddenReason(String reason) {
@@ -1238,7 +1245,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get arenaHiddenFootnote =>
-      'Твоего результата нет в рейтинге, но сам рейтинг тебе доступен';
+      'Вашего результата нет в рейтинге, но сам рейтинг вам доступен';
 
   @override
   String arenaNotSubmitted(int count) {
@@ -1308,7 +1315,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get arenaResultTitle => 'Твой результат';
+  String get arenaResultTitle => 'Ваш результат';
 
   @override
   String arenaCapLabel(String time) {
@@ -1369,7 +1376,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaIncrease => 'Увеличить';
 
   @override
-  String get arenaNoteHint => 'Заметка: видят только ты и тренер';
+  String get arenaNoteHint => 'Заметка: видят только вы и тренер';
 
   @override
   String get arenaVisibilityHint =>
@@ -1449,7 +1456,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String arenaRevealPlace(String title) {
-    return '$title · твоё место';
+    return '$title · ваше место';
   }
 
   @override
@@ -1467,7 +1474,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get arenaRevealYourResult => 'Твой результат';
+  String get arenaRevealYourResult => 'Ваш результат';
 
   @override
   String arenaRevealToNext(int rank, String name) {
@@ -1486,7 +1493,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaRevealDone => 'Готово';
 
   @override
-  String get arenaNotifyTitle => 'Сообщить, если тебя обгонят?';
+  String get arenaNotifyTitle => 'Сообщить, если вас обгонят?';
 
   @override
   String get arenaNotifyPushHint => 'Настраивается в профиле';
@@ -1686,7 +1693,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calendarDayTodayA11y => 'сегодня';
 
   @override
-  String get calendarSheetMySticker => 'Мой стикер · видишь только ты';
+  String get calendarSheetMySticker => 'Мой стикер · видите только вы';
 
   @override
   String get calendarSheetWorkouts => 'Тренировка · видит тренер';
@@ -1700,7 +1707,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get calendarCompletionYourReview => 'Твой отзыв';
+  String get calendarCompletionYourReview => 'Ваш отзыв';
 
   @override
   String get calendarCompletionAwaiting => 'Ждёт ответа тренера';
@@ -1861,10 +1868,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remindersCategoryLeaderboardNew => 'Новые комплексы Арены';
 
   @override
-  String get remindersCategoryLeaderboardOvertaken => 'Тебя обогнали';
+  String get remindersCategoryLeaderboardOvertaken => 'Вас обогнали';
 
   @override
-  String get remindersCategoryLeaderboardReactions => '🔥 на твои результаты';
+  String get remindersCategoryLeaderboardReactions => '🔥 на ваши результаты';
 
   @override
   String get remindersWorkoutLabel => 'Напоминание о тренировке';
@@ -1874,7 +1881,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get remindersWorkoutNote =>
-      'Работает на этом телефоне. В программе нет дат — выбери дни, когда тренируешься.';
+      'Работает на этом телефоне. В программе нет дат — выберите дни, когда тренируетесь.';
 
   @override
   String get remindersWorkoutDays => 'Дни';
@@ -1925,7 +1932,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthOfferPrivacy =>
-      'Только чтение. Итоги по дням хранятся на сервере Mentorix. Тренер увидит их, только если ты сам откроешь ему доступ в профиле.';
+      'Только чтение. Итоги по дням хранятся на сервере Mentorix. Тренер увидит их, только если вы сами откроете ему доступ в профиле.';
 
   @override
   String get healthMetricSteps => 'Шаги';

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/large_title_frame.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Обычная шапка с кнопкой «назад» и словом «Программа» для экрана, пока
+/// Крупная шапка с кнопкой «назад» и словом «Программа» для экрана, пока
 /// название программы ещё неизвестно или показывать его нечему: загрузка, ошибка,
-/// «программа не назначена». Когда программа получена, вместо неё —
-/// крупная шапка (`LargeTitleSliverAppBar`) с названием. [backFallback] — куда ведёт
+/// «программа не назначена». Когда программа получена, на том же месте —
+/// `LargeTitleSliverAppBar` с названием. [backFallback] — куда ведёт
 /// «назад», если возвращаться некуда (экран открыт по прямой ссылке).
 class ProgramFrame extends StatelessWidget {
   const ProgramFrame({
@@ -29,11 +30,16 @@ class ProgramFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: showBack ? AppBackButton(fallbackLocation: backFallback) : null,
-        title: Text(title ?? AppLocalizations.of(context).programTitle),
+      body: SafeArea(
+        top: false,
+        child: LargeTitleFrame(
+          title: title ?? AppLocalizations.of(context).programTitle,
+          leading: showBack
+              ? AppBackButton(fallbackLocation: backFallback)
+              : null,
+          child: child,
+        ),
       ),
-      body: SafeArea(child: child),
     );
   }
 }

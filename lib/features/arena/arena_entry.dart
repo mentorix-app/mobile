@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:mentorix_app/core/widgets/app_sheet.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_score.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_timer_result.dart';
 import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
@@ -102,11 +103,8 @@ class ArenaRevealArgs {
 Future<ArenaResultSheetOutcome?> showArenaResultSheet(
   BuildContext context,
   ArenaResultRequest request,
-) => showModalBottomSheet<ArenaResultSheetOutcome>(
-  context: context,
-  useRootNavigator: true,
-  isScrollControlled: true,
-  showDragHandle: true,
+) => AppSheet.show<ArenaResultSheetOutcome>(
+  context,
   builder: (_) => BlocProvider(
     create: (_) => GetIt.I<LeaderboardResultCubit>(),
     child: ArenaResultSheet(request: request),

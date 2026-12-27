@@ -20,38 +20,41 @@ class HealthConnectCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Row(
-            children: [
-              Icon(Icons.favorite_outline, color: tokens.destructive),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.healthOfferTitle(HealthPlatform.name(context, l10n)),
-                      style: textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      l10n.todayHealthBody,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: tokens.mutedForeground,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Row(
+              children: [
+                Icon(Icons.favorite_outline, color: tokens.destructive),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.healthOfferTitle(HealthPlatform.name(context, l10n)),
+                        style: textTheme.titleSmall,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l10n.todayHealthBody,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: tokens.mutedForeground,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Icon(
-                Icons.chevron_right,
-                size: AppDimens.iconLg,
-                color: tokens.mutedForeground,
-              ),
-            ],
+                Icon(
+                  Icons.chevron_right,
+                  size: AppDimens.iconLg,
+                  color: tokens.mutedForeground,
+                ),
+              ],
+            ),
           ),
         ),
       ),

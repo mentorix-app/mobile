@@ -10,7 +10,7 @@ import 'package:mentorix_app/features/stickers/domain/entities/day_sticker.dart'
 import 'package:mentorix_app/features/stickers/presentation/widgets/big_sticker.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// «Мой стикер · видишь только ты» (MOB-6.4): стикер (тап — редактор) или
+/// «Мой стикер · видите только вы» (MOB-6.4): стикер (тап — редактор) или
 /// «Приклеить стикер». Ошибка загрузки стикера — та же кнопка: клеить можно и
 /// так, сервер заменит.
 class DayStickerBlock extends StatelessWidget {

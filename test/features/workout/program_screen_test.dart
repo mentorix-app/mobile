@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -43,6 +44,9 @@ void main() {
   });
 
   tearDown(() => app.dispose());
+
+  /// Экран, на котором видна вся неделя: список строит только видимые дни.
+  const tallPhone = Size(402, 1100);
 
   /// Экран программы под тем же `ShellRoute`, что и в приложении: так проверяется
   /// и чтение `trainerId` из пути, и общий кубит.
@@ -221,7 +225,7 @@ void main() {
     testWidgets('заголовок, тренер, прогресс, три тренировочных дня и четыре отдыха', (
       tester,
     ) async {
-      final l10n = await pumpProgram(tester);
+      final l10n = await pumpProgram(tester, size: tallPhone);
 
       expect(appBarTitle('Mentorix-app'), findsWidgets);
       expect(find.byType(LargeTitleSliverAppBar), findsOneWidget);
@@ -254,7 +258,7 @@ void main() {
     });
 
     testWidgets('день отдыха: «Rest day», не нажимается, без галочки', (tester) async {
-      final l10n = await pumpProgram(tester);
+      final l10n = await pumpProgram(tester, size: tallPhone);
 
       expect(find.text('Day 3 · ${l10n.dayRest}'), findsOneWidget);
       expect(find.textContaining(l10n.dayRest), findsNWidgets(4));
@@ -275,7 +279,11 @@ void main() {
         nameRu: 'Mentorix-app (тест)',
       );
 
-      await pumpProgram(tester, locale: const Locale('ru'));
+      await pumpProgram(
+        tester,
+        locale: const Locale('ru'),
+        size: tallPhone,
+      );
 
       expect(appBarTitle('Mentorix-app (тест)'), findsWidgets);
       expect(find.text('Программа'), findsNothing);
@@ -1113,7 +1121,7 @@ void main() {
     testWidgets('между «Continue» и заголовком недели не меньше 24 px', (tester) async {
       await pumpProgram(tester);
 
-      final button = tester.getRect(find.byType(FilledButton).first);
+      final button = tester.getRect(find.byType(AppButton).first);
       final heading = tester.getTopLeft(find.byType(WeekHeading));
 
       expect(heading.dy - button.bottom, greaterThanOrEqualTo(24));
@@ -1187,7 +1195,7 @@ void main() {
     testWidgets('кнопка на всю ширину и на сетке 16 px', (tester) async {
       await pumpProgram(tester);
 
-      final rect = tester.getRect(find.byType(FilledButton));
+      final rect = tester.getRect(find.byType(AppButton));
 
       expect(rect.left, 16);
       expect(rect.right, 402 - 16);
@@ -1208,7 +1216,7 @@ void main() {
       await pumpProgram(tester, size: const Size(320, 640), textScale: 2, locale: const Locale('ru'));
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(FilledButton), findsOneWidget);
+      expect(find.byType(AppButton), findsOneWidget);
     });
   });
 

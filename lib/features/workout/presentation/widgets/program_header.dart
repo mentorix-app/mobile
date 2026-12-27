@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_progress_bar.dart';
+import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -50,25 +52,17 @@ class ProgramHeader extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(l10n.programProgress(done, total), style: textTheme.bodyMedium),
           const SizedBox(height: AppSpacing.sm),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadii.sm),
-            child: LinearProgressIndicator(
-              value: (done / total).clamp(0, 1).toDouble(),
-              minHeight: 6,
-            ),
-          ),
+          AppProgressBar(value: done / total),
         ],
         if (next != null && onContinue != null) ...[
           const SizedBox(height: AppSpacing.md),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: onContinue,
-              child: Text(
-                l10n.programContinueAction(next!.weekNumber, next!.day.dayNumber),
-                textAlign: TextAlign.center,
-              ),
+          AppButton(
+            label: l10n.programContinueAction(
+              next!.weekNumber,
+              next!.day.dayNumber,
             ),
+            variant: AppButtonVariant.primary,
+            onPressed: onContinue,
           ),
         ],
         if (data.isFinished) ...[

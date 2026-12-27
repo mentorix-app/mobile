@@ -1,9 +1,9 @@
-import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_cubit.dart';
+import 'package:mentorix_app/core/router/client_scope.dart';
+import 'package:mentorix_app/core/router/client_detail_routes.dart';
 import 'package:mentorix_app/features/health/presentation/cubit/health_cubit.dart';
 import 'package:mentorix_app/features/health/presentation/screens/health_onboarding_screen.dart';
-import 'package:mentorix_app/features/health/presentation/widgets/health_refresh_on_resume.dart';
-import 'package:mentorix_app/features/profile/presentation/cubit/health_sharing_cubit.dart';
 import 'package:mentorix_app/features/settings/presentation/settings_route_builder.dart';
+import 'package:mentorix_app/features/shell/presentation/widgets/shell_branch_container.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -12,9 +12,6 @@ import 'package:mentorix_app/core/config/feature_flags.dart';
 import 'package:mentorix_app/core/router/onboarding_flow.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/router/tab_routes.dart';
-import 'package:mentorix_app/core/router/arena_routes.dart';
-import 'package:mentorix_app/core/router/day_integration.dart';
-import 'package:mentorix_app/core/router/workout_routes.dart';
 import 'package:mentorix_app/features/auth/domain/entities/app_mode.dart';
 import 'package:mentorix_app/features/auth/domain/entities/user_profile.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/account_deletion_cubit.dart';
@@ -37,7 +34,6 @@ import 'package:mentorix_app/features/mode/presentation/screens/trainer_web_only
 import 'package:mentorix_app/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mentorix_app/features/shell/presentation/screens/main_shell.dart';
 import 'package:mentorix_app/features/shell/presentation/shell_tab.dart';
-import 'package:mentorix_app/features/workout/presentation/cubit/trainers_cubit.dart';
 
 /// Роутер зависит от сессии: куда можно попасть, решает [SessionCubit],
 /// а порядок экранов после входа — [OnboardingFlow].
@@ -50,6 +46,7 @@ GoRouter createAppRouter({
   FeatureFlags Function()? currentFlags,
 }) {
   final tabs = ShellTab.enabled(flags);
+  final liveFlags = currentFlags ?? () => flags;
 
   String? redirect(BuildContext context, GoRouterState state) {
     final location = state.matchedLocation;
@@ -133,37 +130,45 @@ GoRouter createAppRouter({
           path: RouteNames.home,
           redirect: (context, state) => RouteNames.trainers,
         ),
-      // Оболочка клиента (S-07): вкладки по флагам, у каждой свой стек и
-      // прокрутка. Экраны вкладок — в `tab_routes.dart`.
-      StatefulShellRoute.indexedStack(
-        // Список тренеров общий для вкладок «Тренировки» и «Прогресс».
-        // Табло Арены — тоже: по нему рисуется бейдж вкладки.
-        builder: (context, state, navigationShell) => MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (_) => GetIt.I<TrainersCubit>()..load()),
-            if (tabs.contains(ShellTab.arena))
-              BlocProvider(create: (_) => GetIt.I<ArenaListCubit>()..load()),
-            // Health: «Сегодня», «Прогресс» и профиль смотрят на одно состояние.
-            BlocProvider(create: (_) => GetIt.I<HealthCubit>()),
-            BlocProvider(create: (_) => GetIt.I<HealthSharingCubit>()),
-          ],
-          child: HealthRefreshOnResume(
-            enabled: () => (currentFlags ?? () => flags)().health,
-            child: MainShell(navigationShell: navigationShell, tabs: tabs),
-          ),
+      // Все экраны клиента под общими данными (`ClientScope`): вкладки и то, что
+      // открывается поверх них.
+      ShellRoute(
+        builder: (context, state, child) => ClientScope(
+          hasArena: tabs.contains(ShellTab.arena),
+          healthEnabled: () => liveFlags().health,
+          child: child,
         ),
-        branches: [
-          for (final tab in tabs)
-            StatefulShellBranch(
-              routes: shellTabRoutes(
-                tab,
-                flags: flags,
-                currentFlags: currentFlags ?? () => flags,
-                rootNavigatorKey: rootNavigatorKey,
-                nameScreen: _nameScreen,
-                telegramScreen: _telegramLinkScreen,
-              ),
-            ),
+        routes: [
+          // Оболочка с панелью (S-07): вкладки по флагам, у каждой свой стек и
+          // прокрутка. Экраны вкладок — в `tab_routes.dart`.
+          StatefulShellRoute(
+            navigatorContainerBuilder: (context, shell, children) =>
+                ShellBranchContainer(
+                  currentIndex: shell.currentIndex,
+                  children: children,
+                ),
+            builder: (context, state, navigationShell) =>
+                MainShell(navigationShell: navigationShell, tabs: tabs),
+            branches: [
+              for (final tab in tabs)
+                StatefulShellBranch(
+                  routes: shellTabRoutes(
+                    tab,
+                    flags: flags,
+                    currentFlags: liveFlags,
+                    rootNavigatorKey: rootNavigatorKey,
+                    nameScreen: _nameScreen,
+                    telegramScreen: _telegramLinkScreen,
+                  ),
+                ),
+            ],
+          ),
+          // Поверх вкладок, без панели: открываются `push` откуда угодно, одно
+          // «Назад» возвращает на тот же экран.
+          ...clientDetailRoutes(
+            hasArena: tabs.contains(ShellTab.arena),
+            currentFlags: liveFlags,
+          ),
         ],
       ),
       GoRoute(
@@ -177,16 +182,6 @@ GoRouter createAppRouter({
         path: RouteNames.adminWebOnly,
         builder: (context, state) => const AdminWebOnlyScreen(),
       ),
-      // Отметка дня поверх оболочки, без панели.
-      completeDayRoute(
-        dayActions: () => buildDayScreenActions(
-          (currentFlags ?? () => flags)(),
-          completing: true,
-        ),
-      ),
-      // Таймер блока (S-13) и раскрытие места (S-18) — тоже поверх оболочки.
-      workoutTimerRoute(),
-      arenaRevealRoute(),
       // Профиль и настройки тренера и администратора — вне оболочки, без панели.
       GoRoute(
         path: RouteNames.accountProfile,

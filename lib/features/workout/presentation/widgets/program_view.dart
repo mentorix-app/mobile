@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/features/workout/presentation/cubit/program_cubit.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
@@ -14,7 +16,7 @@ import 'package:mentorix_app/features/workout/presentation/program_map.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_header.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_map_card.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_staggered_entrance.dart';
+import 'package:mentorix_app/core/widgets/app_staggered_entrance.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/rest_day_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/week_heading.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -62,6 +64,8 @@ class _ProgramViewState extends State<ProgramView> {
 
   void _openDay(BuildContext context, ProgramDay day) => context.push(
     RouteNames.workoutDayPath(widget.data.trainerId, day.dayKey),
+    // День показывает ту же программу: отметка видна на обоих экранах.
+    extra: context.read<ProgramCubit>(),
   );
 
   @override
@@ -97,7 +101,7 @@ class _ProgramViewState extends State<ProgramView> {
                 icon: const Icon(Icons.bar_chart_outlined),
                 tooltip: l10n.statsOpenAction,
                 onPressed: () =>
-                    context.go(RouteNames.progressStatsPath(data.trainerId)),
+                    context.push(RouteNames.progressStatsPath(data.trainerId)),
               ),
             ),
           ],
@@ -150,7 +154,7 @@ class _ProgramViewState extends State<ProgramView> {
                   final day = days[index];
                   final key = ValueKey('$current/${day.dayKey}/${day.dayNumber}');
 
-                  return ProgramStaggeredEntrance(
+                  return AppStaggeredEntrance(
                     key: key,
                     index: index,
                     child: day.isRest

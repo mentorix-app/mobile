@@ -14,13 +14,16 @@
 | Ключ `arena_last_seen_v1` (последнее увиденное место, D-22) | `data/storage/arena_storage_keys.dart` | `StorageKeys` |
 | Регистрация DI | `arena_feature.dart` → `registerArenaFeature(getIt)` | вызвать из `configureDependencies()` после `SharedPreferences` и `Dio` (`DioNames.api`) |
 | Кнопка на стекле | `widgets/arena_action_button.dart` (`GlassButton.custom`) | общий `AppButton` (переносит shell) |
-| Анимации | `arena_motion.dart`, `arena_rolling_number.dart`, `arena_shake.dart` | общие `AppMotion`, `AppRollingNumber`, `AppShake`, если появятся в core |
-| Лист действий строки | `widgets/arena_entry_actions.dart` | общий action sheet, если появится |
+| Анимации | `arena_motion.dart`, `arena_rolling_number.dart`, `arena_shake.dart` | `arena_motion.dart` заменён общим `AppMotion` (2026-12-27); остальные — в фиче |
+| Лист действий строки | `widgets/arena_entry_actions.dart` | заменён общим `AppActionSheet`, файл удалён (2026-12-27) |
 
 `ApiEndpoints`, `ApiErrorCodes`, `StorageKeys`, `service_locator.dart` не правились,
 чтобы не конфликтовать с параллельными ветками.
 
 ## Liquid Glass и Addicted Gym
+
+> С 2026-12-27 стекла на экранах Арены нет: решение пользователя, см. I-17 в
+> `decisions-integration.md`. Ниже — как было сделано в v1.0.
 
 - Кнопки, сегменты, степперы, диалог — `liquid_glass_widgets` напрямую:
   `GlassButton.custom` (главная кнопка с заливкой `arena-gradient`), `GlassIconButton`

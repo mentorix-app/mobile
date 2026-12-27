@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/core/widgets/app_text_action.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_leaderboard.dart';
@@ -137,7 +138,7 @@ void main() {
     expect(find.byType(BlockCard), findsOneWidget);
     final collapse = find.descendant(
       of: find.byType(CollapsibleDayBlock),
-      matching: find.widgetWithText(TextButton, 'Свернуть'),
+      matching: find.widgetWithText(AppTextAction, 'Свернуть'),
     );
     await tester.ensureVisible(collapse);
     await tester.pumpAndSettle();

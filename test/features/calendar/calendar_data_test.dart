@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_completions_data_source.dart';
 import 'package:mentorix_app/features/calendar/data/models/day_completion_model.dart';
@@ -97,7 +99,43 @@ void main() {
     expect(first, isNotEmpty);
     // Новые сверху.
     expect(first.first.completedAt.isAfter(first.last.completedAt), isTrue);
+
+    // Новая отметка или другой аккаунт: прежние ответы забыты.
+    expect(repo.cachedDay(from), isNotNull);
+    repo.clearCache();
+    expect(repo.cachedDay(from), isNull);
+    await repo.range(from: from, to: to);
+    expect(source.calls, 3);
   });
+
+  test('ответ на запрос, ушедший до сброса кэша, в кэш не попадает', () async {
+    final source = _GatedSource();
+    final repo = CompletionsRepositoryImpl(dataSource: source);
+    final from = DateTime(2026, 11, 1);
+    final to = DateTime(2026, 12, 1);
+
+    final stale = repo.range(from: from, to: to);
+    repo.clearCache();
+    source.gate.complete();
+    await stale;
+
+    expect(repo.cachedDay(from), isNull);
+    await repo.range(from: from, to: to);
+    expect(source.calls, 2);
+  });
+}
+
+class _GatedSource extends FakeCompletionsDataSource {
+  _GatedSource() : super(items: const [], latency: Duration.zero);
+
+  final gate = Completer<void>();
+  int calls = 0;
+
+  @override
+  Future<List<DayCompletion>> range({required DateTime from, required DateTime to}) async {
+    if (++calls == 1) await gate.future;
+    return const [];
+  }
 }
 
 class _CountingSource extends FakeCompletionsDataSource {

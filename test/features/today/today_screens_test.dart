@@ -139,12 +139,13 @@ void main() {
       final action = find.text('Открыть тренировку');
       expect(action, findsOneWidget);
       final tokens = theme.extension<AppThemeExtension>()!;
-      expect(tester.widget<Text>(action).style?.color, tokens.cardForeground);
+      expect(tester.widget<Text>(action).style?.color, tokens.brand.onMedal);
       final button = find.widgetWithText(AppButton, 'Открыть тренировку');
       final ink = tester.widget<Ink>(
         find.descendant(of: button, matching: find.byType(Ink)),
       );
-      expect((ink.decoration! as BoxDecoration).color, tokens.card);
+      // Светлая в обеих темах: карточка под ней всегда тёмно-синяя.
+      expect((ink.decoration! as BoxDecoration).color, tokens.brand.onBrand);
       expect(find.text('Мой стикер · сегодня'), findsOneWidget);
     });
 

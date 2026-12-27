@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_text_action.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -76,16 +77,9 @@ class _ExpandableTextState extends State<ExpandableText> {
                 ),
                 if (exceeds) ...[
                   const SizedBox(height: AppSpacing.xs),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(0, 48),
-                      alignment: Alignment.centerLeft,
-                    ),
+                  AppTextAction(
+                    label: expanded ? l10n.showLessAction : l10n.showMoreAction,
                     onPressed: () => _expanded.value = !expanded,
-                    child: Text(
-                      expanded ? l10n.showLessAction : l10n.showMoreAction,
-                    ),
                   ),
                 ],
               ],

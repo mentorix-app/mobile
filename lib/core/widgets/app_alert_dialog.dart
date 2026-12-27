@@ -2,25 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
-import 'package:mentorix_app/core/widgets/app_button.dart';
+import 'package:mentorix_app/core/widgets/app_dialog_action.dart';
+import 'package:mentorix_app/core/widgets/app_dialog_actions.dart';
 
-/// Действие матового диалога; обработчик и результат задаёт вызывающий код.
-class AppDialogAction {
-  const AppDialogAction({
-    required this.label,
-    required this.onPressed,
-    this.isPrimary = false,
-    this.isDestructive = false,
-  });
+export 'package:mentorix_app/core/widgets/app_dialog_action.dart';
 
-  final String label;
-  final VoidCallback? onPressed;
-  final bool isPrimary;
-  final bool isDestructive;
-}
-
-/// Общая матовая поверхность: стандартный DialogTheme Mentorix, прокручиваемый
-/// контент и адаптивный OverflowBar действий (узкие экраны, крупный шрифт).
+/// Матовый диалог приложения (подход Addicted Gym): заголовок, пояснение, при
+/// необходимости [content] (поле ввода) и кнопки [AppDialogActions]. Поверхность —
+/// `DialogTheme` Mentorix. На маленьком экране с крупным шрифтом прокручивается
+/// текст, а кнопки остаются на месте; клавиатуру `Dialog` обходит сам.
 class AppAlertDialog extends StatelessWidget {
   const AppAlertDialog({
     super.key,
@@ -37,48 +27,60 @@ class AppAlertDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.themeExt;
-    final message = this.message;
-    final content = this.content;
-    return AlertDialog(
-      scrollable: true,
-      insetPadding: const EdgeInsets.all(AppSpacing.lg),
-      title: Text(title, textAlign: TextAlign.center),
-      content: message == null && content == null
-          ? null
-          : Column(
+    final dialogTheme = DialogTheme.of(context);
+    final muted = context.themeExt.mutedForeground;
+
+    return Dialog(
+      insetPadding: const EdgeInsets.all(AppSpacing.xl),
+      child: Semantics(
+        scopesRoute: true,
+        namesRoute: true,
+        explicitChildNodes: true,
+        label: title,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppDimens.dialogMaxWidth),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (message != null)
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: tokens.mutedForeground,
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: dialogTheme.titleTextStyle,
+                        ),
+                        if (message case final message?) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            message,
+                            textAlign: TextAlign.center,
+                            style: dialogTheme.contentTextStyle?.copyWith(
+                              color: muted,
+                            ),
+                          ),
+                        ],
+                        if (content case final content?) ...[
+                          const SizedBox(height: AppSpacing.lg),
+                          content,
+                        ],
+                      ],
                     ),
                   ),
-                if (message != null && content != null)
-                  const SizedBox(height: AppSpacing.md),
-                ?content,
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                AppDialogActions(actions: actions),
               ],
             ),
-      actionsAlignment: MainAxisAlignment.center,
-      actionsOverflowAlignment: OverflowBarAlignment.center,
-      actionsOverflowButtonSpacing: AppSpacing.sm,
-      actions: [
-        for (final action in actions)
-          AppButton(
-            label: action.label,
-            onPressed: action.onPressed,
-            height: AppDimens.buttonHeightCompact,
-            expand: false,
-            variant: action.isPrimary
-                ? AppButtonVariant.primary
-                : AppButtonVariant.glass,
-            foregroundColor: action.isDestructive ? tokens.destructive : null,
           ),
-      ],
+        ),
+      ),
     );
   }
 }

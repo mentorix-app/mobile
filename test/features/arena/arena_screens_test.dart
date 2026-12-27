@@ -85,7 +85,7 @@ void main() {
         child: LeaderboardScreen(onOpenDay: (_) {}),
       ),
     );
-    expect(find.text('Твой результат снят тренером'), findsOneWidget);
+    expect(find.text('Ваш результат снят тренером'), findsOneWidget);
   });
 
   testWidgets('S-18: место, до следующего и лидер', (tester) async {
@@ -138,7 +138,7 @@ void main() {
       await tester.tap(enable);
       await tester.pump();
       await tester.pump();
-      expect(find.text('Сообщить, если тебя обгонят?'), findsNothing);
+      expect(find.text('Сообщить, если вас обгонят?'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
