@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/widgets/app_size_transition.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_sliver_header.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/widgets/app_back_button.dart';
 import 'package:mentorix_app/core/widgets/large_title_sliver_app_bar.dart';
@@ -23,9 +25,8 @@ import 'package:mentorix_app/features/profile/presentation/widgets/profile_detai
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_overview.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Имя, почта, Telegram, выход и удаление аккаунта. «Выйти» и «Удалить аккаунт»
-/// прижаты к низу над панелью; сообщение об ошибке удаления — над ними и кнопки не
-/// сдвигает.
+/// Имя, почта, Telegram, выход и удаление аккаунта. «Выйти» и «Удалить аккаунт» —
+/// последняя группа строк, сообщение об ошибке удаления — над ней.
 ///
 /// Два места: корень вкладки «Профиль» клиента (со строкой «Настройки», без
 /// «назад») и профиль тренера или администратора вне оболочки ([account]: свои
@@ -77,91 +78,90 @@ class ProfileScreen extends StatelessWidget {
           child: Scaffold(
             body: SafeArea(
               top: false,
-              // Нижний отступ — внутри `SliverFillRemaining` (`AppBottomBarInset`):
-              // кнопки стоят над панелью вкладки (вне оболочки — над индикатором
-              // «домой»), а не под ней.
+              // Нижний отступ — в самом содержимом (`AppBottomBarInset`): последние
+              // строки стоят над панелью вкладки, а не под ней.
               bottom: false,
-              // Прокручивается: на малом экране или с крупным шрифтом строка
-              // Telegram и сообщение об ошибке удаления не помещаются.
               child: CustomScrollView(
+                // Пружинит и на Android: шапка тянется вниз вслед за пальцем.
+                physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
-                  // Долгое нажатие на заголовок открывает логи, иконка справа —
-                  // образцы ответов API для docs/samples (оба только в debug).
-                  LargeTitleSliverAppBar(
-                    title: l10n.profileTitle,
-                    leading: account
-                        ? const AppBackButton(fallbackLocation: RouteNames.home)
-                        : null,
-                    trailing: const DebugSamplesEntry(),
-                    titleWrapper: (title) => DebugLogsEntry(child: title),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
-                        child: Padding(
-                          // Сверху воздух даёт сама крупная шапка.
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.lg,
-                            AppSpacing.xs,
-                            AppSpacing.lg,
-                            AppSpacing.lg,
-                          ),
-                          // Клиент — S-25 (аватар и сгруппированный список);
-                          // тренер и администратор — прежний короткий профиль.
-                          child: account
-                              ? ProfileDetails(account: true, busy: busy)
-                              : ProfileOverview(
-                                  busy: busy,
-                                  showHealth: showHealth,
-                                  healthConnected: healthConnected,
-                                ),
-                        ),
+                  // Клиент — S-25 (сворачиваемый аватар и сгруппированный список);
+                  // тренер и администратор — короткий профиль. Долгое нажатие на
+                  // имя или заголовок открывает логи, иконка справа — образцы
+                  // ответов API для docs/samples (оба только в debug).
+                  if (account)
+                    LargeTitleSliverAppBar(
+                      title: l10n.profileTitle,
+                      leading: const AppBackButton(
+                        fallbackLocation: RouteNames.home,
                       ),
-                    ),
-                  ),
-                  // Причина, по которой аккаунт не удалён: над кнопками, в свободном
-                  // месте, поэтому кнопки не сдвигаются.
-                  if (deletion case final AccountDeletionFailed failed)
-                    SliverToBoxAdapter(
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.lg,
-                            ),
-                            child: AccountDeletionNotice(
-                              state: failed,
-                              onRetry: () => context
-                                  .read<AccountDeletionCubit>()
-                                  .delete(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  // «Выйти» и «Удалить аккаунт» прижаты к низу экрана; если
-                  // контента много — идут в конце прокрутки, а не поверх него.
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
+                      trailing: const DebugSamplesEntry(),
+                      titleWrapper: (title) => DebugLogsEntry(child: title),
+                    )
+                  else
+                    ProfileSliverHeader(busy: busy),
+                  SliverLayoutBuilder(
+                    builder: (context, constraints) => SliverToBoxAdapter(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: AppDimens.contentMaxWidth),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            AppSpacing.lg,
-                            AppSpacing.sm,
-                            AppSpacing.lg,
-                            AppBottomBarInset.of(context),
-                          ),
-                          child: ProfileActions(
-                            busy: busy,
-                            onLogout: () => _confirmAndLogout(context),
-                            onDelete: () => _confirmAndDelete(context),
+                        // Не ниже экрана под свёрнутой шапкой: иначе на большом
+                        // телефоне прокручивать нечего, и аватар не уходит.
+                        constraints: BoxConstraints(
+                          minHeight:
+                              constraints.viewportMainAxisExtent -
+                              LargeTitleSliverAppBar.collapsedExtent(context),
+                        ),
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: AppDimens.contentMaxWidth,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                AppSpacing.lg,
+                                AppSpacing.sm,
+                                AppSpacing.lg,
+                                AppBottomBarInset.of(context),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (account)
+                                    ProfileDetails(account: true, busy: busy)
+                                  else
+                                    ProfileOverview(
+                                      busy: busy,
+                                      showHealth: showHealth,
+                                      healthConnected: healthConnected,
+                                    ),
+                                  const SizedBox(height: AppSpacing.lg),
+                                  // Причина, по которой аккаунт не удалён:
+                                  // появляется над строками и плавно их сдвигает.
+                                  AppSizeTransition(
+                                    child: deletion is AccountDeletionFailed
+                                        ? Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: AppSpacing.lg,
+                                            ),
+                                            child: AccountDeletionNotice(
+                                              state: deletion,
+                                              onRetry: () => context
+                                                  .read<AccountDeletionCubit>()
+                                                  .delete(),
+                                            ),
+                                          )
+                                        : const SizedBox(width: double.infinity),
+                                  ),
+                                  ProfileActions(
+                                    busy: busy,
+                                    onLogout: () => _confirmAndLogout(context),
+                                    onDelete: () => _confirmAndDelete(context),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ),

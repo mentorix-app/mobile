@@ -1,3 +1,4 @@
+import 'package:mentorix_app/core/widgets/app_size_transition.dart';
 import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/features/today/domain/failures/today_failure.dart';
 import 'package:mentorix_app/features/today/presentation/today_failure_message.dart';
@@ -95,17 +96,20 @@ class TodayScreen extends StatelessWidget {
                     ),
                   ),
                   gap,
-                  const WeekStripCard(),
+                  // Блоки приходят в разное время: высота меняется плавно, и
+                  // соседи не прыгают.
+                  const AppSizeTransition(child: WeekStripCard()),
                   gap,
-                  if (stickersEnabled(context)) ...[
-                    const MyStickerTodayCard(),
-                    gap,
-                  ],
-                  const NextWorkoutSection(),
+                  if (stickersEnabled(context))
+                    const AppSizeTransition(child: MyStickerTodayCard()),
+                  const AppSizeTransition(child: NextWorkoutSection()),
                   gap,
-                  if (showHealth) const HealthTodayCard(),
-                  ArenaChangesCard(onOpen: onOpenArena),
-                  const LastReplyCard(),
+                  if (showHealth)
+                    const AppSizeTransition(child: HealthTodayCard()),
+                  AppSizeTransition(
+                    child: ArenaChangesCard(onOpen: onOpenArena),
+                  ),
+                  const AppSizeTransition(child: LastReplyCard()),
                   gap,
                 ],
               ),

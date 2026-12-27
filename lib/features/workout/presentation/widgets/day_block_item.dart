@@ -48,15 +48,19 @@ class DayBlockItem extends StatelessWidget {
     }
 
     final onOpenTimer = actions.onOpenTimer;
-    final full = BlockView(
-      block: block,
-      onOpenTimer: onOpenTimer == null ? null : () => onOpenTimer(context, ref),
-      onOpenExercise: openExercise,
-    );
+    final openTimer = onOpenTimer == null ? null : () => onOpenTimer(context, ref);
     // В выполненном дне блоки свёрнуты (S-11); комплекс Арены — нет: в нём
     // место в рейтинге и «Изменить».
     return ref.dayCompleted
-        ? CollapsibleDayBlock(block: block, expanded: full)
-        : full;
+        ? CollapsibleDayBlock(
+            block: block,
+            onOpenTimer: openTimer,
+            onOpenExercise: openExercise,
+          )
+        : BlockView(
+            block: block,
+            onOpenTimer: openTimer,
+            onOpenExercise: openExercise,
+          );
   }
 }

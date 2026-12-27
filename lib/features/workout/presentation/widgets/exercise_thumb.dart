@@ -48,6 +48,8 @@ class ExerciseThumb extends StatelessWidget {
                   Image.network(
                     preview.toString(),
                     fit: BoxFit.cover,
+                    frameBuilder: (_, child, frame, _) =>
+                        frame == null ? placeholder : child,
                     errorBuilder: (_, _, _) => placeholder,
                   ),
                 if (exercise.videoUrl != null)

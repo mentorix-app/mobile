@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
@@ -44,7 +45,7 @@ class AppMenuItem extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback? onTap;
 
-  /// «Удалить аккаунт»: красная подпись, без шеврона.
+  /// «Удалить аккаунт»: красные подпись и иконка на бледной плашке, без шеврона.
   final bool destructive;
   final bool showChevron;
 
@@ -62,7 +63,7 @@ class AppMenuItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppDimens.rowHeight),
+          constraints: const BoxConstraints(minHeight: AppDimens.menuRowHeight),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
@@ -73,7 +74,11 @@ class AppMenuItem extends StatelessWidget {
                 if (icon != null) ...[
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: accent ?? tokens.muted,
+                      color: destructive
+                          ? tokens.destructive.withValues(
+                              alpha: AppOpacity.subtle,
+                            )
+                          : accent ?? tokens.muted,
                       borderRadius: BorderRadius.circular(AppRadii.component),
                     ),
                     child: SizedBox.square(
@@ -81,7 +86,9 @@ class AppMenuItem extends StatelessWidget {
                       child: Icon(
                         icon,
                         size: AppDimens.iconMd,
-                        color: accent == null
+                        color: destructive
+                            ? tokens.destructive
+                            : accent == null
                             ? tokens.foreground
                             : tokens.brand.onBrand,
                       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/l10n/generated/app_localizations.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_close_button.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/app_action_sheet.dart';
@@ -25,6 +27,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: theme ?? AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(textScale),
@@ -76,6 +80,43 @@ void main() {
         expect(find.byType(BackdropFilter), findsNothing);
       });
     }
+
+    testWidgets('высота по содержимому, но не больше 90 %; крестик закрывает', (
+      tester,
+    ) async {
+      var rows = 2;
+      await pump(
+        tester,
+        opener(
+          (context) => AppSheet.show<void>(
+            context,
+            builder: (_) => AppSheetFrame(
+              child: Column(
+                children: [
+                  for (var i = 0; i < rows; i++)
+                    SizedBox(height: 40, child: Text('строка $i')),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      double height() => tester.getSize(find.byType(BottomSheet)).height;
+
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(height(), lessThan(568 / 2));
+      await tester.tap(find.byType(AppSheetCloseButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+
+      rows = 40;
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(height(), closeTo(568 * 0.9, 0.5));
+      expect(find.byType(AppSheetCloseButton).hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('длинный лист с клавиатурой: заголовок на месте, низ виден', (
       tester,

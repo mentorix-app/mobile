@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/big_sticker.dart';
 import 'package:mentorix_app/features/stickers/presentation/widgets/sticker_editor_sheet.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/week_strip_cubit.dart';
@@ -19,22 +20,25 @@ class MyStickerTodayCard extends StatelessWidget {
       builder: (context, state) {
         final sticker = state.todaySticker;
         if (sticker == null) return const SizedBox.shrink();
-        return Semantics(
-          button: true,
-          label: '${l10n.todayMyStickerLabel}, ${l10n.stickerA11y(sticker.text)}',
-          excludeSemantics: true,
-          child: GestureDetector(
-            onTap: () => showStickerEditor(
-              context,
-              date: state.today,
-              existing: sticker,
-            ),
-            child: BigSticker(
-              icon: sticker.icon,
-              color: sticker.color,
-              caption: l10n.todayMyStickerLabel,
-              tiltRadians: -0.02,
-              child: Text(sticker.text),
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: Semantics(
+            button: true,
+            label: '${l10n.todayMyStickerLabel}, ${l10n.stickerA11y(sticker.text)}',
+            excludeSemantics: true,
+            child: GestureDetector(
+              onTap: () => showStickerEditor(
+                context,
+                date: state.today,
+                existing: sticker,
+              ),
+              child: BigSticker(
+                icon: sticker.icon,
+                color: sticker.color,
+                caption: l10n.todayMyStickerLabel,
+                tiltRadians: -0.02,
+                child: Text(sticker.text),
+              ),
             ),
           ),
         );

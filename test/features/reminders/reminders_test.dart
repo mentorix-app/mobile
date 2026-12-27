@@ -11,7 +11,6 @@ import 'package:mentorix_app/features/reminders/domain/repositories/push_permiss
 import 'package:mentorix_app/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_cubit.dart';
 import 'package:mentorix_app/features/reminders/presentation/cubit/notification_settings_state.dart';
-import 'package:mentorix_app/features/reminders/presentation/widgets/reminder_time_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_external_link_launcher.dart';
@@ -193,11 +192,5 @@ void main() {
     expect(c.state.categories![NotificationCategory.trainerReplies], isTrue);
     expect(c.state.notice, NotificationSettingsNotice.saveFailed);
     await c.close();
-  });
-
-  test('время: шаг 5 минут, перекат через полночь', () {
-    expect(ReminderTimePicker.shiftMinutes(23, 55, 1), (0, 0));
-    expect(ReminderTimePicker.shiftMinutes(0, 0, -1), (23, 55));
-    expect(ReminderTimePicker.shiftMinutes(7, 0, 1), (7, 5));
   });
 }

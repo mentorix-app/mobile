@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
+import 'package:mentorix_app/core/theme/app_radii.dart';
+import 'package:mentorix_app/core/widgets/app_date_picker.dart';
 import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
@@ -21,12 +24,32 @@ class MonthCalendarCard extends StatelessWidget {
     required this.onPrevious,
     required this.onNext,
     required this.onDay,
+    required this.onPickDate,
   });
 
   final CalendarMonthState state;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final ValueChanged<DateTime> onDay;
+
+  /// Дата из родного выбора даты (тап по названию месяца).
+  final ValueChanged<DateTime> onPickDate;
+
+  /// На сколько лет назад можно уйти выбором даты.
+  static const _pickerYears = 5;
+
+  Future<void> _pickDate(BuildContext context) async {
+    final today = state.today;
+    final last = DateTime(state.month.year, state.month.month + 1, 0);
+    final picked = await AppDatePicker.show(
+      context,
+      title: AppLocalizations.of(context).calendarPickDate,
+      initialDate: state.selectedDay ?? (last.isAfter(today) ? today : last),
+      firstDate: DateTime(today.year - _pickerYears),
+      lastDate: today,
+    );
+    if (picked != null) onPickDate(picked);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,10 +86,33 @@ class MonthCalendarCard extends StatelessWidget {
                   semanticLabel: l10n.calendarPrevMonth,
                 ),
                 Expanded(
-                  child: Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: textTheme.titleMedium,
+                  child: Semantics(
+                    button: true,
+                    hint: l10n.calendarPickDate,
+                    child: InkWell(
+                      onTap: () => _pickDate(context),
+                      borderRadius: BorderRadius.circular(AppRadii.component),
+                      child: SizedBox(
+                        height: AppDimens.buttonHeightCompact,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.titleMedium,
+                              ),
+                            ),
+                            Icon(
+                              Icons.arrow_drop_down,
+                              color: tokens.mutedForeground,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 Opacity(

@@ -475,7 +475,6 @@
   "programMapNext": "next",
   "programMapMoreWeeks": "{count, plural, one{{count} more week} other{{count} more weeks}}",
   "@programMapMoreWeeks": {"placeholders": {"count": {"type": "int"}}},
-  "programMapShowLess": "Show less",
   "programMapLegendDone": "done, date",
   "programMapLegendRest": "rest",
   "programMapLegendNext": "next",
@@ -666,6 +665,8 @@
 
   "saveAction": "Save",
   "doneAction": "Done",
+  "closeAction": "Close",
+  "calendarPickDate": "Pick a date",
 
   "todayTitle": "Today",
   "todayWeekRange": "{from} – {to}",
@@ -823,6 +824,7 @@
     }
   },
   "stickerEditorHint": "Plans, reminders, your own activity…",
+  "stickerEditorTitle": "My sticker",
   "stickerEditorDone": "Done",
   "stickerEditorRemove": "Peel off",
   "stickerEditorRemoveTitle": "Peel off the sticker?",
@@ -882,12 +884,6 @@
   "remindersWorkoutNote": "Works on this phone. Programs have no dates, so pick the days you train.",
   "remindersWorkoutDays": "Days",
   "remindersWorkoutTime": "Time",
-  "remindersTimeHours": "Hours",
-  "remindersTimeMinutes": "Minutes",
-  "remindersTimeIncrease": "Increase",
-  "remindersTimeDecrease": "Decrease",
-  "remindersTimeAm": "AM",
-  "remindersTimePm": "PM",
   "remindersPermissionDenied": "Notifications are off for Mentorix. Turn them on in system settings.",
   "remindersChannelName": "Workout reminders",
   "remindersNotificationTitle": "Time to train",

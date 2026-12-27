@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_header.dart';
 import 'package:mentorix_app/core/platform/external_link_launcher.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
@@ -93,6 +94,7 @@ class ExerciseSheet extends StatelessWidget {
     final title = name.isEmpty ? l10n.exerciseDefaultName : name;
 
     return AppSheetFrame(
+      header: AppSheetHeader(title: title),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -105,9 +107,7 @@ class ExerciseSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          Text(title, style: textTheme.headlineSmall),
           if (!block.type.isSingle) ...[
-            const SizedBox(height: AppSpacing.sm),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: ProgramTag(

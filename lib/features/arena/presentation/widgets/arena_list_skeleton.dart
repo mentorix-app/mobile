@@ -4,7 +4,7 @@ import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/skeleton_box.dart';
 
-/// Скелетон табло: фильтр и четыре карточки высотой с настоящие.
+/// Скелетон табло: подзаголовок и карточки высотой с настоящие (с топ-3).
 class ArenaListSkeleton extends StatelessWidget {
   const ArenaListSkeleton({super.key});
 
@@ -14,17 +14,18 @@ class ArenaListSkeleton extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          // Как у табло: воздух сверху даёт сама крупная шапка.
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           sliver: SliverList.separated(
             itemCount: 5,
             separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
             itemBuilder: (_, i) => i == 0
                 ? const SkeletonBox(
-                    height: AppDimens.skeletonChip,
+                    height: AppDimens.skeletonHeading,
                     radius: AppRadii.component,
                   )
                 : const SkeletonBox(
-                    height: AppDimens.skeletonCardLg,
+                    height: AppDimens.skeletonArenaBoard,
                     radius: AppRadii.component,
                   ),
           ),

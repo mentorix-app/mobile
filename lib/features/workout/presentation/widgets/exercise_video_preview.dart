@@ -47,6 +47,8 @@ class ExerciseVideoPreview extends StatelessWidget {
                     Image.network(
                       preview.toString(),
                       fit: BoxFit.cover,
+                      frameBuilder: (_, child, frame, _) =>
+                          frame == null ? fallback : child,
                       errorBuilder: (_, _, _) => fallback,
                     ),
                   Center(

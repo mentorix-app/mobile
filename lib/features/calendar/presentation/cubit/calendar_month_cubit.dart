@@ -83,6 +83,13 @@ class CalendarMonthCubit extends Cubit<CalendarMonthState> {
     await load(month: CalendarDate.addMonths(state.month, 1));
   }
 
+  /// Дата из выбора даты: её месяц и сразу её день.
+  Future<void> openDay(DateTime day) {
+    final loading = load(month: day);
+    select(day);
+    return loading;
+  }
+
   void select(DateTime day) =>
       emit(state.copyWith(status: state.status, failure: state.failure, selectedDay: CalendarDate.dateOnly(day)));
 

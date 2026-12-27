@@ -178,10 +178,14 @@ listener: (context, state) => switch (state) {
 - Новые экраны используют общий матовый UI из `lib/core/widgets/`: кнопки,
   поля, диалоги, переключатели, загрузку. Не дублировать оформление внутри фич;
   Liquid Glass — только у нижней панели. Листы — `AppSheet` / `AppActionSheet`,
+  (не выше 90 % экрана, крестик рисует `AppSheetFrame`),
   диалоги — `AppConfirmDialog` / `AppAlertDialog`, кнопки — `AppButton`
   (`primary` / `neutral` / `arena` / `text`) и `AppTextAction`, прогресс —
   `AppProgressBar`; `showModalBottomSheet`, `FilledButton`, `OutlinedButton` и
   `TextButton` в фичах не используем.
+  Родные для платформы элементы (`AppPlatform.isCupertino`) — только через общие виджеты:
+  время `AppTimeRow`, дата `AppDatePicker`, переключатель `AppSwitch`, индикатор `AppLoader`.
+  Раскрытие — `AppExpandChevron` / `AppExpandToggle`, без кнопки «Свернуть».
   Цвета, радиусы и типографика — только из темы Mentorix.
   Для всех стандартных прямоугольных компонентов (карточек, кнопок, полей,
   диалогов, чипов) — единый `AppRadii.component` (10 px); не менять радиус

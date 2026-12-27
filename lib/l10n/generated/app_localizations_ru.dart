@@ -965,9 +965,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get programMapShowLess => 'Свернуть';
-
-  @override
   String get programMapLegendDone => 'выполнено, дата';
 
   @override
@@ -1398,10 +1395,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaDeleted => 'Результат удалён';
 
   @override
-  String get arenaErrorMissing => 'Введи результат';
+  String get arenaErrorMissing => 'Введите результат';
 
   @override
-  String get arenaErrorTimeRange => 'Введи время от 0:01 до 24:00:00';
+  String get arenaErrorTimeRange => 'Введите время от 0:01 до 24:00:00';
 
   @override
   String arenaErrorTimeOverCap(String time) {
@@ -1412,7 +1409,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaErrorCapNotAllowed => 'У этого комплекса нет кэпа';
 
   @override
-  String get arenaErrorCappedReps => 'Введи повторы от 0 до 100 000';
+  String get arenaErrorCappedReps => 'Введите повторы от 0 до 100 000';
 
   @override
   String get arenaErrorRounds => 'Раунды: от 0 до 1000';
@@ -1421,19 +1418,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaErrorRoundReps => 'Повторы: от 0 до 9999';
 
   @override
-  String get arenaErrorReps => 'Введи повторы от 1 до 100 000';
+  String get arenaErrorReps => 'Введите повторы от 1 до 100 000';
 
   @override
-  String get arenaErrorLoad => 'Введи вес от 0,25 до 1000 кг';
+  String get arenaErrorLoad => 'Введите вес от 0,25 до 1000 кг';
 
   @override
   String get arenaErrorLoadStep => 'Вес — с шагом 0,25 кг';
 
   @override
-  String get arenaErrorDistance => 'Введи дистанцию от 1 до 1 000 000 м';
+  String get arenaErrorDistance => 'Введите дистанцию от 1 до 1 000 000 м';
 
   @override
-  String get arenaErrorCalories => 'Введи калории от 1 до 100 000';
+  String get arenaErrorCalories => 'Введите калории от 1 до 100 000';
 
   @override
   String get arenaErrorNoteTooLong => 'Заметка слишком длинная';
@@ -1442,11 +1439,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arenaErrorNotFound => 'Тренер выключил этот комплекс';
 
   @override
-  String get arenaErrorInvalidScore => 'Результат не принят. Проверь значение';
+  String get arenaErrorInvalidScore =>
+      'Результат не принят. Проверьте значение';
 
   @override
   String get arenaErrorProgramChanged =>
-      'Программа обновилась. Значение сохранено — проверь день и отправь снова';
+      'Программа обновилась. Значение сохранено — проверьте день и отправьте снова';
 
   @override
   String get arenaErrorLocked => 'Сначала внеси свой результат';
@@ -1519,6 +1517,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get doneAction => 'Готово';
 
   @override
+  String get closeAction => 'Закрыть';
+
+  @override
+  String get calendarPickDate => 'Выбрать дату';
+
+  @override
   String get todayTitle => 'Сегодня';
 
   @override
@@ -1550,7 +1554,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get todayWeekLegendTap => 'тап по дню — подробности';
 
   @override
-  String get todayStickerHint => 'Нажми на день, чтобы приклеить стикер';
+  String get todayStickerHint => 'Нажмите на день, чтобы приклеить стикер';
 
   @override
   String get todayWeekError => 'Не удалось загрузить неделю';
@@ -1737,6 +1741,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stickerEditorHint => 'Планы, напоминания, своя активность…';
 
   @override
+  String get stickerEditorTitle => 'Мой стикер';
+
+  @override
   String get stickerEditorDone => 'Готово';
 
   @override
@@ -1890,24 +1897,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remindersWorkoutTime => 'Время';
 
   @override
-  String get remindersTimeHours => 'Часы';
-
-  @override
-  String get remindersTimeMinutes => 'Минуты';
-
-  @override
-  String get remindersTimeIncrease => 'Больше';
-
-  @override
-  String get remindersTimeDecrease => 'Меньше';
-
-  @override
-  String get remindersTimeAm => 'AM';
-
-  @override
-  String get remindersTimePm => 'PM';
-
-  @override
   String get remindersPermissionDenied =>
       'Уведомления для Mentorix выключены. Включите их в настройках системы.';
 
@@ -1974,7 +1963,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthSyncFailed =>
-      'Не удалось синхронизировать. Потяни вниз, чтобы повторить.';
+      'Не удалось синхронизировать. Потяните вниз, чтобы повторить.';
 
   @override
   String get healthReadLabel => 'Что читаем · 30 дней';
@@ -2092,7 +2081,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthEmptyBody =>
-      'Проверь, что для Mentorix разрешено чтение, и потяни вниз, чтобы обновить.';
+      'Проверьте, что для Mentorix разрешено чтение, и потяните вниз, чтобы обновить.';
 
   @override
   String healthVisibleTo(int count, String names) {
@@ -2113,7 +2102,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthErrorNotInstalled =>
-      'Установи или обнови Health Connect и попробуй ещё раз.';
+      'Установите или обновите Health Connect и попробуйте ещё раз.';
 
   @override
   String get healthErrorNotSupported =>
@@ -2124,5 +2113,5 @@ class AppLocalizationsRu extends AppLocalizations {
       'Доступ не выдан. Разреши чтение в Health Connect: «Разрешения приложений» → Mentorix.';
 
   @override
-  String get healthErrorRead => 'Health не отвечает. Попробуй ещё раз.';
+  String get healthErrorRead => 'Health не отвечает. Попробуйте ещё раз.';
 }

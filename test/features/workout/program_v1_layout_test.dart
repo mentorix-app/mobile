@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mentorix_app/core/widgets/app_text_action.dart';
+import 'package:mentorix_app/core/widgets/app_expand_chevron.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/features/workout/domain/entities/block_leaderboard.dart';
@@ -8,7 +8,7 @@ import 'package:mentorix_app/features/workout/domain/entities/block_type.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_block.dart';
 import 'package:mentorix_app/features/workout/domain/entities/trainer_program.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/block_card.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/block_body.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/collapsible_day_block.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/program_map_card.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_note_sticker.dart';
@@ -129,21 +129,22 @@ void main() {
     );
 
     expect(find.byType(CollapsibleDayBlock), findsOneWidget, reason: 'суперсет; Арена и заметка не сворачиваются');
-    expect(find.byType(BlockCard), findsNothing);
+    expect(find.byType(BlockBody), findsNothing);
     expect(find.textContaining('Тяга штанги в наклоне, Подъём на бицепс'), findsOneWidget);
 
-    await tester.tap(find.byType(CollapsibleDayBlock));
+    final chevron = find.descendant(
+      of: find.byType(CollapsibleDayBlock),
+      matching: find.byType(AppExpandChevron),
+    );
+    final chevronAt = tester.getTopLeft(chevron);
+    await tester.tap(chevron);
     await tester.pumpAndSettle();
 
-    expect(find.byType(BlockCard), findsOneWidget);
-    final collapse = find.descendant(
-      of: find.byType(CollapsibleDayBlock),
-      matching: find.widgetWithText(AppTextAction, 'Свернуть'),
-    );
-    await tester.ensureVisible(collapse);
+    expect(find.byType(BlockBody), findsOneWidget);
+    expect(find.text('Свернуть'), findsNothing);
+    expect(tester.getTopLeft(chevron), chevronAt, reason: 'шеврон не уезжает');
+    await tester.tap(chevron);
     await tester.pumpAndSettle();
-    await tester.tap(collapse);
-    await tester.pumpAndSettle();
-    expect(find.byType(BlockCard), findsNothing);
+    expect(find.byType(BlockBody), findsNothing);
   });
 }

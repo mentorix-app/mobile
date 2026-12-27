@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart'
     show CupertinoActivityIndicator, CupertinoSliverRefreshControl;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mentorix_app/core/widgets/app_expand_toggle.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
@@ -410,13 +411,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(instruction().maxLines, isNull);
-      expect(find.text(l10n.showLessAction), findsOneWidget);
+      // Раскрыто — только шеврон: слова «Свернуть» нет.
+      expect(find.text(l10n.showLessAction), findsNothing);
       expect(find.text(l10n.showMoreAction), findsNothing);
 
-      // Раскрытый текст длиннее экрана: кнопка внизу, её нужно показать.
-      await tester.ensureVisible(find.text(l10n.showLessAction));
+      // Раскрытый текст длиннее экрана: шеврон внизу, его нужно показать.
+      await tester.ensureVisible(find.byType(AppExpandToggle));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.showLessAction));
+      await tester.tap(find.byType(AppExpandToggle));
       await tester.pumpAndSettle();
 
       expect(instruction().maxLines, 6);

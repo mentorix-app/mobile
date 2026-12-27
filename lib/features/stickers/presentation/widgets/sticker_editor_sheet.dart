@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:mentorix_app/core/widgets/app_sheet_header.dart';
 import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
@@ -107,6 +108,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
     return BlocConsumer<StickerEditorCubit, StickerEditorState>(
       listener: _onState,
       builder: (context, state) => AppSheetFrame(
+        header: AppSheetHeader(title: l10n.stickerEditorTitle),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -197,6 +199,7 @@ class _StickerEditorSheetState extends State<StickerEditorSheet> {
                       return AppButton(
                         label: l10n.stickerEditorDone,
                         variant: AppButtonVariant.primary,
+                        isLoading: state.isBusy,
                         onPressed: enabled
                             ? () => cubit.save(_controller.text)
                             : null,

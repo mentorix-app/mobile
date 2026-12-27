@@ -26,10 +26,22 @@ abstract final class AppDimens {
 
   /// Предел ширины колонки форм, профиля и настроек: на планшете строки не
   /// растягиваются на весь экран.
-  static const double contentMaxWidth = 400;
+  static const double contentMaxWidth = 560;
 
   /// Предел ширины диалога.
   static const double dialogMaxWidth = 340;
+
+  /// Барабан даты и времени iOS: в строке настроек и в листе.
+  static const double wheelHeight = 180;
+  static const double wheelSheetHeight = 220;
+
+  /// Нижний лист: доля высоты экрана, выше которой он не поднимается, и ширина на
+  /// планшете (как у Material).
+  static const double sheetMaxHeightFactor = 0.9;
+  static const double sheetMaxWidth = 640;
+
+  /// Крестик листа: сам кружок; зона нажатия — [buttonHeightCompact].
+  static const double sheetCloseButton = 32;
 
   /// Полоса прогресса программы (`AppProgressBar`).
   static const double progressBar = 6;
@@ -107,7 +119,7 @@ abstract final class AppDimens {
   static const double stickerOutline = 4;
 
   /// Отступ от левого края до текста строки меню — под иконкой.
-  static const double menuDividerIndent = 58;
+  static const double menuDividerIndent = 64;
 
   // --- маркеры и мелкие зазоры ----------------------------------------------
 
@@ -131,7 +143,10 @@ abstract final class AppDimens {
   static const double avatarSm = 26;
 
   /// Подложка иконки в строке меню.
-  static const double menuIconBox = 30;
+  static const double menuIconBox = 36;
+
+  /// Значок камеры на аватаре профиля.
+  static const double avatarBadge = 30;
 
   /// Строка настроек и профиля: одна высота у пункта меню, переключателя и выбора.
   static const double rowHeight = 52;
@@ -151,7 +166,7 @@ abstract final class AppDimens {
   static const double profileAvatar = 96;
 
   /// Медаль у строки в табло.
-  static const double medalSm = 18;
+  static const double medalMd = 22;
 
   /// Медаль на экране раскрытия места.
   static const double medalLg = 72;
@@ -205,6 +220,11 @@ abstract final class AppDimens {
   static const double skeletonCard = 96;
   static const double skeletonCardLg = 120;
   static const double skeletonHero = 160;
+
+  /// Карточки, высота которых известна: скелетон → данные без скачка.
+  static const double skeletonHealthToday = 133;
+  static const double skeletonNextWorkout = 163;
+  static const double skeletonArenaBoard = 191;
 
   static const double skeletonWidthSm = 120;
   static const double skeletonWidthMd = 160;

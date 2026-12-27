@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mentorix_app/core/widgets/app_expand_toggle.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
@@ -559,7 +560,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(ProgramMapWeekRow, skipOffstage: false), findsNWidgets(10));
-      expect(find.text('Show less'), findsOneWidget);
+      // Раскрыто — остаётся шеврон, он же и сворачивает.
+      expect(find.text('Show less'), findsNothing);
+      final toggle = find.byType(AppExpandToggle);
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(find.byType(ProgramMapWeekRow, skipOffstage: false), findsNWidgets(5));
       expect(tester.takeException(), isNull);
     });
 

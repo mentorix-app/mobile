@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_motion.dart';
 import 'package:mentorix_app/core/theme/app_opacity.dart';
 
 /// Единый показ нижнего листа: матовая поверхность из темы (`popover`, радиус
 /// `AppRadii.component`), ручка, затемнение как у диалогов, поверх нижней панели
-/// (корневой навигатор) и не выше строки состояния. Содержимое — `AppSheetFrame`.
+/// (корневой навигатор). Высота — по содержимому, но не больше 90 % экрана: дальше
+/// оно прокручивается. Содержимое — `AppSheetFrame`, в нём же крестик.
 /// Подход — листы Addicted Gym: Liquid Glass остаётся только у навигации.
 abstract final class AppSheet {
   static Future<T?> show<T>(
@@ -16,6 +18,11 @@ abstract final class AppSheet {
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
+    constraints: BoxConstraints(
+      maxWidth: AppDimens.sheetMaxWidth,
+      maxHeight:
+          MediaQuery.sizeOf(context).height * AppDimens.sheetMaxHeightFactor,
+    ),
     barrierColor: Theme.of(
       context,
     ).colorScheme.scrim.withValues(alpha: AppOpacity.scrim),

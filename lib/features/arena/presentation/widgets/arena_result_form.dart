@@ -7,10 +7,10 @@ import 'package:mentorix_app/features/arena/domain/arena_score_validator.dart';
 import 'package:mentorix_app/features/arena/presentation/arena_score_format.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_number_stepper.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_result_draft.dart';
-import 'package:mentorix_app/features/arena/presentation/widgets/arena_time_wheel.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/arena_time_input.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
-/// Поля S-17 под `score_type`: колесо мм:сс и «Не уложился в кэп» → повторы;
+/// Поля S-17 под `score_type`: время мм:сс и «Не уложился в кэп» → повторы;
 /// раунды + повторы; кг с шагом 0,25; повторы, метры, ккал.
 class ArenaResultForm extends StatelessWidget {
   const ArenaResultForm({super.key, required this.request, required this.draft});
@@ -56,9 +56,8 @@ class ArenaResultForm extends StatelessWidget {
                 const SizedBox(height: AppSpacing.sm),
                 Text(l10n.arenaCappedHint, style: hint),
               ] else ...[
-                ArenaTimeWheel(
-                  minutes: draft.minutes,
-                  seconds: draft.seconds,
+                ArenaTimeInput(
+                  timeSec: draft.timeSec,
                   maxMinutes: cap != null
                       ? cap ~/ 60
                       : ArenaScoreValidator.maxTimeSec ~/ 60,

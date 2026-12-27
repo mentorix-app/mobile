@@ -31,7 +31,9 @@ class NotificationCategoriesCard extends StatelessWidget {
     final failure = state.failure;
 
     if (categories == null && failure == null) {
-      return const SkeletonBox(height: AppDimens.skeletonCard);
+      return SkeletonBox(
+        height: AppDimens.rowHeight * NotificationCategory.values.length,
+      );
     }
 
     return Card(

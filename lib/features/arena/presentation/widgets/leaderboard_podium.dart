@@ -55,7 +55,9 @@ class LeaderboardPodium extends StatelessWidget {
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         top[i].isMe ? l10n.arenaYou : top[i].displayName,
-                        maxLines: 1,
+                        // Имя и фамилия в трети экрана — на двух строках.
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                         style: text.bodySmall?.copyWith(color: ext.foreground),
                       ),

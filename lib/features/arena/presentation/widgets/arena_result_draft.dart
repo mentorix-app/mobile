@@ -12,8 +12,7 @@ class ArenaResultDraft {
     required String primary,
     required String secondary,
     required String note,
-  }) : minutes = FixedExtentScrollController(initialItem: timeSec ~/ 60),
-       seconds = FixedExtentScrollController(initialItem: timeSec % 60),
+  }) : timeSec = ValueNotifier(timeSec),
        capped = ValueNotifier(capped),
        primary = TextEditingController(text: primary),
        secondary = TextEditingController(text: secondary),
@@ -50,8 +49,9 @@ class ArenaResultDraft {
     );
   }
 
-  final FixedExtentScrollController minutes;
-  final FixedExtentScrollController seconds;
+  /// Время комплекса, с. Пишут барабан iOS (`ArenaTimeWheel`) или поля Android
+  /// (`ArenaTimeFields`).
+  final ValueNotifier<int> timeSec;
   final ValueNotifier<bool> capped;
 
   /// Основное число: повторы при кэпе, раунды, повторы, кг, метры, ккал.
@@ -69,10 +69,7 @@ class ArenaResultDraft {
     return switch (type) {
       ScoreType.time when capped.value =>
         whole(a) == null ? null : ArenaScore.capped(whole(a)!),
-      ScoreType.time => ArenaScore.time(
-        (minutes.hasClients ? minutes.selectedItem : minutes.initialItem) * 60 +
-            (seconds.hasClients ? seconds.selectedItem : seconds.initialItem),
-      ),
+      ScoreType.time => ArenaScore.time(timeSec.value),
       ScoreType.roundsReps =>
         whole(a) == null || whole(b) == null
             ? null
@@ -87,8 +84,7 @@ class ArenaResultDraft {
   }
 
   void dispose() {
-    minutes.dispose();
-    seconds.dispose();
+    timeSec.dispose();
     capped.dispose();
     primary.dispose();
     secondary.dispose();

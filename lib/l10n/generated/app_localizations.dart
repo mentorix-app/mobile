@@ -1706,12 +1706,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} more week} other{{count} more weeks}}'**
   String programMapMoreWeeks(int count);
 
-  /// No description provided for @programMapShowLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get programMapShowLess;
-
   /// No description provided for @programMapLegendDone.
   ///
   /// In en, this message translates to:
@@ -2612,6 +2606,18 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get doneAction;
 
+  /// No description provided for @closeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeAction;
+
+  /// No description provided for @calendarPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get calendarPickDate;
+
   /// No description provided for @todayTitle.
   ///
   /// In en, this message translates to:
@@ -2960,6 +2966,12 @@ abstract class AppLocalizations {
   /// **'Plans, reminders, your own activity…'**
   String get stickerEditorHint;
 
+  /// No description provided for @stickerEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My sticker'**
+  String get stickerEditorTitle;
+
   /// No description provided for @stickerEditorDone.
   ///
   /// In en, this message translates to:
@@ -3253,42 +3265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get remindersWorkoutTime;
-
-  /// No description provided for @remindersTimeHours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours'**
-  String get remindersTimeHours;
-
-  /// No description provided for @remindersTimeMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'Minutes'**
-  String get remindersTimeMinutes;
-
-  /// No description provided for @remindersTimeIncrease.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase'**
-  String get remindersTimeIncrease;
-
-  /// No description provided for @remindersTimeDecrease.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease'**
-  String get remindersTimeDecrease;
-
-  /// No description provided for @remindersTimeAm.
-  ///
-  /// In en, this message translates to:
-  /// **'AM'**
-  String get remindersTimeAm;
-
-  /// No description provided for @remindersTimePm.
-  ///
-  /// In en, this message translates to:
-  /// **'PM'**
-  String get remindersTimePm;
 
   /// No description provided for @remindersPermissionDenied.
   ///

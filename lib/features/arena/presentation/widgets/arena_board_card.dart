@@ -9,7 +9,7 @@ import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_state.
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_change_badge.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_day_link.dart';
 import 'package:mentorix_app/features/arena/presentation/widgets/arena_gradient_frame.dart';
-import 'package:mentorix_app/features/arena/presentation/widgets/arena_top_three_row.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/arena_top_three.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Карточка табло (S-15). Открытая — моё место, результат, топ-3 и дельта;
@@ -131,7 +131,7 @@ class ArenaBoardCard extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     Divider(height: AppDimens.hairline, color: ext.border),
                     const SizedBox(height: AppSpacing.sm),
-                    ArenaTopThreeRow(top: s.top, scoreType: s.scoreType),
+                    ArenaTopThree(top: s.top, scoreType: s.scoreType),
                   ],
                   if (!open) ...[
                     const SizedBox(height: AppSpacing.sm),

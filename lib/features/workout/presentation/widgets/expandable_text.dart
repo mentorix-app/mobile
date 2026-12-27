@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/widgets/app_text_action.dart';
-import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/app_expand_toggle.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Длинный текст (инструкция тренера до 5000 символов): первые [maxLines] строк и
-/// «Показать полностью». Если текст помещается, кнопки нет. Раскрытие хранится
+/// «Показать полностью» с шевроном. Если текст помещается, строки нет. Раскрытие хранится
 /// здесь и сбрасывается вместе с виджетом. По умолчанию цвет `muted-foreground`:
 /// инструкция отличается от названий упражнений.
 class ExpandableText extends StatefulWidget {
@@ -76,9 +75,9 @@ class _ExpandableTextState extends State<ExpandableText> {
                   overflow: collapsed ? TextOverflow.ellipsis : TextOverflow.clip,
                 ),
                 if (exceeds) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  AppTextAction(
-                    label: expanded ? l10n.showLessAction : l10n.showMoreAction,
+                  AppExpandToggle(
+                    label: l10n.showMoreAction,
+                    expanded: expanded,
                     onPressed: () => _expanded.value = !expanded,
                   ),
                 ],

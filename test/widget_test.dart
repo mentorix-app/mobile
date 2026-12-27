@@ -18,6 +18,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:mentorix_app/core/widgets/app_switch.dart';
+import 'package:mentorix_app/core/widgets/app_menu_item.dart';
+import 'package:mentorix_app/core/theme/app_spacing.dart';
+import 'package:mentorix_app/core/widgets/app_menu_group.dart';
 import 'package:mentorix_app/features/today/presentation/cubit/next_workout_cubit.dart';
 import 'package:mentorix_app/features/today/domain/entities/next_workout.dart';
 import 'package:mentorix_app/features/trainers/domain/entities/trainer_summary.dart';
@@ -569,6 +573,35 @@ void main() {
     expect(find.byType(ProfileScreen), findsOneWidget);
   });
 
+  testWidgets('шапка профиля: при прокрутке аватар уходит, имя остаётся в полосе', (tester) async {
+    tester.view
+      ..physicalSize = const Size(440, 956)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final app = await pumpApp(tester);
+    GoRouter.of(app.context).go(RouteNames.profile);
+    await tester.pumpAndSettle();
+
+    double avatarOpacity() => tester
+        .widget<Opacity>(
+          find.ancestor(of: find.byType(ProfileAvatar), matching: find.byType(Opacity)).first,
+        )
+        .opacity;
+    final name = find.text(testProfile.name);
+    final openTop = tester.getRect(name).top;
+    expect(avatarOpacity(), 1);
+    // Карточки — на обычных полях экрана, без лишней полосы по бокам.
+    expect(tester.getRect(find.byType(AppMenuGroup).first).left, AppSpacing.lg);
+
+    await tester.drag(find.byType(CustomScrollView).last, const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(avatarOpacity(), 0);
+    expect(tester.getRect(name).top, lessThan(openTop));
+    expect(tester.getRect(name).bottom, lessThanOrEqualTo(kToolbarHeight));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('F4: аватар без фото открывает галерею и камеру без удаления', (tester) async {
     final app = await pumpApp(tester);
     GoRouter.of(app.context).go(RouteNames.profile);
@@ -690,11 +723,11 @@ void main() {
     // Крупный заголовок и он же в свёрнутой шапке.
     expect(find.text(app.l10n.healthSharingTitle), findsWidgets);
     expect(find.byType(HealthSharingScreen), findsOneWidget);
-    final tile = find.byType(SwitchListTile);
-    expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+    final tile = find.byType(AppSwitch);
+    expect(tester.widget<AppSwitch>(tile).value, isFalse);
     await tester.tap(tile);
     await tester.pumpAndSettle();
-    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+    expect(tester.widget<AppSwitch>(tile).value, isTrue);
   });
 
   group('Telegram в профиле', () {
@@ -1117,10 +1150,10 @@ void main() {
       tester,
     ) async {
       resetTalker();
-      final app = await openProfile(tester);
+      await openProfile(tester);
       expect(find.byType(TalkerScreen), findsNothing);
 
-      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
+      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(testProfile.name)));
       await tester.pumpAndSettle();
 
       expect(find.byType(TalkerScreen), findsOneWidget);
@@ -1130,9 +1163,9 @@ void main() {
       tester,
     ) async {
       resetTalker();
-      final app = await openProfile(tester);
+      await openProfile(tester);
 
-      await tester.tap(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
+      await tester.tap(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(testProfile.name)));
       await tester.pumpAndSettle();
 
       expect(find.byType(TalkerScreen), findsNothing);
@@ -1145,16 +1178,16 @@ void main() {
       DebugLog.debugModeOverride = false;
       addTearDown(() => DebugLog.debugModeOverride = null);
 
-      final app = await openProfile(tester);
-      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(app.l10n.profileTitle)));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(TalkerScreen), findsNothing);
+      await openProfile(tester);
       expect(find.byType(DebugLogsEntry), findsOneWidget);
       expect(find.byType(GestureDetector).evaluate().where((e) {
         final w = e.widget as GestureDetector;
         return w.onLongPress != null;
       }), isEmpty);
+      await tester.longPress(find.descendant(of: find.byType(DebugLogsEntry), matching: find.text(testProfile.name)));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TalkerScreen), findsNothing);
       expect(AppTalker.isCreated, isFalse);
     });
 
@@ -1180,48 +1213,30 @@ void main() {
       expect(find.text(app.l10n.errorAppleConfirmationRetry), findsNothing);
     });
 
-    testWidgets('сообщение об ошибке появляется выше кнопок и их не сдвигает', (tester) async {
-      // Профиль S-25 (аватар и пять строк) выше прежнего: свободное место под
-      // сообщение остаётся на крупном телефоне, на малом кнопки уезжают вниз
-      // в прокрутке — это допустимо.
-      tester.view
-        ..physicalSize = const Size(440, 956)
-        ..devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+    testWidgets('сообщение об ошибке появляется над «Выйти» и «Удалить аккаунт»', (tester) async {
       final app = await openProfile(tester);
-      final logout = find.text(app.l10n.logoutAction);
-      final delete = find.text(app.l10n.deleteAccountAction);
-      final before = [tester.getTopLeft(logout), tester.getTopLeft(delete)];
-
       app.repository.deleteFailure = const AccountDeletionFailedFailure();
       await tapDelete(tester, app);
       await confirmDelete(tester, app);
 
-      expect(find.text(app.l10n.errorAccountDeletionFailed), findsOneWidget);
-      expect(tester.getTopLeft(logout), before[0]);
-      expect(tester.getTopLeft(delete), before[1]);
       expect(
         tester.getBottomLeft(find.text(app.l10n.errorAccountDeletionFailed)).dy,
-        lessThan(before[0].dy),
-        reason: 'сообщение над кнопками',
+        lessThan(tester.getTopLeft(find.text(app.l10n.logoutAction)).dy),
       );
     });
 
-    testWidgets('«Выйти» и «Удалить аккаунт» прижаты к низу, над панелью', (tester) async {
+    testWidgets('последняя строка прокручивается выше панели', (tester) async {
       tester.view
-        ..physicalSize = const Size(440, 956)
+        ..physicalSize = const Size(320, 568)
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final app = await openProfile(tester);
+      await tester.drag(find.byType(CustomScrollView).last, const Offset(0, -2000));
+      await tester.pumpAndSettle();
 
-      final deleteButton = find.widgetWithText(AppButton, app.l10n.deleteAccountAction);
-      final barTop = tester.getTopLeft(find.byType(GlassTabBar)).dy;
-
-      expect(tester.getBottomLeft(deleteButton).dy, lessThanOrEqualTo(barTop));
       expect(
-        tester.getBottomLeft(deleteButton).dy,
-        greaterThan(barTop - 40),
-        reason: 'кнопка внизу, а не посреди экрана',
+        tester.getBottomLeft(find.widgetWithText(AppMenuItem, app.l10n.deleteAccountAction)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(GlassTabBar)).dy),
       );
     });
 

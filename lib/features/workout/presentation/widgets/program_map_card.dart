@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mentorix_app/core/widgets/app_text_action.dart';
+import 'package:mentorix_app/core/widgets/app_expand_toggle.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/features/workout/domain/entities/program_day.dart';
@@ -93,14 +93,10 @@ class _ProgramMapCardState extends State<ProgramMapCard> {
                     onOpenDay: widget.onOpenDay,
                   ),
                 if (map.isLong)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: AppTextAction(
-                      label: expanded
-                          ? l10n.programMapShowLess
-                          : l10n.programMapMoreWeeks(map.hiddenCount),
-                      onPressed: () => _expanded.value = !expanded,
-                    ),
+                  AppExpandToggle(
+                    label: l10n.programMapMoreWeeks(map.hiddenCount),
+                    expanded: expanded,
+                    onPressed: () => _expanded.value = !expanded,
                   ),
                 const SizedBox(height: AppSpacing.sm),
                 const ProgramMapLegend(),

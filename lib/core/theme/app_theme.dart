@@ -65,6 +65,8 @@ abstract final class AppTheme {
       segmentedButtonTheme: AppComponentThemes.segmentedButton(),
       chipTheme: AppComponentThemes.chip(tokens, textTheme),
       dialogTheme: AppComponentThemes.dialog(tokens, textTheme),
+      timePickerTheme: AppComponentThemes.timePicker(tokens),
+      datePickerTheme: AppComponentThemes.datePicker(tokens),
       bottomSheetTheme: AppComponentThemes.bottomSheet(tokens),
       progressIndicatorTheme: AppComponentThemes.progress(tokens),
       cardTheme: CardThemeData(

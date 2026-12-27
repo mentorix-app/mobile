@@ -97,7 +97,7 @@ class ProfileAvatar extends StatelessWidget {
                       border: Border.all(color: tokens.border),
                     ),
                     child: SizedBox.square(
-                      dimension: AppDimens.menuIconBox,
+                      dimension: AppDimens.avatarBadge,
                       child: Icon(
                         Icons.camera_alt_outlined,
                         size: AppDimens.iconMd,

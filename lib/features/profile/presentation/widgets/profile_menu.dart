@@ -79,7 +79,7 @@ class ProfileMenu extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         AppMenuGroup(
           children: [
             AppMenuItem(

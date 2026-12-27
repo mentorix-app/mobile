@@ -126,6 +126,27 @@ abstract final class AppComponentThemes {
         contentTextStyle: text.bodyMedium?.copyWith(color: t.popoverForeground),
       );
 
+  static final _dialogShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppRadii.component),
+  );
+
+  /// Системные диалоги Android: часы и календарь.
+  static TimePickerThemeData timePicker(AppThemeExtension t) =>
+      TimePickerThemeData(
+        backgroundColor: t.popover,
+        dialBackgroundColor: t.muted,
+        hourMinuteShape: _dialogShape,
+        dayPeriodShape: _dialogShape,
+        shape: _dialogShape,
+      );
+
+  static DatePickerThemeData datePicker(AppThemeExtension t) =>
+      DatePickerThemeData(
+        backgroundColor: t.popover,
+        surfaceTintColor: Colors.transparent,
+        shape: _dialogShape,
+      );
+
   static BottomSheetThemeData bottomSheet(AppThemeExtension t) =>
       BottomSheetThemeData(
         backgroundColor: t.popover,

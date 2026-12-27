@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorix_app/core/theme/app_dimens.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/theme/app_radii.dart';
 import 'package:mentorix_app/core/widgets/empty_state.dart';
@@ -21,6 +22,7 @@ import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 class NextWorkoutSection extends StatelessWidget {
   const NextWorkoutSection({super.key});
 
+  /// Высота карусели, когда тренеров несколько.
   static const _height = 220.0;
 
   @override
@@ -37,7 +39,10 @@ class NextWorkoutSection extends StatelessWidget {
                   : l10n.todayNextWorkoutError,
               onRetry: context.read<NextWorkoutCubit>().load,
             ),
-            _ => const SkeletonBox(height: _height, radius: AppRadii.component),
+            _ => const SkeletonBox(
+              height: AppDimens.skeletonNextWorkout,
+              radius: AppRadii.component,
+            ),
           };
         }
         if (items.isEmpty) {

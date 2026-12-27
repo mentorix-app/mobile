@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/widgets/app_switch.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/core/widgets/app_user_avatar.dart';
 import 'package:mentorix_app/features/auth/domain/entities/linked_trainer.dart';
@@ -20,15 +21,22 @@ class HealthSharingRow extends StatelessWidget {
         ? l10n.trainerDefaultName
         : trainer.trainerDisplayName;
     return Card(
-      child: SwitchListTile.adaptive(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
         title: Text(name),
-        secondary: AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl),
-        value: trainer.sharesHealth,
-        onChanged: onChanged,
+        leading: AppUserAvatar(name: name, avatarUrl: trainer.avatarUrl),
+        trailing: AppSwitch(
+          value: trainer.sharesHealth,
+          onChanged: onChanged,
+          semanticLabel: name,
+        ),
+        onTap: onChanged == null
+            ? null
+            : () => onChanged!(!trainer.sharesHealth),
       ),
     );
   }

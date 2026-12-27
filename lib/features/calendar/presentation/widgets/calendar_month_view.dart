@@ -28,6 +28,7 @@ class CalendarMonthView extends StatelessWidget {
                 onPrevious: cubit.previous,
                 onNext: cubit.next,
                 onDay: cubit.select,
+                onPickDate: cubit.openDay,
               ),
             ),
             const SliverToBoxAdapter(

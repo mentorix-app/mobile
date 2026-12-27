@@ -5,11 +5,11 @@ import 'package:mentorix_app/core/router/route_names.dart';
 import 'package:mentorix_app/core/theme/app_spacing.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_cubit.dart';
 import 'package:mentorix_app/features/auth/presentation/cubit/session_state.dart';
-import 'package:mentorix_app/features/profile/presentation/widgets/profile_header.dart';
+import 'package:mentorix_app/features/profile/presentation/widgets/profile_visibility_hint.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_menu.dart';
 
-/// Верх профиля клиента во вкладке (S-25): шапка с аватаром и сгруппированный
-/// список. [busy] — идёт удаление аккаунта: нажатия отключены.
+/// Содержимое профиля клиента (S-25) под шапкой `ProfileSliverHeader`: кто видит
+/// фото и сгруппированный список. [busy] — идёт удаление аккаунта: нажатия отключены.
 class ProfileOverview extends StatelessWidget {
   const ProfileOverview({
     super.key,
@@ -37,13 +37,7 @@ class ProfileOverview extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ProfileHeader(
-              name: profile?.name ?? '',
-              email: profile?.email ?? '',
-              avatarUrl: profile?.avatarUrl ?? '',
-              avatarEnabled: !busy && profile != null,
-              onEditName: push(RouteNames.profileName),
-            ),
+            const ProfileVisibilityHint(),
             const SizedBox(height: AppSpacing.lg),
             ProfileMenu(
               telegramLinked: profile?.telegramLinked ?? false,

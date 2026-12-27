@@ -38,7 +38,7 @@ class HealthTodayCard extends StatelessWidget {
         }
         final day = state.today;
         if (day == null && !state.todayFailed) {
-          return const SkeletonBox(height: AppDimens.skeletonCardLg);
+          return const SkeletonBox(height: AppDimens.skeletonHealthToday);
         }
         double? progress(int? value, int goal) =>
             value == null ? null : value / goal;

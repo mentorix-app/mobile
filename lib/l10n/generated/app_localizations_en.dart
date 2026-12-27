@@ -963,9 +963,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get programMapShowLess => 'Show less';
-
-  @override
   String get programMapLegendDone => 'done, date';
 
   @override
@@ -1515,6 +1512,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doneAction => 'Done';
 
   @override
+  String get closeAction => 'Close';
+
+  @override
+  String get calendarPickDate => 'Pick a date';
+
+  @override
   String get todayTitle => 'Today';
 
   @override
@@ -1731,6 +1734,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stickerEditorHint => 'Plans, reminders, your own activity…';
 
   @override
+  String get stickerEditorTitle => 'My sticker';
+
+  @override
   String get stickerEditorDone => 'Done';
 
   @override
@@ -1882,24 +1888,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersWorkoutTime => 'Time';
-
-  @override
-  String get remindersTimeHours => 'Hours';
-
-  @override
-  String get remindersTimeMinutes => 'Minutes';
-
-  @override
-  String get remindersTimeIncrease => 'Increase';
-
-  @override
-  String get remindersTimeDecrease => 'Decrease';
-
-  @override
-  String get remindersTimeAm => 'AM';
-
-  @override
-  String get remindersTimePm => 'PM';
 
   @override
   String get remindersPermissionDenied =>
