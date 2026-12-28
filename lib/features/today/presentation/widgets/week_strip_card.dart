@@ -150,7 +150,7 @@ class _WeekStripCardState extends State<WeekStripCard> {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  '${l10n.todayWeekLegendWorkout} · ${l10n.todayWeekLegendSticker} · ${l10n.todayWeekLegendTap}',
+                  l10n.todayWeekHint,
                   textAlign: TextAlign.center,
                   style: textTheme.labelSmall?.copyWith(
                     color: tokens.mutedForeground,

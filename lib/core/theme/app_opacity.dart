@@ -20,7 +20,8 @@ abstract final class AppOpacity {
   /// Выключенный элемент.
   static const double disabled = 0.45;
 
-  /// Полупрозрачная подложка (колесо времени, круглая кнопка).
+  /// Полупрозрачная подложка (колесо времени, круглая кнопка); рамка блока по
+  /// типу (`AppBlockTone.border`).
   static const double half = 0.5;
 
   /// Затемнение под диалогом.

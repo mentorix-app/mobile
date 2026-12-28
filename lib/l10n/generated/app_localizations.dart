@@ -2636,23 +2636,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No workouts this week} =1{1 workout this week} other{{count} workouts this week}}'**
   String todayWeekWorkouts(int count);
 
-  /// No description provided for @todayWeekLegendWorkout.
+  /// No description provided for @todayWeekHint.
   ///
   /// In en, this message translates to:
-  /// **'workout'**
-  String get todayWeekLegendWorkout;
-
-  /// No description provided for @todayWeekLegendSticker.
-  ///
-  /// In en, this message translates to:
-  /// **'sticker'**
-  String get todayWeekLegendSticker;
-
-  /// No description provided for @todayWeekLegendTap.
-  ///
-  /// In en, this message translates to:
-  /// **'tap a day for details'**
-  String get todayWeekLegendTap;
+  /// **'Tap a day'**
+  String get todayWeekHint;
 
   /// No description provided for @todayStickerHint.
   ///

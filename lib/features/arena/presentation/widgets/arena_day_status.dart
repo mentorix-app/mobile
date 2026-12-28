@@ -60,20 +60,37 @@ class ArenaDayStatus extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(
-                    switch (b.myResult!.rank) {
-                      final rank? => l10n.dayArenaMyPlace(
-                        rank,
-                        // Место — среди закрывших, как в раскрытии места и на
-                        // вкладке Арены.
-                        b.submittedCount,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        switch (b.myResult!.rank) {
+                          final rank? => l10n.dayArenaMyPlace(
+                            rank,
+                            // Место — среди закрывших, как в раскрытии места и на
+                            // вкладке Арены.
+                            b.submittedCount,
+                          ),
+                          null => l10n.arenaHiddenStatus,
+                        },
+                        textAlign: TextAlign.end,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: tokens.mutedForeground,
+                        ),
                       ),
-                      null => l10n.arenaHiddenStatus,
-                    },
-                    textAlign: TextAlign.end,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: tokens.mutedForeground,
-                    ),
+                      // Снят тренером: причину автор видит и в дне (R-1.16).
+                      if (b.myResult!.hidden?.reason case final reason?
+                          when reason.isNotEmpty)
+                        Text(
+                          l10n.arenaHiddenReason(reason),
+                          textAlign: TextAlign.end,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: tokens.mutedForeground,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
                 if (onOpenLeaderboard != null)

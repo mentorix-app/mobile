@@ -15,7 +15,7 @@ import 'package:mentorix_app/features/workout/presentation/block_type_label.dart
 import 'package:mentorix_app/features/workout/presentation/exercise_volume.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/exercise_video_preview.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/block_type_tag.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/trainer_avatar.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/volume_chips.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -110,7 +110,8 @@ class ExerciseSheet extends StatelessWidget {
           if (!block.type.isSingle) ...[
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: ProgramTag(
+              child: BlockTypeTag(
+                type: block.type,
                 label: [
                   block.type.label(l10n),
                   if (block.leaderboard?.title case final t? when t.isNotEmpty) t,

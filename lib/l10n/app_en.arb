@@ -688,9 +688,7 @@
       }
     }
   },
-  "todayWeekLegendWorkout": "workout",
-  "todayWeekLegendSticker": "sticker",
-  "todayWeekLegendTap": "tap a day for details",
+  "todayWeekHint": "Tap a day",
   "todayStickerHint": "Tap a day to add a sticker",
   "todayWeekError": "Couldn't load the week",
   "todayWeekPrevious": "Previous week",

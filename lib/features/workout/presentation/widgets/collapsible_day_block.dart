@@ -8,9 +8,10 @@ import 'package:mentorix_app/features/workout/domain/entities/program_block.dart
 import 'package:mentorix_app/features/workout/domain/entities/program_exercise.dart';
 import 'package:mentorix_app/features/workout/presentation/block_params.dart';
 import 'package:mentorix_app/features/workout/presentation/block_type_label.dart';
+import 'package:mentorix_app/features/workout/presentation/block_type_tone.dart';
 import 'package:mentorix_app/features/workout/presentation/localized_name.dart';
 import 'package:mentorix_app/features/workout/presentation/widgets/block_body.dart';
-import 'package:mentorix_app/features/workout/presentation/widgets/program_tag.dart';
+import 'package:mentorix_app/features/workout/presentation/widgets/block_type_tag.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 
 /// Блок выполненного дня (S-11 «выполнено»): строка с чипом типа, упражнениями
@@ -72,6 +73,7 @@ class _CollapsibleDayBlockState extends State<CollapsibleDayBlock> {
       valueListenable: _open,
       builder: (context, open, _) => Card(
         clipBehavior: Clip.antiAlias,
+        shape: block.type.cardShape(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -87,7 +89,8 @@ class _CollapsibleDayBlockState extends State<CollapsibleDayBlock> {
                   ),
                   child: Row(
                     children: [
-                      ProgramTag(
+                      BlockTypeTag(
+                        type: block.type,
                         label: block.hasLeaderboard
                             ? '🏆 ${block.type.label(l10n)}'
                             : block.type.label(l10n),

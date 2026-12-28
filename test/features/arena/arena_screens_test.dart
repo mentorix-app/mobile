@@ -8,11 +8,13 @@ import 'package:mentorix_app/features/arena/data/repositories/arena_repository_i
 import 'package:mentorix_app/features/arena/data/storage/arena_seen_storage.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_notify_offer.dart';
 import 'package:mentorix_app/features/arena/domain/entities/arena_score.dart';
+import 'package:mentorix_app/features/arena/domain/entities/leaderboard.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/arena_list_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/cubit/leaderboard_cubit.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/arena_screen.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/leaderboard_screen.dart';
 import 'package:mentorix_app/features/arena/presentation/screens/rank_reveal_screen.dart';
+import 'package:mentorix_app/features/arena/presentation/widgets/leaderboard_locked_view.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -86,6 +88,39 @@ void main() {
       ),
     );
     expect(find.text('Ваш результат снят тренером'), findsOneWidget);
+  });
+
+  testWidgets('S-16: снят тренером, других результатов нет — баннер с причиной', (
+    tester,
+  ) async {
+    final grace = await repository.leaderboard('lb-grace');
+    final empty = Leaderboard(
+      leaderboardId: grace.leaderboardId,
+      title: grace.title,
+      scoreType: grace.scoreType,
+      day: grace.day,
+      block: grace.block,
+      participantsCount: grace.participantsCount,
+      submittedCount: 0,
+      notSubmittedCount: grace.participantsCount,
+      locked: false,
+      teaserAvatars: const [],
+      myResult: grace.myResult,
+      entries: const [],
+    );
+    await pump(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: LeaderboardLockedView(leaderboard: empty, onOpenDay: () {}),
+        ),
+      ),
+    );
+    expect(find.text('Ваш результат снят тренером'), findsOneWidget);
+    expect(
+      find.textContaining('Причина: «не тот вес на трастерах».'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('S-18: место, до следующего и лидер', (tester) async {

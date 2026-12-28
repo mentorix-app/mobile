@@ -1538,13 +1538,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayWeekLegendWorkout => 'workout';
-
-  @override
-  String get todayWeekLegendSticker => 'sticker';
-
-  @override
-  String get todayWeekLegendTap => 'tap a day for details';
+  String get todayWeekHint => 'Tap a day';
 
   @override
   String get todayStickerHint => 'Tap a day to add a sticker';

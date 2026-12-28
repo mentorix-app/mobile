@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mentorix_app/core/theme/app_block_palette.dart';
 import 'package:mentorix_app/core/theme/app_brand_palette.dart';
 import 'package:mentorix_app/core/theme/app_colors.dart';
 import 'package:mentorix_app/core/theme/app_light_colors.dart';
@@ -34,6 +35,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.chart4,
     required this.chart5,
     required this.brand,
+    required this.blocks,
   });
 
   static const light = AppThemeExtension(
@@ -61,6 +63,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     chart4: AppLightColors.chart4,
     chart5: AppLightColors.chart5,
     brand: AppBrandPalette.light,
+    blocks: AppBlockPalette.light,
   );
 
   static const dark = AppThemeExtension(
@@ -88,6 +91,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     chart4: AppColors.chart4,
     chart5: AppColors.chart5,
     brand: AppBrandPalette.dark,
+    blocks: AppBlockPalette.dark,
   );
 
   final Color background;
@@ -117,6 +121,9 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   /// Фирменные цвета логотипа, медали, стикеры, градиент Арены.
   final AppBrandPalette brand;
 
+  /// Цвета типов блоков: чип типа и рамка карточки блока.
+  final AppBlockPalette blocks;
+
   @override
   AppThemeExtension copyWith({
     Color? background,
@@ -143,6 +150,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? chart4,
     Color? chart5,
     AppBrandPalette? brand,
+    AppBlockPalette? blocks,
   }) {
     return AppThemeExtension(
       background: background ?? this.background,
@@ -169,6 +177,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       chart4: chart4 ?? this.chart4,
       chart5: chart5 ?? this.chart5,
       brand: brand ?? this.brand,
+      blocks: blocks ?? this.blocks,
     );
   }
 
@@ -212,6 +221,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       chart4: Color.lerp(chart4, other.chart4, t)!,
       chart5: Color.lerp(chart5, other.chart5, t)!,
       brand: AppBrandPalette.lerp(brand, other.brand, t),
+      blocks: AppBlockPalette.lerp(blocks, other.blocks, t),
     );
   }
 }

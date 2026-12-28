@@ -8,6 +8,7 @@ import 'package:mentorix_app/core/widgets/app_alert_dialog.dart';
 import 'package:mentorix_app/core/widgets/app_button.dart';
 import 'package:mentorix_app/core/widgets/app_confirm_dialog.dart';
 import 'package:mentorix_app/core/widgets/app_loader.dart';
+import 'package:mentorix_app/core/widgets/app_snack_bar.dart';
 import 'package:mentorix_app/core/widgets/app_text_field.dart';
 import 'package:mentorix_app/features/profile/presentation/widgets/profile_menu.dart';
 import 'package:mentorix_app/l10n/generated/app_localizations.dart';
@@ -202,6 +203,32 @@ void main() {
         expect(settings, isTrue);
         expect(telegram, isTrue);
         expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('уведомление инверсное к теме, вид события — иконкой', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          Builder(
+            builder: (context) => AppButton(
+              label: 'Показать',
+              onPressed: () => AppSnackBar.showSuccess(context, 'Сохранено'),
+            ),
+          ),
+          theme: theme,
+        );
+        await tester.tap(find.text('Показать'));
+        await tester.pumpAndSettle();
+
+        final tokens = theme.extension<AppThemeExtension>()!;
+        final snackBar = tester.widget<SnackBar>(find.byType(SnackBar));
+        expect(snackBar.backgroundColor, tokens.foreground);
+        expect(
+          tester.widget<Text>(find.text('Сохранено')).style?.color,
+          tokens.background,
+        );
+        expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
       });
     });
   }

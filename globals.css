@@ -70,6 +70,32 @@
   --sticker-fold-shade: #cfcac6;
   --sticker-fold-paper: #f5f5f4;
 
+  /* Block type tokens: the chip and the outline of a group block, same palette
+     as the dashboard's BlockTypeBadge (Tailwind -100 fill / -700 text here,
+     -950 / -300 in dark). The outline is the -fg shade at half opacity.
+     single, note and unknown blocks stay neutral (muted). */
+  --block-emom-bg: #e0f2fe;
+  --block-emom-fg: #0369a1;
+  --block-amrap-bg: #ede9fe;
+  --block-amrap-fg: #6d28d9;
+  --block-for-time-bg: #ffe4e6;
+  --block-for-time-fg: #be123c;
+  --block-intervals-bg: #ccfbf1;
+  --block-intervals-fg: #0f766e;
+  --block-chipper-bg: #fef3c7;
+  --block-chipper-fg: #b45309;
+  --block-superset-bg: #fae8ff;
+  --block-superset-fg: #a21caf;
+  --block-skill-work-bg: #cffafe;
+  --block-skill-work-fg: #0e7490;
+  --block-strength-bg: #ffedd5;
+  --block-strength-fg: #c2410c;
+  --block-conditioning-bg: #ecfccb;
+  --block-conditioning-fg: #4d7c0f;
+  --block-gymnastics-bg: #fce7f3;
+  --block-gymnastics-fg: #be185d;
+  --block-weightlifting-bg: #dbeafe;
+  --block-weightlifting-fg: #1d4ed8;
   /* App layout tokens — change in one place to retune the shell. */
   --app-header-height: 56px;
   --app-content-px: 1.5rem;
@@ -140,6 +166,30 @@
   /* On dark backgrounds the bright brand shades are readable as text. */
   --brand-sky-text: #38bdf8;
   --success-text: #84cc16;
+
+  /* Block type tokens, dark: Tailwind -950 fill / -300 text. */
+  --block-emom-bg: #082f49;
+  --block-emom-fg: #7dd3fc;
+  --block-amrap-bg: #2e1065;
+  --block-amrap-fg: #c4b5fd;
+  --block-for-time-bg: #4c0519;
+  --block-for-time-fg: #fda4af;
+  --block-intervals-bg: #042f2e;
+  --block-intervals-fg: #5eead4;
+  --block-chipper-bg: #451a03;
+  --block-chipper-fg: #fcd34d;
+  --block-superset-bg: #4a044e;
+  --block-superset-fg: #f0abfc;
+  --block-skill-work-bg: #083344;
+  --block-skill-work-fg: #67e8f9;
+  --block-strength-bg: #431407;
+  --block-strength-fg: #fdba74;
+  --block-conditioning-bg: #1a2e05;
+  --block-conditioning-fg: #bef264;
+  --block-gymnastics-bg: #500724;
+  --block-gymnastics-fg: #f9a8d4;
+  --block-weightlifting-bg: #172554;
+  --block-weightlifting-fg: #93c5fd;
 }
 
 @theme inline {

@@ -1545,13 +1545,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get todayWeekLegendWorkout => 'тренировка';
-
-  @override
-  String get todayWeekLegendSticker => 'стикер';
-
-  @override
-  String get todayWeekLegendTap => 'тап по дню — подробности';
+  String get todayWeekHint => 'Нажмите на день';
 
   @override
   String get todayStickerHint => 'Нажмите на день, чтобы приклеить стикер';

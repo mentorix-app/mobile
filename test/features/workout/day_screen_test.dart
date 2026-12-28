@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentorix_app/core/widgets/app_expand_toggle.dart';
 import 'package:mentorix_app/core/router/route_names.dart';
+import 'package:mentorix_app/core/theme/app_block_palette.dart';
 import 'package:mentorix_app/core/theme/app_theme.dart';
 import 'package:mentorix_app/core/theme/app_theme_extension.dart';
 import 'package:mentorix_app/core/widgets/error_state.dart';
@@ -204,17 +205,21 @@ void main() {
   });
 
   group('блоки и упражнения (тестовая программа stage)', () {
-    testWidgets('день 1: одиночные упражнения без подписи и рамки, суперсет — карточкой', (
+    testWidgets('день 1: одиночные — в нейтральной карточке без подписи, суперсет — карточкой с рамкой цвета типа', (
       tester,
     ) async {
       await pumpDay(tester, 'day-1');
 
       for (final name in ['Back Squat', 'Arnold Press']) {
         expect(find.text(name), findsOneWidget);
-        expect(
+        final card = tester.widget<Card>(
           find.ancestor(of: find.text(name), matching: find.byType(Card)),
+        );
+        expect(card.shape, isNull, reason: '$name — серая рамка темы');
+        expect(
+          find.ancestor(of: find.text(name), matching: find.byType(BlockCard)),
           findsNothing,
-          reason: '$name — без рамки блока',
+          reason: '$name — не групповой блок',
         );
       }
       for (final name in ['Bench Press', 'Barbell Row']) {
@@ -225,6 +230,13 @@ void main() {
         );
       }
       expect(find.byType(BlockCard), findsOneWidget);
+      final superset = tester.widget<Card>(
+        find.descendant(of: find.byType(BlockCard), matching: find.byType(Card)),
+      );
+      expect(
+        (superset.shape! as RoundedRectangleBorder).side.color,
+        AppBlockPalette.light.superset.border,
+      );
       expect(find.text('Superset'), findsOneWidget);
       expect(find.text('Single'), findsNothing, reason: 'подписи типа у single нет');
     });
