@@ -780,8 +780,13 @@ void main() {
     testWidgets('левый край упражнений, карточки блока и заголовка — 16 px', (tester) async {
       await pumpDay(tester, 'day-1');
 
-      // Упражнение начинается с превью (S-11), название — правее него.
-      expect(tester.getTopLeft(find.byType(ExerciseThumb).first).dx, 16);
+      // Одиночное упражнение — в своей карточке: её край на общей линии, а
+      // превью (S-11) — внутри, с отступом карточки.
+      final thumb = find.byType(ExerciseThumb).first;
+      final single = find.ancestor(of: thumb, matching: find.byType(Card));
+      expect(tester.getTopLeft(single).dx, 16);
+      expect(tester.getTopRight(single).dx, 402 - 16);
+      expect(tester.getTopLeft(thumb).dx, 16 + 16);
       expect(tester.getTopLeft(find.byType(BlockCard)).dx, 16);
       expect(tester.getTopRight(find.byType(BlockCard)).dx, 402 - 16);
     });
